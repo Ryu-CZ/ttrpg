@@ -122,6 +122,11 @@ EXTRA_TEXT += [
     ("t-mural-t", *Tp((TC[0] + (R_S0 - 9) * math.cos(_ta) - 19, TC[1] + (R_S0 - 9) * math.sin(_ta))), "dřevěné schody na +11", 3.2, INK),
     ("t-poklop-t", _hc[0] - 12, _hc[1] + _hs + 1.5, "poklop do přízemí", 3.2, INK),
 ]
+if SOUTH:   # two older labels were struck through by the drawing (review 1 of task 001); the drawing stays
+    _NUDGE = {"t-p4-t": (10.0, 0.0),                   # right of the dashed stair flight
+              "p-nadezd-t": (0.0, Ev(0, H_EAVE + 0.3)[1] - 2.0 - Ev(0, H_EAVE + 0.15)[1])}  # between eaves and 1st course
+    EXTRA_TEXT = [(t[0], t[1] + _NUDGE.get(t[0], (0, 0))[0], t[2] + _NUDGE.get(t[0], (0, 0))[1], *t[3:]) for t in EXTRA_TEXT]
+    TOP_TEXT = ("p-nadezd-t",)                         # above the white roof that is drawn later
 SBX3, SBY3 = TX0 + 8, TY1 - 12                                     # scale bar of the inset (5 m)
 L("t-meritko", [(SBX3, SBY3), (SBX3 + 5 * M1, SBY3)], sw=2.0)
 for k in range(6):

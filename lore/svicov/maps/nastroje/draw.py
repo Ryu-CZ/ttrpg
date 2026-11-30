@@ -133,7 +133,9 @@ def line_el(id_, pts, key, group, color="#1e1e1e", sw=1.0, fill=None, style="sol
     if data: e["customData"] = data
     return e
 def text_el(id_, x, y, s, fs, key, group=None, color="#1e1e1e", angle=0):
-    e = base(id_, x, y, len(s) * fs * 0.55, fs * 1.25, key, group)
+    # TEXT_FIT (set by phase files): box fits all lines; without it Excalidraw shows only the first line
+    rows = s.split('\n') if globals().get('TEXT_FIT') else [s]
+    e = base(id_, x, y, max(map(len, rows)) * fs * 0.55, fs * 1.25 * len(rows), key, group)
     e.update({"type": "text", "angle": angle, "strokeColor": color, "backgroundColor": "transparent",
               "fillStyle": "solid", "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0,
               "roundness": None, "text": s, "fontSize": fs, "fontFamily": 5, "textAlign": "left",
@@ -286,6 +288,7 @@ for e in els:
     if e['id'].startswith('vrst-') or e['id'].startswith('zdivo') or e['id'].startswith('popis-'): continue
     if any(e['id'].startswith(p) for p in DROP): continue
     if e['id'].startswith('51chL4'): e['x'], e['y'], e['angle'] = 147, 60, 0.21
+    e.update(globals().get('LABEL_MOVE', {}).get(e['id'], {}))     # phase files may move labels of the sketch
     rest.append(e)
 
 # ---------- labels and legend ----------
@@ -293,7 +296,7 @@ kl = Keys('a2')
 _vx, _vy, _vt = globals().get("VRCHOL", (50, -78, "▲ vrchol"))
 labels = [text_el("vrst-vrchol", _vx, _vy, _vt, 9, kl(), "vrstevnice-teren", "#9c6644"),
           text_el("popis-zahrada", 160, -122, "zahrada", 5.5, kl())]
-LX, LY = -200, 262
+LX, LY = globals().get('LEGEND_ANCHOR', (-200, 262))     # phase files may move the legend
 lg = "legenda"
 labels.append(text_el("leg-titul", LX, LY - 28, globals().get("PLAN_TITLE", "Svícov – návrh půdorysu (bez měřítka)"), 9, kl(), lg))
 sw_ = Polygon([(LX, LY), (LX + 22, LY), (LX + 22, LY + 7), (LX, LY + 7)])
@@ -321,6 +324,9 @@ for (id_, x, y, s_, fs, color) in EXTRA_TEXT:
     labels.append(text_el(id_, x, y, s_, fs, kl(), None, color))
 
 d['elements'] = out_contours + labels + wall_els + rock + rest
+for _id in globals().get('TOP_TEXT', ()):               # phase files: labels drawn above the lines
+    _e = next(e for e in d['elements'] if e['id'] == _id)
+    d['elements'].remove(_e); _e['index'] = d['elements'][-1]['index'] + 'V'; d['elements'].append(_e)
 # ---------- scale the whole drawing for finer detail ----------
 import os
 SC = float(os.environ.get('SCALE', 4))

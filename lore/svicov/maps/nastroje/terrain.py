@@ -1,6 +1,6 @@
 """Generate contour lines (vrstevnice) for Svicov plan from a designed height field.
 Units: abstract height levels (1 level = 1 contour step). No real metres implied."""
-import json, math, random, sys
+import json, math, os, random, sys
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 P = dict(a.split('=') for a in sys.argv[3:])
@@ -133,11 +133,14 @@ def H(p, river=True):
         else:
             m4 = min(h, hr)
             h = m4 - 0.3 * math.log(math.exp(-(h - m4) / 0.3) + math.exp(-(hr - m4) / 0.3))
+    return h + noise_term(p)
+
+def noise_term(p):
     in_core = dist_poly(p, CORE) == 0 or math.dist(p, TOWER_C) < TOWER_R
-    return h + (0.0 if in_core else NOISE * noise(p) * min(1, dist_poly(p, CORE) / 60))
+    return 0.0 if in_core else NOISE * noise(p) * min(1, dist_poly(p, CORE) / 60)
 
 # --- grid + marching squares ---
-X0, X1, Y0, Y1, D = -230, 430, -460, 340, 2
+X0, X1, Y0, Y1, D = -230, 430, -460, 500 if par('south', 0) else 340, 2
 nx, ny = int((X1 - X0) / D) + 1, int((Y1 - Y0) / D) + 1
 if par('river', 0):
     # trace the foot of the west flank: walk west from the core until the ground falls to the stream level
@@ -153,11 +156,25 @@ if par('river', 0):
     x1, y1 = RIVER[-1]                                 # south end: turn west, out of the map above the legend
     RIVER = [(RIVER[0][0] + 6, RIVER[0][1] - 60)] + RIVER + [(x1 - 25, y1 + 18), (x1 - 70, y1 + 30), (x1 - 130, y1 + 36), (x1 - 220, y1 + 40)]
     print('stream x range', min(q[0] for q in RIVER), max(q[0] for q in RIVER))
-grid = [[H((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
+# optional (south=1, user 30. 11. 2026): the river turns round the south side and flows off to the south-east,
+# higher bridge, flatter far terrace; geometry and terrain change are in jih.py
+SOUTH = None
+if par('south', 0):
+    assert par('river', 0), 'south=1 needs river=1'
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.dont_write_bytecode = True                   # no __pycache__ in the project
+    import jih
+    SOUTH = jih.South(globals())
+    print('south: axis from J0 %.2f units, to bridge %.2f; level J0 %.4f B %.4f J8 %.4f' % (
+        SOUTH.s_end, SOUTH.sB, SOUTH.level(0), SOUTH.level(SOUTH.sB), SOUTH.level(SOUTH.s_end)))
+HF = SOUTH.H if SOUTH else H
+grid = [[HF((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
 
 # clip: contours only within an ellipse covering the hachured area
 CX, CY, RX, RY = 110, -60, 330, 400
-def in_clip(x, y): return ((x - CX) / RX) ** 2 + ((y - CY) / RY) ** 2 <= 1
+def in_clip(x, y):
+    if ((x - CX) / RX) ** 2 + ((y - CY) / RY) ** 2 <= 1: return True
+    return bool(SOUTH) and SOUTH.clip_extra(x, y)
 
 def contour(level):
     segs = []
@@ -233,8 +250,8 @@ prof = []
 for i in range(len(PATH) - 1):
     for k in range(20):
         t = k / 20; p = (PATH[i][0] + t * (PATH[i + 1][0] - PATH[i][0]), PATH[i][1] + t * (PATH[i + 1][1] - PATH[i][1]))
-        prof.append(round(H(p), 2))
-prof.append(round(H(PATH[-1]), 2))
+        prof.append(round(HF(p), 2))
+prof.append(round(HF(PATH[-1]), 2))
 drops = [(i, prof[i], prof[i + 1]) for i in range(len(prof) - 1) if prof[i + 1] < prof[i] - 0.02]
 print('path profile:', prof[::5])
 print('downhill steps on path:', drops)
@@ -270,5 +287,7 @@ for L in levels:
             n += 1
 print('levels', levels[0], '..', levels[-1], 'lines', n)
 d['elements'] = new + d['elements']
-if par('river', 0): d['svicov_river'] = RIVER       # read (and removed) by etapy_vez.py
+if par('river', 0): d['svicov_river'] = RIVER       # read (and removed) by etapa0.py
+if SOUTH:                                            # read (and removed) by etapa0.py
+    d['svicov_south'] = SOUTH.data(); d['svicov_river'] = d['svicov_south']['axis']
 json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)

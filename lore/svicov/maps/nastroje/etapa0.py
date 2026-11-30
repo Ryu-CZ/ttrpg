@@ -14,6 +14,9 @@ Proposal of the drawing, not canon: exact positions and sizes of well, passages 
 import os
 
 RIVER = d.pop('svicov_river', None)                  # stream course traced by terrain.py (river=1)
+SOUTH = d.pop('svicov_south', None)                  # terrain.py south=1: river round the south, bridge (jih.py)
+LEGEND_ANCHOR = (-200, 565) if SOUTH else (-200, 262)
+TEXT_FIT = bool(SOUTH)                               # multi-line labels fully visible in Excalidraw
 CONTOUR_KEYS = 'a0'                                  # gorge contours exceed the 123 keys of prefix 'a'
 
 def rect(x0, y0, x1, y1):
@@ -111,8 +114,53 @@ ROAD = [(195.4, 74.8), GM, _along(GM, GDIR, 14), (209.0, 20.0), (219.0, -20.0), 
 ROAD_PTS = _chaikin(ROAD)
 L("e-cesta", ROAD_PTS, sw=4.0, style="dotted", color="#2f9e44")
 
+# ---------- south=1: wild river round the south side, bridge, outer road, arrow to Voskovice ----------
+# All coordinates come from the terrain file (jih.py); nothing is smoothed or re-entered here.
+def _chevron(id_, tip, d_, size, color, sw, closed=False):
+    pts = [_along(_along(tip, d_, -size), (-d_[1], d_[0]), sg * size * 0.55) for sg in (1, -1)]
+    L(id_, [pts[0], tip, pts[1]], sw=sw, color=color, closed=closed, fill=color if closed else None)
+def _bridge(id_, a, b, half, flare):
+    """two deck edges a-b with flared ends (abutments)"""
+    d_ = _unit(a, b); n_ = (-d_[1], d_[0])
+    for nm, sg in (("l", 1), ("p", -1)):
+        p0_, p1_ = _along(a, n_, sg * half), _along(b, n_, sg * half)
+        f0_ = _along(_along(p0_, d_, -flare), n_, sg * flare); f1_ = _along(_along(p1_, d_, flare), n_, sg * flare)
+        L(f"{id_}-hrana-{nm}", [p0_, p1_], sw=2.0)
+        L(f"{id_}-opera-{nm}0", [f0_, p0_], sw=2.0)
+        L(f"{id_}-opera-{nm}1", [p1_, f1_], sw=2.0)
+if SOUTH:
+    DROP_EXTRA += ('JyG4CKFoosnM7-KCvsXS0',)         # outer road of the sketch: redrawn from the shared geometry
+    # gate labels of the sketch moved so that no contour or other line runs through them (draw.py, sketch units);
+    # "vnitřní brána" is set on one line, its two-line box does not fit anywhere beside the gate
+    LABEL_MOVE = {'51chL4zBETYnYP7Ki8v8N': {'x': 175.75, 'y': 29.56, 'angle': math.radians(15)},
+                  'dwVu-g30RpSI4lMO4TyRN': {'x': 136.29, 'y': -261.74, 'angle': math.radians(10), 'width': 45.46,
+                                            'height': 9.47, 'text': 'vnitřní brána', 'originalText': 'vnitřní brána'}}
+    _br = SOUTH['bridge']
+    DECK_POLY = Polygon(_br['deck'])
+    _axis = [tuple(q) for q in SOUTH['axis'] if q[1] >= -400]     # same north end of the drawn line as before
+    _rv = LineString(_axis).difference(DECK_POLY)    # the water is hidden under the deck
+    for k, g_ in enumerate(getattr(_rv, 'geoms', [_rv])):
+        L(f"e-reka-{k}", list(g_.coords), sw=3.0, color=WATER)
+    _rl = min(_axis, key=lambda q: abs(q[1] + 260))
+    EXTRA_TEXT.append(("e-reka-t", _rl[0] - 40, _rl[1] - 4, "dravá řeka", 6, WATER))
+    # flow arrow beside the south-eastern reach, on the castle side (free of dense contours)
+    _fd = _unit((215.0, 341.71015), (300.0, 385.0)); _fn = (-_fd[1], _fd[0])
+    _fc = _along((257.5, 363.4), _fn, -14.0)
+    L("e-tok-osa", [_along(_fc, _fd, -14), _along(_fc, _fd, 8)], sw=2.0, color=WATER)
+    _chevron("e-tok-hrot", _along(_fc, _fd, 15), _fd, 8, WATER, 1.0, closed=True)
+    L("e-cesta-vnejsi", SOUTH['road'], sw=4.0, style="dotted", color="#2f9e44")
+    _bridge("e0-most", tuple(_br['castle_end']), tuple(_br['village_end']), math.dist(_br['deck'][0], _br['deck'][3]) / 2, 6.0)
+    EXTRA_TEXT.append(("e0-most-t", 171.0, 263.0, "most", 6, INK))
+    _a0, _a1 = (tuple(q) for q in SOUTH['arrow'])
+    L("e-voskovice-osa", [_a0, _a1], sw=4.0, color="#2f9e44")
+    _chevron("e-voskovice-hrot", _a1, _unit(_a0, _a1), 13, "#2f9e44", 4.0)
+    EXTRA_TEXT.append(("e-voskovice-t", 28.0, 424.0, "Voskovice", 7, "#2f9e44"))
+    _gaps = [rect(x_ - 1, y_ - 0.5, x_ + len(s_) * fs_ * 0.6 + 1, y_ + fs_ * 1.25 + 0.5)
+             for id_, x_, y_, s_, fs_, _ in EXTRA_TEXT if id_ in ("e-reka-t", "e0-most-t")]
+    FOOTPRINT = unary_union([FOOTPRINT, DECK_POLY] + _gaps)   # no contours through the deck and the new labels
+
 # ---------- wild mountain stream (bystrina) in the gorge below the west cliff ----------
-if RIVER:
+elif RIVER:
     _rv = LineString(RIVER).intersection(Polygon([(-232, -400), (60, -400), (60, 229), (-232, 229)]))
     for k, g_ in enumerate(getattr(_rv, 'geoms', [_rv])):
         L(f"e-potok-{k}", _chaikin(list(g_.coords), 3), sw=3.0, color=WATER)
@@ -140,16 +188,23 @@ def FINISH_PLAN():
     """called by draw.py after the phase files: legend rows of line symbols and the scale bar,
     placed under the style rows of EXTRA_LEGEND (their number depends on the phase)"""
     rows = [("horni", "otvor ve vyšším podlaží (vstup do věže)")]
-    if RIVER: rows.append(("potok", "dravý potok (bystřina, vyhloubila západní sráz)"))
-    y0 = 262 + 51 + 12 * len(EXTRA_LEGEND)
+    if SOUTH: rows += [("reka", "dravá řeka — schematická osa, šířka nezobrazena"), ("most", "most"), ("tok", "směr toku řeky")]
+    elif RIVER: rows.append(("potok", "dravý potok (bystřina, vyhloubila západní sráz)"))
+    x0, ya = LEGEND_ANCHOR
+    y0 = ya + 51 + 12 * len(EXTRA_LEGEND)
     for j, (lid, txt) in enumerate(rows):
         yy = y0 + 12 * j
         if lid == "horni":
-            L("leg-horni", [(-200, yy), (-178, yy), (-178, yy + 7), (-200, yy + 7)], sw=1.5, style="dotted", closed=True)
+            L("leg-horni", [(x0, yy), (x0 + 22, yy), (x0 + 22, yy + 7), (x0, yy + 7)], sw=1.5, style="dotted", closed=True)
+        elif lid == "most":
+            _bridge("leg-most", (x0 + 3, yy + 3.5), (x0 + 19, yy + 3.5), 2.0, 2.0)
+        elif lid == "tok":
+            L("leg-tok-osa", [(x0, yy + 3.5), (x0 + 16, yy + 3.5)], sw=2.0, color=WATER)
+            _chevron("leg-tok-hrot", (x0 + 22, yy + 3.5), (1.0, 0.0), 7, WATER, 1.0, closed=True)
         else:
-            L("leg-potok", [(-200, yy + 3.5), (-178, yy + 3.5)], sw=3.0, color=WATER)
-        EXTRA_TEXT.append((f"leg-{lid}-t", -172, yy - 1, txt, 7, INK))
-    SBX, SBY = -200.0, y0 + 12 * len(rows) + 3                    # main scale bar (10 m)
+            L(f"leg-{lid}", [(x0, yy + 3.5), (x0 + 22, yy + 3.5)], sw=3.0, color=WATER)
+        EXTRA_TEXT.append((f"leg-{lid}-t", x0 + 28, yy - 1, txt, 7, INK))
+    SBX, SBY = float(x0), y0 + 12 * len(rows) + 3                 # main scale bar (10 m)
     L("m-meritko", [(SBX, SBY), (SBX + 10 * M1, SBY)], sw=3.0)
     for k in range(11):
         L(f"m-meritko-{k}", [(SBX + k * M1, SBY - (3 if k % 5 == 0 else 1.5)), (SBX + k * M1, SBY + (3 if k % 5 == 0 else 1.5))], sw=1.5)

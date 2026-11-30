@@ -186,8 +186,9 @@ EXTRA_TEXT += [
 # ---------- inset: library hall floor (plan turned upright, not mirrored) + outside elevation ----------
 # Plan part: rotated by about 28 degrees so the library stands upright: north end up, curtain wall left,
 # courtyard right, exactly as in the main plan. Mapping (u, v) -> (IX + v, IY + u).
-FX0, FY0, FX1, FY1 = 213.0, 112.0, 590.0, 382.0         # inset frame
-IX, IY = 270.0, 200.0
+INSET_DX = 252.0 if SOUTH else 0.0                      # south=1: the whole inset moves east, off the river
+FX0, FY0, FX1, FY1 = 213.0 + INSET_DX, 112.0, 590.0 + INSET_DX, 382.0         # inset frame
+IX, IY = 270.0 + INSET_DX, 200.0
 TO_INSET = [N[0], N[1], T[0], T[1], IX - (N[0] * O[0] + N[1] * O[1]), IY - (T[0] * O[0] + T[1] * O[1])]
 def I(u, v): return (IX + v, IY + u)
 _nwu = (T[0] * NWD[0] + T[1] * NWD[1], N[0] * NWD[0] + N[1] * NWD[1])        # NW wall direction in (u, v)
@@ -220,7 +221,7 @@ for k in range(10):
     a = 2 * math.pi * k / 10
     L(f"v-stupen-{k}", [I(TUR_C[0] + 1.6 * math.cos(a), TUR_C[1] + 1.6 * math.sin(a)),
                         I(TUR_C[0] + TUR_r * math.cos(a), TUR_C[1] + TUR_r * math.sin(a))], sw=1.0)
-SBX2, SBY2 = 225.0, 368.0                               # scale bar of the inset (5 m)
+SBX2, SBY2 = 225.0 + INSET_DX, 368.0                    # scale bar of the inset (5 m)
 L("v-meritko", [(SBX2, SBY2), (SBX2 + 5 * M1, SBY2)], sw=2.0)
 for k in range(6):
     L(f"v-meritko-{k}", [(SBX2 + M1 * k, SBY2 - 2.5), (SBX2 + M1 * k, SBY2 + 2.5)], sw=1.0)
@@ -228,7 +229,7 @@ for k in range(6):
 # Elevation from outside onto the curtain wall with the library (looking at the wall from the slope).
 # Heights are a working assumption: vaulted ground floor, hall floor +3.8 m, curtain wall top +7 m,
 # Gothic heightening of the wall to the eaves +8.6 m, roof pitch about 55 degrees.
-EX0, EY0 = 415.0, 300.0                                 # x of u = 0, y of courtyard level
+EX0, EY0 = 415.0 + INSET_DX, 300.0                      # x of u = 0, y of courtyard level
 def Ev(u, h): return (EX0 + u, EY0 - h * M1)
 H_FOOT, H_WALL, H_EAVE, H_RIDGE = -2.5, 7.0, 8.6, 14.6
 H_SILL, H_SPRING, H_APEX = 4.8, 7.1, 7.9
@@ -404,3 +405,6 @@ EXTRA_TEXT += [
     ("e1-prevet-t", _pv(0, PO_)[0] - 27, _pv(0, PO_)[1] + 5, "prevét\nz ochozu\n(etapa 1)", 4, INK),
     ("e0-studna-t", WELL_C[0] + WR_O + 11, WELL_C[1] - 17, "studna z ruiny,\nobnovená\na prohloubená\nv etapě 1,\ns rumpálem", 4, INK),
 ]
+if SOUTH:   # all lines of the labels are visible now: nudge two of them off the road and the kitchen wall
+    _NUDGE = {"e2-knihovna-t": (-10.0, 0.0), "e0-studna-t": (0.0, -6.0)}
+    EXTRA_TEXT = [(t[0], t[1] + _NUDGE.get(t[0], (0, 0))[0], t[2] + _NUDGE.get(t[0], (0, 0))[1], *t[3:]) for t in EXTRA_TEXT]
