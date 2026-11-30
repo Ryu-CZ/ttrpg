@@ -360,23 +360,18 @@ L("e1-schody-sipka", [_ar0, _ar1], sw=0.8)
 for sg, nm in ((-1, "l"), (1, "p")):
     L(f"e1-schody-sipka-{nm}", [_sp(ST0 + 7, (SV0 + SV1) / 2 + sg * 2.2), _ar1], sw=0.8)
 
-# ---------- phase 1: timber gallery round the courtyard side of the tower at +7 m ----------
-# User 30. 11. 2026: the entrance stays on the first floor (+7); a timber gallery runs round the tower and the
-# stair along the west curtain leads to it. Drawing proposal: a renewed piece of the old inner timber wall walk
-# from the stair landing along the wall to the tower, then round the courtyard side of the tower to the east
-# wall walk, 1.2 m wide, on beams in putlog holes with struts. The outer (south) side is left out: fire,
-# ladders and the cliff; a full ring is an open alternative.
+# ---------- phase 1: timber gallery from the stair landing to the tower door at +7 m ----------
+# User 30. 11. 2026: the entrance stays on the first floor (+7); the stair along the west curtain leads to a
+# timber gallery that ends at the tower door (not round the tower). It can be taken down for defence; the
+# mechanism is not drawn. Drawing proposal: a renewed piece of the old inner timber wall walk, 1.2 m wide,
+# on beams in putlog holes with struts.
 GAL_W = 1.2 / UNIT_M
 _ga0, _ga1 = (-69.0, -52.0), (-27.0, -25.0)                       # inner face of the curtain, bend -> tower
 _gd = _unit(_ga0, _ga1); _gn = (_gd[1], -_gd[0])                  # towards the courtyard (north-east)
 def _gp(s_, v_): return (_ga0[0] + _gd[0] * s_ + _gn[0] * v_, _ga0[1] + _gd[1] * s_ + _gn[1] * v_)
 _gwalk = Polygon([_gp(-10, 0), _gp(90, 0), _gp(90, 0.6 + GAL_W), _gp(-10, 0.6 + GAL_W)])
-_gring = Polygon([(TC[0] + (TR_O + (GAL_W if k <= 72 else 0)) * math.cos(math.radians(-150 + 170 * (k if k <= 72 else 145 - k) / 72)),
-                   TC[1] + (TR_O + (GAL_W if k <= 72 else 0)) * math.sin(math.radians(-150 + 170 * (k if k <= 72 else 145 - k) / 72)))
-                  for k in range(146)])
-_gall = unary_union([_gwalk, _gring.buffer(0)]).difference(MAIN).difference(ellipse(TC, TR_O, TR_O))
-_gnorth = Point(TC[0], TC[1] - TR_O - GAL_W / 2)
-GALLERY = next(g for g in getattr(_gall, 'geoms', [_gall]) if g.distance(_gnorth) < 1.0)    # the courtyard piece
+_gall = _gwalk.difference(MAIN).difference(ellipse(TC, TR_O, TR_O))
+GALLERY = max(getattr(_gall, 'geoms', [_gall]), key=lambda g: g.area)
 NEW_BODIES += [("etapa1-ochoz-vez", GALLERY, 'timber')]
 FOOTPRINT = FOOTPRINT.union(GALLERY)
 
@@ -404,8 +399,8 @@ FOOTPRINT = FOOTPRINT.union(PREVET)
 
 EXTRA_TEXT = [t for t in EXTRA_TEXT if t[0] not in ("e0-studna-t", "e0-vstup-t")]   # phase-1 labels
 EXTRA_TEXT += [
-    ("e1-schody-t", *_sp(30, SV1 + 6), "dřevěné schody\nk ochozu věže\n(etapa 1)", 4, INK),
-    ("e0-vstup-t", _lv[0] + 4, _lv[1] - 38, "vstup do věže +7 m\nz dřevěného ochozu\nkolem věže (etapa 1)", 4, INK),
+    ("e1-schody-t", *_sp(30, SV1 + 6), "dřevěné schody\nk ochozu a věži\n(etapa 1)", 4, INK),
+    ("e0-vstup-t", _lv[0] + 4, _lv[1] - 38, "vstup do věže +7 m\nz dřevěného ochozu\n(etapa 1)", 4, INK),
     ("e1-prevet-t", _pv(0, PO_)[0] - 27, _pv(0, PO_)[1] + 5, "prevét\nz ochozu\n(etapa 1)", 4, INK),
     ("e0-studna-t", WELL_C[0] + WR_O + 11, WELL_C[1] - 17, "studna z ruiny,\nobnovená\na prohloubená\nv etapě 1,\ns rumpálem", 4, INK),
 ]

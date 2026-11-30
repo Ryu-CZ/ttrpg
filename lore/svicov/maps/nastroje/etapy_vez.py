@@ -118,9 +118,8 @@ swing("t-dv-vstup", Tp((_q[0] - TD[0] * DW, _q[1] - TD[1] * DW)), TD, RD, 8)
 _ta = math.radians((A_S0 + A_S1) / 2)
 EXTRA_TEXT += [
     ("t-plan-t", TX0 + 5, PY - 78, "vstupní podlaží +7 (natočené jako plán)", 3.6, INK),
-    ("t-vstup-t", Tp(PD)[0] - 38, Tp(PD)[1] - 20, "vstup\nz ochozu", 3.2, INK),
+    ("t-vstup-t", Tp(PD)[0] - 38, Tp(PD)[1] - 20, "vstup z dřevěného\nochozu", 3.2, INK),
     ("t-mural-t", *Tp((TC[0] + (R_S0 - 9) * math.cos(_ta) - 19, TC[1] + (R_S0 - 9) * math.sin(_ta))), "dřevěné schody na +11", 3.2, INK),
-    ("t-ochoz-t", *Tp((TC[0] + 6, TC[1] - TR_O - GAL_W - 9)), "dřevěný ochoz +7", 3.2, INK),
     ("t-poklop-t", _hc[0] - 12, _hc[1] + _hs + 1.5, "poklop do přízemí", 3.2, INK),
 ]
 SBX3, SBY3 = TX0 + 8, TY1 - 12                                     # scale bar of the inset (5 m)
