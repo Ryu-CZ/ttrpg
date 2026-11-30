@@ -119,6 +119,20 @@ if RIVER:
     _rl = min(RIVER, key=lambda q: abs(q[1] + 260))
     EXTRA_TEXT.append(("e-potok-t", _rl[0] - 34, _rl[1] - 4, "dravý\npotok", 6, WATER))
 
+# ---------- north arrow (user 30. 11. 2026: south = bottom of the sheet; rotate with NORTH_DEG, clockwise) ----------
+NORTH_DEG = 0.0
+NA_C, NA_R = (-190.0, -385.0), 20.0
+def _rot(p):
+    a_ = math.radians(NORTH_DEG); x_, y_ = p[0] - NA_C[0], p[1] - NA_C[1]
+    return (NA_C[0] + x_ * math.cos(a_) - y_ * math.sin(a_), NA_C[1] + x_ * math.sin(a_) + y_ * math.cos(a_))
+_nx, _ny = NA_C
+L("sever-osa", [_rot((_nx, _ny + NA_R)), _rot((_nx, _ny - NA_R + 4))], sw=1.5)
+L("sever-hrot-l", [_rot((_nx, _ny - NA_R - 2)), _rot((_nx - 6, _ny - NA_R + 12)), _rot((_nx, _ny - NA_R + 8))], sw=1.5, closed=True, fill=INK)
+L("sever-hrot-p", [_rot((_nx, _ny - NA_R - 2)), _rot((_nx + 6, _ny - NA_R + 12)), _rot((_nx, _ny - NA_R + 8))], sw=1.5, closed=True)
+L("sever-kruh", list(circle(NA_C, 9, 32).exterior.coords), sw=1.0, closed=True)
+_st = _rot((_nx, _ny - NA_R - 12))
+EXTRA_TEXT.append(("sever-t", _st[0] - 3.2, _st[1] - 5, "S", 10, INK))
+
 VRCHOL = (4, -78, "vrchol ▲")         # label left of the summit, clear of the kitchen and the path
 PLAN_TITLE = "Svícov – návrh půdorysu v1: původní tvrz (1 jednotka náčrtu = 0,12 m)"
 
