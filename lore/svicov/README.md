@@ -20,7 +20,7 @@ Autorský svět pro české D&D dobrodružství, volně inspirovaný Candlekeepe
 |---|---|
 | `sources/` | Původní podklady od uživatele. `background-kvil.pdf` je autoritativní pro Kvilův původ a nemění se. |
 | `images/` | Výtvarné studie (panoráma). Nejsou to stavební plány. |
-| `maps/` | Plány Svícova v Excalidraw. Klíčové verze `svicov-plan-vN-….excalidraw` s náhledem `-nahled.png` se nepřepisují. Pracovní náčrt `svicov-tom-plan.excalidraw`, čistopis `svicov-tom-plan-teren.excalidraw`. |
+| `maps/` | Plány Svícova v Excalidraw. Klíčové verze `svicov-plan-vN-….excalidraw` s náhledem `-nahled.png` se nepřepisují; zpětně se do nich doplňují jen doladěné věci z dřívějších etap (původní stav zůstává v git tagu). Pracovní náčrt `svicov-tom-plan.excalidraw`, čistopis `svicov-tom-plan-teren.excalidraw`. |
 | `maps/navrhy/` | Rozpracované návrhy a varianty. |
 | `maps/nastroje/` | Generátor plánu (Python). Spuštění a popis v `maps/nastroje/README.md`. |
 | `reference/sovinec/` | Půdorysy Sovince a naše převedené náčrty a srovnání. |
@@ -32,5 +32,8 @@ Autorský svět pro české D&D dobrodružství, volně inspirovaný Candlekeepe
 |---|---|---|
 | `svicov-plan-v1` | `maps/svicov-plan-v1-jadro.excalidraw` | 29. 11. 2026 |
 | `svicov-plan-v2` | `maps/svicov-plan-v2-etapa1-2.excalidraw` | 30. 11. 2026 |
+| `svicov-plan-v3` | `maps/svicov-plan-v3-vez.excalidraw` (výřez věže) | 30. 11. 2026 |
+
+Tagy v1 a v2 ukazují původní podobu. Od tagu v3 jsou v1 a v2 zpětně doplněné o věci ze své etapy (věž B, studna, brány, cesta, terén s potokem; ve v2 i schody na ochoz, rumpál a prevét). Popis v `maps/nastroje/README.md`.
 
 Dokumenty rozlišují schválený kánon a pracovní návrhy. Pozdější výslovně schválené změny v textových souborech mají přednost před PDF, kromě Kvilova původu.

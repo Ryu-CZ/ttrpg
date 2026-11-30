@@ -26,6 +26,15 @@ K_RIDGE_FLAT = par('kflat', 0.025); K_RIDGE = par('kridge', 0.10)
 T = par('t', 0.5)
 NOISE = par('noise', 0.35)
 HG = par('hg', 11.6); K_GARDEN = par('kgarden', 0.4)
+# optional (v3, user 30. 11. 2026): steeper west flank undercut by a wild mountain stream (bystrina) in a gorge.
+# Defaults (west=0, river=0) leave the v1/v2 terrain unchanged. The stream course is traced along the foot
+# of the west flank (see below), so it follows the terrain; RIVER here is only a placeholder.
+WEST = par('west', 0.0); WC = (60, -140)          # extra steepness, full due west of WC
+RIVER = [(-140, -470), (-160, -330), (-172, -190), (-176, -60), (-168, 60), (-188, 170), (-250, 250)]
+def river_side(p):                                   # > 0 east of the river (castle side), < 0 west of it
+    i = min(range(len(RIVER) - 1), key=lambda i: seg_proj(p, RIVER[i], RIVER[i + 1])[1])
+    a, b = RIVER[i], RIVER[i + 1]
+    return -((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]))
 
 def inside(p, poly):
     x, y = p; c = False
@@ -79,6 +88,9 @@ def core_term(p):
         ang = math.atan2(p[1] - TOWER_C[1], p[0] - TOWER_C[0])
         w = max(0.0, math.cos(ang - math.radians(par('sang', 50))))
         k *= 1 - par('sfac', 0.0) * w ** 2
+        if WEST:
+            ww = max(0.0, -math.cos(math.atan2(p[1] - WC[1], p[0] - WC[0])))
+            k *= 1 + WEST * ww ** 2
     # slightly gentler right under the wall foot, then steep (rock)
     return hin - k * d
 
@@ -93,7 +105,7 @@ def ridge_term(p):
         best = max(best, h)
     return best
 
-def H(p):
+def H(p, river=True):
     a, b = core_term(p), ridge_term(p)
     m = max(a, b)
     h = m + T * math.log(math.exp((a - m) / T) + math.exp((b - m) / T))
@@ -113,12 +125,34 @@ def H(p):
         g = HG - (K_GARDEN * dg if dg > 0 else 0)
         m2 = max(h, g)
         h = m2 + 0.2 * math.log(math.exp((h - m2) / 0.2) + math.exp((g - m2) / 0.2))
+    if river and par('river', 0):                      # stream bed below the west cliff
+        dr = min(seg_proj(p, RIVER[i], RIVER[i + 1])[1] for i in range(len(RIVER) - 1))
+        hr = par('rlev', -7) + par('kbank', 0.25) * dr  # steep banks: only the valley floor is cut
+        if river_side(p) < 0:                          # far (west) bank: rises away from the river
+            h = par('rlev', -7) + par('kfar', 0.06) * dr
+        else:
+            m4 = min(h, hr)
+            h = m4 - 0.3 * math.log(math.exp(-(h - m4) / 0.3) + math.exp(-(hr - m4) / 0.3))
     in_core = dist_poly(p, CORE) == 0 or math.dist(p, TOWER_C) < TOWER_R
     return h + (0.0 if in_core else NOISE * noise(p) * min(1, dist_poly(p, CORE) / 60))
 
 # --- grid + marching squares ---
 X0, X1, Y0, Y1, D = -230, 430, -460, 340, 2
 nx, ny = int((X1 - X0) / D) + 1, int((Y1 - Y0) / D) + 1
+if par('river', 0):
+    # trace the foot of the west flank: walk west from the core until the ground falls to the stream level
+    RLEV, foot = par('rlev', -7), []
+    for y in range(int(par('ry0', -430)), int(par('ry1', 190)) + 1, 10):
+        x = 40.0
+        while x > -225 and H((x, y), False) > RLEV + par('rfoot', 1.5): x -= 1.0
+        foot.append([x - par('roff', 3), y])
+    for _ in range(3):                                 # smooth the traced line
+        foot = [foot[0]] + [[(foot[i - 1][0] + 2 * foot[i][0] + foot[i + 1][0]) / 4, foot[i][1]] for i in range(1, len(foot) - 1)] + [foot[-1]]
+    rng = random.Random(11)                            # small irregular bends of a torrent
+    RIVER = [(round(x + par('rmea', 3.5) * math.sin(y * 2 * math.pi / 55 + 1.3) + rng.uniform(-1.2, 1.2), 1), y) for x, y in foot]
+    x1, y1 = RIVER[-1]                                 # south end: turn west, out of the map above the legend
+    RIVER = [(RIVER[0][0] + 6, RIVER[0][1] - 60)] + RIVER + [(x1 - 25, y1 + 18), (x1 - 70, y1 + 30), (x1 - 130, y1 + 36), (x1 - 220, y1 + 40)]
+    print('stream x range', min(q[0] for q in RIVER), max(q[0] for q in RIVER))
 grid = [[H((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
 
 # clip: contours only within an ellipse covering the hachured area
@@ -236,4 +270,5 @@ for L in levels:
             n += 1
 print('levels', levels[0], '..', levels[-1], 'lines', n)
 d['elements'] = new + d['elements']
+if par('river', 0): d['svicov_river'] = RIVER       # read (and removed) by etapy_vez.py
 json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)

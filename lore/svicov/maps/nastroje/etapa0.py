@@ -1,0 +1,143 @@
+"""Phase 0: the Romanesque castle as Ramon received it (key version v1). Executed by draw.py when ETAPY
+points here; etapy_zastavby.py (v2) and etapy_vez.py (v3) run it first.
+
+Decisions of the user (30. 11. 2026) that belong to phase 0 and were applied back to v1:
+- scale 1 sketch unit = 0.12 m;
+- round tower, variant B: about 14.5 m across, walls about 3 m, same centre as the sketch; original entrance
+  raised (+7 m), reached from the wall walk of the west curtain (drawn dotted);
+- well in the courtyard, part of the ruin (restored and deepened in phase 1, see etapy_zastavby.py);
+- the west flank is the steepest, a wild mountain stream (bystrina) below it cut the cliff (terrain.py
+  west=3 river=1 traces the stream and stores it in the terrain file as `svicov_river`).
+Drawing fixes: gate passages square to the walls (main gate 2.5 m for a cart, inner gate 2 m), one smooth
+path from the main gate to the summit instead of the straight sketch segments.
+Proposal of the drawing, not canon: exact positions and sizes of well, passages and path."""
+import os
+
+RIVER = d.pop('svicov_river', None)                  # stream course traced by terrain.py (river=1)
+CONTOUR_KEYS = 'a0'                                  # gorge contours exceed the 123 keys of prefix 'a'
+
+def rect(x0, y0, x1, y1):
+    return Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+def circle(c, r, n=48):
+    return Polygon([(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n)) for k in range(n)])
+INK, THIN, WATER = "#1e1e1e", 1.5, "#1971c2"
+UNIT_M = 0.12                                        # scale decision (30. 11. 2026)
+M1 = 1 / UNIT_M                                      # sketch units per metre
+def L(id_, pts, sw=THIN, style="solid", color=INK, closed=False, fill=None):
+    EXTRA_LINES.append((id_, [tuple(p) for p in pts], sw, style, color, closed, fill))
+def _unit(a, b):
+    l_ = math.dist(a, b); return ((b[0] - a[0]) / l_, (b[1] - a[1]) / l_)
+def _along(p, d_, t): return (p[0] + d_[0] * t, p[1] + d_[1] * t)
+def _chaikin(pts, it=4):
+    """corner cutting: rounds bends without overshoot; collinear runs (the gate passages) stay straight"""
+    for _ in range(it):
+        out = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            out += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]), (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+        pts = out + [pts[-1]]
+    return pts
+
+# ---------- tower variant B: same centre as the user's sketch, smaller ring ----------
+TR_O, TR_I = 7.25 / UNIT_M, 4.25 / UNIT_M             # outer / inner radius in sketch units (14.5 m, 8.5 m)
+TOWER = (TC, TR_O, TR_O)                               # read by etapy_zastavby.py (workshop, lean-to front)
+def _ext(f1a, f1b, f2a, f2b, back=8.0, fwd=30.0):
+    """extend a wall end (two face lines ending at f1b, f2b) into the new tower ring"""
+    d1, d2 = _unit(f1a, f1b), _unit(f2a, f2b)
+    return Polygon([_along(f1b, d1, -back), _along(f1b, d1, fwd), _along(f2b, d2, fwd), _along(f2b, d2, -back)])
+EXT_W = _ext((-81, -48), (-32, -18), (-69, -52), (-27, -25))      # west curtain wall
+EXT_E = _ext((137, 48), (112, 54), (133, 40), (109, 46))          # east wall
+RING = ellipse(TC, TR_O, TR_O).difference(ellipse(TC, TR_I, TR_I))
+MAIN = MAIN.difference(ellipse(TC, 81.4, 85.2)).union(perturb(unary_union([RING, EXT_W, EXT_E]), 700, 0.3))
+
+# ---------- gates: passages square to the walls (draw.py cuts them along the sketched path) ----------
+# Inner gate: the old slanted cuts are walled up, new ones cut at right angles, 2 m wide (pack animal,
+# handcart, rider; the turn inside the gate room keeps carts out, they unload in the outer bailey).
+_old = PASS.intersection(unary_union([Point(214, -222).buffer(12), Point(182, -242).buffer(11)]))
+_zone = unary_union([Point(214, -222).buffer(16), Point(182, -242).buffer(15)])
+MAIN = MAIN.union(unary_union(main).intersection(_old.buffer(1.5)))
+MAIN = MAIN.union(MAIN.buffer(0.8).buffer(-0.8).intersection(_zone))      # smooth the seams of the walled-up cuts
+def _gate(a, b, near, thick, hw=1.0 / UNIT_M):
+    """passage square to the wall a-b at the foot of `near` on its centre line; returns centre and outward normal"""
+    d_ = _unit(a, b); n_ = (-d_[1], d_[0])
+    t_ = (near[0] - a[0]) * d_[0] + (near[1] - a[1]) * d_[1]
+    c_ = _along(a, d_, t_); h_ = thick / 2 + 3
+    cut = Polygon([(c_[0] + d_[0] * s1 + n_[0] * s2, c_[1] + d_[1] * s1 + n_[1] * s2) for s1, s2 in ((-hw, -h_), (hw, -h_), (hw, h_), (-hw, h_))])
+    return c_, n_, cut
+G1, G1N, _c1 = _gate((180, -197), (237, -242), (213.2, -223.3), 7.0)   # outer passage, from the outer bailey
+G2, G2N, _c2 = _gate((177, -228), (199, -289), (182.5, -243.3), 6.0)   # inner passage, into the courtyard
+MAIN = MAIN.difference(unary_union([_c1, _c2]))
+# main gate: passage 2.5 m wide for a cart, square to the gatehouse on its own axis (walls.py: pS -> pN)
+_gS, _gN = (194.3, 69.0), (202.0, 46.8)
+GDIR = _unit(_gS, _gN); GM = ((_gS[0] + _gN[0]) / 2, (_gS[1] + _gN[1]) / 2); _gn = (-GDIR[1], GDIR[0])
+_ghw = 1.25 / UNIT_M
+_gcut = Polygon([(GM[0] + GDIR[0] * a_ + _gn[0] * b_, GM[1] + GDIR[1] * a_ + _gn[1] * b_)
+                 for a_, b_ in ((-30, -_ghw), (30, -_ghw), (30, _ghw), (-30, _ghw))])
+GATEB = perturb(GATE.difference(_gcut), 400, 0.25).difference(MAIN)
+ALLW = unary_union([MAIN, GATEB, STAB, ENTR, RET])
+
+# ---------- raised entrance: where the west wall walk meets the tower ----------
+_c0, _dc = (-29.5, -21.5), _unit((-75.0, -50.0), (-29.5, -21.5))  # wall centre line, towards the tower
+_fx, _fy = _c0[0] - TC[0], _c0[1] - TC[1]
+_b = _fx * _dc[0] + _fy * _dc[1]
+_t = -_b - math.sqrt(_b * _b - (_fx * _fx + _fy * _fy - TR_O ** 2))  # first hit of the outer face
+PD = _along(_c0, _dc, _t)                                          # door on the outer face
+RD = _unit(PD, TC)                                                 # radial, into the tower
+TD = (-RD[1], RD[0])
+DW = 0.5 / UNIT_M                                                  # half width: door 1 m
+def _dp(s_, w_): return (PD[0] + RD[0] * s_ + TD[0] * w_, PD[1] + RD[1] * s_ + TD[1] * w_)
+DOOR = Polygon([_dp(-3, -DW), _dp(TR_O - TR_I + 2, -DW), _dp(TR_O - TR_I + 2, DW), _dp(-3, DW)])
+TH_D = math.degrees(math.atan2(PD[1] - TC[1], PD[0] - TC[0]))
+L("e0-vstup", list(DOOR.intersection(ellipse(TC, TR_O + 0.5, TR_O + 0.5)).exterior.coords), sw=1.5, style="dotted", closed=True)
+_lv = _along(PD, (-RD[0], -RD[1]), 6)
+EXTRA_TEXT.append(("e0-vstup-t", _lv[0] + 4, _lv[1] - 24, "vstup do věže z ochozu\nve výšce +7 m", 4, INK))
+
+# ---------- well: part of the Romanesque ruin ----------
+# User 30. 11. 2026: near the centre of the free courtyard, 1 m west and 1 m south of its centroid (87, -163),
+# so later wings along the curtain walls keep their space. Shaft 1.6 m, stone curb 2.6 m (drawing proposal).
+# The cave found while deepening it in phase 1 is DM-only and is not drawn.
+WELL_C = (87.0 - 1.0 / UNIT_M, -163.0 + 1.0 / UNIT_M)
+WR_O, WR_I = 1.3 / UNIT_M, 0.8 / UNIT_M
+WELL = perturb(ellipse(WELL_C, WR_O, WR_O).difference(ellipse(WELL_C, WR_I, WR_I)), 900, 0.15)
+NEW_BODIES += [("etapa0-studna", WELL, 'empty')]
+EXTRA_TEXT.append(("e0-studna-t", WELL_C[0] + WR_O + 4, WELL_C[1] - 4, "studna\n(z ruiny)", 4, INK))
+FOOTPRINT = unary_union([g for g in (FOOTPRINT, ellipse(TC, TR_O, TR_O), ellipse(WELL_C, WR_O, WR_O)) if g is not None])
+
+# ---------- path: one smooth curve from the main gate to the summit, square through the gate passages ----------
+DROP_EXTRA = ('hM750unlz0VxqKp8N486m', 'ipOnPKkHFgHdlCGTowHFm', 'J-lAko8MO3f6yV1vwBGhY', 'mMJaAs55eLFGfKW3l9nHN')
+ROAD = [(195.4, 74.8), GM, _along(GM, GDIR, 14), (209.0, 20.0), (219.0, -20.0), (233.0, -95.0), (233.0, -160.0),
+        _along(G1, G1N, 16), _along(G1, G1N, 6), G1, _along(G1, G1N, -6),
+        _along(G2, G2N, 6), G2, _along(G2, G2N, -6), _along(G2, G2N, -16),
+        (140.0, -254.0), (108.0, -246.0), (80.0, -215.0), (55.0, -168.0), (46.0, -112.0), (42.0, -62.0)]
+ROAD_PTS = _chaikin(ROAD)
+L("e-cesta", ROAD_PTS, sw=4.0, style="dotted", color="#2f9e44")
+
+# ---------- wild mountain stream (bystrina) in the gorge below the west cliff ----------
+if RIVER:
+    _rv = LineString(RIVER).intersection(Polygon([(-232, -400), (60, -400), (60, 229), (-232, 229)]))
+    for k, g_ in enumerate(getattr(_rv, 'geoms', [_rv])):
+        L(f"e-potok-{k}", _chaikin(list(g_.coords), 3), sw=3.0, color=WATER)
+    _rl = min(RIVER, key=lambda q: abs(q[1] + 260))
+    EXTRA_TEXT.append(("e-potok-t", _rl[0] - 34, _rl[1] - 4, "dravý\npotok", 6, WATER))
+
+VRCHOL = (4, -78, "vrchol ▲")         # label left of the summit, clear of the kitchen and the path
+PLAN_TITLE = "Svícov – návrh půdorysu v1: původní tvrz (1 jednotka náčrtu = 0,12 m)"
+
+def FINISH_PLAN():
+    """called by draw.py after the phase files: legend rows of line symbols and the scale bar,
+    placed under the style rows of EXTRA_LEGEND (their number depends on the phase)"""
+    rows = [("horni", "otvor ve vyšším podlaží (vstup do věže)")]
+    if RIVER: rows.append(("potok", "dravý potok (bystřina, vyhloubila západní sráz)"))
+    y0 = 262 + 51 + 12 * len(EXTRA_LEGEND)
+    for j, (lid, txt) in enumerate(rows):
+        yy = y0 + 12 * j
+        if lid == "horni":
+            L("leg-horni", [(-200, yy), (-178, yy), (-178, yy + 7), (-200, yy + 7)], sw=1.5, style="dotted", closed=True)
+        else:
+            L("leg-potok", [(-200, yy + 3.5), (-178, yy + 3.5)], sw=3.0, color=WATER)
+        EXTRA_TEXT.append((f"leg-{lid}-t", -172, yy - 1, txt, 7, INK))
+    SBX, SBY = -200.0, y0 + 12 * len(rows) + 3                    # main scale bar (10 m)
+    L("m-meritko", [(SBX, SBY), (SBX + 10 * M1, SBY)], sw=3.0)
+    for k in range(11):
+        L(f"m-meritko-{k}", [(SBX + k * M1, SBY - (3 if k % 5 == 0 else 1.5)), (SBX + k * M1, SBY + (3 if k % 5 == 0 else 1.5))], sw=1.5)
+    EXTRA_TEXT.extend([("m-meritko-t0", SBX - 1.5, SBY + 4, "0", 5, INK), ("m-meritko-t5", SBX + 5 * M1 - 2, SBY + 4, "5", 5, INK),
+                       ("m-meritko-t10", SBX + 10 * M1 - 3, SBY + 4, "10 m", 5, INK)])

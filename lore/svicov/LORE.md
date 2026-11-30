@@ -44,10 +44,13 @@ Následující podrobnosti nemusí být veřejně známé.
 - Ramon s sebou přivedl sluhu Igora (pocta Igorům ze Zeměplochy). Igor si vedle věže postavil přístřešek jako malou dílnu.
 - K přístřešku časem přibyla kuchyně. Je v ní jediný otevřený oheň kromě krbu ve věži, proto se v ní scházejí všichni obyvatelé Svícova. Postupně se z ní stanou hlavní ubikace s kuchyní.
 - Igorova dílna se rozrostla hlavně o alchymické nástroje, protože se Igor zaměřil na výrobu svíček. Dílnu dodnes obývá Igor.
+- Studna na nádvoří je součástí románské ruiny (etapa 0). Ramon ji v etapě 1 obnovil a prohloubil.
 
 ## DM ONLY: Ramonovo tajemství
 
 Ramon nezemřel. Dobrovolně opustil smrtelnou existenci a stal se jedinečným dobrotivým lichem, aby mohl chránit sbírku a její nejnebezpečnější část po celé věky. Díky rozsahu zdejšího vědění dokázal vytvořit vlastní způsob přeměny; jeho zvláštností je výjimečně nízká potřeba pohlcovat duše, přibližně jedna za století. Při výpravách mohou členové řádu narazit na skutečně nebezpečné padouchy, kteří odmítli napravit své jednání. Podrobnosti, rozhodování, etické hranice a konkrétní podoba rituálu jsou stále předmětem dohody s DM. Nejde o standardní D&D mechaniku.
+
+Při prohlubování studny narazili Ramonovi kopáči na vchod do jeskyně. Kopali Ramonovi magičtí sluhové, takže o výkopu nikdo nevěděl (rozhodnutí uživatele 30. 11. 2026). Otevřené: v jaké hloubce vchod leží, zda je dodnes přístupný ze studny, zda jeskyně studnu napájí vodou, zda o výkopu věděl Igor a čím magičtí sluhové jsou.
 
 Podzemní jeskyně jsou centrem jeho lichova sídla (*lair*). Vliv zasahuje Svícov a potenciálně i Voskovice a okolní údolí. Jeho jedinečné vnímání mu oznamuje, když se něco v jeho sídle objeví nebo se stane něco neobvyklého. Ramon běžně vetřelce sám neodhání: informuje hlavu řádu, která řeší další postup. To vysvětluje, proč tak malý řád dokáže uchovávat obrovskou sbírku a proč je nesmírně obtížné vniknout do knihovny nepozorovaně. Pouze současná hlava řádu je do jeho identity přímo/oficiálně zasvěcena; další členové ji mohou zjistit vlastním studiem.
 

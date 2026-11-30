@@ -1,24 +1,20 @@
-"""Building phases inside the core (proposal, not canon). Executed by draw.py when ETAPY points here.
-Coordinates in sketch units (assumed 1 unit = 0.1 m), before the x4 scale.
+"""Building phases 1-2 inside the core (key version v2; proposal, not canon). Executed by draw.py when ETAPY
+points here; runs etapa0.py (v1) first, etapy_vez.py (v3) runs this file. Coordinates in sketch units
+(1 unit = 0.12 m), before the x4 scale.
 
-Phase 1: Igor's lean-to between the tower and the east wall (timber), kitchen adjoining it (stone).
-Phase 2: first stand-alone Gothic library along the west curtain wall, on the remnant Romanesque
-cross walls: vaulted ground floor, library hall upstairs with windows cut through the curtain wall.
-Main plan = ground floor; inset = library hall floor."""
+Phase 1: Igor's lean-to between the tower and the east wall (timber), kitchen adjoining it (stone), timber
+stair onto the west wall walk, the well restored and deepened with a windlass, a privy (prevet) on the west
+curtain. Phase 2: first stand-alone Gothic library along the west curtain wall, on the remnant Romanesque
+cross walls: vaulted ground floor, library hall upstairs with windows cut through the curtain wall; stair
+turret with a timber superstructure. Main plan = ground floor; inset = library hall floor."""
+import os
 from shapely.affinity import affine_transform
-
-def rect(x0, y0, x1, y1):
-    return Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
-def circle(c, r, n=48):
-    return Polygon([(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n)) for k in range(n)])
-
-INK, THIN = "#1e1e1e", 1.5
+exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapa0.py')).read())
 
 # ---------- phase 1: kitchen and Igor's lean-to ----------
-# Scale decision (30. 11. 2026): 1 sketch unit = 0.12 m. Kitchen + workshop run along the east wall
-# from the tower to the middle of the garden wall; a small door leads from the kitchen to the garden.
-UNIT_M = 0.12
-TC_, RX_, RY_ = (30.9, 36.7), 80.6, 84.4
+# Kitchen + workshop run along the east wall from the tower to the middle of the garden wall; a small door
+# leads from the kitchen to the garden.
+TC_, RX_, RY_ = TOWER
 def tower_pt(deg, gap=0.0):
     a = math.radians(deg)
     return (TC_[0] + (RX_ + gap) * math.cos(a), TC_[1] + (RY_ + gap) * math.sin(a))
@@ -74,7 +70,11 @@ A_T = min((-30 - k * 0.5 for k in range(120)), key=lambda a_: math.dist(p0, towe
 p1 = tower_pt(A_T, 0.5)
 front = LineString([p0, p1])
 TIMBER = front.buffer(1.5, cap_style=2).difference(front.interpolate(0.5, normalized=True).buffer(4.5)).difference(MAIN)
-WORKSHOP = Polygon([(X_W, Y_S), (133.5, Y_S), (132.5, 30)] + [tower_pt(-4.5 - (A_T + 4.5) * -k / 14) for k in range(15)])
+# south end of the workshop: reaches down to the east wall and the tower of variant B (clipped by the masonry);
+# (points along the south end, start angle of the tower arc, arc offset from the tower face)
+_wc0 = (70.0, 62.0)
+_wsb, _wa0, _wgap = [(133.5, 45.0)], math.degrees(math.atan2(_wc0[1] - TC[1], _wc0[0] - TC[0])), -12.0
+WORKSHOP = Polygon([(X_W, Y_S), (133.5, Y_S)] + _wsb + [tower_pt(_wa0 - (A_T - _wa0) * -k / 14, _wgap) for k in range(15)])
 WS_IN = WORKSHOP.difference(MAIN.buffer(0.1))
 
 # ---------- phase 2: library along the west curtain wall ----------
@@ -137,14 +137,10 @@ LIB_UPPER = LIB_SHELL.difference(unary_union(
     [STAIR_DOOR, UV([(E_GABLE + 10, 21.5), (E_GABLE + 10, 31.5), (UL - 0.8, 34.5), (UL - 0.8, 18.5)])] +
     [win_yard(c) for c in CENT]))
 
-NEW_BODIES = [("etapa1-kuchyne", KIT, 'h0'), ("etapa1-pristresek", TIMBER, 'timber'),
-              ("etapa2-knihovna", LIB_GROUND, 'solid')]
-FOOTPRINT = unary_union([KIT_OUT.difference(MAIN), WORKSHOP,
-                         urect(0, 0, E_GABLE, 62), uoct(TUR_C, TUR_R)])
-
-EXTRA_LINES, EXTRA_TEXT = [], []
-def L(id_, pts, sw=THIN, style="solid", color=INK, closed=False, fill=None):
-    EXTRA_LINES.append((id_, [tuple(p) for p in pts], sw, style, color, closed, fill))
+NEW_BODIES += [("etapa1-kuchyne", KIT, 'h0'), ("etapa1-pristresek", TIMBER, 'timber'),
+               ("etapa2-knihovna", LIB_GROUND, 'solid')]
+FOOTPRINT = FOOTPRINT.union(unary_union([KIT_OUT.difference(MAIN), WORKSHOP,
+                                         urect(0, 0, E_GABLE, 62), uoct(TUR_C, TUR_R)]))
 # kitchen hearth with hood, flue in the shared wall, athanor back to back in the workshop (proposal)
 YW = Y_S - WK                                            # kitchen side of the shared wall
 L("e1-krb", [(99, YW - 8), (113, YW - 8), (113, YW), (99, YW)], closed=True)
@@ -190,7 +186,6 @@ EXTRA_TEXT += [
 # ---------- inset: library hall floor (plan turned upright, not mirrored) + outside elevation ----------
 # Plan part: rotated by about 28 degrees so the library stands upright: north end up, curtain wall left,
 # courtyard right, exactly as in the main plan. Mapping (u, v) -> (IX + v, IY + u).
-M1 = 1 / UNIT_M                                          # sketch units per metre
 FX0, FY0, FX1, FY1 = 213.0, 112.0, 590.0, 382.0         # inset frame
 IX, IY = 270.0, 200.0
 TO_INSET = [N[0], N[1], T[0], T[1], IX - (N[0] * O[0] + N[1] * O[1]), IY - (T[0] * O[0] + T[1] * O[1])]
@@ -260,19 +255,31 @@ L("p-strecha", [Ev(TUR_C[0], H_EAVE), Ev(E_GABLE, H_EAVE), Ev(E_GABLE, H_RIDGE),
 for k in range(1, 10):
     hh = H_EAVE + (H_RIDGE - H_EAVE) * k / 10
     L(f"p-strecha-s{k}", [Ev(TUR_C[0], hh), Ev(E_GABLE, hh)], sw=0.8)
-# stair turret above the wall: octagonal shaft, corbelled superstructure standing on the wall walk,
-# pyramid roof; drawn after the roof so it stands in front of the library's north end
+# stair turret above the wall, drawn after the roof so it stands in front of the library's north end
 TW = TUR_R * math.cos(math.pi / 8)                      # half width of the octagon seen from the side
-H_SUP0, H_SUP1, H_TOP = H_WALL, 12.6, 18.0
-L("p-vez-drik", [Ev(-TW, H_WALL), Ev(TW, H_WALL), Ev(TW, H_SUP0 + 0.6), Ev(-TW, H_SUP0 + 0.6)], sw=2.0, closed=True, fill="#ffffff")
-SW_ = TW + 2.5                                          # superstructure slightly wider, on corbels
-L("p-vez-nadstavba", [Ev(-SW_ - 2, H_SUP0 + 0.6), Ev(SW_ - 2, H_SUP0 + 0.6), Ev(SW_ - 2, H_SUP1), Ev(-SW_ - 2, H_SUP1)], sw=2.0, closed=True, fill="#ffffff")
-for k in range(5):                                      # corbels
-    cx = -SW_ - 2 + (2 * SW_) * (k + 0.5) / 5
-    L(f"p-vez-krakorec-{k}", [Ev(cx - 1.5, H_SUP0 + 0.6), Ev(cx - 0.8, H_SUP0), Ev(cx + 0.8, H_SUP0), Ev(cx + 1.5, H_SUP0 + 0.6)], sw=1.0)
-L("p-vez-strecha", [Ev(-SW_ - 3, H_SUP1), Ev(SW_ - 1, H_SUP1), Ev(-2, H_TOP)], sw=2.0, closed=True, fill="#ffffff")
-for k, (cx, w_) in enumerate(((-9, 1.6), (5, 1.6))):  # small windows of the superstructure
-    L(f"p-vez-okno-{k}", [Ev(cx - w_, 9.4), Ev(cx + w_, 9.4), Ev(cx + w_, 11.2), Ev(cx - w_, 11.2)], sw=1.0, closed=True)
+# masonry shaft to +8 m, timber superstructure on beams with braces, boarded, shingled tent roof with
+# bell-cast eaves and a finial, like the main tower (user 30. 11. 2026)
+H_SUP0, H_SUP1, H_TOP = 8.0, 13.2, 15.8
+CXT, SW_ = -1.0, TW + 2.5
+EW_, KW_, H_KINK = SW_ + 3.5, SW_ + 1.2, H_SUP1 + 0.45
+L("p-vez-drik", [Ev(-TW, H_WALL), Ev(TW, H_WALL), Ev(TW, H_SUP0), Ev(-TW, H_SUP0)], sw=2.0, closed=True, fill="#ffffff")
+for nm, sg in (("l", -1), ("p", 1)):
+    L(f"p-vez-kosnik-{nm}", [Ev(sg * TW, H_SUP0 - 0.9), Ev(CXT + sg * (SW_ - 0.5), H_SUP0)], sw=1.0)
+L("p-vez-tram", [Ev(CXT - SW_ - 1, H_SUP0), Ev(CXT + SW_ + 1, H_SUP0), Ev(CXT + SW_ + 1, H_SUP0 + 0.3), Ev(CXT - SW_ - 1, H_SUP0 + 0.3)], sw=1.5, closed=True, fill="#ffffff")
+L("p-vez-nadstavba", [Ev(CXT - SW_, H_SUP0 + 0.3), Ev(CXT + SW_, H_SUP0 + 0.3), Ev(CXT + SW_, H_SUP1), Ev(CXT - SW_, H_SUP1)], sw=2.0, closed=True, fill="#ffffff")
+for k in range(1, int(2 * SW_ / 3) + 1):                     # vertical boards
+    if CXT - SW_ + 3 * k < CXT + SW_ - 1:
+        L(f"p-vez-prkno-{k}", [Ev(CXT - SW_ + 3 * k, H_SUP0 + 0.3), Ev(CXT - SW_ + 3 * k, H_SUP1)], sw=0.6)
+for k, cx in enumerate((CXT - 7, CXT + 7)):
+    L(f"p-vez-okno-{k}", [Ev(cx - 1.8, 10.0), Ev(cx + 1.8, 10.0), Ev(cx + 1.8, 11.8), Ev(cx - 1.8, 11.8)], sw=1.0, closed=True, fill="#ffffff")
+L("p-vez-strecha", [Ev(CXT - EW_, H_SUP1), Ev(CXT - KW_, H_KINK), Ev(CXT, H_TOP), Ev(CXT + KW_, H_KINK), Ev(CXT + EW_, H_SUP1)], sw=2.0, closed=True, fill="#ffffff")
+for k in range(1, 7):
+    hh = H_SUP1 + (H_TOP - H_SUP1) * k / 7
+    hw = EW_ + (KW_ - EW_) * (hh - H_SUP1) / (H_KINK - H_SUP1) if hh <= H_KINK else KW_ * (H_TOP - hh) / (H_TOP - H_KINK)
+    L(f"p-vez-strecha-s{k}", [Ev(CXT - hw, hh), Ev(CXT + hw, hh)], sw=0.8)
+L("p-vez-makovice-tyc", [Ev(CXT, H_TOP), Ev(CXT, H_TOP + 1.0)], sw=1.5)
+L("p-vez-makovice", list(circle(Ev(CXT, H_TOP + 0.55), 0.3 * M1, 16).exterior.coords), sw=1.0, closed=True, fill="#ffffff")
+H_TOP += 1.4                                                 # label above the finial
 # terrain at the foot of the wall
 L("p-teren", [Ev(U0 - 6, H_FOOT - 0.4), Ev(U0, H_FOOT), Ev(U1, H_FOOT), Ev(U1 + 6, H_FOOT - 0.6)], sw=1.5)
 for k in range(int((U1 - U0) / 6) + 1):
@@ -299,18 +306,10 @@ EXTRA_TEXT += [
     ("p-jih-t", *Ev(U1 - 34, H_FOOT - 1.6), "ke zlomu hradby →", 3.2, INK),
 ]
 EXTRA_LEGEND = [("etapa1", 'h0', "etapa 1: kuchyně (zděná)"),
-                ("drevo", 'timber', "etapa 1: Igorův přístřešek (dřevo)"),
+                ("drevo", 'timber', "etapa 1: dřevo (Igorův přístřešek, schody na ochoz, prevét, rumpál)"),
                 ("etapa2", 'solid', "etapa 2: gotická knihovna")]
 
-# main scale bar under the legend (10 m)
-SBX, SBY = -200.0, 352.0
-L("m-meritko", [(SBX, SBY), (SBX + 10 * M1, SBY)], sw=3.0)
-for k in range(11):
-    L(f"m-meritko-{k}", [(SBX + k * M1, SBY - (3 if k % 5 == 0 else 1.5)), (SBX + k * M1, SBY + (3 if k % 5 == 0 else 1.5))], sw=1.5)
-EXTRA_TEXT += [("m-meritko-t0", SBX - 1.5, SBY + 4, "0", 5, INK), ("m-meritko-t5", SBX + 5 * M1 - 2, SBY + 4, "5", 5, INK),
-               ("m-meritko-t10", SBX + 10 * M1 - 3, SBY + 4, "10 m", 5, INK)]
-VRCHOL = (4, -78, "vrchol ▲")         # label left of the summit, clear of the kitchen
-PLAN_TITLE = "Svícov – návrh půdorysu, etapy 1–2 (1 jednotka náčrtu = 0,12 m)"
+PLAN_TITLE = "Svícov – návrh půdorysu v2: etapy 1–2 (1 jednotka náčrtu = 0,12 m)"
 print("kuchyne vnitrek m2", round(KIT_IN.area * UNIT_M ** 2, 1), "| dilna vnitrek m2", round(WS_IN.area * UNIT_M ** 2, 1),
       "| sal m2", round((UL - 5) * 53 * UNIT_M ** 2, 1), "| sal", round((UL - 5) * UNIT_M, 1), "x", round(53 * UNIT_M, 1), "m")
 
@@ -342,3 +341,45 @@ swing("dv-pristresek", (_fc.x - _fd[0] * 4.5, _fc.y - _fd[1] * 4.5), _fd, _fn, 8
 # inset (hall floor): turret -> hall door
 swing("v-dv-vez-sal", (TUR_R + 1, TUR_C[1] - 4.5), (0, 1), (1, 0), 9, conv=lambda q: I(*q))
 EXTRA_TEXT.append(("v-stit-okno-t", *I(E_GABLE + 3, 36), "okno ve štítu", 3.2, INK))
+
+# ---------- phase 1: timber stair from the courtyard onto the west wall walk ----------
+_sa, _sb = (-70.0, -52.0), (-90.0, -124.0)                         # inner face of the curtain wall
+_sd = _unit(_sa, _sb); _sn = (-_sd[1], _sd[0])
+if _sn[0] < 0: _sn = (-_sn[0], -_sn[1])                            # towards the courtyard
+def _sp(s_, v_): return (_sa[0] + _sd[0] * s_ + _sn[0] * v_, _sa[1] + _sd[1] * s_ + _sn[1] * v_)
+ST0, ST1, SV0, SV1 = 6.0, 64.0, 0.6, 0.6 + 1.0 / UNIT_M             # 7 m long, 1 m wide
+STAIR = Polygon([_sp(ST0, SV0), _sp(ST1, SV0), _sp(ST1, SV1), _sp(ST0, SV1)]).difference(MAIN)
+NEW_BODIES += [("etapa1-schody", STAIR, 'timber')]
+for k in range(1, 24):
+    s_ = ST0 + (ST1 - ST0) * k / 24
+    L(f"e1-schod-{k}", [_sp(s_, SV0 + 0.4), _sp(s_, SV1 - 0.4)], sw=0.8)
+FOOTPRINT = FOOTPRINT.union(STAIR)
+
+# ---------- phase 1: the well of the ruin restored and deepened, with a timber windlass (user 30. 11. 2026) ----------
+_wp = WR_O + 2.5
+for sg, nm in ((-1, "l"), (1, "p")):
+    _px = WELL_C[0] + sg * _wp
+    L(f"e1-rumpal-sloup-{nm}", [(_px - 1.2, WELL_C[1] - 1.2), (_px + 1.2, WELL_C[1] - 1.2), (_px + 1.2, WELL_C[1] + 1.2), (_px - 1.2, WELL_C[1] + 1.2)], sw=1.0, style="dashed", closed=True)
+L("e1-rumpal-val", [(WELL_C[0] - _wp + 1.2, WELL_C[1]), (WELL_C[0] + _wp - 1.2, WELL_C[1])], sw=1.0, style="dashed")
+L("e1-rumpal-klika", [(WELL_C[0] + _wp + 1.2, WELL_C[1]), (WELL_C[0] + _wp + 4.0, WELL_C[1]), (WELL_C[0] + _wp + 4.0, WELL_C[1] + 2.5)], sw=1.0)
+
+# ---------- phase 1: privy (prevet), timber oriel on stone corbels on the west curtain, from the wall walk ----------
+# User 30. 11. 2026: latrines as prevet / oriel; the west flank is the steepest, the stream below cut it.
+# Placement opposite the timber stair is a proposal: over the cliff, away from the garden, the road and the gate.
+_pa, _pb = (-81.0, -48.0), (-99.0, -116.0)                         # outer face of the west curtain
+_pdir = _unit(_pa, _pb); _pout = (_pdir[1], -_pdir[0])
+if _pout[0] > 0: _pout = (-_pout[0], -_pout[1])                    # away from the courtyard (west)
+_pc = _along(_pa, _pdir, 0.5 * math.dist(_pa, _pb))
+def _pv(s_, o_): return (_pc[0] + _pdir[0] * s_ + _pout[0] * o_, _pc[1] + _pdir[1] * s_ + _pout[1] * o_)
+PW_, PO_ = 0.6 / UNIT_M, 1.0 / UNIT_M                              # 1.2 m along the wall, 1 m out
+PREVET = Polygon([_pv(-PW_, 0), _pv(PW_, 0), _pv(PW_, PO_), _pv(-PW_, PO_)]).difference(MAIN)
+NEW_BODIES += [("etapa1-prevet", PREVET, 'timber')]
+L("e1-prevet-sedatko", list(circle(_pv(0, PO_ * 0.55), 1.6, 16).exterior.coords), sw=0.8, closed=True)
+FOOTPRINT = FOOTPRINT.union(PREVET)
+
+EXTRA_TEXT = [t for t in EXTRA_TEXT if t[0] != "e0-studna-t"]      # phase-1 label of the well
+EXTRA_TEXT += [
+    ("e1-schody-t", *_sp(30, SV1 + 6), "dřevěné schody\nna ochoz (etapa 1)", 4, INK),
+    ("e1-prevet-t", _pv(0, PO_)[0] - 27, _pv(0, PO_)[1] + 5, "prevét\nz ochozu\n(etapa 1)", 4, INK),
+    ("e0-studna-t", WELL_C[0] + WR_O + 11, WELL_C[1] - 17, "studna z ruiny,\nobnovená\na prohloubená\nv etapě 1,\ns rumpálem", 4, INK),
+]

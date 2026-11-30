@@ -108,6 +108,7 @@ import os
 NEW_BODIES, EXTRA_LINES, EXTRA_TEXT, EXTRA_LEGEND, FOOTPRINT = [], [], [], [], None
 if os.environ.get('ETAPY'):
     exec(open(os.environ['ETAPY']).read())
+    if callable(globals().get('FINISH_PLAN')): FINISH_PLAN()      # etapa0.py: legend rows and scale bar last
     ALLW = unary_union([ALLW] + [g for _, g, _ in NEW_BODIES])
 
 # ---------- element factories ----------
@@ -148,7 +149,7 @@ class Keys:
         return self.p + digits[self.n // 62] + digits[self.n % 62]
 
 # ---------- contours clipped under masonry ----------
-kc = Keys('a')
+kc = Keys(globals().get('CONTOUR_KEYS', 'a'))   # phase files with many contours: 'a0' (< 'a2' labels)
 out_contours = []
 mask = ALLW.buffer(0.4)
 if FOOTPRINT is not None: mask = mask.union(FOOTPRINT)
@@ -273,7 +274,7 @@ while s < L - 2:
     s += rng.uniform(3.0, 6.0)
 
 # ---------- keep the rest of the user's plan ----------
-DROP = ('hCgN', 'yXnF', 'AV9Y', 'Gnii', '4tAc')
+DROP = ('hCgN', 'yXnF', 'AV9Y', 'Gnii', '4tAc') + tuple(globals().get('DROP_EXTRA', ()))   # phase files may replace user elements
 wsrc = src[src.index("WALL_IDS = ("):]
 WALL_IDS = eval(wsrc[wsrc.index('('):wsrc.index(".split()")]).split()
 def is_hachure(e):
