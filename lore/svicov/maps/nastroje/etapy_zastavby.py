@@ -306,7 +306,7 @@ EXTRA_TEXT += [
     ("p-jih-t", *Ev(U1 - 34, H_FOOT - 1.6), "ke zlomu hradby →", 3.2, INK),
 ]
 EXTRA_LEGEND = [("etapa1", 'h0', "etapa 1: kuchyně (zděná)"),
-                ("drevo", 'timber', "etapa 1: dřevo (Igorův přístřešek, schody na ochoz, prevét, rumpál)"),
+                ("drevo", 'timber', "etapa 1: dřevo (Igorův přístřešek, schody a ochoz k věži, prevét, rumpál)"),
                 ("etapa2", 'solid', "etapa 2: gotická knihovna")]
 
 PLAN_TITLE = "Svícov – návrh půdorysu v2: etapy 1–2 (1 jednotka náčrtu = 0,12 m)"
@@ -354,6 +354,31 @@ for k in range(1, 24):
     s_ = ST0 + (ST1 - ST0) * k / 24
     L(f"e1-schod-{k}", [_sp(s_, SV0 + 0.4), _sp(s_, SV1 - 0.4)], sw=0.8)
 FOOTPRINT = FOOTPRINT.union(STAIR)
+# the stair rises south, towards the tower: arrow from the foot (north) to the landing at the bend
+_ar0, _ar1 = _sp(ST1 - 3, (SV0 + SV1) / 2), _sp(ST0 + 3, (SV0 + SV1) / 2)
+L("e1-schody-sipka", [_ar0, _ar1], sw=0.8)
+for sg, nm in ((-1, "l"), (1, "p")):
+    L(f"e1-schody-sipka-{nm}", [_sp(ST0 + 7, (SV0 + SV1) / 2 + sg * 2.2), _ar1], sw=0.8)
+
+# ---------- phase 1: timber gallery round the courtyard side of the tower at +7 m ----------
+# User 30. 11. 2026: the entrance stays on the first floor (+7); a timber gallery runs round the tower and the
+# stair along the west curtain leads to it. Drawing proposal: a renewed piece of the old inner timber wall walk
+# from the stair landing along the wall to the tower, then round the courtyard side of the tower to the east
+# wall walk, 1.2 m wide, on beams in putlog holes with struts. The outer (south) side is left out: fire,
+# ladders and the cliff; a full ring is an open alternative.
+GAL_W = 1.2 / UNIT_M
+_ga0, _ga1 = (-69.0, -52.0), (-27.0, -25.0)                       # inner face of the curtain, bend -> tower
+_gd = _unit(_ga0, _ga1); _gn = (_gd[1], -_gd[0])                  # towards the courtyard (north-east)
+def _gp(s_, v_): return (_ga0[0] + _gd[0] * s_ + _gn[0] * v_, _ga0[1] + _gd[1] * s_ + _gn[1] * v_)
+_gwalk = Polygon([_gp(-10, 0), _gp(90, 0), _gp(90, 0.6 + GAL_W), _gp(-10, 0.6 + GAL_W)])
+_gring = Polygon([(TC[0] + (TR_O + (GAL_W if k <= 72 else 0)) * math.cos(math.radians(-150 + 170 * (k if k <= 72 else 145 - k) / 72)),
+                   TC[1] + (TR_O + (GAL_W if k <= 72 else 0)) * math.sin(math.radians(-150 + 170 * (k if k <= 72 else 145 - k) / 72)))
+                  for k in range(146)])
+_gall = unary_union([_gwalk, _gring.buffer(0)]).difference(MAIN).difference(ellipse(TC, TR_O, TR_O))
+_gnorth = Point(TC[0], TC[1] - TR_O - GAL_W / 2)
+GALLERY = next(g for g in getattr(_gall, 'geoms', [_gall]) if g.distance(_gnorth) < 1.0)    # the courtyard piece
+NEW_BODIES += [("etapa1-ochoz-vez", GALLERY, 'timber')]
+FOOTPRINT = FOOTPRINT.union(GALLERY)
 
 # ---------- phase 1: the well of the ruin restored and deepened, with a timber windlass (user 30. 11. 2026) ----------
 _wp = WR_O + 2.5
@@ -377,9 +402,10 @@ NEW_BODIES += [("etapa1-prevet", PREVET, 'timber')]
 L("e1-prevet-sedatko", list(circle(_pv(0, PO_ * 0.55), 1.6, 16).exterior.coords), sw=0.8, closed=True)
 FOOTPRINT = FOOTPRINT.union(PREVET)
 
-EXTRA_TEXT = [t for t in EXTRA_TEXT if t[0] != "e0-studna-t"]      # phase-1 label of the well
+EXTRA_TEXT = [t for t in EXTRA_TEXT if t[0] not in ("e0-studna-t", "e0-vstup-t")]   # phase-1 labels
 EXTRA_TEXT += [
-    ("e1-schody-t", *_sp(30, SV1 + 6), "dřevěné schody\nna ochoz (etapa 1)", 4, INK),
+    ("e1-schody-t", *_sp(30, SV1 + 6), "dřevěné schody\nk ochozu věže\n(etapa 1)", 4, INK),
+    ("e0-vstup-t", _lv[0] + 4, _lv[1] - 38, "vstup do věže +7 m\nz dřevěného ochozu\nkolem věže (etapa 1)", 4, INK),
     ("e1-prevet-t", _pv(0, PO_)[0] - 27, _pv(0, PO_)[1] + 5, "prevét\nz ochozu\n(etapa 1)", 4, INK),
     ("e0-studna-t", WELL_C[0] + WR_O + 11, WELL_C[1] - 17, "studna z ruiny,\nobnovená\na prohloubená\nv etapě 1,\ns rumpálem", 4, INK),
 ]

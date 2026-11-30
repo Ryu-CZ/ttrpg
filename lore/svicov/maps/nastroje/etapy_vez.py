@@ -1,4 +1,5 @@
-"""Key version v3: plan v2 (etapy_zastavby.py, which runs etapa0.py) plus a study of the tower, variant B.
+"""Key version v2: phases 1-2 (etapy_zastavby.py, which runs etapa0.py) plus a study of the tower, variant B.
+Until 30. 11. 2026 this was a separate key version v3 (git tag svicov-plan-v3); the user merged it into v2.
 Executed by draw.py when ETAPY points here.
 
 User decisions (30. 11. 2026): tower about 14-15 m across with walls about 3 m; the original entrance is raised
@@ -104,7 +105,8 @@ _sh = lambda g_: affine_transform(g_, [1, 0, 0, 1, PX - TC[0], PY - TC[1]])
 def Tp(p): return (p[0] + PX - TC[0], p[1] + PY - TC[1])
 FLOOR1 = MAIN.intersection(ellipse(TC, TR_O + 14, TR_O + 14)).difference(
     DOOR.intersection(ellipse(TC, TR_O + 0.3, TR_O + 0.3)))                   # the wall walk runs up to the door
-NEW_BODIES += [("vyrez-vez", _sh(FLOOR1), 'empty'), ("vyrez-schody", _sh(FLIGHT1), 'timber')]
+NEW_BODIES += [("vyrez-vez", _sh(FLOOR1), 'empty'), ("vyrez-schody", _sh(FLIGHT1), 'timber'),
+               ("vyrez-ochoz", _sh(GALLERY.intersection(ellipse(TC, TR_O + 14, TR_O + 14))), 'timber')]
 for k in range(1, 16):                                             # 16 risers of 0.25 m from +7 to +11
     a_ = math.radians(A_S0 + (A_S1 - A_S0) * k / 16)
     L(f"t-schod-{k}", [Tp((TC[0] + (R_S0 + 0.4) * math.cos(a_), TC[1] + (R_S0 + 0.4) * math.sin(a_))),
@@ -118,6 +120,7 @@ EXTRA_TEXT += [
     ("t-plan-t", TX0 + 5, PY - 78, "vstupní podlaží +7 (natočené jako plán)", 3.6, INK),
     ("t-vstup-t", Tp(PD)[0] - 38, Tp(PD)[1] - 20, "vstup\nz ochozu", 3.2, INK),
     ("t-mural-t", *Tp((TC[0] + (R_S0 - 9) * math.cos(_ta) - 19, TC[1] + (R_S0 - 9) * math.sin(_ta))), "dřevěné schody na +11", 3.2, INK),
+    ("t-ochoz-t", *Tp((TC[0] + 6, TC[1] - TR_O - GAL_W - 9)), "dřevěný ochoz +7", 3.2, INK),
     ("t-poklop-t", _hc[0] - 12, _hc[1] + _hs + 1.5, "poklop do přízemí", 3.2, INK),
 ]
 SBX3, SBY3 = TX0 + 8, TY1 - 12                                     # scale bar of the inset (5 m)
@@ -126,7 +129,7 @@ for k in range(6):
     L(f"t-meritko-{k}", [(SBX3 + M1 * k, SBY3 - 2.5), (SBX3 + M1 * k, SBY3 + 2.5)], sw=1.0)
 EXTRA_TEXT.append(("t-meritko-t", SBX3 + 5 * M1 + 3, SBY3 - 2.5, "5 m", 3.5, INK))
 
-PLAN_TITLE = "Svícov – návrh půdorysu v3: etapy 1–2 a věž (1 jednotka náčrtu = 0,12 m)"
+PLAN_TITLE = "Svícov – návrh půdorysu v2: etapy 1–2 a věž (1 jednotka náčrtu = 0,12 m)"
 print("vez vnitrek m2", round(math.pi * (RI ** 2), 1), "| dilna vnitrek m2", round(WS_IN.area * UNIT_M ** 2, 1),
       "| schody na ochoz", round((ST1 - ST0) * UNIT_M, 1), "m")
 if os.environ.get('SVICOV_DEBUG'):
