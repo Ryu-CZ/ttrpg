@@ -34,6 +34,6 @@ Autorský svět pro české D&D dobrodružství, volně inspirovaný Candlekeepe
 | `svicov-plan-v2` | `maps/svicov-plan-v2-etapa1-2.excalidraw` | 30. 11. 2026 |
 | `svicov-plan-v3` | sloučeno do v2, soubor odstraněn | 30. 11. 2026 |
 
-Tagy v1 a v2 ukazují původní podobu. Od tagu v3 jsou v1 a v2 zpětně doplněné o věci ze své etapy (věž B, studna, brány, cesta, terén s potokem; ve v2 i schody a ochoz ke dveřím věže, rumpál a prevét). Tag v3 obsahuje v2 s výřezem věže. Uživatel v3 30. 11. 2026 sloučil do v2, výřez věže je teď ve v2. Popis v `maps/nastroje/README.md`.
+Tagy v1 a v2 ukazují původní podobu. Od tagu v3 jsou v1 a v2 zpětně doplněné o věci ze své etapy (věž B, studna, brány, cesta, terén s řekou, most a směrovka Voskovice; ve v2 i schody a ochoz ke dveřím věže, rumpál a prevét). Tag v3 obsahuje v2 s výřezem věže. Uživatel v3 30. 11. 2026 sloučil do v2, výřez věže je teď ve v2. Popis v `maps/nastroje/README.md`.
 
 Dokumenty rozlišují schválený kánon a pracovní návrhy. Pozdější výslovně schválené změny v textových souborech mají přednost před PDF, kromě Kvilova původu.
