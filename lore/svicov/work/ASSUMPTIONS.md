@@ -1,0 +1,45 @@
+# Pracovní předpoklady designéra
+
+Stav k 30. 11. 2026. **Nejde o kánon ani pokyn ke stavbě.** Rozhodnutí uživatele jsou v `DECISIONS.md`; tento soubor zapisuje pouze předpoklady a jejich důsledky. Identifikátory platí pro úkol 001.
+
+| ID | Stav | Předpoklad | Důsledek / co jej může změnit |
+|---|---|---|---|
+| 001-A1 | navrženo | Pro srovnání variant použít 1 výškový krok = 1 m. Vodorovné měřítko 0,12 m/jednotku je již schválené, svislé dosud není. | Výšky mostu, sklony i převýšení terasy jsou podmíněné. Při jiném svislém měřítku vše přepočítat; nedávat metry na vrstevnice jako potvrzený údaj. |
+| 001-A2 | navrženo | Jižní osa řeky naváže na dnešní poslední bod západní trasy (−74,9; 190) a projde mostem B = (131,45; 320), potom pokračuje k (420; 460). | Zachová západní rokli a kříží hřbet cesty téměř kolmo. Souřadnice jsou návrh pro jednu společnou geometrii, nikoli zaměření. |
+| 001-A3 | navrženo | Západní referenční hladinu ponechat −7; na novém jižním úseku ji snižovat o 0,001 kroku na jednotku délky osy. | U mostu asi −7,26; na výstupu asi −7,58. Při A1 podélný spád asi 0,83 %. Jde o geometrickou kontrolu směru odtoku, nikoli hydraulický model. Šum nesmí tvořit hrázky v ose. |
+| 001-A4 | navrženo | Varianta A: mostovka v úrovni 0,00, předběžná délka přemostění 14 m, průjezdná šířka 3 m. | Při A1 mostovka asi 7,26 m nad běžnou referenční hladinou; plocha průjezdu 42 m². Šířka navazuje na bránu 2,5 m s malou rezervou. Rozpětí, konstrukce a volná výška pod konstrukcí nejsou potvrzené ani staticky ověřené. |
+| 001-A5 | navrženo | Pro srovnání nižších variant použít mostovky −2,00 a −4,50; orientační srovnávací sklon přístupové cesty 16 %. | K mostu by bylo třeba asi 36,6 m, resp. 52,3 m klesající cesty. Hodnota 16 % vychází z dosavadního pracovního odhadu v ARCHITECTURE.md, není zárukou sjízdnosti pro libovolný vůz. |
+| 001-A6 | navrženo | Protější terasa u jižní opěry varianty A má úroveň 0,00. Za ní cesta mírně klesá; rovnější plocha má navržené sklony řádově 1–3 %. | Terasa leží asi 7 kroků nad běžnou hladinou, nikoli přímo v nízké nivě. Její nezaplavování bez povodňových podkladů nelze prokázat. Sklony jsou návrhové cíle, ne historicky doložená čísla. |
+| 001-A7 | navrženo | Přechod od řeky k protější terase soustředit přibližně do pásu 30–50 jednotek (3,6–6 m); za hranou již nepokračovat parametrem `kfar=0.2`. | Vznikne místní strmý břeh a rovnější plocha za ním. Není tím určena šířka vodního toku. Přesný profil břehu a opěr vyžaduje kontrolní řez; nevytvářet plošnou vysokou navážku jako automatický výsledek vzorce. |
+| 001-A8 | navrženo | Řeku zobrazit schematickou modrou osou; tloušťka čáry není skutečná šířka. | Most musí být čitelný i přes jedinou čáru. Úprava kresby sama nedokládá šířku řeky, povodňový průtok ani potřebné rozpětí. |
+| 001-A9 | navrženo | Jižní rozsah terénu do y = 500; legenda od (−200; 565), knihovní výřez v2 posunout celý o (+252; 0). | Voda, šipka a legenda se nepotkají; výřezy v2 se nebudou tvářit jako součást krajiny. Papír bude širší a vyšší, měřítko jednotlivých pohledů zůstane stejné. Rozměry rozvržení jsou pracovní a ověří je builder v cílovém nástroji. |
+| 001-A10 | navrženo | Most zatím zobrazuje existující přístup do hradu ve všech klíčových verzích. Konkrétní materiál, stáří a stavebník nejsou určeny. | Kresba nesmí sugerovat schválenou kamennou gotickou stavbu či novou historickou událost. Případná dřevěná konstrukce na kamenných opěrách je alternativa k pozdějšímu návrhu, nikoli kánon. |
+
+**Zadrženo:** definitivní šířka koryta, výška velké vody, založení mostu, dimenze nosníků, materiál mostu, konkrétní umístění domů, rozsah polí, stáří a financování stavby. Bez těchto údajů lze rozhodnout kompozici a výškovou variantu, ne potvrdit bezpečný stavební návrh.
+
+## 003 — přirozený kopec a údolí (30. 11. 2026)
+
+Technické doporučení master přijímá podle zadání; nejde o nové měření ani historii. Podrobnosti a přejímání v `003-prirozeny-kopec/proposal.md` a `build-brief.md`.
+
+| ID | Stav | Předpoklad | Důsledek / co jej může změnit |
+|---|---|---|---|
+| 003-A1 | pracovní, přijato pro návrh | Kopec má nezávislé protáhlé temeno v (43;−52), nižší jižní rameno; přírodní pole neodvozovat od zdí/staré věže. | Horní západní profil se smí změnit, pevné opravené koryto a stavby nikoli. Výchozí funkce N a její kalibrace jsou návrh, ne zaměření. |
+| 003-A2 | pracovní | Vodorovně 0,12 m/j. platí, svisle krok≈1 m zůstává odhad. Z_REF zachovává H0 u studny. | Neměnit převýšení studny vůči řece; nové procentní sklony a zvlnění jsou podmíněné. Neurčují hloubku studny ani základů. |
+| 003-A3 | pracovní, přijato pro návrh | Trasu vnitřní cesty zachovat, převzaté drobné protispády opravit výškově do 0,15 kroku. | Zachování celého starého profilu by nebylo slučitelné s cestou bez protispádu. Vnější cesta a most se nemění. |
+| 003-A4 | pracovní, přijato pro návrh | Protější terasa klesá podélně alespoň pracovně 0,4 % nebo se sklonem hladiny, je-li větší; příčně základ1,5 %, drobné zvlnění do±0,05 kroku. | Výška vesnické opěry zůstane0. Odtok a celkové gradienty se měří, neodvozují jen z parametrů. |
+| 003-A5 | pracovní, přijato pro návrh | Nízký JV povrch u stájí zůstane pracovní nivou0,6–1,5 kroku nad místní hladinou. | Žádné stavby/pole ani tvrzení o povodňové bezpečnosti; musí odvádět vodu a nevytvářet kapsu. |
+| 003-A6 | pracovní, přijato pro návrh | Řeka je jediný výslovně modelovaný recipient celého listu, vnější suché sníženiny pod hladinou jsou chyba modelu. | Prověřit celý obor včetně lmin/ořezu, odstranit bezodtoké kapsy bez falešných výtoků přes okraje; případný přítok se nevymýšlí. |
+
+## 004 — návrh R2: Přijímna a SZ křídlo (1. 12. 2026)
+
+Podrobnosti jsou v `004-etapa-3/navrh-r2.md`. Nejde o kánon, čeká se na volbu uživatele.
+
+| ID | Stav | Předpoklad | Důsledek / co jej může změnit |
+|---|---|---|---|
+| 004-A1 | navrženo | Průčelí Přijímny leží v rovině jižního štítu knihovny u = E_GABLE. Červená čára vize se od ní odchyluje nejvýš o 0,6 m. | Plocha domu je hrubě 107 m², 96,5 m² na podlaží. Dům končí na lící dílny, takže se dveře dílny musí posunout asi o 1 m. |
+| 004-A2 | navrženo | Odhad lůžek počítá s 5 m² na lůžko včetně truhly a uličky. Číslo není doložené. | V1 7–8, V2 14–16, V3 19–21 lůžek. Při 4 m² na lůžko asi o čtvrtinu víc. |
+| 004-A3 | navrženo | Výšky podlaží: +3,8 jako sál knihovny, +7,0 jako ochoz a vstup do věže. Okap +10,0 jako SZ křídlo, sedlo 50° jako patro knihovny. | Při jiném svislém měřítku (001-A1) se přepočítají všechny výšky. |
+| 004-A4 | navrženo | Čelní zeď domu je 0,78 m (WK), hradba se nadezdí z +7,0 na +10,0. | Pro tři podlaží je zeď na spodní hranici. Mokřice měla zdivo 1,2–1,4 m. Statika neověřena. |
+| 004-A5 | navrženo | Odnímatelná lávka k věži je dlouhá asi 2 m a přístavek za ní má střechu nejvýš +5,5. | Věž zůstane samostatně uzavíratelná. Okno věže na +12,2 zůstane volné jen při valbě na východním konci domu. |
+| 004-A6 | navrženo | Opěráky SZ křídla mají tvar knihovny v3 a do dvora sahají 1,56 m. | Nejužší průchod ke studni a skladu klesne z 6,64 na 5,08 m, ke dveřím věžička–dvůr na 2,09 m. |
+| 004-A7 | navrženo | Nižší podloubí: oblouk 2,0/3,3, klenba do +3,4, podlaha +3,8. | Pod patkou oblouku je průchod 2,0 m. Klenby dávají opěrákům konstrukční důvod. |

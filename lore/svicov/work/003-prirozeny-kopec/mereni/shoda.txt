@@ -1,0 +1,65 @@
+
+######## v1
+prvky bez vrstevnic: baseline 346, nyní 426; zmizely žádné; přibyly ['skala-hrana-reka', 'skala-hrana-sraz', 'skala-srafa-reka-101', 'skala-srafa-reka-11', 'skala-srafa-reka-14', 'skala-srafa-reka-17', 'skala-srafa-reka-20', 'skala-srafa-reka-23', 'skala-srafa-reka-26', 'skala-srafa-reka-29', 'skala-srafa-reka-32', 'skala-srafa-reka-35', 'skala-srafa-reka-38', 'skala-srafa-reka-41', 'skala-srafa-reka-44', 'skala-srafa-reka-47', 'skala-srafa-reka-5', 'skala-srafa-reka-51', 'skala-srafa-reka-53', 'skala-srafa-reka-56', 'skala-srafa-reka-59', 'skala-srafa-reka-62', 'skala-srafa-reka-65', 'skala-srafa-reka-68', 'skala-srafa-reka-71', 'skala-srafa-reka-75', 'skala-srafa-reka-78', 'skala-srafa-reka-8', 'skala-srafa-reka-81', 'skala-srafa-reka-84', 'skala-srafa-reka-88', 'skala-srafa-reka-91', 'skala-srafa-reka-94', 'skala-srafa-reka-97', 'skala-srafa-sraz-102', 'skala-srafa-sraz-104', 'skala-srafa-sraz-108', 'skala-srafa-sraz-11', 'skala-srafa-sraz-111', 'skala-srafa-sraz-114', 'skala-srafa-sraz-117', 'skala-srafa-sraz-120', 'skala-srafa-sraz-123', 'skala-srafa-sraz-126', 'skala-srafa-sraz-129', 'skala-srafa-sraz-13', 'skala-srafa-sraz-132', 'skala-srafa-sraz-136', 'skala-srafa-sraz-139', 'skala-srafa-sraz-142', 'skala-srafa-sraz-145', 'skala-srafa-sraz-16', 'skala-srafa-sraz-19', 'skala-srafa-sraz-22', 'skala-srafa-sraz-25', 'skala-srafa-sraz-28', 'skala-srafa-sraz-30', 'skala-srafa-sraz-33', 'skala-srafa-sraz-36', 'skala-srafa-sraz-40', 'skala-srafa-sraz-43', 'skala-srafa-sraz-46', 'skala-srafa-sraz-49', 'skala-srafa-sraz-53', 'skala-srafa-sraz-56', 'skala-srafa-sraz-59', 'skala-srafa-sraz-62', 'skala-srafa-sraz-66', 'skala-srafa-sraz-69', 'skala-srafa-sraz-72', 'skala-srafa-sraz-75', 'skala-srafa-sraz-78', 'skala-srafa-sraz-8', 'skala-srafa-sraz-80', 'skala-srafa-sraz-83', 'skala-srafa-sraz-86', 'skala-srafa-sraz-90', 'skala-srafa-sraz-93', 'skala-srafa-sraz-96', 'skala-srafa-sraz-99']
+změněné prvky: 2; z toho zemní čáry 0, zdivo výřezů jen zakryté terénem 0; ostatní: ['e-cesta-vnejsi', 'e-reka-0']
+   klíče ('points',): ['e-reka-0']
+   klíče ('points', 'width'): ['e-cesta-vnejsi']
+styly změněných prvků (typ, barvy, výplň, tloušťka, styl, krytí, úhel, skupina) shodné: True
+texty shodné (obsah, poloha, velikost): True (25 textů)
+zdivo, tělesa a šrafy (id zdivo*/*-lic-*) mimo zemní masku: 227 prvků, změněných 0 (z toho výřezy zakryté terénem 0)
+vrstevnice (terén): baseline 99 prvků / 2646 bodů, nyní 110 / 2287
+styly vrstevnic baseline [('#9c6644', 1.5, 55), ('#9c6644', 3.0, 85)]
+styly vrstevnic nyní     [('#9c6644', 1.5, 55), ('#9c6644', 3.0, 85)]
+značka vrcholu shodná: True
+formát: JSON typu excalidraw verze 2; prvků 536; unikátní id True; unikátní indexy True; indexy vzestupně v pořadí pole True; index končící 0: 0; rastry (image) 0, files 0; typy {'line': 511, 'text': 25}
+
+######## v2
+prvky bez vrstevnic: baseline 829, nyní 901; zmizely ['p-teren-s24', 't-teren-s10', 't-teren-s11', 't-teren-s12', 't-teren-s13', 't-teren-s25', 't-teren-s26', 't-teren-s27', 't-teren-s28', 't-teren-s29']; přibyly ['skala-hrana-reka', 'skala-hrana-sraz', 'skala-srafa-reka-101', 'skala-srafa-reka-11', 'skala-srafa-reka-14', 'skala-srafa-reka-17', 'skala-srafa-reka-20', 'skala-srafa-reka-23', 'skala-srafa-reka-26', 'skala-srafa-reka-29', 'skala-srafa-reka-32', 'skala-srafa-reka-35', 'skala-srafa-reka-38', 'skala-srafa-reka-41', 'skala-srafa-reka-44', 'skala-srafa-reka-47', 'skala-srafa-reka-5', 'skala-srafa-reka-51', 'skala-srafa-reka-53', 'skala-srafa-reka-56', 'skala-srafa-reka-59', 'skala-srafa-reka-62', 'skala-srafa-reka-65', 'skala-srafa-reka-68', 'skala-srafa-reka-71', 'skala-srafa-reka-75', 'skala-srafa-reka-78', 'skala-srafa-reka-8', 'skala-srafa-reka-81', 'skala-srafa-reka-84', 'skala-srafa-reka-88', 'skala-srafa-reka-91', 'skala-srafa-reka-94', 'skala-srafa-reka-97', 'skala-srafa-sraz-102', 'skala-srafa-sraz-104', 'skala-srafa-sraz-108', 'skala-srafa-sraz-11', 'skala-srafa-sraz-111', 'skala-srafa-sraz-114', 'skala-srafa-sraz-117', 'skala-srafa-sraz-120', 'skala-srafa-sraz-123', 'skala-srafa-sraz-126', 'skala-srafa-sraz-129', 'skala-srafa-sraz-13', 'skala-srafa-sraz-132', 'skala-srafa-sraz-136', 'skala-srafa-sraz-139', 'skala-srafa-sraz-142', 'skala-srafa-sraz-145', 'skala-srafa-sraz-16', 'skala-srafa-sraz-19', 'skala-srafa-sraz-22', 'skala-srafa-sraz-25', 'skala-srafa-sraz-28', 'skala-srafa-sraz-30', 'skala-srafa-sraz-33', 'skala-srafa-sraz-36', 'skala-srafa-sraz-40', 'skala-srafa-sraz-43', 'skala-srafa-sraz-46', 'skala-srafa-sraz-49', 'skala-srafa-sraz-53', 'skala-srafa-sraz-56', 'skala-srafa-sraz-59', 'skala-srafa-sraz-62', 'skala-srafa-sraz-66', 'skala-srafa-sraz-69', 'skala-srafa-sraz-72', 'skala-srafa-sraz-75', 'skala-srafa-sraz-78', 'skala-srafa-sraz-8', 'skala-srafa-sraz-80', 'skala-srafa-sraz-83', 'skala-srafa-sraz-86', 'skala-srafa-sraz-90', 'skala-srafa-sraz-93', 'skala-srafa-sraz-96', 'skala-srafa-sraz-99', 't-podlaha', 't-teren-v']
+změněné prvky: 48; z toho zemní čáry 43, zdivo výřezů jen zakryté terénem 2; ostatní: ['e-cesta-vnejsi', 'e-reka-0', 'e1-prevet-t']
+   zdivo výřezu pohled-hradba-lic-0-0: přibylo 0.000 j.² mimo původní obrys, pod spodní hranou 0.000 m
+   zdivo výřezu rez-hradba-lic-0-0: přibylo 0.000 j.² mimo původní obrys, pod spodní hranou 0.000 m
+   klíče ('height', 'points', 'width', 'y'): ['t-teren']
+   klíče ('height', 'points', 'x'): ['rez-hradba-lic-0-0']
+   klíče ('height', 'points', 'y'): ['p-teren', 't-teren-s1', 't-teren-s2', 't-teren-s3', 't-teren-s4', 't-teren-s5', 't-teren-s6', 't-teren-s7', 't-teren-s8', 't-teren-s9']
+   klíče ('points',): ['e-reka-0', 'pohled-hradba-lic-0-0']
+   klíče ('points', 'width'): ['e-cesta-vnejsi']
+   klíče ('x', 'y'): ['e1-prevet-t']
+   klíče ('y',): ['p-teren-s0', 'p-teren-s1', 'p-teren-s10', 'p-teren-s11', 'p-teren-s12', 'p-teren-s13', 'p-teren-s14', 'p-teren-s15', 'p-teren-s16', 'p-teren-s17', 'p-teren-s18', 'p-teren-s19', 'p-teren-s2', 'p-teren-s20', 'p-teren-s21', 'p-teren-s22', 'p-teren-s23', 'p-teren-s25', 'p-teren-s26', 'p-teren-s27', 'p-teren-s28', 'p-teren-s29', 'p-teren-s3', 'p-teren-s30', 'p-teren-s4', 'p-teren-s5', 'p-teren-s6', 'p-teren-s7', 'p-teren-s8', 'p-teren-s9', 't-teren-s0', 't-teren-s30']
+styly změněných prvků (typ, barvy, výplň, tloušťka, styl, krytí, úhel, skupina) shodné: True
+texty shodné (obsah, poloha, velikost): False (79 textů)
+zdivo, tělesa a šrafy (id zdivo*/*-lic-*) mimo zemní masku: 276 prvků, změněných 2 (z toho výřezy zakryté terénem 2)
+vrstevnice (terén): baseline 102 prvků / 2637 bodů, nyní 110 / 2267
+styly vrstevnic baseline [('#9c6644', 1.5, 55), ('#9c6644', 3.0, 85)]
+styly vrstevnic nyní     [('#9c6644', 1.5, 55), ('#9c6644', 3.0, 85)]
+značka vrcholu shodná: True
+formát: JSON typu excalidraw verze 2; prvků 1011; unikátní id True; unikátní indexy True; indexy vzestupně v pořadí pole True; index končící 0: 0; rastry (image) 0, files 0; typy {'line': 932, 'text': 79}
+
+######## řeka, most, cesta: data terénu 001 (bez hill=1) proti poli s hill=1
+svicov_south shodné: True
+svicov_river shodné s osou použitou v hill=1: True (168 bodů)
+hladiny a dno: parametry rlev -7.0, bed0 -7.104306, LEVEL_FALL z jih.py (soubor beze změny proti HEAD: True)
+
+######## chráněné soubory a refs proti manifestu před stavbou
+manifest: 412 souborů; změněné: 14; chybějící: žádné
+   povolené  maps/nastroje/draw.py
+   povolené  maps/nastroje/etapa0.py
+   povolené  maps/nastroje/etapy_vez.py
+   povolené  maps/nastroje/etapy_zastavby.py
+   povolené  maps/nastroje/README.md
+   povolené  maps/nastroje/terrain.py
+   povolené  maps/navrhy/svicov-zastavba-etapa1-2.excalidraw
+   povolené  maps/navrhy/svicov-zastavba-etapa1-2-nahled.png
+   povolené  maps/svicov-plan-v1-jadro.excalidraw
+   povolené  maps/svicov-plan-v1-jadro-nahled.png
+   povolené  maps/svicov-plan-v2-etapa1-2.excalidraw
+   povolené  maps/svicov-plan-v2-etapa1-2-nahled.png
+   povolené  maps/svicov-tom-plan-teren.excalidraw
+   zápis mastera (ne buildera)  work/DECISIONS.md
+HEAD d822b5e02d5c07dba3944173ce23988b9d6494df; refs shodné se stavem před stavbou: False
+git status (svicov):
+M maps/nastroje/etapy_zastavby.py
+ M maps/navrhy/svicov-zastavba-etapa1-2-nahled.png
+ M maps/navrhy/svicov-zastavba-etapa1-2.excalidraw
+ M maps/svicov-plan-v2-etapa1-2-nahled.png
+ M maps/svicov-plan-v2-etapa1-2.excalidraw
+?? maps/svicov-plan-etapa3-vize.excalidraw

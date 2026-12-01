@@ -1,0 +1,18 @@
+základní mřížka, krok 2 j.: 154008 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 2.06e-04 u -112.000;-230.000 (d = 8.051 j.)
+posunutá mřížka o 1 j.: 153189 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 2.68e-04 u -111.000;-243.000 (d = 8.067 j.)
+zahuštění 0,125 j. kolem 60 nejnižších míst a 20 nejnižších dál než 20 j. od osy: 41701 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 1.50e-06 u -134.625;-184.500 (d = 8.000 j.)
+podél celé osy těsně za korytem (d = 8,001 … 12 j., krok 0,25 j.): 50678 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 3.23e-07 u -111.867;-230.864 (d = 8.000 j.)
+
+## oblasti (všechny vzorky dohromady)
+sever (y < −380): 36498 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 4.00e-06 u -29.160;-437.810 (d = 8.001 j.)
+   z toho dál než 20 j. od osy: 24729 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 1.18e+00 u 2.000;-460.000 (d = 20.796 j.)
+okolí (−20; −460), poloměr 40 j.: 9889 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 4.00e-06 u -29.160;-437.810 (d = 8.001 j.)
+   z toho dál než 20 j. od osy: 488 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 1.18e+00 u 2.000;-460.000 (d = 20.796 j.)
+východ (x ≥ 260, 140 < y): 57240 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 3.70e-01 u 303.548;378.774 (d = 8.001 j.)
+   z toho dál než 20 j. od osy: 37550 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 6.32e-01 u 341.125;387.125 (d = 20.000 j.)
+SV (x ≥ 260, y ≤ 140): 51386 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 3.11e+00 u 264.000;140.000 (d = 208.641 j.)
+   z toho dál než 20 j. od osy: 51386 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 3.11e+00 u 264.000;140.000 (d = 208.641 j.)
+kraj listu (do 2 j. od hranice): 5826 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 4.00e-06 u -27.120;-458.209 (d = 8.001 j.)
+   z toho dál než 20 j. od osy: 4744 vzorků mimo koryto, pod hladinou 0; nejmenší rezerva H − L = 6.32e-01 u 428.000;441.375 (d = 20.034 j.)
+bod (−20; −460): H -7.1043, H0 -7.1043, L -7.0000, H − L -0.1043, d 1.09 j.
+pro srovnání stav 001 na základní mřížce: pod hladinou 9365 vzorků, nejnižší H0 − L = -12.4931

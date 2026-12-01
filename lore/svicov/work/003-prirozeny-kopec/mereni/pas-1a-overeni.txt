@@ -1,0 +1,22 @@
+## uvnitř koryta (d ≤ 8): H − H0
+391421 vzorků: max |H − H0| 0.00e+00 u 430.000;475.000 (d = 7.420); nad 1e-6: 0
+bod z revize (−29; −438): d 7.861, H − H0 +0.00e+00
+
+## za d = 8: vzorky pod místní hladinou (H − L < −1e-6)
+vzorkování: po 0,25 j. podél osy, obě strany, d = 8,000001; 8,001; 8,01; 8,05 … 13 po 0,05; k tomu mřížka 1 j. do d = 20
+vzorků za d = 8: 1097966, pod hladinou: 18797
+nejnižší rezerva H − L = -0.10431 kroku u -135.186;-182.563 (d = 8.000001 j.)
+největší šířka pásu: 2.950 j. (0.354 m) u -112.143;-251.222 (H − L -8.37e-05)
+pod hladinou, kde H0 na hranici d = 8 pod hladinou neleží (≥ −1e-6): 0
+pod hladinou hlouběji než H0 na hranici (H − L < H0hr − L − 1e-6): 0
+hlouběji než 0.105 kroku: 0
+protější strana: 15164 vzorků, nejnižší -0.10431, největší šířka 2.950 j.
+hradní strana: 3633 vzorků, nejnižší -0.10431, největší šířka 2.950 j.
+rozsah: x -153.1 až -7.9, y -460.0 až -131.9
+vzorků za d = 12 pod hladinou: 0
+
+## spojitost na d = 8 a d = 12 (rozdíl H při ± 1e-5 j., krok 0,25 j.)
+d = 8: největší rozdíl 1.13e-05 u -137.330;-129.162
+d = 12: největší rozdíl 1.28e-05 u -105.553;3.546
+
+## proti stavu před opravou (kontrola/pred-opravou-1)

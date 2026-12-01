@@ -1,0 +1,185 @@
+## 3 Kout věž–západní zeď: lomy vrstevnic (mimo koryto a skálu, d > 20 j.); úhel = změna směru mezi úseky 8 j. před a 8 j. za bodem
+kout (x −140..70, y −120..130), před (001): vzorků 3711; úhel min 0.0 / medián 4.2 / p95 29.9 / max 87.3 °; podíl > 45°: 2.75 %; největší (úhel, hladina, x, y) (87.3, 12, -33, -18)
+kout (x −140..70, y −120..130), po: vzorků 3034; úhel min 0.0 / medián 5.6 / p95 21.9 / max 52.6 °; podíl > 45°: 0.20 %; největší (úhel, hladina, x, y) (52.6, -4, -139, 7)
+severní a SZ lomy hradeb (x −110..260, y −390..−200), před (001): vzorků 5431; úhel min 0.0 / medián 3.5 / p95 18.6 / max 88.7 °; podíl > 45°: 0.59 %; největší (úhel, hladina, x, y) (88.7, 10, 244, -240)
+severní a SZ lomy hradeb (x −110..260, y −390..−200), po: vzorků 5516; úhel min 0.0 / medián 3.0 / p95 17.8 / max 111.6 °; podíl > 45°: 0.80 %; největší (úhel, hladina, x, y) (111.6, 11, 235, -247)
+západní zeď (x −160..−60, y −180..−30), před (001): vzorků 1902; úhel min 0.0 / medián 4.7 / p95 27.0 / max 44.7 °; podíl > 45°: 0.00 %; největší (úhel, hladina, x, y) (44.7, 7, -109, -132)
+západní zeď (x −160..−60, y −180..−30), po: vzorků 1701; úhel min 0.0 / medián 5.6 / p95 23.8 / max 40.6 °; podíl > 45°: 0.00 %; největší (úhel, hladina, x, y) (40.6, 11, -72, -148)
+
+## 4 Profil podél horní západní hradby (krok 1 j. = 0,12 m)
+čára hradby (vnější líc z náčrtu): [(-98.0, -142.0), (-99.0, -116.0), (-81.0, -48.0), (-32.0, -18.0), (-14.69, -2.95)]; napojení věže B -14.69;-2.95
+vně, 12 j. od líce, po: 179 vzorků; min 4.825 ve stanici 0.00 m (-110.0;-142.5), max 11.909 ve stanici 21.10 m (-23.3;5.5); křížené celočíselné hladiny [5, 6, 7, 8, 9, 10, 11]; první křížení každé: [(5, 0.12), (6, 0.72), (7, 1.32), (8, 5.4), (9, 6.12), (10, 6.96), (11, 11.92)]
+vně, 12 j. od líce, před (001): 179 vzorků; min 4.376 ve stanici 0.00 m (-110.0;-142.5), max 12.038 ve stanici 21.10 m (-23.3;5.5); křížené celočíselné hladiny [5, 6, 7, 8, 9, 10, 11, 12]; první křížení každé: [(5, 0.36), (6, 0.96), (7, 8.88), (8, 11.92), (9, 15.16), (10, 17.2), (11, 17.8), (12, 18.28)]
+vně, 1,5 j. od líce, po: 179 vzorků; min 9.176 ve stanici 0.00 m (-99.5;-142.1), max 12.022 ve stanici 21.10 m (-16.4;-2.4); křížené celočíselné hladiny [10, 11, 12]; první křížení každé: [(10, 0.48), (11, 1.44), (12, 19.9)]
+vně, 1,5 j. od líce, před (001): 179 vzorků; min 7.992 ve stanici 0.00 m (-99.5;-142.1), max 12.105 ve stanici 21.10 m (-16.4;-2.4); křížené celočíselné hladiny [8, 9, 10, 11, 12]; první křížení každé: [(8, 0.12), (9, 0.72), (10, 1.2), (11, 6.0), (12, 18.4)]
+uvnitř, 10 j. od líce, po: 179 vzorků; min 10.944 ve stanici 0.00 m (-88.0;-141.6), max 12.135 ve stanici 21.10 m (-8.8;-11.1); křížené celočíselné hladiny [11, 12]; první křížení každé: [(11, 0.12), (12, 17.68)]
+uvnitř, 10 j. od líce, před (001): 179 vzorků; min 11.550 ve stanici 0.00 m (-88.0;-141.6), max 12.177 ve stanici 21.10 m (-8.8;-11.1); křížené celočíselné hladiny [12]; první křížení každé: [(12, 15.28)]
+páry bodů přes zeď (stanice m: vně 1,5 j. / uvnitř 10 j.), po:
+  0.0: 9.18 / 10.94; 1.2: 10.85 / 11.54; 2.4: 11.24 / 11.69; 3.1: 11.19 / 11.69; 4.3: 11.22 / 11.68; 5.5: 10.91 / 11.44; 6.7: 10.67 / 11.11; 7.9: 10.76 / 11.09; 9.1: 10.87 / 11.19; 10.3: 10.98 / 11.28; 11.5: 11.07 / 11.36; 11.6: 11.10 / 11.24; 12.8: 11.32 / 11.45; 14.0: 11.51 / 11.63; 15.2: 11.67 / 11.78; 16.4: 11.79 / 11.90; 17.6: 11.89 / 12.00; 18.5: 11.95 / 12.07; 19.7: 11.99 / 12.11; 20.9: 12.02 / 12.13
+
+## 5 Temeno, studna, dvůr
+S (43.0, -52.0): H = 12.600000000 (odchylka od 12,6: 0.00e+00); H0 = 12.600000
+studna 78.66667;-154.66667: H = 11.904412280476, H0 = 11.904412280476, rozdíl 0.00e+00; Z_REF = 11.904412280476
+převýšení studny nad referenční hladinou nejbližšího úseku (s = -448.2, L = -7.0000): 18.9044; před opravou 18.9044
+vnitřní elipsa 42×56 j., mimo pás cesty (od osy > 21 j.): 3730 bodů, max |H−H0| 0.00e+00 u 120.2;-146.2
+vnitřní elipsa 42×56 j., doběh cesty (8,3–21 j.): 2025 bodů, max |H−H0| 2.38e-02 u 62.2;-205.2
+vnitřní elipsa 42×56 j., pás cesty (≤ 8,3 j.): 1629 bodů, max |H−H0| 1.85e-02 u 65.2;-204.2
+plochy uvnitř CORE (obalové čáry budov přibližné: konvexní obaly knihovny, kuchyně, přístřešku, schodů; kruh věže): CORE 1043 m², budovy a zdi 361 m², volný dvůr 681 m², z toho pás cesty ±1 m 76 m²
+volný dvůr mimo cestu: sklon po [%] min 0.0 / medián 5.7 / p95 21.5 / max 280.5; před min 2.4 / medián 5.3 / p95 5.3 / max 333.3; plocha se sklonem ≤ 10 %: po 84 %, před 99 %
+pás cesty: sklon po [%] min 0.0 / medián 5.0 / p95 5.8 / max 69.5; před min 0.8 / medián 5.3 / p95 5.3 / max 67.8; plocha se sklonem ≤ 10 %: po 99 %, před 100 %
+pod budovami a zdmi (informativně): sklon po [%] min 0.0 / medián 8.2 / p95 46.4 / max 184.0; před min 3.4 / medián 5.3 / p95 6.2 / max 332.8; plocha se sklonem ≤ 10 %: po 62 %, před 97 %
+
+## 6 Skutečná kreslená cesta od Aᵥ přes most, G a vnitřní brány (krok ≤ 0,1 j.)
+XY vnitřní cesty shodné s baseline: True; vnější: True; v1 = v2: True; spoj v G: 0.0000 j.
+výšky na spojích: mostovka 0; H(Aₙ) = 1.02e-09, H(Aᵥ) = -1.98e-06; G: H 3.861740, H0 3.861740
+po: celá trasa 9476 vzorků, 111.75 m; největší pokles proti dosud dosaženému maximu 0.00e+00 (stanice 0.00 m, 116.78;376.46); největší pokles mezi sousedními vzorky 0.00e+00
+před (001): celá trasa 9476 vzorků, 111.75 m; největší pokles proti dosud dosaženému maximu 1.31e-01 (stanice 38.09 m, 196.32;69.17); největší pokles mezi sousedními vzorky 1.31e-01
+most Aᵥ→Aₙ (mostovka), po: délka 14.00 m, výška 0.0000 → 0.0000, průměrný sklon 0.00 %, sklon na 1 m: min 0.0 / max 0.0 %; největší skok mezi vzorky 0.0000
+most Aᵥ→Aₙ (mostovka), před: délka 14.00 m, výška 0.0000 → 0.0000, průměrný sklon 0.00 %, sklon na 1 m: min 0.0 / max 0.0 %; největší skok mezi vzorky 0.0000
+most Aᵥ→Aₙ (mostovka): H−H0 min 0.0000 / max 0.0000; na začátku 0.00e+00, na konci 0.00e+00
+vnější Aₙ→G, po: délka 23.41 m, výška 0.0000 → 3.8617, průměrný sklon 16.50 %, sklon na 1 m: min 2.3 / max 20.1 %; největší skok mezi vzorky 0.0025
+vnější Aₙ→G, před: délka 23.41 m, výška 0.0000 → 3.8617, průměrný sklon 16.50 %, sklon na 1 m: min 2.3 / max 20.1 %; největší skok mezi vzorky 0.0025
+vnější Aₙ→G: H−H0 min -0.0000 / max 0.0000; na začátku 0.00e+00, na konci 0.00e+00
+vnitřní G→konec, po: délka 74.34 m, výška 3.8617 → 12.5357, průměrný sklon 11.67 %, sklon na 1 m: min 0.0 / max 112.9 %; největší skok mezi vzorky 0.0260
+vnitřní G→konec, před: délka 74.34 m, výška 3.8617 → 12.5357, průměrný sklon 11.67 %, sklon na 1 m: min -2.0 / max 141.7 %; největší skok mezi vzorky 0.1309
+vnitřní G→konec: H−H0 min -0.1451 / max 0.1403; na začátku 0.00e+00, na konci -1.58e-12
+
+## 7 Prahy, pata schodů, věžový plášť, zahrada, předhradí
+hlavní brána (G) 195.40;74.80: H 3.8617, H0 3.8617, rozdíl +0.0000, H−Z_REF -8.043; v okruhu 0,48 m max |H−H0| 0.1316, rozpětí H 3.778..3.873 (H0 3.715..3.995)
+vnitřní brána G1 213.24;-223.24: H 10.8230, H0 10.9631, rozdíl -0.1401, H−Z_REF -1.081; v okruhu 0,48 m max |H−H0| 0.1909, rozpětí H 10.220..10.977 (H0 10.073..11.128)
+vnitřní brána G2 182.52;-243.29: H 11.1221, H0 11.1024, rozdíl +0.0196, H−Z_REF -0.782; v okruhu 0,48 m max |H−H0| 0.0430, rozpětí H 11.122..11.122 (H0 11.079..11.124)
+dveře dilna (pant) 119.00;-58.00: H 12.0876, H0 12.1121, rozdíl -0.0244, H−Z_REF +0.183; v okruhu 0,48 m max |H−H0| 0.0495, rozpětí H 12.087..12.088 (H0 12.087..12.138)
+dveře jih (pant) -54.04;-114.86: H 11.8614, H0 11.8600, rozdíl +0.0013, H−Z_REF -0.043; v okruhu 0,48 m max |H−H0| 0.0661, rozpětí H 11.782..11.890 (H0 11.835..11.885)
+dveře kuchyne (pant) 93.63;-98.67: H 12.1593, H0 12.1593, rozdíl +0.0000, H−Z_REF +0.255; v okruhu 0,48 m max |H−H0| 0.0000, rozpětí H 12.134..12.185 (H0 12.134..12.185)
+dveře pristresek (pant) 70.31;-42.18: H 12.4161, H0 12.4143, rozdíl +0.0018, H−Z_REF +0.512; v okruhu 0,48 m max |H−H0| 0.0270, rozpětí H 12.416..12.417 (H0 12.389..12.440)
+dveře vez-dvur (pant) -0.44;-233.05: H 11.3821, H0 11.4084, rozdíl -0.0262, H−Z_REF -0.522; v okruhu 0,48 m max |H−H0| 0.0512, rozpětí H 11.382..11.383 (H0 11.383..11.434)
+dveře vez-sal (pant) -28.42;-223.59: H 11.4109, H0 11.4105, rozdíl +0.0004, H−Z_REF -0.494; v okruhu 0,48 m max |H−H0| 0.0257, rozpětí H 11.410..11.411 (H0 11.385..11.436)
+dveře zahrada (pant) 143.99;-96.67: H 11.8067, H0 11.8067, rozdíl +0.0000, H−Z_REF -0.098; v okruhu 0,48 m max |H−H0| 0.2755, rozpětí H 11.141..11.919 (H0 10.866..11.919)
+práh/pata: pata schodu -83.34;-117.83: H 11.6888, H0 11.6882, rozdíl +0.0005, H−Z_REF -0.216; v okruhu 0,48 m max |H−H0| 0.0257, rozpětí H 11.688..11.696 (H0 11.663..11.714)
+práh/pata: jizni dvere knihovny -55.76;-102.16: H 11.8918, H0 11.8911, rozdíl +0.0007, H−Z_REF -0.013; v okruhu 0,48 m max |H−H0| 0.0258, rozpětí H 11.891..11.892 (H0 11.866..11.917)
+práh/pata: dvere vezicky 1.98;-237.89: H 11.3826, H0 11.3817, rozdíl +0.0009, H−Z_REF -0.522; v okruhu 0,48 m max |H−H0| 0.0256, rozpětí H 11.382..11.383 (H0 11.356..11.407)
+práh/pata: dvere vezicka - knihovna -28.42;-223.59: H 11.4109, H0 11.4105, rozdíl +0.0004, H−Z_REF -0.494; v okruhu 0,48 m max |H−H0| 0.0257, rozpětí H 11.410..11.411 (H0 11.385..11.436)
+práh/pata: dvere dilny 123.00;-58.00: H 12.0872, H0 12.0866, rozdíl +0.0006, H−Z_REF +0.183; v okruhu 0,48 m max |H−H0| 0.0257, rozpětí H 12.087..12.088 (H0 12.061..12.112)
+věžový plášť (úhel od +x k jihu: vně R+2 j. / uvnitř r−2 j.; H, v závorce H0):
+    0°: vně  11.655 ( 11.947)   uvnitř  11.803 ( 12.016)
+   15°: vně  11.490 ( 11.861)   uvnitř  11.699 ( 11.964)
+   30°: vně  11.329 ( 11.787)   uvnitř  11.602 ( 11.917)
+   45°: vně  11.182 ( 11.725)   uvnitř  11.518 ( 11.877)
+   60°: vně  11.063 ( 11.678)   uvnitř  11.451 ( 11.847)
+   75°: vně  10.982 ( 11.646)   uvnitř  11.406 ( 11.825)
+   90°: vně  10.949 ( 11.630)   uvnitř  11.387 ( 11.815)
+  105°: vně  10.967 ( 11.629)   uvnitř  11.395 ( 11.814)
+  120°: vně  11.032 ( 11.645)   uvnitř  11.428 ( 11.825)
+  135°: vně  11.133 ( 11.677)   uvnitř  11.484 ( 11.846)
+  150°: vně  11.259 ( 11.724)   uvnitř  11.557 ( 11.876)
+  165°: vně  11.403 ( 11.785)   uvnitř  11.645 ( 11.915)
+  180°: vně  11.563 ( 11.859)   uvnitř  11.740 ( 11.962)
+  195°: vně  11.734 ( 11.944)   uvnitř  11.840 ( 12.014)
+  210°: vně  11.910 ( 12.039)   uvnitř  11.937 ( 12.070)
+  225°: vně  12.080 ( 12.141)   uvnitř  12.027 ( 12.125)
+  240°: vně  12.231 ( 12.245)   uvnitř  12.103 ( 12.175)
+  255°: vně  12.356 ( 12.344)   uvnitř  12.159 ( 12.215)
+  270°: vně  12.436 ( 12.415)   uvnitř  12.187 ( 12.238)
+  285°: vně  12.434 ( 12.416)   uvnitř  12.184 ( 12.238)
+  300°: vně  12.350 ( 12.347)   uvnitř  12.149 ( 12.216)
+  315°: vně  12.215 ( 12.249)   uvnitř  12.086 ( 12.177)
+  330°: vně  12.053 ( 12.144)   uvnitř  12.003 ( 12.127)
+  345°: vně  11.867 ( 12.043)   uvnitř  11.906 ( 12.072)
+vně: H−Z_REF -0.956 .. +0.532 m; uvnitř -0.517 .. +0.283 m (podlahy v kresbě zůstávají ±0)
+zahrada: 3126 bodů, max |H−H0| 0.0359 u 177.5;-185.5
+zahrada +8 j.: 5869 bodů, max |H−H0| 0.4904 u 177.5;-195.5
+předhradí mimo pás cesty (> 21 j.): 23991 bodů, max |H−H0| 0.4903 u 177.5;-195.5
+předhradí v pásu cesty: 12639 bodů, max |H−H0| 0.3055 u 244.1;-143.9
+skalní hrana zahrady (3 j. nad hranou / 25 j. pod ní k cestě; v závorce H0):
+  0.0 m: nahoře 11.50 (11.50), dole 5.47 (5.47), převýšení 6.02 (6.02)
+  2.4 m: nahoře 11.60 (11.60), dole 5.90 (5.90), převýšení 5.71 (5.71)
+  4.8 m: nahoře 11.54 (11.54), dole 6.24 (6.24), převýšení 5.31 (5.31)
+  7.2 m: nahoře 11.57 (11.57), dole 6.82 (6.82), převýšení 4.74 (4.74)
+  9.6 m: nahoře 11.50 (11.50), dole 7.02 (7.02), převýšení 4.48 (4.48)
+  12.0 m: nahoře 11.45 (11.45), dole 8.49 (8.45), převýšení 2.96 (3.00)
+  14.4 m: nahoře 11.52 (11.52), dole 8.67 (8.60), převýšení 2.85 (2.92)
+  16.8 m: nahoře 11.55 (11.55), dole 8.98 (8.95), převýšení 2.57 (2.60)
+
+## 8 Řeka, koryto, most
+jih.py beze změny proti HEAD; mostové a cestní údaje: B (131.44882, 320.0), Aₙ (146.1191, 263.5415), Aᵥ (116.7785, 376.4585), délka 14.00 m, šířka 3.00 m, mostovka 0.0
+kreslené prvky řeky, mostu a směru toku shodné s baseline (body, poloha): True (12 prvků)
+chráněný pás: H = H0 pro d ≤ 6 j. (0,72 m): 41970 bodů po celé ose, max |H−H0| 0.00e+00
+okraj koryta 6 < d ≤ 8 j. (jen zvednutí k hladině): 13894 bodů, H−H0 min 0.00e+00, max 0.1043; H0 − hladina na tomto okraji min -0.1043
+osa celá, 17608 vzorků: max |H−H0| 0.00e+00; největší vzestup po proudu 5.33e-15, protispádová hrázka 6.22e-15; max (dno − hladina) 0.0000
+spojitost: vzdálenost 0 j. ± 1e-5 (krok 0,25 j.): 6968 dvojic, největší rozdíl 4.00e-06 u 81.77;307.08
+spojitost: vzdálenost 6 j. ± 1e-5 (krok 0,25 j.): 13936 dvojic, největší rozdíl 1.40e-05 u -112.66;45.05
+spojitost: vzdálenost 8 j. ± 1e-5 (krok 0,25 j.): 13936 dvojic, největší rozdíl 1.09e-05 u -137.26;-129.58
+spojitost ve vrcholech osy (16 směrů, 1e-5 j.): 168 vrcholů, největší rozpětí 3.99e-06
+pod mostem, d ≤ 8 j.: H−H0 +0.0000 .. +0.0000, max H -4.054
+pod mostem, d ≤ 15 j.: H−H0 -0.0000 .. +0.0000, max H -1.374
+pod mostem, celá mostovka: H−H0 -0.0021 .. +0.0017, max H 0.027
+vnější cesta Aₙ→G: 392 vzorků, max |H−H0| 1.17e-06
+vnější cesta Aᵥ→konec: 149 vzorků, max |H−H0| 0.00e+00
+vnější cesta Aₙ→G, přesná osa z jih.py: 392 vzorků, max |H−H0| 1.78e-15
+vnější cesta Aᵥ→konec, přesná osa z jih.py: 149 vzorků, max |H−H0| 0.00e+00
+
+## 9 Západní skála, řez y = −140 (krok 0,5 j.)
+osa řeky u x = -143.5; okraj koryta (d = 8) x = -135.0; vnější líc hradby x = -98.1
+po: H(okraj koryta) -4.028, H(líc) 9.985, spád skalního boku 14.013 na 4.38 m
+   bok od koryta po líc: sklon [%] min 258.9 / medián 310.0 / max 360.3; spodních 80 % výšky: min 300.8 / medián 309.1 / max 360.3
+   nejdelší souvislý úsek se sklonem < 10 % pod hradbou 0.00 m; protispád (pokles směrem od řeky) max 0.00 %; rameno líc→x=43: sklon [%] min -0.8 / medián 6.1 / max 210.9, výška 9.99 → 12.04
+před (001): H(okraj koryta) -4.028, H(líc) 8.745, spád skalního boku 12.772 na 4.38 m
+   bok od koryta po líc: sklon [%] min 275.3 / medián 279.4 / max 339.5; spodních 80 % výšky: min 275.3 / medián 280.6 / max 339.5
+   nejdelší souvislý úsek se sklonem < 10 % pod hradbou 0.00 m; protispád (pokles směrem od řeky) max 0.00 %; rameno líc→x=43: sklon [%] min 0.0 / medián 3.3 / max 292.4, výška 8.74 → 12.04
+koryto na řezu (d ≤ 6): max |H−H0| 0.00e+00
+
+## 12 Protější terasa
+H(Aᵥ) = -3.34e-12; spádové parametry m [kroky/j.]: sever 0.0012, západ 0.00048, jih 0.001, pod mostem 0.0013; hladina 0.001 (= 0.83 %)
+horní plocha (d ≥ 60 j., od cesty/mostu ≥ 50 j.), po: 1743 m², gradient [%] min 0.13 / medián 1.56 / p95 2.08 / max 2.77, sm. odchylka 0.52; mimo 0,5–3 %: pod 8.9 %, nad 0.0 %
+horní plocha (d ≥ 60 j., od cesty/mostu ≥ 50 j.), před: 1743 m², gradient [%] min 1.32 / medián 1.50 / p95 1.71 / max 1.78, sm. odchylka 0.06; mimo 0,5–3 %: pod 0.0 %, nad 0.0 %
+banka (8 < d < 60 j.), po: 994 m², gradient [%] min 0.05 / medián 137.62 / p95 221.28 / max 300.66, sm. odchylka 85.55; mimo 0,5–3 %: pod 0.2 %, nad 72.2 %
+banka (8 < d < 60 j.), před: 994 m², gradient [%] min 0.00 / medián 136.19 / p95 207.29 / max 271.78, sm. odchylka 82.98; mimo 0,5–3 %: pod 0.3 %, nad 72.1 %
+přechod u mostu a cesty, po: 160 m², gradient [%] min 1.11 / medián 1.70 / p95 2.40 / max 3.70, sm. odchylka 0.34; mimo 0,5–3 %: pod 0.0 %, nad 1.1 %
+přechod u mostu a cesty, před: 160 m², gradient [%] min 1.50 / medián 1.50 / p95 1.71 / max 1.73, sm. odchylka 0.07; mimo 0,5–3 %: pod 0.0 %, nad 0.0 %
+horní plocha: H − místní hladina min 6.97 / medián 7.18 / p95 7.68 / max 7.87
+západní úsek, rovnoběžka d = 70 j., po: 5 úseků, podélný spád po proudu [%] min 0.37 / medián 0.75 / max 0.83; úseků stoupajících po proudu 0, pod 0,4 %: 1
+západní úsek, rovnoběžka d = 70 j., před: 5 úseků, podélný spád po proudu [%] min -0.06 / medián -0.00 / max 0.02; úseků stoupajících po proudu 3, pod 0,4 %: 5
+západní úsek, rovnoběžka d = 100 j., po: 1 úseků, podélný spád po proudu [%] min 0.43 / medián 0.43 / max 0.43; úseků stoupajících po proudu 0, pod 0,4 %: 0
+západní úsek, rovnoběžka d = 100 j., před: 1 úseků, podélný spád po proudu [%] min 0.00 / medián 0.00 / max 0.00; úseků stoupajících po proudu 0, pod 0,4 %: 1
+západní úsek, d = 100 j., krok 2 j.: největší vzestup po proudu proti dosavadnímu minimu 0.0014 kroku
+jižní úsek, rovnoběžka d = 70 j., po: 18 úseků, podélný spád po proudu [%] min 0.58 / medián 1.11 / max 1.16; úseků stoupajících po proudu 0, pod 0,4 %: 0
+jižní úsek, rovnoběžka d = 70 j., před: 18 úseků, podélný spád po proudu [%] min -0.00 / medián 0.00 / max 0.85; úseků stoupajících po proudu 4, pod 0,4 %: 15
+jižní úsek, rovnoběžka d = 100 j., po: 15 úseků, podélný spád po proudu [%] min 0.51 / medián 0.82 / max 1.20; úseků stoupajících po proudu 0, pod 0,4 %: 0
+jižní úsek, rovnoběžka d = 100 j., před: 15 úseků, podélný spád po proudu [%] min -0.00 / medián 0.00 / max 0.80; úseků stoupajících po proudu 4, pod 0,4 %: 12
+jižní úsek, rovnoběžka d = 140 j., po: 11 úseků, podélný spád po proudu [%] min 0.48 / medián 0.53 / max 1.18; úseků stoupajících po proudu 0, pod 0,4 %: 0
+jižní úsek, rovnoběžka d = 140 j., před: 11 úseků, podélný spád po proudu [%] min -0.00 / medián 0.00 / max 0.78; úseků stoupajících po proudu 3, pod 0,4 %: 8
+jižní úsek, d = 100 j., krok 2 j.: největší vzestup po proudu proti dosavadnímu minimu 0.0000 kroku
+
+## 13 Niva JV od stájí (okno x 260..420, y 180..340, krok 1 j.)
+plocha 0,6 ≤ H−L ≤ 1,5 (d ≥ 14 j., hradní strana): 1 souvislých částí, největší 315 m² (100.0 % vybraných); obrys (zjednodušený na 1,5 j.) 6 vrcholů, podíl plochy z opsaného obdélníku 0.86, obdélník x 260..420, y 180..340
+v ploše: H min -6.74 / medián -6.31 / p95 -6.01 / max -5.86; H−L min 0.64 / medián 1.10 / p95 1.38 / max 1.50; H0 dříve min -6.79 / medián -6.28 / p95 -6.20 / max -4.98
+v ploše sklon [%] po min 2.9 / medián 4.1 / p95 8.2 / max 21.0; před min 0.0 / medián 0.8 / p95 12.5 / max 76.6
+okno, hradní strana d ≥ 14 j.: 369 m²; H−L < 0,6: 0.0 %, 0,6–1,5: 85.5 %, > 1,5: 14.5 %; minimum H−L 0.639
+profil od řeky k hradu (s = 378, d 8..150 j.): H -7.01 → -6.13; největší pokles směrem od řeky (mísa) 0.0000; H−L v d = 20/40/60/80/120: 0.63 / 0.72 / 0.81 / 0.91 / 1.10
+profil od řeky k hradu (s = 413, d 8..150 j.): H -7.04 → -6.17; největší pokles směrem od řeky (mísa) 0.0000; H−L v d = 20/40/60/80/120: 0.63 / 0.72 / 0.81 / 0.91 / 1.10
+profil od řeky k hradu (s = 448, d 8..150 j.): H -7.08 → -6.20; největší pokles směrem od řeky (mísa) 0.0000; H−L v d = 20/40/60/80/120: 0.63 / 0.72 / 0.81 / 0.91 / 1.10
+
+## 14 Výřezy v2 proti poli H (H − Z_REF) – výška přečtená z exportu a přímý výpočet
+knihovna: 98 bodů zemní čáry z exportu; max |export − (H−Z_REF)| 0.0032 m
+   stanice   -24.00  XY   -16.91; -262.83  export -0.816  H−Z_REF -0.816 m
+   stanice     4.00  XY   -38.54; -242.67  export -0.916  H−Z_REF -0.916 m
+   stanice    32.00  XY   -52.85; -218.57  export -0.984  H−Z_REF -0.984 m
+   stanice    60.00  XY   -67.16; -194.48  export -1.130  H−Z_REF -1.130 m
+   stanice    88.00  XY   -81.48; -170.39  export -1.370  H−Z_REF -1.370 m
+   stanice   116.00  XY   -95.79; -146.29  export -2.275  H−Z_REF -2.275 m
+   stanice   144.00  XY  -100.46; -117.01  export -0.692  H−Z_REF -0.693 m
+vez: 36 bodů zemní čáry z exportu; max |export − (H−Z_REF)| 0.0006 m
+   stanice   -14.25  XY   -47.53;  -52.46  export -0.085  H−Z_REF -0.085 m
+   stanice   -13.00  XY   -40.65;  -44.64  export +0.018  H−Z_REF +0.018 m
+   stanice   -11.75  XY   -33.78;  -36.82  export +0.098  H−Z_REF +0.098 m
+   stanice   -10.50  XY   -26.89;  -29.00  export +0.157  H−Z_REF +0.157 m
+   stanice    -9.25  XY   -20.01;  -21.17  export +0.196  H−Z_REF +0.195 m
+   stanice    -8.00  XY   -13.14;  -13.36  export +0.212  H−Z_REF +0.213 m
+   stanice     7.50  XY    72.18;   83.63  export -0.756  H−Z_REF -0.756 m
+   stanice     8.75  XY    79.06;   91.45  export -0.898  H−Z_REF -0.898 m
+knihovní pohled: spodní hrana zdiva leží na zemní čáře (max vzdálenost 0.0003 m, 92 bodů); nejníže H−Z_REF -2.710 m, dřívější vodorovná pata −2,5 m
+řez věží: spodní hrana zdiva −1,0 m; nejnižší zemina u zdiva a hradby H−Z_REF -0.898 m (rezerva 0.102 m)
+prvky rez-vez*: 6, shodné s baseline 6, nové/změněné []
+prvky vyrez-*: 26, shodné s baseline 26, nové/změněné []
+prvky t-podlaha*: 1, shodné s baseline 0, nové/změněné ['t-podlaha']
+prvky pohled-nadezdeni*: 2, shodné s baseline 2, nové/změněné []

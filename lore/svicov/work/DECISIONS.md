@@ -1,0 +1,89 @@
+# Rozhodnutí a otevřené body (píše jen master)
+
+Kánon je v `ARCHITECTURE.md`, `LORE.md`, `NEXT_STEPS.md`; tady jen rozhodnutí pro běžící úkoly workshopu.
+
+## Rozhodnutí uživatele
+
+- 30. 11. 2026: potok na jihu neodtéká na západ (vlevo z náčrtu). Obtéká Svícov z jihu a teče dál na jihovýchod.
+- 30. 11. 2026: na břehu za potokem (směrem od hradu) je terén rovnější. Pravděpodobně tam budou pole, ta ale nejsou součástí tohoto projektu a nekreslí se.
+- 30. 11. 2026: přes potok vede most; za mostem začíná vesnice. Na cestu přidat šipku s nápisem „Voskovice“.
+- 30. 11. 2026: pod hradem teče **dravá řeka**, ne potok (mění dřívější „dravý horský potok, není to velká řeka“). Kánon v ARCHITECTURE.md upraví master po dokončení úkolu 001. Šířka jedné čáry je na skutečnou řeku málo; na plánu hradu, kde řeka není hlavní, to stačí. Uživatel neví, jak se řeka v plánech hradů běžně zaznamenává: zjistí researcher, designer navrhne.
+- 30. 11. 2026 (dřívější, platí): klíčové verze se nepřepisují, kromě zpětného doplnění věcí z dřívější etapy. Terén a potok patří do etapy 0, takže se doplní do v1 i v2 a v README se aktualizují hashe.
+- 30. 11. 2026: commit a push po každém logickém celku (repo ttrpg, main). Tagy nemazat ani nepřesouvat.
+- 30. 11. 2026: PNG náhledy v tmavém režimu jako v Excalidraw (úkol 002, ve frontě po 001).
+- 30. 11. 2026: terén nemá kopírovat lomy hradby (hlavně napojení věže na zeď); zdi obepínají přirozený kopec, mohou protínat víc vrstevnic, věž může stát níž. Podle reálných vzorů (úkol 003, po 001).
+- 30. 11. 2026 (po náhledu 001): rovnější má být i protější (západní) břeh zachované západní rokle, nejen jižní terasa. Pokračovat bez ptaní, dokud výsledek neodpovídá zadání.
+- 30. 11. 2026: terén pořád kopíruje pravý úhel mezi věží a zdí; řeší úkol 003 hned po 001 (výslovně i tento kout).
+
+## Otevřené (kdo rozhoduje)
+
+- (vyřešeno masterem 30. 11. 2026 podle pokynu uživatele „pokračujte“, bez dalších otázek): most varianta A z `001-potok-jih/proposal.md` (mostovka v úrovni 0, asi 7 m nad vodou, přímá cesta od brány). Výškový krok zůstává pracovní odhad asi 1 m, nefixovat jako kánon. Uživatel to uvidí v náhledu a může změnit.
+- Trasa, terasa, rozvržení listu: podle návrhu designera.
+- 30. 11. 2026 (master, review-2 nález 1): dorovnání uzavřených prohlubní na západním protějším břehu za úzkým korytem (pás d 8–44, `CH_FILL`) se **přijímá** jako odchylka od fix-1 bod 5. Důvod: zvedá jen místa pod nebo u hladiny vedle koryta, což odpovídá požadavku uživatele na rovnější protější břeh; horní terasa (d ≥ 45) zůstává beze změny. Uživatel to uvidí v náhledu.
+
+## 003 — kontrola odtoku vynechána (uživatel, 30. 11. 2026, 23:35)
+
+Uživatel: „kontrolu louží může přeskočit.“ Kritérium 11 build-brief (nezávislá topologická kontrola odtoku, mapa směrů) se neprovádí a review ho nevyžaduje. Krok 3 jen bez dokládání; případná existující oprava sníženin může zůstat. Ostatní kritéria (12, 13 včetně „bez protispádové kapsy“ jako vizuální úsudek) platí.
+
+Upřesnění (uživatel, 30. 11. 2026): „proveď pouze vizuální kontrolu a pokračuj, nebo to vrať; muselo by vznikat v kopci jezero, aby to bylo kritické.“ Odtok se kontroluje jen vizuálně na náhledech. Kritická vada je pouze uzavřená prohlubeň na kopci, kde by stála voda (jezírko). Rozpracovanou úpravu odtoku v kopec.py buď dokončit, nebo vrátit.
+
+## 003 — strmější sráz pod věží (uživatel, 1. 12. 2026)
+
+Uživatel poslal náčrt `work/003-prirozeny-kopec/uzivatel-nacrt-sraz-u-veze.png`: sráz u věže výrazně strmější, vrstevnice napojené jen u brány, na západě končí. Přijato jako bod 6 briefu 003. Konce vrstevnic jen se značkou skalní stěny. Řeka, most a břeh z 001 a sklon cesty se nemění. Builder dostane bod 6 ve fix-1 spolu s nálezy review 1; běžící práci master nepřerušuje.
+
+## 003 — fix-1: pás koryta a sklon cesty (master, 1. 12. 2026)
+
+- **Pás koryta (varianta A).** Do d < 8 přesně H0. Za hranicí d = 8 plynulý náběh zpět nad hladinu. Výjimka z kritéria 10 build-brief: v úzkém pásu za d = 8 smí terén ležet pod místní hladinou nejvýš o 0,105 kroku, jen tam, kde už H0 na hranici d = 8 leží pod hladinou (builder naměřil 660 vzorků, min −0,1043). Důvod: přijatý břeh z 001 je chráněný; mělký pás u koryta odpovídá břehové čáře. Zamítnuto: B (porušuje nález 1), C (skok terénu).
+- **Sklon 20,63 %** platí pro příchod od mostu k bráně (Aₙ–G). Vnitřní cesta: bez protispádu, změna nejvýš ±0,15 kroku proti H0. Strmé místo u G1 (113 % v H0) je původní stav; zdokumentovat, neskrývat.
+- **Malé úkoly.** fix-1 se dělí na fix-1a až fix-1d; každý projde review před dalším.
+
+## 003 — míra detailu a posun řeky (uživatel, 1. 12. 2026)
+
+Uživatel: „Dávej pozor, ať kopec neřeší až moc detailně, pouze zjevné problémy. Řeku můžete na jihu přimknout blíž k věži a tím možná posunout nebo natočit most.“
+
+- Kopec: opravovat jen zjevné vady viditelné v náhledu (kout podle zdí, jezírko, terén pod vodou, protispád cesty, rozbitý popisek). Číselná kritéria build-brief slouží jako vodítko; review je neblokuje, pokud náhled vypadá přirozeně.
+- Řeka na jihu se smí přiblížit k věži; most se smí posunout nebo natočit. Tím se uvolňuje ochrana „řeka, most a břeh z 001 beze změny“ pro jižní úsek. Severní a východní tok a protější břeh zůstávají. Řeší se spolu se srázem (fix-1d).
+
+## 004 — etapa 3, zadání (uživatel, 1. 12. 2026)
+
+Uživatel zadal etapu 3 náčrtem a vizí `maps/svicov-plan-etapa3-vize.excalidraw`, „pokud zbude čas do 6 ráno“. Pořadí: 003 → 002 → stavba 004. Rešerše a návrh 004 běží souběžně s 003, protože nesahají na stejné soubory. Zadání a otevřené otázky: `work/004-etapa-3/brief.md`. Do schválení uživatelem nejde o kánon.
+
+- Pilíře knihovny (uživatel, 1. 12. 2026): horní patro je o něco menší; horní pilíře stojí na spodní zdi knihovny, u obranné zdi na ní v jejím propadu; pod každým pilířem se nosná zeď v patře níž zpevní/rozšíří.
+
+## 003 — od velkého k malému (uživatel, 1. 12. 2026)
+
+- Builder nesmí pálit čas na detailech vrstevnic. Nejdřív velký tvar kopce, náhled, kontrola masterem; detaily až potom a jen zjevné.
+- Pořadí oprav: 1a (dokončit bez ladění tolerancí) → 1d (hrubý tvar srázu a řeky, náhled, stop) → 1c → 1b.
+- Odchylky řádu 1e−5 kroku a menší se neřeší.
+- Zaseknutí agenti (uživatel, 1. 12. 2026): master smí ukončit session agenta, který dlouho pálí tokeny na drobnosti nepotřebné pro plán. Potom zreviduje jeho zadání (důležité body nahoru, drobnosti vyřadit) a spustí čerstvého.
+
+## 003 — dokončit před etapou 3; most pod věží (uživatel, 1. 12. 2026)
+- Úkol 003 se dokončí dřív, než začne návrh a stavba etapy 3 (004). Rešerše 004, která už běží, smí doběhnout; designer na 004 začne až po 003.
+- Odtok z kopce a tvorbu kaluží/jezírek neřešit do detailu. Vypadá z oprav: spád terasy (nález 4) a hledání jezírek. Zůstává jen to, co je zjevně vidět v náhledu.
+- Hlavní cíl zbytku 003: **most pod věží** lehce bránitelný, realistický, pokud možno panoramaticky nad srázem řeky. Návrh polohy dělá designer (`most.md`), builder ho provede v opravě 1d.
+
+## 003 — uzavřeno (master, 1. 12. 2026)
+
+- Oprava 2 hotová a ověřená vizuálně i otisky, commit c5b3c7f. Otisky: v1 1f89ce5b750e1b1b, v2 c90013b5ccaed848 (plné v `maps/nastroje/README.md`).
+- Přijaté výhrady: sráz ~62°, pás +0,31 u cesty, mezera ≤0,21 m u paty zdi, popisek prevétu bez odkazové čáry. Výstup nebyl kontrolován přímo v Excalidraw, jen v PNG náhledu.
+- K potvrzení uživatelem: most varianta A a přeložení příchodu podle `003-prirozeny-kopec/most.md` (ohyb cesty pod hradbou podle Vitruvia 1.5.2, obdoba Loket).
+
+## 004 — otevřené volby (rozhoduje uživatel)
+
+- Jméno vstupního domu: doporučeno **Přijímna** (alternativy Vstupnice, Podvěží, Dům u Schodů). Pracovně se kreslí Přijímna.
+- Přízemí SZ křídla: doporučeno **otevřené podloubí** (alternativa zděný spodek s průchodem). Pracovně se kreslí podloubí.
+
+## 003 — sraz až ke zdivu (uživatel, 1. 12. 2026)
+- Sráz začíná přímo na patě věže a hradby a ostře kopíruje jejich líc. Vrstevnice končí na zdivu, mezi zdivem a srazem není mírný pás (náčrt `003-prirozeny-kopec/uzivatel-nacrt-sraz-u-veze.png`). Dřívější přijetí „mezera ≤0,21 m“ neplatí. Oprava fix-3a (věž a hradba k bráně), fix-3b (běh 1 k převětu).
+
+## 004 — vstupní dům a SZ křídlo (uživatel, 1. 12. 2026)
+- **Vstupní dům (pracovně Přijímna) vyplňuje celé průčelí** podle vize: trojúhelník mezi JZ hradbou, severním obloukem věže a čarou od jižního konce knihovny ke vstupu do věže. V etapě 3 je to **hlavní ubytování**, dokud knihy nezačnou zabírat další prostory mimo knihovnu. Dosavadní malá místnost v v3 je chyba návrhu.
+- **SZ křídlo:** otevřené podloubí zůstává variantou. Pokud se použije, dostane křídlo **vnější nosné pilíře (opěráky) do dvora** jako hlavní těleso knihovny.
+- **SZ křídlo, doplněk:** navrhnout nižší variantu podloubí, která stylem kopíruje hlavní loď knihovny.
+- Otevřené: jméno vstupního domu (Přijímna se pracovně drží; uživatel nenamítl).
+
+## 004 — Přijímna, SZ křídlo, topení (uživatel, 1. 12. 2026)
+- **Přijímna: V2, tři podlaží, ale nižší** (návrh `004-etapa-3/navrh-r2.md`). Budova zároveň slouží jako **schodiště na ochoz a ke vstupu do věže** (nahrazuje dřevěné schody z etapy 1). Výklad mastera k „nižší“ (k potvrzení): úrovně ±0 / +3,8 / +7,0 zůstávají (sál knihovny, ochoz, vstup do věže), nižší je obal: horní podlaží částečně v krovu, okap níž než +10,0.
+- **SZ křídlo: varianta 2a-A** – nižší klenuté podloubí do +3,4, mezipatro +3,8, patro +7,0, vnější opěráky jako knihovna.
+- **Topení Přijímny:** v etapě 3 kamna; v další etapě, až se sem rozšíří knihovna, se odstraní.
+- Důsledek pro kánon: hlavní ubytování od etapy 3 je Přijímna (LORE.md dosud uvádí kuchyni jako budoucí hlavní ubikace) – upravit LORE.

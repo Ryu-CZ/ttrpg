@@ -1,0 +1,426 @@
+{
+ "file": "maps/svicov-plan-v1-jadro.excalidraw",
+ "sha256": "b7ddb75434a8594d812f95781f16ac019639c1514e60cc7f2ac61de2a12c052b",
+ "label": "v1",
+ "elementsInFile": 445,
+ "views": [
+  {
+   "name": "cely",
+   "zoom": 0.353,
+   "sketch": [
+    -229,
+    -459,
+    430,
+    677
+   ]
+  },
+  {
+   "name": "j0",
+   "zoom": 3.151,
+   "sketch": [
+    -130,
+    120,
+    0,
+    260
+   ]
+  },
+  {
+   "name": "jizni-oblouk",
+   "zoom": 2.206,
+   "sketch": [
+    -110,
+    180,
+    90,
+    350
+   ]
+  },
+  {
+   "name": "most-hradni-opera",
+   "zoom": 4.902,
+   "sketch": [
+    110,
+    225,
+    200,
+    300
+   ]
+  },
+  {
+   "name": "most",
+   "zoom": 2.451,
+   "sketch": [
+    50,
+    235,
+    230,
+    405
+   ]
+  },
+  {
+   "name": "most-vesnicka-opera",
+   "zoom": 4.902,
+   "sketch": [
+    75,
+    345,
+    165,
+    420
+   ]
+  },
+  {
+   "name": "voskovice",
+   "zoom": 2.757,
+   "sketch": [
+    0,
+    360,
+    160,
+    465
+   ]
+  },
+  {
+   "name": "odtok",
+   "zoom": 1.73,
+   "sketch": [
+    180,
+    280,
+    435,
+    505
+   ]
+  },
+  {
+   "name": "legenda",
+   "zoom": 1.176,
+   "sketch": [
+    -215,
+    525,
+    160,
+    735
+   ]
+  },
+  {
+   "name": "popisek-reky",
+   "zoom": 4.412,
+   "sketch": [
+    -210,
+    -310,
+    -110,
+    -220
+   ]
+  },
+  {
+   "name": "brana-cesta",
+   "zoom": 2.322,
+   "sketch": [
+    100,
+    20,
+    290,
+    200
+   ]
+  },
+  {
+   "name": "popisek-brana",
+   "zoom": 8.484,
+   "sketch": [
+    163,
+    17,
+    215,
+    56
+   ]
+  },
+  {
+   "name": "popisek-vnitrni-brana",
+   "zoom": 7.116,
+   "sketch": [
+    129,
+    -281,
+    191,
+    -235
+   ]
+  },
+  {
+   "name": "zapadni-koryto",
+   "zoom": 2.941,
+   "sketch": [
+    -200,
+    -230,
+    -80,
+    -80
+   ]
+  },
+  {
+   "name": "zapadni-cele",
+   "zoom": 0.712,
+   "sketch": [
+    -240,
+    -420,
+    20,
+    200
+   ]
+  }
+ ],
+ "elementsKeptByExcalidraw": 445,
+ "missing": [],
+ "changedIndex": 0,
+ "changedGeometry": [],
+ "textSizes": {
+  "vrst-vrchol": [
+   16,
+   -312,
+   158.4,
+   45
+  ],
+  "popis-zahrada": [
+   640,
+   -488,
+   84.7,
+   27.5
+  ],
+  "leg-titul": [
+   -800,
+   2148,
+   1366.2,
+   45
+  ],
+  "leg-zdivo-t": [
+   -688,
+   2256,
+   354.2,
+   35
+  ],
+  "leg-mladsi-t": [
+   -688,
+   2208,
+   600.6,
+   35
+  ],
+  "leg-skala-t": [
+   -688,
+   2312,
+   184.8,
+   35
+  ],
+  "leg-vrst-t": [
+   -688,
+   2368,
+   816.2,
+   35
+  ],
+  "leg-cesta-t": [
+   -688,
+   2416,
+   77,
+   35
+  ],
+  "e0-vstup-t": [
+   -35.87,
+   -148.67,
+   193.6,
+   40
+  ],
+  "e0-studna-t": [
+   374,
+   -634.67,
+   79.2,
+   40
+  ],
+  "e-reka-t": [
+   -541.6,
+   -1056,
+   132,
+   30
+  ],
+  "e0-most-t": [
+   684,
+   1052,
+   52.8,
+   30
+  ],
+  "e-voskovice-t": [
+   112,
+   1696,
+   138.6,
+   35
+  ],
+  "sever-t": [
+   -772.8,
+   -1688,
+   22,
+   50
+  ],
+  "leg-horni-t": [
+   -688,
+   2460,
+   600.6,
+   35
+  ],
+  "leg-reka-t": [
+   -688,
+   2508,
+   723.8,
+   35
+  ],
+  "leg-most-t": [
+   -688,
+   2556,
+   61.6,
+   35
+  ],
+  "leg-tok-t": [
+   -688,
+   2604,
+   215.6,
+   35
+  ],
+  "m-meritko-t0": [
+   -806,
+   2684,
+   11,
+   25
+  ],
+  "m-meritko-t5": [
+   -641.33,
+   2684,
+   11,
+   25
+  ],
+  "m-meritko-t10": [
+   -478.67,
+   2684,
+   44,
+   25
+  ],
+  "MzTsiKBz0AsC11sm4P0VU": [
+   54,
+   93.7,
+   131.84,
+   100
+  ],
+  "xBOTIFbaTfk_XRhvMMqM4": [
+   932.79,
+   128.48,
+   155.03,
+   77.5
+  ],
+  "51chL4zBETYnYP7Ki8v8N": [
+   703,
+   118.24,
+   105.89,
+   51.56
+  ],
+  "dwVu-g30RpSI4lMO4TyRN": [
+   545.16,
+   -1046.96,
+   181.84,
+   37.88
+  ]
+ },
+ "fonts": [
+  "Excalifont"
+ ],
+ "measured": {
+  "vrst-vrchol": [
+   152.01890563964844,
+   45
+  ],
+  "popis-zahrada": [
+   84.56828308105469,
+   27.5
+  ],
+  "leg-titul": [
+   1226.3046875,
+   45
+  ],
+  "leg-zdivo-t": [
+   336.95330810546875,
+   35
+  ],
+  "leg-mladsi-t": [
+   524.0220947265625,
+   35
+  ],
+  "leg-skala-t": [
+   158.5926513671875,
+   35
+  ],
+  "leg-vrst-t": [
+   713.1348876953125,
+   35
+  ],
+  "leg-cesta-t": [
+   75.96430969238281,
+   35
+  ],
+  "e0-vstup-t": [
+   186.54440307617188,
+   40
+  ],
+  "e0-studna-t": [
+   65.20011901855469,
+   40
+  ],
+  "e-reka-t": [
+   121.15162658691406,
+   30
+  ],
+  "e0-most-t": [
+   56.6158447265625,
+   30
+  ],
+  "e-voskovice-t": [
+   130.14451599121094,
+   35
+  ],
+  "sever-t": [
+   24.879974365234375,
+   50
+  ],
+  "leg-horni-t": [
+   545.9461669921875,
+   35
+  ],
+  "leg-reka-t": [
+   671.4986572265625,
+   35
+  ],
+  "leg-most-t": [
+   66.05226135253906,
+   35
+  ],
+  "leg-tok-t": [
+   202.0207977294922,
+   35
+  ],
+  "m-meritko-t0": [
+   13.279983520507812,
+   25
+  ],
+  "m-meritko-t5": [
+   12.3599853515625,
+   25
+  ],
+  "m-meritko-t10": [
+   43.07997131347656,
+   25
+  ],
+  "MzTsiKBz0AsC11sm4P0VU": [
+   131.83987426757812,
+   100
+  ],
+  "xBOTIFbaTfk_XRhvMMqM4": [
+   155.18609619140625,
+   77.5
+  ],
+  "51chL4zBETYnYP7Ki8v8N": [
+   106.013671875,
+   51.550000000000004
+  ],
+  "dwVu-g30RpSI4lMO4TyRN": [
+   181.8105926513672,
+   37.887499999999996
+  ]
+ },
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+ "requestsPassed": 216,
+ "requestsBlocked": [
+  "GET excalidraw.nyc3.cdn.digitaloceanspaces.com",
+  "GET scripts.simpleanalyticscdn.com",
+  "POST sentry.io"
+ ]
+}

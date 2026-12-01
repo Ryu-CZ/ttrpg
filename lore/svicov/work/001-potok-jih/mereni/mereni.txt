@@ -1,0 +1,191 @@
+## 2 Společná osa řeky
+západní body do J0: 64; shodné s trasováním dosavadního režimu: True; poslední bod (-74.9, 190.0)
+zrušené pokračování na západ: [(-99.9, 208.0), (-144.9, 220.0), (-204.9, 226.0), (-294.9, 230.0)]
+finální osa: 168 bodů, z toho jižních za J0: 104; konec (420.0, 460.0)
+B k ose: 0.000000 j.
+největší odchylka zaoblené osy od lomené řídicí: 2.05 j.
+v1: kreslené úseky řeky 2, Hausdorff proti společné ose (s přerušením pod mostem) 0.0060 j.; B kresba->osa 0.0060 j.
+v2: kreslené úseky řeky 2, Hausdorff proti společné ose (s přerušením pod mostem) 0.0060 j.; B kresba->osa 0.0060 j.
+v1 a v2 mají shodnou kresbu řeky: True
+západní čára proti starému grafickému vyhlazení (y -399..150): max 0.87 j. = 0.10 m, medián 0.06 j.
+
+## 3 Hladina a dno
+délka jižní osy J0-J8: 577.36 j. = 69.28 m; J0-B: 254.48 j. = 30.54 m
+  J0: referenční hladina -7.0000, model dna na ose -7.1043
+  B: referenční hladina -7.2545, model dna na ose -7.2545
+  J8: referenční hladina -7.5774, model dna na ose -7.5774
+jih (krok 0,5 j.): největší vzestup referenční hladiny po proudu -5.00e-04
+jih: největší vzestup modelového dna po proudu 6.22e-15; dno nad referenční hladinou nejvýše 2.31e-14
+celá osa od severního konce modelu (y=-490) po J8: 13363 vzorků (krok 0.1 j. + všechny vrcholy), dno -7.5774 .. -7.1043; největší vzestup po proudu 6.22e-15; největší protispádová hrázka 7.11e-15; dno - referenční hladina nejvýše 0.0000
+z toho západ, od severního konce po J0: 7485 vzorků (krok 0.1 j. + všechny vrcholy), dno -7.1043 .. -7.1043; největší vzestup po proudu 0.00e+00; největší protispádová hrázka 0.00e+00; dno - referenční hladina nejvýše -0.1043
+z toho západ v kresleném rozsahu (y>=-400) po J0: 6531 vzorků (krok 0.1 j. + všechny vrcholy), dno -7.1043 .. -7.1043; největší vzestup po proudu 0.00e+00; největší protispádová hrázka 0.00e+00; dno - referenční hladina nejvýše -0.1043
+
+## 3b Spojitost na ose (sken celé osy)
+před opravou: 13284 míst na ose (krok 0,1 j., vrcholy v 16 směrech), posun 1e-05 j.; největší rozdíl 6.06e+00 kroku u -15.900;-490.000; míst s rozdílem > 0,01: 1792
+po opravě: 13284 míst na ose (krok 0,1 j., vrcholy v 16 směrech), posun 1e-05 j.; největší rozdíl 4.00e-06 kroku u 131.352;319.975; míst s rozdílem > 0,01: 0
+  bod z review (-128.0, -178.0): před H=-7.067592, x-1e-5 -7.801476, x+1e-5 -7.801472 | po H=-7.104306, x-1e-5 -7.104306, x+1e-5 -7.104306
+  bod z review (-70.5, -316.0): před H=-7.191219, x-1e-5 -7.466993, x+1e-5 -7.466989 | po H=-7.104306, x-1e-5 -7.104306, x+1e-5 -7.104306
+  bod z review (-20.0, -449.0): před H=-7.053734, x-1e-5 -8.887492, x+1e-5 -8.887491 | po H=-7.104306, x-1e-5 -7.104306, x+1e-5 -7.104306
+  J0: H=-7.104306, v kruhu 1e-5 j. -7.104306 .. -7.104306
+
+## 3c Koryto a rozsah opravy 1
+západ, příčné řezy po 1 j. do 45 j. od osy: nejnižší povrch - dno 0.00e+00 (u x;y;d = (-16.22, -489.33, 0.25)); záporná hodnota = prohlubeň pod dnem vedle koryta
+hradní strana, západ (s<0), mřížka po 1 j., proti stavu před opravou: změněno 5807 bodů, d nejvýše 17.81 j., rozdíl -0.972 .. 2.872
+   za šířkou koryta (d >= 8 j.), y -460..-431: 106 bodů, d nejvýše 17.81, rozdíl 0.010 .. 1.689
+   za šířkou koryta (d >= 8 j.), y -430..210: 0 bodů
+protější strana, západ (s<0), mřížka po 1 j., proti stavu před opravou: změněno 5875 bodů, d nejvýše 15.03 j., rozdíl -0.217 .. 2.990
+   za šířkou koryta (d >= 8 j.), y -460..-431: 86 bodů, d nejvýše 15.03, rozdíl 0.021 .. 1.885
+   za šířkou koryta (d >= 8 j.), y -430..210: 82 bodů, d nejvýše 10.66, rozdíl 0.004 .. 0.529
+proti stavu před opravou (mřížka po 4 j.): horní terasa (protější, d >= 45) max rozdíl 8.9e-16; jižní řeka (s >= 16) obě strany 0.0e+00; hradní strana d >= 44 1.8e-15
+profil y=-140 proti stavu před opravou: změna jen pro d < 7.99 j. (x -151.7 .. -134.8), největší 0.670 kroku; mimo koryto max 2.7e-15
+H pod středem mostu: -7.2545; mostovka 0.00; pod mostem max H na ose mostu v pásu |d|<=15 j.: -1.337
+
+## 4 Most (z exportu)
+v1: střed 131.4500;320.0000 (odch. 0.0012 j.), konce Aₙ 146.1200;263.5450 (odch. 0.0036), Av 116.7800;376.4550 (odch. 0.0038), délka 13.9992 m, šířka 3.0005 m, úhel k řece 89.9994°
+v1: osa cesty od osy mostu max 0.0050 j.; zlom G-Aₙ/most 0.068°, most/za Av 0.144°
+v2: střed 131.4500;320.0000 (odch. 0.0012 j.), konce Aₙ 146.1200;263.5450 (odch. 0.0036), Av 116.7800;376.4550 (odch. 0.0038), délka 13.9992 m, šířka 3.0005 m, úhel k řece 89.9994°
+v2: osa cesty od osy mostu max 0.0050 j.; zlom G-Aₙ/most 0.068°, most/za Av 0.144°
+mostovka - referenční hladina u B: 7.2545 kroku (≈ m jen při pracovním převodu)
+terén u opěr: Aₙ 0.000000, Av -0.000000
+
+## 5 Vnější cesta (osa z exportu v1)
+G-Aₙ: délka 195.07 j. = 23.408 m; výška u G 3.8617 (dosavadní H(G) 3.8617), u Aₙ 0.0000; rozdíl 3.8617; průměrný sklon 16.50 %
+  největší místní sklon G-Aₙ na úseku 0.12 m (posun 0,03 m): 20.62 % mezi 1.29 a 1.41 m od G (bod 192.7;85.2)
+  největší místní sklon G-Aₙ na úseku 0.50 m (posun 0,03 m): 20.48 % mezi 1.11 a 1.61 m od G (bod 193.1;83.7)
+celá cesta G-(98;448), krok 0,012 m: největší výstup od brány mezi sousedními vzorky 0.00e+00 kroku; největší výškový rozdíl sousedů 0.0025
+  spoj G: a=0.000 m, výšky těsně před/v/za 3.861740 / 3.861740 / 3.861738
+  spoj Aₙ: a=23.408 m, výšky těsně před/v/za 0.000000 / 0.000000 / 0.000000
+  spoj B: a=30.408 m, výšky těsně před/v/za 0.000000 / 0.000000 / 0.000000
+  spoj Av: a=37.408 m, výšky těsně před/v/za 0.000000 / 0.000000 / -0.000002
+  spoj konec: a=46.284 m, výšky těsně před/v/za -0.133136 / -0.133136 / -0.133136
+  za G směrem do hradu (vnitřní cesta k bráně): výšky 3.8617 -> 4.0615, shodné s baseline: 0.0e+00
+za Av: délka 8.88 m, výška -0.0000 -> -0.1331, sklon 1.50 %
+profil po 0,48 m (vzdálenost od G [m], výška, povrch):
+    0.00     3.862  terén
+    0.48     3.778  terén
+    0.96     3.686  terén
+    1.44     3.589  terén
+    1.92     3.493  terén
+    2.40     3.410  terén
+    2.88     3.336  terén
+    3.36     3.260  terén
+    3.84     3.175  terén
+    4.32     3.090  terén
+    4.80     3.004  terén
+    5.28     2.918  terén
+    5.76     2.832  terén
+    6.24     2.747  terén
+    6.72     2.661  terén
+    7.20     2.575  terén
+    7.68     2.489  terén
+    8.16     2.403  terén
+    8.64     2.318  terén
+    9.12     2.232  terén
+    9.60     2.146  terén
+   10.08     2.060  terén
+   10.56     1.975  terén
+   11.04     1.889  terén
+   11.52     1.803  terén
+   12.00     1.717  terén
+   12.48     1.631  terén
+   12.96     1.546  terén
+   13.44     1.460  terén
+   13.92     1.374  terén
+   14.40     1.288  terén
+   14.88     1.202  terén
+   15.36     1.117  terén
+   15.84     1.031  terén
+   16.32     0.945  terén
+   16.80     0.859  terén
+   17.28     0.774  terén
+   17.76     0.688  terén
+   18.24     0.602  terén
+   18.72     0.516  terén
+   19.20     0.430  terén
+   19.68     0.345  terén
+   20.16     0.262  terén
+   20.64     0.190  terén
+   21.12     0.130  terén
+   21.60     0.081  terén
+   22.08     0.044  terén
+   22.56     0.018  terén
+   23.04     0.003  terén
+   23.41     0.000  mostovka
+   23.88     0.000  mostovka
+   24.36     0.000  mostovka
+   24.84     0.000  mostovka
+   25.32     0.000  mostovka
+   25.80     0.000  mostovka
+   26.28     0.000  mostovka
+   26.76     0.000  mostovka
+   27.24     0.000  mostovka
+   27.72     0.000  mostovka
+   28.20     0.000  mostovka
+   28.68     0.000  mostovka
+   29.16     0.000  mostovka
+   29.64     0.000  mostovka
+   30.12     0.000  mostovka
+   30.48     0.000  mostovka
+   30.96     0.000  mostovka
+   31.44     0.000  mostovka
+   31.92     0.000  mostovka
+   32.40     0.000  mostovka
+   32.88     0.000  mostovka
+   33.36     0.000  mostovka
+   33.84     0.000  mostovka
+   34.32     0.000  mostovka
+   34.80     0.000  mostovka
+   35.28     0.000  mostovka
+   35.76     0.000  mostovka
+   36.24     0.000  mostovka
+   36.72     0.000  mostovka
+   37.20     0.000  mostovka
+   37.56    -0.002  terén
+   38.04    -0.009  terén
+   38.52    -0.017  terén
+   39.00    -0.024  terén
+   39.48    -0.031  terén
+   39.96    -0.038  terén
+   40.44    -0.045  terén
+   40.92    -0.053  terén
+   41.40    -0.060  terén
+   41.88    -0.067  terén
+   42.36    -0.074  terén
+   42.84    -0.081  terén
+   43.32    -0.089  terén
+   43.80    -0.096  terén
+   44.28    -0.103  terén
+   44.76    -0.110  terén
+   45.24    -0.117  terén
+   45.72    -0.125  terén
+   46.20    -0.132  terén
+   46.28    -0.133  terén
+
+## 6 Terén: vymezení, terasa, ochrana, prohlubně, švy
+mimo povolenou oblast (South.allowed): max |nové - dosavadní| = 1.8e-15
+povolená hradní strana: změněno 1513 m², x -148..430, y -460..466, rozdíl -6.22 .. 25.63
+protější strana: změněno 3100 m², x -230..430, y -460..500, rozdíl -33.23 .. 34.54
+hradní strana se změnou > 0,5 kroku: 870 m²; zvýšeno > 0,5: 801 m², sníženo > 0,5: 70 m²; nejmenší vzdálenost od hradních polygonů 3.49 m
+areál (jádro, předhradí, zahrada, věž + 15 j.): 147509 vzorků po 1 j., max rozdíl 1.8e-15
+vnitřní cesta ± 15 j. (včetně obou bran a G): 18939 vzorků po 1 j., max rozdíl 1.8e-15
+studna 78.67;-154.67: H 11.9044 / dosavadní 11.9044
+západní profil y=-140 proti dosavadnímu H(): hradní strana mimo koryto (d >= 8 j.) max rozdíl 1.8e-15; v korytě (d < 8 j., hradní strana) max 0.670; protější strana max 9.97 (povolená změna)
+souvislá horní terasa (protější strana, d >= 46 j., celá mřížka): 38535 vzorků po 2 j. (0.24 m), 2220 m²; sklon min 1.31 / medián 1.50 / max 1.80 % (centrální diference ±1 j.)
+z toho uvnitř ořezu vrstevnic: 28361 vzorků po 2 j. (0.24 m), 1634 m²; sklon min 1.33 / medián 1.50 / max 1.80 % (centrální diference ±1 j.)
+výšky terasy: -0.349 .. 0.142; u Av -0.0000; jižně od B (y>=380) uvnitř ořezu -0.234 .. 0.028
+terasa nad referenční hladinou: 6.75 .. 7.60 kroku
+přechodový břeh (protější strana, d 1.5..44 j.): 14121 vzorků po 2 j. (0.24 m), 813 m²; sklon min 0.00 / medián 160.74 / max 277.60 % (centrální diference ±1 j.)
+z toho jižní úsek (s > 30 j.): 6142 vzorků po 2 j. (0.24 m), 354 m²; sklon min 16.06 / medián 160.14 / max 212.03 % (centrální diference ±1 j.)
+hradní břeh u jižní osy (d 0..12 j., krok 0,1 j., s po 2 j.): největší sklon 333 %, medián maxim 294 %
+suchá zem pod referenční hladinou (jižně y>=220, celá šířka): dosavadní 1922 m² -> nová 0 m²
+suchá zem pod referenční hladinou (jižní řeka (s>0), do 100 j. od osy): dosavadní 879 m² -> nová 0 m²
+suchá zem pod referenční hladinou (východ, hradní strana, y -460..219, x>=150): dosavadní 638 m² -> nová 529 m²
+uzavřené prohlubně y>=150 (hloubka > 0,1 kroku), dosavadní model: 1.7 m², nejhlubší 0.29, z toho pod referenční hladinou 1.7 m²
+uzavřené prohlubně y>=150 (hloubka > 0,1 kroku), nové model: 0.0 m², nejhlubší 0.00, z toho pod referenční hladinou 0.0 m²
+skoky dosavadního modelu: x 322..357, y 42..154, vzdálenost od osy řeky nejméně 216.6 j.
+skoky (rozdíl > 0,02 kroku na délce < 0,001 j.) v povolené oblasti: 74; z toho na místě, kde skok má i dosavadní model: 74 (největší 1.581); nově vytvořené: 0
+spojitost u J0, odsazení 0.5 j. (s = -8,-2,-0.2,0.2,2,8): strana A -7.102 -7.102 -7.102 -7.102 -7.102 -7.102 | strana B -7.102 -7.102 -7.102 -7.102 -7.079 -7.042
+spojitost u J0, odsazení 3 j. (s = -8,-2,-0.2,0.2,2,8): strana A -7.009 -7.011 -7.011 -7.011 -7.011 -7.011 | strana B -6.734 -6.752 -6.755 -6.753 -6.668 -6.245
+spojitost u J0, odsazení 10 j. (s = -8,-2,-0.2,0.2,2,8): strana A -6.178 -6.183 -6.183 -6.183 -6.183 -6.183 | strana B -4.208 -4.446 -4.507 -4.516 -4.540 -4.596
+spojitost u J0, odsazení 25 j. (s = -8,-2,-0.2,0.2,2,8): strana A -2.861 -2.863 -2.860 -2.860 -2.863 -2.863 | strana B -0.306 -0.744 -0.871 -0.895 -0.978 -1.244
+spojitost u J0, odsazení 45 j. (s = -8,-2,-0.2,0.2,2,8): strana A 0.144 0.144 0.144 0.144 0.144 0.144 | strana B 3.985 3.541 3.401 3.372 3.252 2.833
