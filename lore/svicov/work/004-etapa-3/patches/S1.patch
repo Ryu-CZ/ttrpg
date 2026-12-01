@@ -1,0 +1,126 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index f6bf508..f4bed05 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -738,12 +738,16 @@ LQ_CR = LQ_FL + 3.0                                                # clear heigh
+ LQ_TIE1 = LQ_CR + 0.25                                             # tie beam on the crown
+ LQ_PITCH, LQ_OV = 30.0, 0.4                                        # roof pitch, eaves overhang (m)
+ LQ_B0, LQ_B1 = LQ_FL - 0.4, LQ_FL - 0.1                            # floor beam
+-LQ_SPR, LQ_APX = 4.5, 6.2                                          # arcade: springing and apex of the pointed arches
++LQ_SPR, LQ_APX = 2.0, 3.3                                          # arcade: springing and apex of the pointed arches
++LQ_VAPX = 3.4                                                      # crown of the groin vault (springing as the arches)
++LQ_MFL, LQ_MB0, LQ_MB1 = 3.8, 3.4, 3.7                             # mezzanine floor (= library hall floor), its beam
++LQ_MSILL, LQ_MSPR, LQ_MAPX = 4.8, 5.8, 6.3                         # mezzanine windows, width as the upper ones
+ LQ_WSILL, LQ_WSPR, LQ_WAPX, LQ_WW = 8.0, 9.0, 9.5, 0.7             # upper windows
+ LQ_FOUND = -1.0                                                    # drawn depth of the new foundations
+ _qtan = math.tan(math.radians(LQ_PITCH))
+ LQ_EAVE = LQ_TIE1 - LQ_OV * _qtan
+-assert LQ_APX < LQ_B0 and LQ_WAPX < LQ_EAVE and LQ_FL + LF_DH < LQ_CR
++assert LQ_APX < LQ_VAPX <= LQ_MB0 < LQ_MB1 < LQ_MFL < LQ_MSILL < LQ_MSPR < LQ_MAPX < LQ_B0
++assert LQ_WAPX < LQ_EAVE and LQ_FL + LF_DH < LQ_CR
+ def lq_td(p_):
+     """(t along the arcade from LW_S, d from the courtyard line into the wing), metres"""
+     dx_, dy_ = p_[0] - LW_S[0], p_[1] - LW_S[1]
+@@ -785,7 +789,8 @@ L("q-ramec", [(QSX0, QSY0), (QSX1, QSY0), (QSX1, QSY1), (QSX0, QSY1)], sw=1.0, c
+ LQ_BN0, LQ_BN1 = LQ_CI + _m(0.25), LQ_NYI + _m(0.35)               # ends of the floor beam
+ LQ_BW = LW_SUP                                                     # back wall: inner face = inner face of the support
+ _qpk = unary_union([Qr(LQ_BN0, LQ_B0, LW_SUP, LQ_B1), Qr(LQ_NYI, LQ_B0, LQ_BN1, LQ_B1),
+-                    Qr(LQ_BN0, LQ_CR, LW_SUP, LQ_TIE1)])
++                    Qr(LQ_BN0, LQ_CR, LW_SUP, LQ_TIE1),
++                    Qr(LQ_BN0, LQ_MB0, LW_SUP, LQ_MB1), Qr(LQ_NYI, LQ_MB0, LQ_BN1, LQ_MB1)])
+ _qback = Qp([(LQ_CI, LQ_FL), (LQ_BW, LQ_FL), (LQ_BW, lq_hn(LQ_BW)), (LQ_CI, lq_hn(LQ_CI))])
+ NEW_BODIES += [
+     ("rez5b-hradba", Qr(LQ_CO, H_FOOT, LQ_CI, H_WALL), 'empty'),
+@@ -801,6 +806,17 @@ _QL("q-krokev", [(LQ_CI, lq_hn(LQ_CI)), (LQ_NY + _ov, lq_hn(LQ_NY + _ov))], sw=3
+ LQ_PN = (LW_SUP + LQ_NYI) / 2
+ _qbox("q-sloupek", LQ_PN - _m(0.08), LQ_TIE1, LQ_PN + _m(0.08), lq_hn(LQ_PN) - 0.25, fill="#ffffff")
+ _qbox("q-vaznice", LQ_PN - _m(0.1), lq_hn(LQ_PN) - 0.25, LQ_PN + _m(0.1), lq_hn(LQ_PN + _m(0.1)), fill="#ffffff")
++# mezzanine floor, groin vault of the arcade below it, mezzanine window (outline only)
++_qbox("q-mez-tram", LQ_BN0, LQ_MB0, LQ_BN1, LQ_MB1, fill="#ffffff")
++_qbox("q-podlaha-mez", LW_SUP, LQ_MB1, LQ_NYI, LQ_MFL, fill="#ffffff")
++_QL("q-klenba", [(LW_SUP + (LQ_NYI - LW_SUP) * k_ / 32, LQ_SPR + (LQ_VAPX - LQ_SPR) * math.sin(math.pi * k_ / 32))
++                 for k_ in range(33)], sw=2.0)
++_qbox("q-okno-mez", LQ_NYI, LQ_MSILL, LQ_NY, LQ_MAPX, sw=1.5)
++# buttress on the next pier, beyond the cut (dashed): depths of the plan 5a (block 8, thickening in front up to 13
++# units out of the courtyard line), heads as at the library (4b, 4c)
++LQ_BUT1, LQ_BUT2 = LQ_NY + 8 / _qcos, LQ_NY + 13 / _qcos
++_QL("q-operak", [(LQ_NY, H_WALL), (LQ_BUT1, 6.2), (LQ_BUT1, 0.0)], sw=1.2, style="dashed")
++_QL("q-operak-priloz", [(LQ_BUT1, 6.0), (LQ_BUT2, 5.4), (LQ_BUT2, 0.0)], sw=1.2, style="dashed")
+ # pier beyond the cut (dashed), springing of the arch, its foundation
+ _QL("q-pilir", [(LQ_NYI, 0.0), (LQ_NYI, LQ_APX), (LQ_NY, LQ_APX), (LQ_NY, 0.0)], sw=1.2, style="dashed")
+ _QL("q-pilir-patka", [(LQ_NYI, LQ_SPR), (LQ_NY, LQ_SPR)], sw=0.8, style="dashed")
+@@ -810,9 +826,9 @@ _QL("q-cimburi", [(LQ_CO, H_WALL), (LQ_CO, H_WALL + 1.0)], sw=1.2, style="dashed
+ _QL("q-cimburi-hlava", [(LQ_CO, H_WALL + 1.0), (LQ_CO + 2.0, H_WALL + 1.0)], sw=1.2, style="dashed")
+ # ground and foundations
+ _QL("q-podlaha-prizemi", [(LW_SUP, 0.0), (LQ_NYI, 0.0)])
+-_QL("q-nadvori", [(LQ_NY, 0.0), (LQ_NY + 16, 0.0)], sw=2.0)
+-for _i in range(4):
+-    _n = LQ_NY + 5 + 3.5 * _i
++_QL("q-nadvori", [(LQ_NY, 0.0), (LQ_BUT2 + 7, 0.0)], sw=2.0)
++for _i in range(2):
++    _n = LQ_BUT2 + 3 + 3.5 * _i
+     _QL(f"q-nadvori-s{_i}", [(_n, 0.0), (_n - 2.5, -0.35)], sw=0.8)
+ _QL("q-zaklad-podpora", [(LQ_CI - 1, LQ_FOUND - 0.25), (LW_SUP + 2, LQ_FOUND - 0.25)], sw=1.0, style="dashed")
+ _QL("q-zaklad-hradba", [(LQ_CO - 2, H_FOOT - 0.25), (LQ_CI + 2, H_FOOT - 0.25)], sw=1.0, style="dashed")
+@@ -823,9 +839,10 @@ for _nm, _n in (("a", LQ_CO), ("b", LQ_CI)):
+ # height marks on the left: (h, h of the text, text)
+ def _kc2(x_): return f"{x_:+.2f}".replace('.', ',').replace('-', '−')
+ for _i, (_h, _ty, _t) in enumerate((
+-        (0.0, 0.0, "±0 nádvoří"), (LQ_SPR, LQ_SPR, f"{_kc(LQ_SPR)} pata oblouku"),
+-        (LQ_APX, 5.85, f"{_kc(LQ_APX)} vrchol oblouku"),
+-        (LQ_FL, 6.75, f"{_kc(LQ_FL)} podlaha patra"),
++        (0.0, 0.0, "±0 nádvoří"), (LQ_SPR, LQ_SPR, f"{_kc(LQ_SPR)} pata oblouků a klenby"),
++        (LQ_APX, 3.05, f"{_kc(LQ_APX)} vrchol oblouku"), (LQ_VAPX, 3.5, f"{_kc(LQ_VAPX)} vrchol klenby"),
++        (LQ_MFL, 3.95, f"{_kc(LQ_MFL)} podlaha mezipatra"), (LQ_MSILL, LQ_MSILL, f"{_kc(LQ_MSILL)} parapet okna"),
++        (LQ_MAPX, 6.25, f"{_kc(LQ_MAPX)} hrot okna"), (LQ_FL, 6.75, f"{_kc(LQ_FL)} podlaha patra"),
+         (H_WALL, 7.35, f"{_kc(H_WALL)} koruna hradby = ochoz"),
+         (LQ_CR, 9.85, f"{_kc(LQ_CR)} koruna dvorní zdi"), (LQ_EAVE, 10.6, f"{_kc2(LQ_EAVE)} okap"),
+         (lq_hn(LQ_CI), lq_hn(LQ_CI), f"{_kc2(lq_hn(LQ_CI))} horní hrana střechy"))):
+@@ -833,26 +850,31 @@ for _i, (_h, _ty, _t) in enumerate((
+     L(f"q-kota-{_i}", [(_x, Qv(0, _ty)[1]), (_x + 5, Qv(0, _ty)[1]), (_x + 12, Qv(0, _h)[1])], sw=0.6)
+     EXTRA_TEXT.append((f"q-kota-t{_i}", _x - len(_t) * 3.2 * 0.55 - 2, Qv(0, _ty)[1] - 2.0, _t, 3.2, INK))
+ # labels: (id, x, h of the text's top, text, leader or None); right column with leaders, the rest placed in the section
+-_xr = QSX0 + 272
++_xr = QSX0 + 292                                                   # right of the buttress
+ for _id, _x, _h, _t, _lead in (
+         ("strecha", _xr, 13.9, "pultová střecha, šindel, 30°,\nspád do nádvoří",
+          (13.6, Qv(LW_SUP + 14, lq_hn(LW_SUP + 14)))),
+         ("okap", _xr, 11.1, f"okap, přesah {LQ_OV:.1f} m".replace('.', ','),
+          (10.8, Qv(LQ_NY + _ov, LQ_EAVE))),
+         ("zdd", _xr, 8.9, "horní zeď ke dvoru 0,6 m", (8.6, Qv(LQ_NY - 1, 8.4))),
+-        ("tram", _xr, 7.3, f"trám a podlaha {_kc(LQ_B0)[1:]}–{_kc(LQ_FL)[1:]}", (7.0, Qv(LQ_NY - 2, 6.75))),
++        ("tram", _xr, 7.3, f"trámy a podlahy\n{_kc(LQ_B0)[1:]}–{_kc(LQ_FL)[1:]} a {_kc(LQ_MB0)[1:]}–{_kc(LQ_MFL)[1:]}",
++         (7.0, Qv(LQ_NY - 2, 6.75))),
++        ("okno-mez", _xr, 6.35, "okno mezipatra\n0,7 m (jen obrys)", (6.15, Qv(LQ_NY - 1, 5.6))),
++        ("operak", _xr, 5.0, "opěrák za řezem\n(čárkovaně)\n0,96 + 0,60 m,\nhlavy +6,2/7,0\na +5,4",
++         (4.4, Qv(LQ_BUT2 - 1, 4.4))),
+         ("pilir", _xr, 3.2, "pilíř 0,6 m za řezem\n(čárkovaně), otevřené\npodloubí", (2.8, Qv(LQ_NY - 1, 2.6))),
+         ("zaklad", _xr, -1.3, "založení neověřeno", (-1.5, Qv(LQ_NY, LQ_FOUND))),
+         ("patro", Qv(12, 0)[0], 8.9, "patro,\nsvětlá výška 3,0 m", None),
+-        ("podloubi", Qv(15, 0)[0], 2.6, "podloubí", None),
+-        ("nadvori", Qv(LQ_NY + 4, 0)[0], 0.8, "nádvoří", None)):
++        ("mezipatro", Qv(12, 0)[0], 5.9, "mezipatro,\nsvětlá výška 2,8 m", None),
++        ("podloubi", Qv(15, 0)[0], 2.55, "podloubí,\nkřížová klenba", None),
++        ("nadvori", Qv(LQ_BUT2 + 1, 0)[0], 0.8, "nádvoří", None)):
+     EXTRA_TEXT.append((f"q-t-{_id}", _x, Qv(0, _h)[1], _t, 3.2, INK))
+     if _lead: L(f"q-odkaz-{_id}", [(_xr - 3, Qv(0, _lead[0])[1]), _lead[1]], sw=0.6)
+ for _id, _y, _t, _n, _h in (
+         ("ochoz", 9.45, f"ochoz {(LQ_CI - LQ_CO) * UNIT_M:.2f} m\nbez střechy".replace('.', ','),
+          (LQ_CO + LQ_CI) / 2, H_WALL + 1.35),
+         ("cimburi", 8.6, "cimbuří do +8,0\n(tloušťka neurčená)", LQ_CO, H_WALL + 0.8),
+-        ("zadni", 3.2, "zadní zeď 0,5 m\nna vnitřní podpoře\n0,5 m (návrh)", LQ_CI + 1.0, 3.0),
++        ("zadni", 5.8, "zadní zeď 0,5 m\nna vnitřní podpoře\n0,5 m (návrh)", LQ_CI + 1.0, 5.3),
+         ("hradba", 0.9, "hradba", None, None)):
+     _x = QSX0 + 62
+     EXTRA_TEXT.append((f"q-t-{_id}", _x, Qv(0, _y)[1], _t, 3.2, INK))
+@@ -865,8 +887,8 @@ EXTRA_TEXT += [
+      3.2, INK),
+     ("q-pozn", QSX0 + 6, QGY + 70,
+      "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, zadní zeď 0,5 m, světlá výška patra 3,0 m, pultová\n"
+-     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky +4,5 až +6,2. Hloubka založení a terén vně SZ hradby\n"
+-     "nejsou určené. Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
++     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky +2,0 až +3,3, klenba do +3,4. Založení a terén vně\n"
++     "SZ hradby nejsou určené. Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
+ ]
+ QSBX, QSBY = QSX1 - 60.0, QSY1 - 14.0                              # scale bar (2 m)
+ L("q-meritko", [(QSBX, QSBY), (QSBX + 2 * M1 * QK, QSBY)], sw=2.0)

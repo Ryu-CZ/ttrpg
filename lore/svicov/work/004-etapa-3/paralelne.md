@@ -12,3 +12,5 @@ Kroky jsou v `fix-r1.md` (verze 3), oddíl „Vlna H“. Pravidla tamtéž. Dopl
 - Ve worktree smíš po každém kroku udělat lokální commit (`git commit` v detached HEAD), aby šel patch kroku vyrobit jako `git diff HEAD~1 HEAD -- lore/svicov/maps/nastroje/etapa3.py`. Nepushuj, nevytvářej větve na remote.
 - **Terén:** builder-a v kroku HR-0 vygeneruje terén z commitu 57300d3 do `/home/tomt/sandbox/ttrpg/lore/svicov/work/004-etapa-3/teren/` a zapíše SHA-256 do `r3/HR-0.md`. Ostatní ho jen čtou (rychlé běhy do dočasné cesty `$T`). Výstupy v `maps/` nepřepisuj.
 - Krok nad ~10 minut: zastav se, zapiš stav do `r3/<krok>.md` a skonči.
+
+- **Terén pro HR-1 (master):** oprava 3b je commitnutá (70e91b3) a běží 3c (řez věže). HR-1 regeneruje v hlavním repu s aktuálním terénem; terén z HR-0 slouží jen rychlým běhům ve worktree.

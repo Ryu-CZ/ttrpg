@@ -1,0 +1,10 @@
+dvere stred (71.0, -44.0) u 127.0 sirka vne/uvnitr m [0.9, 0.9]
+okno stred (75.7, -53.4) u 116.5 sirka vne/uvnitr m [0.48, 0.71]
+pilir okno(vnitrni spaleta)-dvere m 0.33
+dv-dilna-dvur vysec v zdivu m2 0.0 od athanoru m 2.06
+dv-dilna vysec v zdivu m2 0.0 od athanoru m 0.97
+vysece mezi sebou m 4.19
+okno v zdivu mimo WS_WALL m2 0.0 | dvere x kuchyne m2 0.0
+vyusteni -> dvere m 2.32
+dvere na licu u 123.25 - 130.75
+okno na licu u 114.5 - 118.5

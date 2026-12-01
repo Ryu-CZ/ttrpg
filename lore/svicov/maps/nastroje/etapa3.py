@@ -4,8 +4,8 @@ Executed by draw.py when ETAPY points here.
 Task 004. Section 1: the kitchen grows to the north (the old north gable comes down, one room, new gable),
 a store against the garden wall reaches to the lone wall by the inner gate.
 Section 2: the timber front of Igor's workshop becomes a stone wall with a courtyard door and one high window.
-Section 3: a ground-floor entry house ("Přijímna", working name) against the west curtain, between the stair landing
-and the tower.
+Section 3: the entry house ("Přijímna", working name) over the whole face between the library and the workshop: front
+wall, gable and annex, stair in the wedge, cross wall with stove and chimney, the +7 level (dashed), labels.
 Section 4a: upper floor of the library, plan only (dashed outline, pier axes, thickening footprints).
 Section 4b: cross-section A-A of the upper floor in its own frame, section mark in the main plan.
 Fix of 4b: the upper floor ends in a north gable clear of the stair turret, the turret superstructure is raised above
@@ -103,8 +103,11 @@ _wface = LineString([_wk, p1])
 _w0, _w1 = _along(_wk, WU, -8.0), _along(p1, WU, 8.0)              # both ends overshoot, clipped by the masonry
 WS_WALL = _largest(Polygon([_w0, _w1, _along(_w1, WN, WK), _along(_w0, WN, WK)])
                    .difference(rect(_w0[0] - 20, _w0[1] - 20, _w0[0] + 30, Y_S)).difference(KIT3_OUT).difference(MAIN))
-D3_T = _wface.project(front.interpolate(0.5, normalized=True), normalized=True)   # today's way in
-D3_HW, W3_T = 4.5, 0.18                                            # door half width; window between kitchen and door
+# centres given as u of the library system (task 004, H1e: both moved towards the kitchen, clear of the entry house),
+# converted to fractions of the courtyard face
+_wu0, _wu1 = ((p_[0] - O[0]) * T[0] + (p_[1] - O[1]) * T[1] for p_ in _wface.coords)
+D3_T, W3_T = ((u_ - _wu0) / (_wu1 - _wu0) for u_ in (127.0, 116.5))   # courtyard door; window between kitchen and door
+D3_HW = 0.45 / UNIT_M                                              # door half width (0.9 m clear)
 WS_DOOR = face_open(_wface, D3_T, D3_HW)
 WS_WIN = face_open(_wface, W3_T, 2.0, 4.0)
 WS = WS_WALL.difference(unary_union([WS_DOOR, WS_WIN]))
@@ -129,34 +132,147 @@ _chevron("e3-odtok-dilna-hrot", WS_OUTLET, _wfall, 7, WATER, 1.0, closed=True)
 EXTRA_TEXT = [(t_[0], t_[1], t_[2], "Igorova dílna\n(etapa 3)", *t_[4:]) if t_[0] == "e1-dilna-t" else t_ for t_ in EXTRA_TEXT]
 
 # ---------- section 3: entry house "Přijímna" ----------
-# ground floor under the timber gallery, along _ga0 -> _ga1; s along the gallery, v towards the courtyard (_gp).
-# Back side is the curtain face (the house's own roof supports there are not drawn), front and two sides are new.
-# The house stops short of the last free section of the gallery before the tower (working length 2 m); the stair,
-# the gallery, the curtain and the tower are not touched.
-H_S0, H_S1, H_V = 2.0, 45.0, 25.0                                  # north end past the stair head, south end, front face
-H_SEG = 2.0 / UNIT_M                                               # assumed free gallery section at the tower
-def _gq(s0_, s1_, v0_, v1_): return Polygon([_gp(s0_, v0_), _gp(s1_, v0_), _gp(s1_, v1_), _gp(s0_, v1_)])
-H_FOOT_P = _largest(_gq(H_S0, H_S1, -4.0, H_V).difference(MAIN))
-H_IN = _largest(H_FOOT_P.intersection(_gq(H_S0 + WK, H_S1 - WK, -4.0, H_V - WK)))
-H_DC, H_DHW, H_WC = 17.0, 4.5, 31.0                                # door and window centres along the front
-H_DOOR = _gq(H_DC - H_DHW, H_DC + H_DHW, H_V - WK - 3, H_V + 3)
-H_WIN = Polygon([_gp(H_WC - 2, H_V + 3), _gp(H_WC - 2, H_V - WK * 0.55), _gp(H_WC - 3, H_V - WK - 3),
-                 _gp(H_WC + 3, H_V - WK - 3), _gp(H_WC + 2, H_V - WK * 0.55), _gp(H_WC + 2, H_V + 3)])
-H_WALL3 = H_FOOT_P.difference(H_IN)
-HOUSE = H_WALL3.difference(unary_union([H_DOOR, H_WIN]))
+# House over the whole face between the library and the workshop (variant V2, lower; navrh-r2.md 1 and 5). (u, v) as
+# in etapy_zastavby.py. Bounded by the plane of the library's south gable (u = E_GABLE), the curtain, the tower and
+# the courtyard face of the workshop; the only new outer wall is the front to the courtyard.
+DU_FR1, DU_V0 = E_GABLE + WK, 58.0                                 # inner face of the front wall, its north end
+_du_w0, _du_w1 = _along(_wk, WU, -60.0), _along(p1, WU, 60.0)      # courtyard face of the workshop, extended
+DU_FOOT = Polygon([P(E_GABLE, -3), (-75.0, -50.0), (-29.5, -21.5), TC, _du_w1, _du_w0]  # west edge in the curtain
+                  ).intersection(urect(E_GABLE, -6, 300, 250)
+                  ).intersection(Polygon([_du_w0, _du_w1, _along(_du_w1, WN, -250), _along(_du_w0, WN, -250)]))
+DU_FOOT = _largest(DU_FOOT.difference(MAIN.buffer(0)).difference(ellipse(TC, TR_O, TR_O)).difference(LIB_SHELL))
+DU_FRONT = DU_FOOT.intersection(urect(E_GABLE, DU_V0, DU_FR1, 250))                # two parts: both sides of the
+                                                                   # corner buttress, built against it
+# gable of the main house (0.6 m, front to curtain); south of it the annex runs on to the workshop
+DU_GV, DU_GT = 109.0, 0.6 / UNIT_M                                 # axis and thickness of the gable wall
+DU_GV0, DU_GV1 = DU_GV - DU_GT / 2, DU_GV + DU_GT / 2
+DU_GABLE = _largest(DU_FOOT.intersection(urect(DU_FR1 - 0.01, DU_GV0, 250, DU_GV1)))
+DU_DOORS = (("dv-dum-hlavni", 70.0, 79.0, 79.0), ("dv-dum-pristavek", 148.0, 157.0, 157.0))     # v0, v1, hinge v
+DU_BODY = unary_union([DU_FRONT, DU_GABLE]).difference(
+    unary_union([urect(E_GABLE - 1, v0_, DU_FR1 + 0.1, v1_) for _, v0_, v1_, _h in DU_DOORS]))
+for id_, v0_, v1_, vh_ in DU_DOORS:                                # both open inwards
+    swing(id_, P(DU_FR1, vh_), uvv((0, -1 if vh_ == v1_ else 1)), uvv((1, 0)), v1_ - v0_)
+# door in the gable to the removable footbridge, +7 (above the cut: dashed), on the axis of the timber gallery
+DU_BDW = 0.9 / UNIT_M
+_du_ax = LineString([_gp(-10, 0.6 + GAL_W / 2), _gp(90, 0.6 + GAL_W / 2)])
+DU_BDU = _du_ax.intersection(LineString([P(E_GABLE, DU_GV), P(250, DU_GV)]))
+DU_BDU = T[0] * (DU_BDU.x - O[0]) + T[1] * (DU_BDU.y - O[1])       # u of the gallery axis in the gable
+L("e3-dum-dvere-lavka", [P(DU_BDU + du_, v_) for du_, v_ in (                  # sticks out of both faces: legible
+    (-DU_BDW / 2, DU_GV0 - 2), (DU_BDW / 2, DU_GV0 - 2), (DU_BDW / 2, DU_GV1 + 2), (-DU_BDW / 2, DU_GV1 + 2))],
+  sw=2.0, style="dashed", closed=True)
+# two-flight stair in the wedge, instead of the timber stair of phase 1 (v3 only). (s, v) of that stair (_sp):
+# s = 0 at the bend of the curtain, growing towards the library gable. Solid: first flight; dashed: above the cut.
+NEW_BODIES = [b_ for b_ in NEW_BODIES if b_[0] != "etapa1-schody"]
+EXTRA_LINES = [l_ for l_ in EXTRA_LINES if not l_[0].startswith("e1-schod")]
+EXTRA_TEXT = [t_ for t_ in EXTRA_TEXT if t_[0] != "e1-schody-t"]
+DU_SW = 1.0 / UNIT_M                                               # flight width
+DU_S0, DU_S1, DU_S2, DU_S3 = 8.0, 40.0, 49.0, 12.0                 # foot, landing from - to, head of the 2nd flight
+DU_SVA, DU_SVB, DU_SVC = SV0, SV0 + DU_SW, SV0 + 2 * DU_SW         # 0.6 | 8.93 | 17.3
+def _du_sq(s0_, s1_, v0_, v1_): return [_sp(s0_, v0_), _sp(s1_, v0_), _sp(s1_, v1_), _sp(s0_, v1_)]
+DU_FL1 = Polygon(_du_sq(DU_S0, DU_S1, DU_SVA, DU_SVB))             # +-0 -> +3.8
+DU_LAND = Polygon(_du_sq(DU_S1, DU_S2, DU_SVA, DU_SVC))            # landing +3.8
+DU_FL2 = Polygon(_du_sq(DU_S1, DU_S3, DU_SVB, DU_SVC))             # +3.8 -> +7.0
+for nm_, s0_, s1_, v0_, v1_, n_, st_ in (("1", DU_S0, DU_S1, DU_SVA, DU_SVB, 16, "solid"),
+                                         ("2", DU_S1, DU_S3, DU_SVB, DU_SVC, 14, "dashed")):
+    L(f"e3-dum-rameno{nm_}", _du_sq(s0_, s1_, v0_, v1_), sw=1.5, style=st_, closed=True)
+    for k_ in range(1, n_):
+        s_ = s0_ + (s1_ - s0_) * k_ / n_
+        L(f"e3-dum-rameno{nm_}-stupen-{k_}", [_sp(s_, v0_), _sp(s_, v1_)], sw=0.8, style=st_)
+    # arrow upwards, along the middle of the flight
+    dir_ = (_sd[0], _sd[1]) if s1_ > s0_ else (-_sd[0], -_sd[1])
+    a0_, a1_ = _sp(s0_ + (3 if s1_ > s0_ else -3), (v0_ + v1_) / 2), _sp(s1_ - (3 if s1_ > s0_ else -3), (v0_ + v1_) / 2)
+    L(f"e3-dum-rameno{nm_}-sipka", [a0_, a1_], sw=1.0)
+    _chevron(f"e3-dum-rameno{nm_}-sipka-hrot", a1_, dir_, 5, INK, 1.0)
+L("e3-dum-podesta", _du_sq(DU_S1, DU_S2, DU_SVA, DU_SVC), sw=1.5, style="dashed", closed=True)
+# tiled stove (phase 3 only, to be removed later): cross wall hall / parlour (ground floor), chimney on the hall side
+# against the curtain (own footing, not bonded), stove in the parlour right behind the wall, fed from the hall
+DU_PV, DU_PT = 86.0, 0.5 / UNIT_M                                  # axis and thickness of the cross wall
+DU_PV0, DU_PV1 = DU_PV - DU_PT / 2, DU_PV + DU_PT / 2
+def _du_face_u(v0_, v1_):
+    """u of the curtain face, the nearest one over v0..v1: nothing placed against it cuts into the curtain"""
+    return min(LineString([P(DU_FR1, v_), P(250, v_)]).intersection(DU_FOOT).length for v_ in
+               (v0_ + (v1_ - v0_) * k_ / 8 for k_ in range(9))) + DU_FR1
+DU_CHV0, DU_CHV1 = 79.5, 79.5 + 0.75 / UNIT_M                      # 0.75 m along the curtain, 0.6 m from it
+_du_cu = _du_face_u(DU_CHV0, DU_CHV1)
+DU_CHIM = urect(_du_cu - 0.6 / UNIT_M, DU_CHV0, _du_cu, DU_CHV1)
+DU_STW = 1.1 / UNIT_M                                              # stove 1.1 x 1.1 m
+_du_su = _du_face_u(DU_PV1, DU_PV1 + DU_STW)
+DU_STOVE = urect(_du_su - DU_STW, DU_PV1, _du_su, DU_PV1 + DU_STW)
+DU_FDW = 0.4 / UNIT_M                                              # feeding hole (assumed 0.4 m), tight beside the
+_du_fd1 = _du_cu - 0.6 / UNIT_M                                    # chimney face, so the smoke goes into the flue
+DU_FEED = urect(_du_fd1 - DU_FDW, DU_PV0 - 0.1, _du_fd1, DU_PV1 + 0.1)
+DU_CROSS = DU_FOOT.intersection(urect(DU_FR1 - 0.01, DU_PV0, 250, DU_PV1)).difference(unary_union([DU_CHIM, DU_FEED]))
+DU_BODY = unary_union([DU_BODY, DU_CROSS])
+def _du_chimney(id_, c_):
+    """chimney mark: outline with the flue; c_ = four corners"""
+    mx_, my_ = sum(q_[0] for q_ in c_) / 4, sum(q_[1] for q_ in c_) / 4
+    L(id_, c_, sw=1.5, closed=True, fill="#ffffff")
+    L(id_ + "-pruduch", [(mx_ + (x_ - mx_) * 0.5, my_ + (y_ - my_) * 0.5) for x_, y_ in c_], sw=1.0, closed=True,
+      fill=INK)
+_du_chimney("e3-dum-komin", list(DU_CHIM.exterior.coords)[:4])
+L("e3-dum-kamna", list(DU_STOVE.exterior.coords), sw=1.5, closed=True)
+L("e3-dum-kamna-vnitrek", list(DU_STOVE.buffer(-1.5, join_style=2).exterior.coords), sw=0.8, closed=True)
+_du_finish = FINISH_PLAN
+def FINISH_PLAN():
+    """legend rows of the chimney mark and of the +7 outline, before the line rows of etapa0.py"""
+    x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
+    EXTRA_LEGEND.extend([None, None]); _du_finish(); del EXTRA_LEGEND[-2:]
+    _du_chimney("leg-komin", [(x_ + 6, y_), (x_ + 16, y_), (x_ + 16, y_ + 7), (x_ + 6, y_ + 7)])
+    L("leg-dum7", [(x_, y_ + 15.5), (x_ + 22, y_ + 15.5)], sw=2.5, style="dashed")
+    EXTRA_TEXT.extend([("leg-komin-t", x_ + 28, y_ - 1, "komín (etapa 3)", 7, INK),
+                       ("leg-dum7-t", x_ + 28, y_ + 11, "Přijímna, úroveň +7 m: chodba, pavlač, lávka", 7, INK)])
 
-NEW_BODIES += [("etapa3-prijimna", HOUSE, 'cross')]
-FOOTPRINT = FOOTPRINT.union(H_FOOT_P)
+# level +7.0, above the cut (dashed): the timber gallery of phase 1 becomes an inner corridor along the curtain from the
+# stair head to the gable, then a removable footbridge to the tower door; a balcony over the 1st flight to the privy
+NEW_BODIES = [b_ for b_ in NEW_BODIES if b_[0] != "etapa1-ochoz-vez"]
+DU_CW, DU_CW0 = 1.2 / UNIT_M, 0.75                                 # width; offset from the face lines (clear of face)
+DU_CHEAD = DU_S3 - DU_SW                                           # 1.0 m of floor at the stair head
+_du_cc = DU_CW0 + DU_CW / 2                                        # axis offset
+def _du_gs(v_, w_):
+    """s along the gallery line (_gp) of the point with offset w_ and plan coordinate v_"""
+    a_, b_ = _uvp(_gp(0.0, w_)), _uvp(_gp(100.0, w_))
+    return 100.0 * (v_ - a_[1]) / (b_[1] - a_[1])
+def _uvp(q_): return (T[0] * (q_[0] - O[0]) + T[1] * (q_[1] - O[1]), N[0] * (q_[0] - O[0]) + N[1] * (q_[1] - O[1]))
+DU_JOG, DU_JOGL = 0.6 / UNIT_M, 1.5 / UNIT_M                       # round the chimney: 0.6 m into the house, 1.5 m long
+_du_jv = (DU_CHV0 + DU_CHV1) / 2
+_du_j0, _du_j1 = _du_gs(_du_jv - DU_JOGL / 2, _du_cc + DU_JOG), _du_gs(_du_jv + DU_JOGL / 2, _du_cc + DU_JOG)
+DU_CAXIS = LineString([
+    _sp(DU_S3, _du_cc), _cross(_sp(0.0, _du_cc), _sd, _gp(0.0, _du_cc), _gd),           # along the north segment, bend
+    _gp(_du_j0 - DU_JOG, _du_cc), _gp(_du_j0, _du_cc + DU_JOG), _gp(_du_j1, _du_cc + DU_JOG),
+    _gp(_du_j1 + DU_JOG, _du_cc), _gp(_du_gs(DU_GV1, _du_cc), _du_cc)])
+DU_CORR = _largest(unary_union([
+    DU_CAXIS.buffer(DU_CW / 2, cap_style=2, join_style=2),
+    Polygon(_du_sq(DU_CHEAD, DU_S3, DU_CW0, DU_SVC))]).intersection(urect(E_GABLE, -6, 250, DU_GV0)))
+DU_BALC = Polygon(_du_sq(DU_S3, 36.0, DU_SVA, DU_SVA + DU_SW))     # balcony +7.0 to the privy
+_du_ba = P(DU_BDU, DU_GV1)                                         # footbridge: from the gable door to the tower door
+_du_bd = _unit(_du_ba, PD)
+DU_BAXIS = LineString([_du_ba, PD])
+DU_BRIDGE = _largest(LineString([_along(_du_ba, _du_bd, -DU_CW), _along(PD, _du_bd, DU_CW)])
+                     .buffer(DU_CW / 2, cap_style=2).intersection(urect(E_GABLE, DU_GV1, 250, 200))
+                     .difference(ellipse(TC, TR_O, TR_O)))
+for id_, g_ in (("e3-dum-chodba", DU_CORR), ("e3-dum-pavlac", DU_BALC), ("e3-dum-lavka", DU_BRIDGE)):
+    L(id_, list(g_.exterior.coords), sw=2.5, style="dashed", closed=True)
+# labels of the house (public map: nothing for the DM only)
+EXTRA_LEGEND = [(i_, s_, "etapa 1: dřevo (prevét, rumpál)") if i_ == "drevo" else (i_, s_, t_)
+                for i_, s_, t_ in EXTRA_LEGEND]
+EXTRA_TEXT = [t_ for t_ in EXTRA_TEXT if t_[0] != "e0-vstup-t"]       # "from the timber gallery": no longer true
+EXTRA_TEXT = [(t_[0], -116.4, -97.1, "prevét\n(etapa 1)", *t_[4:]) if t_[0] == "e1-prevet-t" else t_ for t_ in EXTRA_TEXT]
+EXTRA_TEXT += [
+    ("e3-prijimna-t", 6.7, -49.4, "Přijímna\n(etapa 3)", 5, INK),
+    ("e3-sin-t", -40.7, -76.5, "síň", 4, INK),
+    ("e3-jizba-t", -19.2, -63.7, "jizba", 4, INK),
+    ("e3-kamna-t", -27.7, -49.9, "kamna", 3.5, INK),
+    ("e3-lavka-t", -9.8, -34.4, "lávka do\nvěže +7", 3.5, INK),
+    ("e3-dvere-sal-t", -83.7, -111.7, "dveře do\nsálu +3,8", 3, INK),
+]
+L("e3-lavka-odkaz", [(-8.0, -24.8), (DU_BAXIS.interpolate(0.5, normalized=True).x, DU_BAXIS.interpolate(0.5, normalized=True).y)],
+  sw=0.8)
+L("e3-dvere-sal-odkaz", [(-69.8, -112.3), P(E_GABLE, 26.5)], sw=0.8)   # former gable window, axis v = 26.5
+
+NEW_BODIES += [("etapa3-prijimna", DU_BODY, 'cross')]
+FOOTPRINT = FOOTPRINT.union(DU_FOOT)
 EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna, Přijímna)") if i_ == "etapa3"
                 else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
-L("e3-okno-prijimna", list(LineString([_gp(H_WC - 5, H_V - 2.5), _gp(H_WC + 5, H_V - 2.5)]).intersection(H_WIN).coords),
-  sw=1.0)
-swing("dv-prijimna", _gp(H_DC - H_DHW, H_V - WK), _gd, (-_gn[0], -_gn[1]), 2 * H_DHW)
-# lean-to roof, rough: one arrow from the curtain to the courtyard, outlet beside the door (tower side)
-H_OUTLET = _gp(36.0, H_V + 9.0)
-L("e3-odtok-prijimna-osa", [_gp(36.0, 6.0), _along(H_OUTLET, _gn, -2.0)], sw=2.0, color=WATER)
-_chevron("e3-odtok-prijimna-hrot", H_OUTLET, _gn, 7, WATER, 1.0, closed=True)
-EXTRA_TEXT.append(("e3-prijimna-t", -30.0, -77.0, "Přijímna\n(etapa 3)", 5, INK))
 
 # ---------- section 4a: upper floor of the library, plan only ----------
 # Outline (dashed, above the cut) set back from the faces of the walls below, pier axes and the footprints of the
@@ -227,10 +343,18 @@ for _pre, _cv in (("e3", lambda q_: q_), ("v-e3", lambda q_: (lambda a_: I(*a_))
 EXTRA_TEXT += [
     ("e3-patro-t", 2.0, -103.0, "patro knihovny\n+8,6 m (etapa 3)", 5, INK),
     ("v-e3-patro-t", *I(8, 66), "patro knihovny\n+8,6 m (etapa 3)", 3.5, INK),
-    ("v-e3-stit-t", *I(19, 66), "severní štít patra,\ndveře z věžičky", 3.5, INK),
+    ("v-e3-stit-t", *I(38, 8.5), "severní štít patra,\ndveře z věžičky", 3.5, INK),
 ]
+# review 1, R1-7: that label stands in the hall, clear of the masonry; a leader up the aisle points to the gable
+L("v-e3-stit-odkaz", [I(36, 26.5), I(LF_U0 + LF_GT, 26.5)], sw=0.6)
 # the library label stood where the fourth courtyard axis now ends: moved to the south-east
 EXTRA_TEXT = [(t_[0], 2.0, -126.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
+# review 1, R1-8: the turret label points to the view that shows its present form, the older inset is dated
+_R18 = {"e2-vez-t": "schodišťová věžička\nviz pohled z nádvoří\nSZ křídlo, etapa 3",
+        "v-titul": "Knihovna, stav etapy 2 (návrh): sál v patře a pohled zvenčí"}
+assert set(_R18) <= {t_[0] for t_ in EXTRA_TEXT}
+EXTRA_TEXT = [(t_[0], t_[1], t_[2], _R18.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
+
 # ---------- section 4b: upper floor of the library, cross-section A-A ----------
 # Cut at the 4th pier axis (courtyard and west axes coincide, solid masonry on both sides, widest clearance from the
 # reveals), looking north: curtain left, courtyard right. Rv(v, h): v as in the plan (sketch units), h in metres.
@@ -579,15 +703,17 @@ for _id, _h, _ty, _t in (("nadvori", 0.0, 0.0, "±0 nádvoří"), ("sal", LS_FL1
 _CL("c-koruna-skryta", [(LF_U0, LS_TIE0), (LF_U1, LS_TIE0)], sw=0.6, style="dashed")
 # labels: (id, x, h of the text's top, text, leader in (u, h) or None); south ones left, north ones right
 _xr = CSX0 + 316
+_ur = (CX0 - (_xr - 3.5)) / CK                                    # R1-7: north leaders stop 3.5 units short of the text
 for _id, _x, _h, _t, _lead in (
         ("jih", CSX0 + 5, 14.6, "jižní konec patra 0,70 m\nza čelem štítu (4a)", [(135, 13.6), (LF_U1, 12.4)]),
         ("jokno", CSX0 + 5, 6.4, "jižní štítové\nokno z boku,\npod patrem", [(143, 5.5), (UL + 4.5, 6.0)]),
         ("vrchol", Cv(-14, 0)[0], 18.3, f"{_kc(VT_TOP)} vrchol věžičky", [(-13, 18.0), (CXT, VT_TOP)]),
-        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 1,9 m, +8,6\n(z boku, skryté)", [(-25, 7.0), (LF_U0 + 2.5, 9.0)]),
-        ("podesta", _xr, 5.0, "podesta +8,45,\nstupně 0,15 m\nz +8,3 na +8,6\n(za zdí)",
-         [(-25, 4.8), ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.4)]),
-        ("sever", _xr, 2.4, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
-         [(-25, 2.2), (9, H_EAVE)])):
+        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 1,9 m, +8,6\n(z boku, skryté)", [(_ur, 7.0), (LF_U0 + 2.5, 9.9)]),
+        # rows ordered so that the three leaders do not cross
+        ("sever", _xr, 5.0, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
+         [(_ur, 4.8), (9, H_EAVE)]),
+        ("podesta", _xr, 2.4, "podesta +8,45,\nstupně 0,15 m\nz +8,3 na +8,6\n(za zdí)",
+         [(_ur, 2.2), ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.4)])):
     EXTRA_TEXT.append((f"c-t-{_id}", _x, Cv(0, _h)[1], _t, 3.2, INK))
     if _lead: _CL(f"c-odkaz-{_id}", _lead, sw=0.6)
 EXTRA_TEXT += [
@@ -671,8 +797,23 @@ LW_BAY = (UL - 5) / (len(BAYS) - 1)                                 # mean bay o
 LW_N = round((LW_T1 - LW_T0) / LW_BAY)
 LW_AX = [LW_T0 + (LW_T1 - LW_T0) * k_ / LW_N for k_ in range(LW_N + 1)]
 LW_PIERS = [_pier(t_) for t_ in LW_AX]
-NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'), ("etapa3-szk-pilire", unary_union(LW_PIERS), 'cross')]
-FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP] + LW_PIERS))
+# buttresses into the courtyard on the pier axes, form of the library (LIB_SHELL block + thickening LF_PAD_Y):
+# block 8 x 8 units on the courtyard line, 7.5 x 5 in front of it (task 004, H2a); (t, b): along / into the wing
+def _lwr(t0_, b0_, t1_, b1_):
+    return Polygon([_along(_along(LW_S, LW_CD, t_), LW_CN, b_) for t_, b_ in ((t0_, b0_), (t1_, b0_), (t1_, b1_), (t0_, b1_))])
+_lw_but = [unary_union([_lwr(t_ - 4, -8, t_ + 4, 0.01), _lwr(t_ - 3.75, -13, t_ + 3.75, -7.99)]) for t_ in LW_AX]
+# no slots left at the two ends: the first one is bonded to the library corner, the last one is carried at the depth of
+# its block to the north curtain as a corner buttress, including the wedge towards the inner support
+_lw_old = unary_union([MAIN, LIB_SHELL, LW_SUPP])
+def _bond(box_, to_):
+    return unary_union([p_ for p_ in getattr(box_.difference(_lw_old), 'geoms', [box_.difference(_lw_old)])
+                        if p_.distance(to_) < 0.05])
+_lw_end = [_bond(_lwr(LW_AX[0] - 7.0, -0.01, LW_AX[0] - LW_PIL / 2 + 0.01, LW_PIL), _lw_but[0]),
+           _bond(_lwr(LW_AX[-1], -8, LW_AX[-1] + 25.0, LW_PIL), _lw_but[-1])]
+LW_BUTT = unary_union(_lw_but + _lw_end).difference(_lw_old)
+NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'),
+               ("etapa3-szk-pilire", unary_union(LW_PIERS + [LW_BUTT]), 'cross')]
+FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP, LW_BUTT] + LW_PIERS))
 EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (kuchyně, sklad, dílna, Přijímna, zesílení knihovny, SZ křídlo)")
                 if i_ == "etapa3" else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
 # upper floor: outline and end wall on the diagonal face towards the turret
@@ -695,7 +836,7 @@ L("e3-szk-dv-otvor", [_nwq(LW_DS0, 0.0), _nwq(LW_DS1, 0.0), _nwq(LW_DS1, LW_SUP)
 swing("e3-szk-dv", _nwq(LW_DS0, LW_SUP), LW_NWD, LW_NWN, LW_DW)       # opens into the wing
 EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]        # above the cut
 EXTRA_TEXT.append(("e3-szk-dv-t", 15.0, -253.0, "zamykací dveře\nna ochoz +7", 3.5, INK))
-EXTRA_TEXT = [(t_[0], 37.0, -229.0, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of piers and path
+EXTRA_TEXT = [(t_[0], 37.5, -223.5, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of buttresses
 EXTRA_TEXT.append(("e3-szk-t", 40.0, -281.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
 print("5a: obrys", [(round(x_, 1), round(y_, 1)) for x_, y_ in LW_OUT.exterior.coords][:-1], "| pilire", LW_N + 1,
       "roztec m", round((LW_T1 - LW_T0) / LW_N * UNIT_M, 2))
@@ -847,7 +988,7 @@ for _i in range(3):
 EXTRA_TEXT.append(("q-meritko-t", QSBX + 2 * M1 * QK + 3, QSBY - 2.5, "2 m", 3.5, INK))
 # section mark B-B in the main plan: end strokes outside the wing and the curtain, arrows to the north-east
 for _nm, _n0, _n1, _end, _tn, _ts in (("z", LQ_CO - 11.0, LQ_CO - 3.0, LQ_CO - 11.0, LQ_CO - 17.0, 0.0),
-                                      ("d", LQ_NY + 3.0, LQ_NY + 10.0, LQ_NY + 10.0, LQ_NY + 12.0, -5.0)):
+                                      ("d", LQ_NY + 15.0, LQ_NY + 22.0, LQ_NY + 22.0, LQ_NY + 23.0, 12.0)):
     L(f"e3-rez-B-{_nm}", [_nwq(LQ_S, _n0), _nwq(LQ_S, _n1)], sw=4.0)
     L(f"e3-rez-B-{_nm}-sipka", [_nwq(LQ_S, _end), _nwq(LQ_S + 7, _end)], sw=1.5)
     _chevron(f"e3-rez-B-{_nm}-hrot", _nwq(LQ_S + 10, _end), LW_NWD, 4.5, INK, 1.0, closed=True)
@@ -994,6 +1135,11 @@ print("5b: rez s m", round(LQ_S * UNIT_M, 3), "| hradba", round((LQ_CI - LQ_CO) 
       round(LQ_HTOP, 3), "| dvere s m", round(LW_DS0 * UNIT_M, 3), round(LW_DS1 * UNIT_M, 3), "t", [round(t_, 3) for t_ in LQ_DT])
 
 _finish_v2 = FINISH_PLAN
+# ---------- review 1, R1-4: neutral labels in v3 (the wording of v1/v2 stays frozen in the older scripts) ----------
+_NEUTRAL = {"e0-studna-t": "studna", "t-p2-t": "světnice", "t-p3-t": "pracovna"}
+assert set(_NEUTRAL) <= {t_[0] for t_ in EXTRA_TEXT}
+EXTRA_TEXT = [(t_[0], t_[1], t_[2], _NEUTRAL.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
+
 def FINISH_PLAN():
     """legend row of the dashed outline, between the style rows and the line rows of etapa0.py"""
     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
@@ -1006,4 +1152,4 @@ def FINISH_PLAN():
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
 print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
       "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),
-      "| prijimna vnitrek m2", round(H_IN.area * UNIT_M ** 2, 1))
+      "| dum m2", round(DU_FOOT.area * UNIT_M ** 2, 1), "bez celni zdi", round(DU_FOOT.difference(DU_FRONT).area * UNIT_M ** 2, 1))

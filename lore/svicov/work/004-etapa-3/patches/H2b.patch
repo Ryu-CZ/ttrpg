@@ -1,0 +1,13 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 182adcb..37ff5e1 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -865,7 +865,7 @@ for _i in range(3):
+ EXTRA_TEXT.append(("q-meritko-t", QSBX + 2 * M1 * QK + 3, QSBY - 2.5, "2 m", 3.5, INK))
+ # section mark B-B in the main plan: end strokes outside the wing and the curtain, arrows to the north-east
+ for _nm, _n0, _n1, _end, _tn, _ts in (("z", LQ_CO - 11.0, LQ_CO - 3.0, LQ_CO - 11.0, LQ_CO - 17.0, 0.0),
+-                                      ("d", LQ_NY + 3.0, LQ_NY + 10.0, LQ_NY + 10.0, LQ_NY + 12.0, -5.0)):
++                                      ("d", LQ_NY + 15.0, LQ_NY + 22.0, LQ_NY + 22.0, LQ_NY + 23.0, 12.0)):
+     L(f"e3-rez-B-{_nm}", [_nwq(LQ_S, _n0), _nwq(LQ_S, _n1)], sw=4.0)
+     L(f"e3-rez-B-{_nm}-sipka", [_nwq(LQ_S, _end), _nwq(LQ_S + 7, _end)], sw=1.5)
+     _chevron(f"e3-rez-B-{_nm}-hrot", _nwq(LQ_S + 10, _end), LW_NWD, 4.5, INK, 1.0, closed=True)

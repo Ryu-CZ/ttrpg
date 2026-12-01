@@ -1,0 +1,35 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 43b2862..f6bf508 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -231,6 +231,8 @@ EXTRA_TEXT += [
+     ("e3-patro-t", 2.0, -103.0, "patro knihovny\n+8,6 m (etapa 3)", 5, INK),
+     ("v-e3-patro-t", *I(8, 66), "patro knihovny\n+8,6 m (etapa 3)", 3.5, INK),
+-    ("v-e3-stit-t", *I(19, 66), "severní štít patra,\ndveře z věžičky", 3.5, INK),
++    ("v-e3-stit-t", *I(38, 8.5), "severní štít patra,\ndveře z věžičky", 3.5, INK),
+ ]
++# review 1, R1-7: that label stands in the hall, clear of the masonry; a leader up the aisle points to the gable
++L("v-e3-stit-odkaz", [I(36, 26.5), I(LF_U0 + LF_GT, 26.5)], sw=0.6)
+ # the library label stood where the fourth courtyard axis now ends: moved to the south-east
+ EXTRA_TEXT = [(t_[0], 2.0, -126.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
+@@ -589,13 +591,15 @@ _CL("c-koruna-skryta", [(LF_U0, LS_TIE0), (LF_U1, LS_TIE0)], sw=0.6, style="dash
+ # labels: (id, x, h of the text's top, text, leader in (u, h) or None); south ones left, north ones right
+ _xr = CSX0 + 316
++_ur = (CX0 - (_xr - 3.5)) / CK                                    # R1-7: north leaders stop 3.5 units short of the text
+ for _id, _x, _h, _t, _lead in (
+         ("jih", CSX0 + 5, 14.6, "jižní konec patra 0,70 m\nza čelem štítu (4a)", [(135, 13.6), (LF_U1, 12.4)]),
+         ("jokno", CSX0 + 5, 6.4, "jižní štítové\nokno z boku,\npod patrem", [(143, 5.5), (UL + 4.5, 6.0)]),
+         ("vrchol", Cv(-14, 0)[0], 18.3, f"{_kc(VT_TOP)} vrchol věžičky", [(-13, 18.0), (CXT, VT_TOP)]),
+-        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 1,9 m, +8,6\n(z boku, skryté)", [(-25, 7.0), (LF_U0 + 2.5, 9.0)]),
+-        ("podesta", _xr, 5.0, "podesta +8,45,\nstupně 0,15 m\nz +8,3 na +8,6\n(za zdí)",
+-         [(-25, 4.8), ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.4)]),
+-        ("sever", _xr, 2.4, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
+-         [(-25, 2.2), (9, H_EAVE)])):
++        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 1,9 m, +8,6\n(z boku, skryté)", [(_ur, 7.0), (LF_U0 + 2.5, 9.9)]),
++        # rows ordered so that the three leaders do not cross
++        ("sever", _xr, 5.0, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
++         [(_ur, 4.8), (9, H_EAVE)]),
++        ("podesta", _xr, 2.4, "podesta +8,45,\nstupně 0,15 m\nz +8,3 na +8,6\n(za zdí)",
++         [(_ur, 2.2), ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.4)])):
+     EXTRA_TEXT.append((f"c-t-{_id}", _x, Cv(0, _h)[1], _t, 3.2, INK))
+     if _lead: _CL(f"c-odkaz-{_id}", _lead, sw=0.6)

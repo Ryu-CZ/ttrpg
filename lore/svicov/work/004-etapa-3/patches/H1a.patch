@@ -1,0 +1,47 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index d99743d..043f0f1 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -129,34 +129,9 @@ _chevron("e3-odtok-dilna-hrot", WS_OUTLET, _wfall, 7, WATER, 1.0, closed=True)
+ EXTRA_TEXT = [(t_[0], t_[1], t_[2], "Igorova dílna\n(etapa 3)", *t_[4:]) if t_[0] == "e1-dilna-t" else t_ for t_ in EXTRA_TEXT]
+ 
+ # ---------- section 3: entry house "Přijímna" ----------
+-# ground floor under the timber gallery, along _ga0 -> _ga1; s along the gallery, v towards the courtyard (_gp).
+-# Back side is the curtain face (the house's own roof supports there are not drawn), front and two sides are new.
+-# The house stops short of the last free section of the gallery before the tower (working length 2 m); the stair,
+-# the gallery, the curtain and the tower are not touched.
+-H_S0, H_S1, H_V = 2.0, 45.0, 25.0                                  # north end past the stair head, south end, front face
+-H_SEG = 2.0 / UNIT_M                                               # assumed free gallery section at the tower
+-def _gq(s0_, s1_, v0_, v1_): return Polygon([_gp(s0_, v0_), _gp(s1_, v0_), _gp(s1_, v1_), _gp(s0_, v1_)])
+-H_FOOT_P = _largest(_gq(H_S0, H_S1, -4.0, H_V).difference(MAIN))
+-H_IN = _largest(H_FOOT_P.intersection(_gq(H_S0 + WK, H_S1 - WK, -4.0, H_V - WK)))
+-H_DC, H_DHW, H_WC = 17.0, 4.5, 31.0                                # door and window centres along the front
+-H_DOOR = _gq(H_DC - H_DHW, H_DC + H_DHW, H_V - WK - 3, H_V + 3)
+-H_WIN = Polygon([_gp(H_WC - 2, H_V + 3), _gp(H_WC - 2, H_V - WK * 0.55), _gp(H_WC - 3, H_V - WK - 3),
+-                 _gp(H_WC + 3, H_V - WK - 3), _gp(H_WC + 2, H_V - WK * 0.55), _gp(H_WC + 2, H_V + 3)])
+-H_WALL3 = H_FOOT_P.difference(H_IN)
+-HOUSE = H_WALL3.difference(unary_union([H_DOOR, H_WIN]))
+-
+-NEW_BODIES += [("etapa3-prijimna", HOUSE, 'cross')]
+-FOOTPRINT = FOOTPRINT.union(H_FOOT_P)
++# the small ground-floor house of the first draft is dropped; the larger house (variant V2, lower) goes here
+ EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna, Přijímna)") if i_ == "etapa3"
+                 else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
+-L("e3-okno-prijimna", list(LineString([_gp(H_WC - 5, H_V - 2.5), _gp(H_WC + 5, H_V - 2.5)]).intersection(H_WIN).coords),
+-  sw=1.0)
+-swing("dv-prijimna", _gp(H_DC - H_DHW, H_V - WK), _gd, (-_gn[0], -_gn[1]), 2 * H_DHW)
+-# lean-to roof, rough: one arrow from the curtain to the courtyard, outlet beside the door (tower side)
+-H_OUTLET = _gp(36.0, H_V + 9.0)
+-L("e3-odtok-prijimna-osa", [_gp(36.0, 6.0), _along(H_OUTLET, _gn, -2.0)], sw=2.0, color=WATER)
+-_chevron("e3-odtok-prijimna-hrot", H_OUTLET, _gn, 7, WATER, 1.0, closed=True)
+-EXTRA_TEXT.append(("e3-prijimna-t", -30.0, -77.0, "Přijímna\n(etapa 3)", 5, INK))
+ 
+ # ---------- section 4a: upper floor of the library, plan only ----------
+ # Outline (dashed, above the cut) set back from the faces of the walls below, pier axes and the footprints of the
+@@ -1005,5 +980,4 @@ def FINISH_PLAN():
+ 
+ PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+ print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
+-      "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),
+-      "| prijimna vnitrek m2", round(H_IN.area * UNIT_M ** 2, 1))
++      "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1))

@@ -1,0 +1,15 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 42b7397..43b2862 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -235,4 +235,10 @@ EXTRA_TEXT += [
+ # the library label stood where the fourth courtyard axis now ends: moved to the south-east
+ EXTRA_TEXT = [(t_[0], 2.0, -126.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
++# review 1, R1-8: the turret label points to the view that shows its present form, the older inset is dated
++_R18 = {"e2-vez-t": "schodišťová věžička\nviz pohled z nádvoří\nSZ křídlo, etapa 3",
++        "v-titul": "Knihovna, stav etapy 2 (návrh): sál v patře a pohled zvenčí"}
++assert set(_R18) <= {t_[0] for t_ in EXTRA_TEXT}
++EXTRA_TEXT = [(t_[0], t_[1], t_[2], _R18.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
++
+ # ---------- section 4b: upper floor of the library, cross-section A-A ----------
+ # Cut at the 4th pier axis (courtyard and west axes coincide, solid masonry on both sides, widest clearance from the

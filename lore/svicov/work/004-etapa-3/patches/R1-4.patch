@@ -1,0 +1,16 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 37ff5e1..42b7397 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -1012,6 +1012,11 @@ print("5b: rez s m", round(LQ_S * UNIT_M, 3), "| hradba", round((LQ_CI - LQ_CO)
+       round(LQ_HTOP, 3), "| dvere s m", round(LW_DS0 * UNIT_M, 3), round(LW_DS1 * UNIT_M, 3), "t", [round(t_, 3) for t_ in LQ_DT])
+ 
+ _finish_v2 = FINISH_PLAN
++# ---------- review 1, R1-4: neutral labels in v3 (the wording of v1/v2 stays frozen in the older scripts) ----------
++_NEUTRAL = {"e0-studna-t": "studna", "t-p2-t": "světnice", "t-p3-t": "pracovna"}
++assert set(_NEUTRAL) <= {t_[0] for t_ in EXTRA_TEXT}
++EXTRA_TEXT = [(t_[0], t_[1], t_[2], _NEUTRAL.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
++
+ def FINISH_PLAN():
+     """legend row of the dashed outline, between the style rows and the line rows of etapa0.py"""
+     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)

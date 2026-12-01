@@ -1,0 +1,29 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index c1eb67e..ef4791b 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -140,7 +140,23 @@ DU_FOOT = Polygon([P(E_GABLE, -3), (-75.0, -50.0), (-29.5, -21.5), TC, _du_w1, _
+ DU_FOOT = _largest(DU_FOOT.difference(MAIN.buffer(0)).difference(ellipse(TC, TR_O, TR_O)).difference(LIB_SHELL))
+ DU_FRONT = DU_FOOT.intersection(urect(E_GABLE, DU_V0, DU_FR1, 250))                # two parts: both sides of the
+                                                                    # corner buttress, built against it
+-DU_BODY = DU_FRONT
++# gable of the main house (0.6 m, front to curtain); south of it the annex runs on to the workshop
++DU_GV, DU_GT = 109.0, 0.6 / UNIT_M                                 # axis and thickness of the gable wall
++DU_GV0, DU_GV1 = DU_GV - DU_GT / 2, DU_GV + DU_GT / 2
++DU_GABLE = _largest(DU_FOOT.intersection(urect(DU_FR1 - 0.01, DU_GV0, 250, DU_GV1)))
++DU_DOORS = (("dv-dum-hlavni", 70.0, 79.0, 79.0), ("dv-dum-pristavek", 148.0, 157.0, 157.0))     # v0, v1, hinge v
++DU_BODY = unary_union([DU_FRONT, DU_GABLE]).difference(
++    unary_union([urect(E_GABLE - 1, v0_, DU_FR1 + 0.1, v1_) for _, v0_, v1_, _h in DU_DOORS]))
++for id_, v0_, v1_, vh_ in DU_DOORS:                                # both open inwards
++    swing(id_, P(DU_FR1, vh_), uvv((0, -1 if vh_ == v1_ else 1)), uvv((1, 0)), v1_ - v0_)
++# door in the gable to the removable footbridge, +7 (above the cut: dashed), on the axis of the timber gallery
++DU_BDW = 0.9 / UNIT_M
++_du_ax = LineString([_gp(-10, 0.6 + GAL_W / 2), _gp(90, 0.6 + GAL_W / 2)])
++DU_BDU = _du_ax.intersection(LineString([P(E_GABLE, DU_GV), P(250, DU_GV)]))
++DU_BDU = T[0] * (DU_BDU.x - O[0]) + T[1] * (DU_BDU.y - O[1])       # u of the gallery axis in the gable
++L("e3-dum-dvere-lavka", [P(DU_BDU + du_, v_) for du_, v_ in (                  # sticks out of both faces: legible
++    (-DU_BDW / 2, DU_GV0 - 2), (DU_BDW / 2, DU_GV0 - 2), (DU_BDW / 2, DU_GV1 + 2), (-DU_BDW / 2, DU_GV1 + 2))],
++  sw=2.0, style="dashed", closed=True)
+ 
+ NEW_BODIES += [("etapa3-prijimna", DU_BODY, 'cross')]
+ FOOTPRINT = FOOTPRINT.union(DU_FOOT)

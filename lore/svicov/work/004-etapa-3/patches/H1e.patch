@@ -1,0 +1,18 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index d99743d..0f4488e 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -103,8 +103,11 @@ _wface = LineString([_wk, p1])
+ _w0, _w1 = _along(_wk, WU, -8.0), _along(p1, WU, 8.0)              # both ends overshoot, clipped by the masonry
+ WS_WALL = _largest(Polygon([_w0, _w1, _along(_w1, WN, WK), _along(_w0, WN, WK)])
+                    .difference(rect(_w0[0] - 20, _w0[1] - 20, _w0[0] + 30, Y_S)).difference(KIT3_OUT).difference(MAIN))
+-D3_T = _wface.project(front.interpolate(0.5, normalized=True), normalized=True)   # today's way in
+-D3_HW, W3_T = 4.5, 0.18                                            # door half width; window between kitchen and door
++# centres given as u of the library system (task 004, H1e: both moved towards the kitchen, clear of the entry house),
++# converted to fractions of the courtyard face
++_wu0, _wu1 = ((p_[0] - O[0]) * T[0] + (p_[1] - O[1]) * T[1] for p_ in _wface.coords)
++D3_T, W3_T = ((u_ - _wu0) / (_wu1 - _wu0) for u_ in (127.0, 116.5))   # courtyard door; window between kitchen and door
++D3_HW = 0.45 / UNIT_M                                              # door half width (0.9 m clear)
+ WS_DOOR = face_open(_wface, D3_T, D3_HW)
+ WS_WIN = face_open(_wface, W3_T, 2.0, 4.0)
+ WS = WS_WALL.difference(unary_union([WS_DOOR, WS_WIN]))

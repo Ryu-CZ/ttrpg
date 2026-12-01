@@ -1,0 +1,39 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 0f4488e..182adcb 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -674,8 +674,23 @@ LW_BAY = (UL - 5) / (len(BAYS) - 1)                                 # mean bay o
+ LW_N = round((LW_T1 - LW_T0) / LW_BAY)
+ LW_AX = [LW_T0 + (LW_T1 - LW_T0) * k_ / LW_N for k_ in range(LW_N + 1)]
+ LW_PIERS = [_pier(t_) for t_ in LW_AX]
+-NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'), ("etapa3-szk-pilire", unary_union(LW_PIERS), 'cross')]
+-FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP] + LW_PIERS))
++# buttresses into the courtyard on the pier axes, form of the library (LIB_SHELL block + thickening LF_PAD_Y):
++# block 8 x 8 units on the courtyard line, 7.5 x 5 in front of it (task 004, H2a); (t, b): along / into the wing
++def _lwr(t0_, b0_, t1_, b1_):
++    return Polygon([_along(_along(LW_S, LW_CD, t_), LW_CN, b_) for t_, b_ in ((t0_, b0_), (t1_, b0_), (t1_, b1_), (t0_, b1_))])
++_lw_but = [unary_union([_lwr(t_ - 4, -8, t_ + 4, 0.01), _lwr(t_ - 3.75, -13, t_ + 3.75, -7.99)]) for t_ in LW_AX]
++# no slots left at the two ends: the first one is bonded to the library corner, the last one is carried at the depth of
++# its block to the north curtain as a corner buttress, including the wedge towards the inner support
++_lw_old = unary_union([MAIN, LIB_SHELL, LW_SUPP])
++def _bond(box_, to_):
++    return unary_union([p_ for p_ in getattr(box_.difference(_lw_old), 'geoms', [box_.difference(_lw_old)])
++                        if p_.distance(to_) < 0.05])
++_lw_end = [_bond(_lwr(LW_AX[0] - 7.0, -0.01, LW_AX[0] - LW_PIL / 2 + 0.01, LW_PIL), _lw_but[0]),
++           _bond(_lwr(LW_AX[-1], -8, LW_AX[-1] + 25.0, LW_PIL), _lw_but[-1])]
++LW_BUTT = unary_union(_lw_but + _lw_end).difference(_lw_old)
++NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'),
++               ("etapa3-szk-pilire", unary_union(LW_PIERS + [LW_BUTT]), 'cross')]
++FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP, LW_BUTT] + LW_PIERS))
+ EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (kuchyně, sklad, dílna, Přijímna, zesílení knihovny, SZ křídlo)")
+                 if i_ == "etapa3" else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
+ # upper floor: outline and end wall on the diagonal face towards the turret
+@@ -698,7 +713,7 @@ L("e3-szk-dv-otvor", [_nwq(LW_DS0, 0.0), _nwq(LW_DS1, 0.0), _nwq(LW_DS1, LW_SUP)
+ swing("e3-szk-dv", _nwq(LW_DS0, LW_SUP), LW_NWD, LW_NWN, LW_DW)       # opens into the wing
+ EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]        # above the cut
+ EXTRA_TEXT.append(("e3-szk-dv-t", 15.0, -253.0, "zamykací dveře\nna ochoz +7", 3.5, INK))
+-EXTRA_TEXT = [(t_[0], 37.0, -229.0, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of piers and path
++EXTRA_TEXT = [(t_[0], 37.5, -223.5, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of buttresses
+ EXTRA_TEXT.append(("e3-szk-t", 40.0, -281.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
+ print("5a: obrys", [(round(x_, 1), round(y_, 1)) for x_, y_ in LW_OUT.exterior.coords][:-1], "| pilire", LW_N + 1,
+       "roztec m", round((LW_T1 - LW_T0) / LW_N * UNIT_M, 2))
