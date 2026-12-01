@@ -1,7 +1,7 @@
-"""Fix 1d, coarse shape: rock bluff under the tower, spur to the south, river drawn closer, new approach road.
+"""Fix 1d + 3a, coarse shape: rock bluff under the tower, spur to the south, river drawn closer, new approach road.
 
 Layer on top of the finished field of kopec.py (called H1 here, the state after fix 1a); used with hill=1.
-Brief: work/003-prirozeny-kopec/fix-1d.md and most.md, section "Návrh designera" (proposal, not canon).
+Brief: work/003-prirozeny-kopec/fix-1d.md, fix-3.md and most.md, section "Návrh designera" (proposal, not canon).
 Coordinates: sketch units (x east, y south, 1 unit = 0.12 m). Heights: contour steps (about 1 m, estimate).
 
 Inside REGION the ground is rebuilt: heights are fixed on the river bed, on the road and on a few break lines,
@@ -22,40 +22,17 @@ ROAD_VIA = [((166.0, 217.0), 40.0), ((201.0, 172.0), 40.0), ((244.0, 125.0), 20.
 ROAD_EASE = 3.0 / jih.UNIT_M                       # from level to the constant grade over the first 3 m
 ROAD_HALF = 11.0                                   # fixed road surface on each side of the axis
 
-# --- bluff: (x, y, height); None = H1 at that point (the line fades into the kept ground) ---
-CROWN = [(-52, 68, None), (-45, 91, None), (-25, 112, None), (21, 126, None), (66, 123, None), (94, 104, None),
-         (115, 89, None), (128, 70, None)]
-FOOT = [(-70, 92, None), (-51, 115, 5.5), (-34, 143, 4.6), (20, 155, 4.5), (68, 149, 4.6), (101, 128, 5.6),
-        (125, 106, 5.5), (146, 78, None)]
+# --- bluff: (x, y, height); None = H1 at that point (the line fades into the kept ground). CROWN is derived from
+# the masonry foot M, see below ---
+FOOT = [(-70, 92, None), (-32.3, 97.8, 5.5), (-19, 118.5, 4.6), (23, 129, 4.5), (58.5, 122, 4.6), (84.5, 106.5, 5.6),
+        (103, 89, 5.5), (146, 78, None)]
 # rounded spur below the foot: two U-shaped lines of nearly one height, the lower one is the edge above the river
 # (temporary heights, kept between whole steps so that no contour runs along a line)
 SHOULDER = [(-14, 168, 3.5), (-3, 188, 3.5), (12, 202, 3.5), (31, 208, 3.5), (49, 202, 3.5), (63, 188, 3.5),
             (74, 168, 3.5)]
 BRINK = [(-74, 160, None), (-50, 178, -0.5), (-24, 197, 0.5), (-2, 214, 1.5), (14, 229, 1.5), (31, 235, 1.5),
          (47, 231, 1.5), (62, 220, 1.5), (76, 205, 1.5), (94, 194, 1.5)]
-LINES = (CROWN, FOOT, SHOULDER, BRINK)
 LINE_HALF = 1.5
-
-# --- near-vertical faces drawn as "skalní hrana" (step 2): top edge west -> east (downhill = south) and foot east ->
-# west; the two close into a lens, contours end only on it ---
-FACES = [
-    {'id': 'sraz',                                 # under the tower, contours 5..10
-     'top': [(-42, 99), (-25, 110.5), (0, 121), (21, 125.5), (50, 124.5), (66, 122.5), (80, 114), (97, 101.5)],
-     'foot': [(97, 101.5), (96, 122), (84, 141), (68, 150.5), (50, 152), (31, 153.5), (15, 153.5), (0, 151.5),
-              (-15, 148), (-28, 142.5), (-36, 125), (-42, 99)]},
-    {'id': 'reka',                                 # above the river south-west of the bridge, contours -6..1
-     'top': [(-31, 205.5), (-15, 204), (-5, 213), (5, 221.5), (15, 229.8), (25, 233.4), (31, 235), (40, 233.2),
-             (50, 230.8), (61, 243)],
-     'foot': [(61, 243), (50, 255), (40, 248.8), (31, 243.9), (25, 241.3), (15, 237.5), (5, 234.8), (-5, 229.9),
-              (-15, 224.5), (-25, 218), (-31, 205.5)]},
-]
-
-# --- rebuilt region: tower foot and gate (north), western bank, old river axis (south), road shoulder (east) ---
-_ARC = [(31 + 85 * math.cos(math.radians(a)), 37 + 85 * math.sin(math.radians(a))) for a in range(10, 151, 10)]
-NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8), (171, 67), (150, 64), (137, 50)] + _ARC + [(-48, 62)]
-WEST = [(-66, 82), (-78, 105), (-84, 130), (-80, 152), (-74, 170)]
-EAST = [(185, 265), (235, 225), (285, 170), (305, 115)]
-OMEGA, TOL, MAX_IT = 1.93, 2e-5, 4000
 
 def road_axis():
     """polyline Av(castle end) .. G with the corners rounded by tangent arcs"""
@@ -72,6 +49,107 @@ def road_axis():
         n = max(2, int(abs(turn) * r / 3.0) + 1)
         out += [(c[0] + r * math.cos(a0 + turn * k / n), c[1] + r * math.sin(a0 + turn * k / n)) for k in range(n + 1)]
     return out + [pts[-1]]
+
+# --- fix 3a: outer foot of the masonry M, west -> east (downhill = south) ---
+# copies of generator geometry: tower ring etapa0.py:55-64 (centre draw.py:50), east curtain wall face etapa0.py:63
+# and walls.py:134 (run 2), entrance wall draw.py:68, gatehouse walls.py:168
+TC, TR_O = (30.9, 36.7), 7.25 / jih.UNIT_M
+RING_W, RING_STEP = 150.0, 5.0                     # M starts on the ring at this angle (deg, clockwise from east)
+EAST_FACE = [(112.0, 54.0), (137.0, 48.0), (139.8, 47.35)]             # up to the entrance wall
+ENTR_FACE = [(139.8, 48.2), (171.2, 55.5)]
+GATE_FOOT = [(170.5, 65.5), (230.5, 73.5)]         # south face of the gatehouse, cut at the road edge
+CROWN_OFF, TOP_OFF = 1.0, 1.0                      # offsets from M: crown line, top edge of the bluff 'sraz'
+
+def _road_dist(p, axis):
+    best = 1e9
+    for a, b in zip(axis, axis[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        u = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.dist(p, (a[0] + u * dx, a[1] + u * dy)))
+    return best
+
+def _to_road(line, axis):
+    """the polyline up to its first point on the edge of the fixed road surface"""
+    out = [line[0]]
+    for a, b in zip(line, line[1:]):
+        at = lambda m: (a[0] + m * (b[0] - a[0]), a[1] + m * (b[1] - a[1]))
+        n = max(1, int(math.dist(a, b)))               # steps of about 1 unit: the road may cross inside a segment
+        hit = next((k for k in range(1, n + 1) if _road_dist(at(k / n), axis) <= ROAD_HALF), None)
+        if hit is None:
+            out.append(b); continue
+        lo, hi = (hit - 1) / n, hit / n
+        for _ in range(50):
+            m = (lo + hi) / 2
+            if _road_dist(at(m), axis) > ROAD_HALF: lo = m
+            else: hi = m
+        return out + [at(lo)]
+    raise AssertionError('the line does not reach the road')
+
+def masonry_foot():
+    # junction: first hit of the ring by the face line (112, 54) towards (82.8, 61), i.e. EXT_E of etapa0.py
+    d = jih.unit((137.0, 48.0), (112.0, 54.0))
+    f = (EAST_FACE[0][0] - TC[0], EAST_FACE[0][1] - TC[1])
+    b = f[0] * d[0] + f[1] * d[1]
+    k = -b - math.sqrt(b * b - (f[0]**2 + f[1]**2 - TR_O**2))
+    j = jih.add(EAST_FACE[0], d, k)
+    end = math.degrees(math.atan2(j[1] - TC[1], j[0] - TC[0]))
+    n = math.ceil((RING_W - end) / RING_STEP)
+    angles = [math.radians(RING_W + (end - RING_W) * i / n) for i in range(n + 1)]
+    ring = [(TC[0] + TR_O * math.cos(a), TC[1] + TR_O * math.sin(a)) for a in angles]
+    return _to_road(ring + EAST_FACE + ENTR_FACE + GATE_FOOT, road_axis())
+
+def offset(line, off, step=4.0):
+    """the polyline moved `off` to the downhill side (right of the walking direction on screen)"""
+    segs = [(a, b, jih.unit(a, b)) for a, b in zip(line, line[1:])]
+    cand = []
+    for i, (a, b, u) in enumerate(segs):
+        nr = (-u[1], u[0])
+        if i:
+            v = segs[i - 1][2]; m = (-v[1], v[0])
+            if v[0] * u[1] - v[1] * u[0] < 0:              # outer corner: arc around the vertex
+                a0, a1 = math.atan2(m[1], m[0]), math.atan2(nr[1], nr[0])
+                turn = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+                k = max(1, math.ceil(abs(turn) / math.radians(20)))
+                cand += [jih.add(a, (math.cos(a0 + turn * t / k), math.sin(a0 + turn * t / k)), off) for t in range(k + 1)]
+            else:                                          # inner corner: mitre point
+                c = 1 + m[0] * nr[0] + m[1] * nr[1]
+                cand.append(jih.add(a, (m[0] + nr[0], m[1] + nr[1]), off / c))
+        k = max(1, math.ceil(math.dist(a, b) / step))
+        cand += [jih.add(jih.add(a, (b[0] - a[0], b[1] - a[1]), t / k), nr, off) for t in range(k + 1)]
+    out = []
+    for p in cand:                                         # drop points folded back inside the offset
+        near = min(math.dist(p, jih.add(a, u, max(0.0, min(math.dist(a, b), (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]))))
+                   for a, b, u in segs)
+        if near >= off - 0.03 and (not out or math.dist(out[-1], p) > 0.6): out.append(p)
+    return out
+
+M = masonry_foot()
+CROWN = [(x, y, None) for x, y in _to_road(offset(M, CROWN_OFF), road_axis())]
+LINES = (CROWN, FOOT, SHOULDER, BRINK)
+# top edge of 'sraz': M + TOP_OFF from the west end to the corner at the entrance wall
+TOP = [(round(x, 3), round(y, 3)) for x, y in offset(M[:M.index(ENTR_FACE[0]) + 2], TOP_OFF) if x <= 139.0]
+
+# --- near-vertical faces drawn as "skalní hrana" (step 2): top edge west -> east (downhill = south) and foot east ->
+# west; the two close into a lens, contours end only on it ---
+FACES = [
+    {'id': 'sraz',                                 # under the tower, contours 5..10
+     'top': TOP,
+     'foot': [TOP[-1], (126.8, 60), (115, 65.5), (103, 70.5), (96.8, 74.7), (90.4, 86.5), (82.4, 98), (73.3, 110),
+              (61.4, 120.3), (46.6, 125.1), (31, 127), (15.2, 126.3), (-0.5, 123), (-12.2, 118), (-19, 108),
+              (-22.7, 96.2), (-24.2, 83), TOP[0]]},
+    {'id': 'reka',                                 # above the river south-west of the bridge, contours -6..1
+     'top': [(-31, 205.5), (-15, 204), (-5, 213), (5, 221.5), (15, 229.8), (25, 233.4), (31, 235), (40, 233.2),
+             (50, 230.8), (61, 243)],
+     'foot': [(61, 243), (50, 255), (40, 248.8), (31, 243.9), (25, 241.3), (15, 237.5), (5, 234.8), (-5, 229.9),
+              (-15, 224.5), (-25, 218), (-31, 205.5)]},
+]
+
+# --- rebuilt region: masonry foot (north), western bank, old river axis (south), road shoulder (east) ---
+NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8)] + [(x, y) for x, y, _ in CROWN[::-1]] \
+    + [(-48, 62)]
+WEST = [(-66, 82), (-78, 105), (-84, 130), (-80, 152), (-74, 170)]
+EAST = [(185, 265), (235, 225), (285, 170), (305, 115)]
+OMEGA, TOL, MAX_IT = 1.93, 2e-5, 4000
 
 def new_south(old):
     """a copy of the South object with the moved reach; level at J0, at the bridge and below it unchanged"""

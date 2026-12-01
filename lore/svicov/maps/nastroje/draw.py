@@ -156,7 +156,8 @@ kc = Keys(globals().get('CONTOUR_KEYS', 'a'))   # phase files with many contours
 out_contours = []
 mask = ALLW.buffer(0.4)
 if FOOTPRINT is not None: mask = mask.union(FOOTPRINT)
-for f in ROCK_FACES: mask = mask.union(Polygon(f['top'] + f['foot']))
+for f in ROCK_FACES:                              # fix 3a2: the bluff 'sraz' is shown by its contours only
+    if f['id'] != 'sraz': mask = mask.union(Polygon(f['top'] + f['foot']))
 for e in els:
     if not e['id'].startswith('vrst-') or e['type'] != 'line': continue
     pts = [(e['x'] + p[0], e['y'] + p[1]) for p in e['points']]
@@ -292,12 +293,8 @@ def rock_edge(name, edge, seed, foot=None):
         rock.append(line_el(f"skala-srafa{name}-{int(s)}", [p0, p1, p2], kr(), "skala", sw=0.5))
         s += rng.uniform(3.0, 6.0)
 rock_edge('', [(147, -53), (199, -137), (185, -194)], 5)             # garden outcrop
-for n, f in enumerate(ROCK_FACES): rock_edge(f"-{f['id']}", f['top'], 11 + n, f['foot'])
-# fix 2: thin foot of the bluff under the tower; closes the contour mask, so every clipped contour ends on rock
-for f in ROCK_FACES:
-    if f['id'] == 'sraz':
-        rock.append(line_el(f"skala-pata-{f['id']}", [f['top'][-1]] + f['foot'] + [f['top'][0]], kr(), "skala",
-                            sw=1.5, data={'sw': 1.5}))
+for n, f in enumerate(ROCK_FACES):
+    if f['id'] != 'sraz': rock_edge(f"-{f['id']}", f['top'], 11 + n, f['foot'])
 
 # ---------- keep the rest of the user's plan ----------
 DROP = ('hCgN', 'yXnF', 'AV9Y', 'Gnii', '4tAc') + tuple(globals().get('DROP_EXTRA', ()))   # phase files may replace user elements

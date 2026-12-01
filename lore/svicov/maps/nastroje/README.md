@@ -8,12 +8,12 @@ Klíčové verze 1–2 vznikly z jednoho generátoru. Každá verze spouští so
 
 | Soubor | Stav | sha256 |
 |---|---|---|
-| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. `ETAPY=etapa0.py` | `1f89ce5b750e1b1b214d9bc9acc610ad191d04da29c0462b839da363289fca06` |
-| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `c90013b5ccaed8483d3dab4dd06892eb6db24320220878a20a2da8e7d6c52d86` |
+| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. `ETAPY=etapa0.py` | `b75b7a84924661012318d1242305321e7bc92af577d78bf003607a7cad19d744` |
+| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `5a3833a617ec4a91690739b3a6153a7bf2abc82a9345768220123075436c205c` |
 
 Původní podoba v1 a v2 je v git tazích `svicov-plan-v1` a `svicov-plan-v2`. Bývalá samostatná v3 (v2 s výřezem věže) je v tagu `svicov-plan-v3`; uživatel ji 30. 11. 2026 sloučil do v2. Původní v1 vyrobí i dnešní `draw.py` bez `ETAPY` s terénem `t=0.6 gdrop=1.0` (sha256 `62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748`).
 
-Náhledy: v1 `9424e6b096b2e31ca4dc0d5877c247648c045539712701d871f9b2681c4b30bb`, v2 `5b836c746bc0550d580c0df94d0f8807b92a14e4f3480018da4dcbb97ec365c8`.
+Náhledy: v1 `46e57f72c5c87b54b0cabe54add6de2e57946fa9d648648344ef3b95cb412e04`, v2 `a2cb3d7a018c887762e9136f618982d4947a6be7e08188d9cc112e54d8c235cc`.
 
 Stav před skalním srázem pod věží a přeložením mostu (úkol 003, oprava 1d) je v commitu `d9f8527`: v1 `181db253…b662`, v2 `a8a3e949…884a`.
 
