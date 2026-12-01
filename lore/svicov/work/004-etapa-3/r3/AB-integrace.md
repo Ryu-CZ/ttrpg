@@ -1,0 +1,5 @@
+- V hlavním repu na `cbd6917` čistě aplikován `AB-codex.patch` přes `git apply --3way` (R2-1d a posun popisků); v1–v3 a světlé PNG regenerovány do `maps/`. Bez commitu.
+- Terén (dočasný): `9d01f28533dca7b66c102ee7d0d755e4b722b41a82ccf594ca47bc779100dd45` — shoda s AB-codex: ano.
+- v1 Excalidraw `3ec7faa4afca611ea298136e36e303492cc14ca171986cce42f56b55c833fd26`, PNG `ad1f16a5404f4649eee8ab514e3ced565460ae11fd84b0cc200be711ed3ffcbc` — shoda s README: ano.
+- v2 Excalidraw `74b0f911cbba813c0cdfe57b08fae67dd788b6bf793d883b5b73b69ace2b4be8`, PNG `c13351f3258201100efb22b9bbca37e7ba1e596eca66f71d9135ec991b89596c` — shoda s README: ano.
+- v3 Excalidraw `0cb2e3356a8fa700533b05b7297170d024c742cf712e8777009437250a1c1bf3`, PNG `ee3a332906c84798b6d18803620c1a88d17fa117e8c8c76addd949102acfd26b` — shoda s AB-codex: ano.

@@ -1,7 +1,7 @@
-# HANDOFF (master, 1. 12. 2026, ~15:00) — Claude kvóta téměř vyčerpaná
-1. Stav v gitu: 11104e0 (v3 s opravami po revizi 2: podesta +3,8 ve věžičce, štít knihovny ztenčený nad +8,6, střecha nad čelem SZ křídla). 003 (sraz) hotovo.
-2. Nezaintegrováno: `004-etapa-3/patches/R2-1d-na-11104e0.patch` (varianta C: dveře věžička→dvůr práh +1,5, nadpraží +3,3, uvnitř 10 stupňů, venku 7 stupňů s podestou; rozhodnutí mastera, předpoklad). Poznámky `r3/R2-1b.md`, `R2-1c.md`, `R2-1d.md`.
-3. Další krok (jeden builder, hlavní repo): `git apply --3way` R2-1d-na-11104e0.patch na `maps/nastroje/etapa3.py`; posunout popisek podesty, který kříží odkaz dveří do mezipatra (`r3/R2R.md` bod 2); regenerace v3 + PNG postupem `004-etapa-3/result.md` oddíl 0; otisky v1/v2 proti `maps/nastroje/README.md`; výřez okolí věžičky; commit a push.
+# HANDOFF (master, 1. 12. 2026, ~15:45) — Claude kvóta téměř vyčerpaná
+1. Stav v gitu: v3 s variantou C schodiště věžičky (R2-1d) a posunutými popisky věžičky (`patches/AB-codex.patch`, záznam `r3/AB-integrace.md`); v1/v2 otisky beze změny. 003 (sraz) hotovo.
+2. A/B test builderů (oba gpt-6.2-sol, `ab-zadani.md`, `r3/AB-codex.md`, `r3/AB-pi.md`): výsledky rovnocenné; codex čistší kód, ale stál na schvalovacím dialogu; pi bez zdržení. Dialogy codexu v /tmp a projektu smí master potvrdit (uživatel 1. 12.).
+3. Builder-codex wA:p9 (worktree a), builder-pi wA:pA (worktree b), oba gpt-6.2-sol; týdenní limit codex/pi ~17 % (reset 2. 12. 21:53).
 4. Pak revize 3 (reviewer codex, wA:p8): `004-etapa-3/review-2-brief.md` + ověřit nálezy `review-2.md`. Pokud builder je GPT/pi, revizi udělat jiným modelem.
 5. Přijaté nálezy (neopravovat): hrdlo ochozu 0,92 m; nadpraží výstupu z věžičky +10,50; na podestě věžičky 0,51 m² pod 1,90 m (trámy mezipatra); za otevřeným křídlem dveří do dvora jen 0,12 m podesty; pilíř 0,33 m mezi oknem a dveřmi dílny; statika (oblouky podloubí bez klenáků pod trámy, průvlak 4,9 m, uložení patra knihovny 0,38 m) neověřena.
 6. Otevřené pro uživatele: plošina pod srázem vs. plynulý ostroh z náčrtu; rozpor LORE (veřejně „prohloubil studnu“ vs. DM „nikdo nevěděl“); kontrola v3 v aplikaci Excalidraw (nález 4 revize 2); most A.
