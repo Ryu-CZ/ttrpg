@@ -7,6 +7,7 @@ Section 2: the timber front of Igor's workshop becomes a stone wall with a court
 Section 3: a ground-floor entry house ("Přijímna", working name) against the west curtain, between the stair landing
 and the tower.
 Section 4a: upper floor of the library, plan only (dashed outline, pier axes, thickening footprints).
+Section 4b: cross-section A-A of the upper floor in its own frame, section mark in the main plan.
 Brief: work/004-etapa-3/build-brief.md. Coordinates in sketch units (1 unit = 0.12 m)."""
 import os
 exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapy_vez.py')).read())
@@ -209,6 +210,148 @@ EXTRA_TEXT += [
 ]
 # the library label stood where the fourth courtyard axis now ends: moved to the south-east
 EXTRA_TEXT = [(t_[0], 2.0, -126.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
+# ---------- section 4b: upper floor of the library, cross-section A-A ----------
+# Cut at the 4th pier axis (courtyard and west axes coincide, solid masonry on both sides, widest clearance from the
+# reveals), looking north: curtain left, courtyard right. Rv(v, h): v as in the plan (sketch units), h in metres.
+# Existing heights: H_* of etapy_zastavby.py. Everything marked LS_* is an assumption of the drawing proposal.
+LS_U = LF_AX_Y[3]
+assert abs(LS_U - LF_AX_W[3]) < 1e-9
+_co, _ci = _curtain_v(LS_U)                                        # curtain: outer and inner face
+_uw, _uy = lf_west(LS_U), LF_V_Y                                   # outer faces of the upper walls (4a)
+def _m(metres_): return metres_ / UNIT_M
+LS_T, LS_CLEAR, LS_PITCH, LS_OV = _m(0.6), 3.0, 50.0, 0.4          # upper wall, clear height, roof pitch, eaves overhang
+LS_FOUND = -1.0                                                    # drawn depth of the courtyard-side masonry
+LS_FL1 = 3.8                                                       # hall floor (height mark of the v2 elevation)
+LS_FL2 = H_EAVE                                                    # new floor = today's eaves, crown of the library wall
+LS_TIE0 = LS_FL2 + LS_CLEAR                                        # crown of the upper walls
+LS_TIE1 = LS_TIE0 + 0.25
+LS_B0, LS_B1 = LS_FL2 - 0.4, LS_FL2 - 0.1                          # floor beam (pockets above the window apex)
+_tan = math.tan(math.radians(LS_PITCH))
+LS_VM = (_uw + _uy) / 2
+LS_RIDGE = LS_TIE1 + (_uy - _uw) / 2 * UNIT_M * _tan
+LS_EAVE = LS_TIE1 - LS_OV * _tan
+LS_IY = _uy - LS_T                                                 # inner face of the upper courtyard wall
+LS_BW, LS_BY = _ci - _m(0.25), LS_IY + _m(0.35)                    # ends of the floor beam
+assert LS_B0 > H_APEX and abs((_uw + LS_T) - LS_BW) < 0.5 and _uw + LS_T <= _ci and LS_IY < 53
+
+LSX0, LSY0, LSX1, LSY1 = FX0, FY1 + 14, FX1, FY1 + 264             # frame below the library inset of phase 2
+RX0, RY0 = FX0 + 142.0, LSY0 + 184.0                               # x of v = 0, y of courtyard level
+def Rv(v_, h_): return (RX0 + v_, RY0 - h_ * M1)
+def Rp(pts_): return Polygon([Rv(*p_) for p_ in pts_])
+def Rr(v0_, h0_, v1_, h1_): return Rp([(v0_, h0_), (v1_, h0_), (v1_, h1_), (v0_, h1_)])
+FOOTPRINT = FOOTPRINT.union(rect(LSX0, LSY0, LSX1, LSY1))
+L("r-ramec", [(LSX0, LSY0), (LSX1, LSY0), (LSX1, LSY1), (LSX0, LSY1)], sw=1.0, closed=True)
+
+_pkw = Rr(LS_BW, LS_B0, _ci, LS_B1)
+_pky = Rr(LS_IY, LS_B0, LS_BY, LS_B1)
+_pad_w = Rr(_ci, H_FOOT, _ci + _m(0.9), H_WALL)                    # west thickening: foundation to the pier foot
+_n = 24
+_va = (_ci + 53) / 2
+_vault = Rp([(_va - (53 - _ci) / 2 * math.cos(math.pi * k_ / _n), 1.8 + 1.6 * math.sin(math.pi * k_ / _n))
+             for k_ in range(_n + 1)] + [(53, LS_FL1), (_ci, LS_FL1)])
+_vmid = (LS_IY + 53) / 2                                           # leader point of the widened crown
+NEW_BODIES += [
+    ("rez4b-hradba", Rr(_co, H_FOOT, _ci, H_WALL), 'empty'),
+    ("rez4b-nadezdeni", Rr(_uw, H_WALL, _ci, H_EAVE).difference(_pkw), 'solid'),   # outer face assumed
+    ("rez4b-zed-dvur", Rr(53, LS_FOUND, 62, H_EAVE).difference(_pky), 'solid'),
+    ("rez4b-operak", Rp([(62, LS_FOUND), (70, LS_FOUND), (70, 6.2), (62, H_WALL)]), 'solid'),   # height assumed
+    ("rez4b-klenba", _vault.difference(_pad_w), 'solid'),
+    ("rez4b-priloz-zapad", _pad_w, 'cross'),
+    ("rez4b-priloz-dvur", Rp([(70, LS_FOUND), (70 + _m(0.6), LS_FOUND), (70 + _m(0.6), 5.4), (70, 6.0)]), 'cross'),
+    # inward widening of the courtyard crown: carries the 0.22 m of the upper wall that overhangs the inner face
+    ("rez4b-koruna", Rp([(53, 7.95), (53, LS_FL2), (LS_IY, LS_FL2), (LS_IY, 8.1)]).difference(_pky), 'cross'),
+    ("rez4b-horni-zapad", Rr(_uw, LS_FL2, _uw + LS_T, LS_TIE0), 'cross'),
+    ("rez4b-horni-dvur", Rr(LS_IY, LS_FL2, _uy, LS_TIE0), 'cross'),
+    ("rez4b-pilir-dvur", Rp([(_uy, LS_FL2), (_uy + _m(0.5), LS_FL2), (_uy + _m(0.5), 10.9), (_uy, 11.3)]), 'cross'),
+    # west pier: stepped foot from the lower crown (+7) up to the upper wall
+    ("rez4b-pilir-zapad", Rp([(_uw, H_WALL), (_co, H_WALL), (_co, 7.7), (_uw - _m(0.32), 7.8), (_uw - _m(0.32), 8.5),
+                              (_uw - _m(0.25), LS_FL2), (_uw - _m(0.25), 10.9), (_uw, 11.3)]), 'cross'),
+]
+def _RL(id_, pts_, **kw_): L(id_, [Rv(*p_) for p_ in pts_], **kw_)
+def _rbox(id_, v0_, h0_, v1_, h1_):
+    _RL(id_, [(v0_, h0_), (v1_, h0_), (v1_, h1_), (v0_, h1_)], sw=1.0, closed=True, fill="#ffffff")
+_rbox("r-podlaha-patra", _uw + LS_T, LS_B1, LS_IY, LS_FL2)
+_rbox("r-tram", LS_BW, LS_B0, LS_BY, LS_B1)
+# roof: rafters, collar, king post, tie beam on the crown of the upper walls
+_rbox("r-vazny-tram", _uw, LS_TIE0, _uy, LS_TIE1)
+_RL("r-krokve", [(_uw - _m(LS_OV), LS_EAVE), (LS_VM, LS_RIDGE), (_uy + _m(LS_OV), LS_EAVE)], sw=2.5)
+LS_HC = LS_TIE1 + 0.6 * (LS_RIDGE - LS_TIE1)
+_hw = _m((LS_RIDGE - LS_HC - 0.15) / _tan)
+_rbox("r-sloupek", LS_VM - _m(0.08), LS_TIE1, LS_VM + _m(0.08), LS_RIDGE - 0.2)
+_rbox("r-hambalek", LS_VM - _hw, LS_HC, LS_VM + _hw, LS_HC + 0.15)
+# hall windows beyond the cut: dashed outline only (courtyard side: heights assumed equal to the curtain windows)
+_RL("r-okno-zapad", [(_co, H_SILL), (_ci, H_SILL), (_ci, H_APEX), (_uw, H_APEX), (_uw, H_WALL), (_co, H_WALL)],
+    sw=1.0, style="dashed", closed=True)
+_RL("r-okno-dvur", [(53, H_SILL), (62, H_SILL), (62, H_APEX), (53, H_APEX)], sw=1.0, style="dashed", closed=True)
+for _nm, _a, _b in (("zapad", _co, _ci), ("dvur", 53, 62)):
+    _RL(f"r-okno-{_nm}-patka", [(_a, H_SPRING), (_b, H_SPRING)], sw=0.8, style="dashed")
+# floor, ground and foundations
+_RL("r-podlaha-prizemi", [(_ci + _m(0.9), 0.0), (53, 0.0)])
+LS_GW = GE(LS_U) if HILL else H_FOOT                               # terrain at the outer face of the curtain
+_RL("r-teren-zapad", [(_co - 20, LS_GW), (_co, LS_GW)])
+_RL("r-teren-dvur", [(70 + _m(0.6), 0.0), (94, 0.0)])
+for _i in range(5):
+    for _nm, _v, _h in (("z", _co - 17 + 4 * _i, LS_GW), ("d", 79 + 3.5 * _i, 0.0)):
+        _RL(f"r-teren-{_nm}-s{_i}", [(_v, _h), (_v - 3, _h - 0.4)], sw=0.8)
+_RL("r-zaklad-zapad", [(_co - 2, H_FOOT - 0.25), (_ci + _m(0.9) + 2, H_FOOT - 0.25)], sw=1.0, style="dashed")
+_RL("r-zaklad-dvur", [(51, LS_FOUND - 0.25), (70 + _m(0.6) + 2, LS_FOUND - 0.25)], sw=1.0, style="dashed")
+# height marks
+def _kc(x_): return f"{x_:+.1f}".replace('.', ',').replace('-', '−')
+for _i, (_h, _t) in enumerate(((0.0, "±0 nádvoří"), (LS_FL1, f"{_kc(LS_FL1)} podlaha sálu"),
+                               (H_WALL, f"{_kc(H_WALL)} koruna hradby"), (H_APEX, f"{_kc(H_APEX)} hrot oken sálu"),
+                               (LS_FL2, f"{_kc(LS_FL2)} podlaha patra"), (LS_TIE0, f"{_kc(LS_TIE0)} koruna horní zdi"),
+                               (LS_RIDGE, f"{_kc(LS_RIDGE)} hřeben"))):
+    _RL(f"r-kota-{_i}", [(-50, _h), (-40, _h)], sw=1.0)
+    EXTRA_TEXT.append((f"r-kota-t{_i}", *Rv(-52 - len(_t) * 3.2 * 0.55, _h + 0.28), _t, 3.2, INK))
+# labels with leaders: (id, v, h of the text's top left corner, text, leader or None)
+for _id, _v, _h, _t, _lead in (
+        ("krov", 92, 16.4, "vázaný sedlový krov: krokve, hambalek,\nsloupek, vazný trám; šindel, sklon 50°",
+         [(90, 16.1), (LS_VM + _m((LS_RIDGE - 14.9) / _tan) + 0.5, 14.9)]),
+        ("okap", 92, 12.7, f"okap {_kc(LS_EAVE)} (přesah 0,4 m)", [(90, 12.4), (_uy + _m(LS_OV) + 0.8, LS_EAVE)]),
+        ("pata-d", 92, 10.5, "pata pilíře na koruně knihovní zdi +8,6:\nuložení 0,88 m z 1,08 m (pilíř a horní zeď)",
+         [(90, 9.9), (_uy + _m(0.35), 8.75)]),
+        ("operak", 92, 5.6, "opěrák etapy 2 (výška předpoklad)\na příložka 0,6 m (etapa 3)", [(90, 5.0), (73, 4.6)]),
+        ("zaklad", 92, -1.2, "založení: hloubka a šířka neověřeny", [(90, -1.4), (70 + _m(0.6) + 3, LS_FOUND - 0.25)]),
+        ("pata-z", -90, 15.3, "stupňovaná pata pilíře na koruně\nhradby +7,0: rozšíření 0,42 m",
+         [(-30, 14.2), (_co + 0.8, 7.45)]),
+        ("koruna", 7, 7.75, "koruna rozšířená dovnitř\no 0,22 m (návrh)", [(45, 7.45), (_vmid + 0.3, 8.07)]),
+        ("tram", 8, 10.7, "nové patro,\nsvětlá výška 3,0 m\nstropní trám 8,2–8,5", None),
+        ("sal", 13, 6.0, "sál (etapa 2)\nokna za řezem čárkovaně", None),
+        ("prizemi", 18, 1.4, "přízemí, klenutý pas\n(tvar předpoklad)", None),
+        ("priloz-z", 8, -1.4, "← zesílení 0,9 m (etapa 3)", None),
+        ("hradba", -33, 2.5, "hradba", None),
+        ("nadvori", 80, 1.1, "nádvoří", None),
+        ("teren", _co - 37, LS_GW - 0.55, f"terén u líce {_kc(LS_GW)}", None)):
+    EXTRA_TEXT.append((f"r-t-{_id}", *Rv(_v, _h), _t, 3.2, INK))
+    if _lead: _RL(f"r-odkaz-{_id}", _lead, sw=0.6)
+EXTRA_TEXT += [
+    ("r-titul", LSX0 + 6, LSY0 + 4, "Knihovna, etapa 3 (návrh): příčný řez", 6, INK),
+    ("r-podtitul", LSX0 + 6, LSY0 + 15,
+     "řez A–A v ose 4. pilíře (12,13 m od severozápadního rohu), pohled k severu: vlevo hradba, vpravo nádvoří", 3.6, INK),
+    ("r-pozn", LSX0 + 6, RY0 + 37,
+     "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, světlá výška patra 3,0 m, sklon 50°, přesah 0,4 m;\n"
+     "pilíře vyložené 0,5 m (dvůr) a 0,40–0,25 m (hradba). Tvar klenby, výška opěráku, líc gotického nadezdění,\n"
+     "dvorní okna a hloubka založení nejsou v generátoru určené. Odvodnění není zakreslené.", 3.2, INK),
+]
+LSBX, LSBY = LSX1 - 60.0, LSY1 - 9.0                               # scale bar of the section (5 m)
+L("r-meritko", [(LSBX, LSBY), (LSBX + 5 * M1, LSBY)], sw=2.0)
+for _i in range(6):
+    L(f"r-meritko-{_i}", [(LSBX + M1 * _i, LSBY - 2.5), (LSBX + M1 * _i, LSBY + 2.5)], sw=1.0)
+EXTRA_TEXT.append(("r-meritko-t", LSBX + 5 * M1 + 3, LSBY - 2.5, "5 m", 3.5, INK))
+# section mark A-A in the main plan: end strokes outside the building, arrows to the north (viewing direction)
+_north = (-T[0], -T[1])
+# (stroke, arrow, letter): west letter beyond the stroke; courtyard letter south of it, clear of the library label
+for _nm, _v0, _v1, _end, _tp in (("z", -30.0, -21.0, -30.0, (LS_U - 3, -36.0)), ("d", 81.0, 87.0, 81.0, (LS_U + 5, 84.0))):
+    L(f"e3-rez-A-{_nm}", [P(LS_U, _v0), P(LS_U, _v1)], sw=4.0)
+    L(f"e3-rez-A-{_nm}-sipka", [P(LS_U, _end), P(LS_U - 7, _end)], sw=1.5)
+    _chevron(f"e3-rez-A-{_nm}-hrot", P(LS_U - 10, _end), _north, 4.5, INK, 1.0, closed=True)
+    _ax, _ay = P(*_tp)
+    EXTRA_TEXT.append((f"e3-rez-A-{_nm}-t", _ax - 2.0, _ay - 4.0, "A", 6, INK))
+EXTRA_TEXT = [(t_[0], 4.5, *t_[2:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]   # beside the mark
+assert abs(lf_west(LS_U) - _uw) < 1e-9                              # the fitted west face is unchanged
+print("rez A-A u", round(LS_U, 2), "| hradba v", round(_co, 2), round(_ci, 2), "| horni lice v", round(_uw, 2), round(_uy, 2),
+      "| koruna", round(LS_TIE0, 2), "okap", round(LS_EAVE, 2), "hreben", round(LS_RIDGE, 2), "| teren", round(LS_GW, 2))
+
 _finish_v2 = FINISH_PLAN
 def FINISH_PLAN():
     """legend row of the dashed outline, between the style rows and the line rows of etapa0.py"""
