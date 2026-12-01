@@ -14,7 +14,8 @@ Layers, in this order (all constants below):
   5. no ground below the reference level outside the narrow channel, except a shallow strip along its edge where
      H0 on the edge already lies below the level (at most 0.105 step);
   6. inner road: one profile that never falls towards the castle and stays within ROAD_MAX of H0;
-  7. drainage: priority flood on the grid, only raising, only where a hollow would trap water.
+  7. drainage: priority flood on the grid, only raising, only where a hollow would trap water (capped on the
+     open ground of the outer bailey, fix 1c).
   8. fix 1d (sraz.py): rock bluff and spur under the tower, river drawn closer, new approach road.
 H(p) = A(p) (layers 1-6, analytic) + bilinear correction of layer 7 (none on the road and in the channel)
 + bilinear difference of layer 8."""
@@ -83,6 +84,9 @@ ROAD_MAX = 0.14                                    # the profile stays this clos
 PAD_BAILEY = 6.0                                   # a flat threshold pad dies out this far from the outer bailey
 # --- 7 drainage ---
 EPS = 0.00012                                      # 0.1 % in steps per unit
+FILL_CAP = 0.145                                   # outer bailey off the road: the fill stays this close to H0
+FILL_EDGE = 6.0                                    # the cap fades out this far outside the bailey ...
+FILL_ROAD = (17.0, ROAD_BAND[1])                   # ... and towards the inner road (none .. full)
 # second pass on a finer grid where the field changes faster than the base grid (under walls, at the gates):
 # (x0, x1, y0, y1); the window edge is the way out, so the correction is zero there
 REFINE_D = 0.25
@@ -458,7 +462,18 @@ class Hill:
         c = sum(self._at(g, p) for g in self.corr)
         if not c: return 0.0
         c *= step(self.S.nearest(p)[0], CH_W, CH_W + CH_RAMP)       # nothing in the channel: bilinear cells reach in
-        return c * (1 - self.road_weight(p)[0])                     # the road keeps its never falling profile
+        c *= 1 - self.road_weight(p)[0]                             # the road keeps its never falling profile
+        return self._cap_fill(p, c)
+    def _cap_fill(self, p, c):
+        """fix 1c: no drainage fill above FILL_CAP on the working ground of the outer bailey (a shallow hollow
+        that stays there is accepted)"""
+        if c <= 0 or not (-20 < p[0] < 380 and -320 < p[1] < 170): return c
+        db = self.t['dist_poly'](p, self.t['BAILEY'])
+        if db >= FILL_EDGE: return c
+        w = (1 - step(db, 0.0, FILL_EDGE)) * step(self.road.nearest(p)[0], *FILL_ROAD)
+        if w <= 0: return c
+        over = self.A(p) + c - self.S.H(p) - FILL_CAP
+        return c - min(c, over) * w if over > 0 else c
     def H(self, p):
         h = self.A(p) + self.correction(p)
         return h + self._at(self.bluff.grid, p) if self.bluff and self.bluff.grid else h    # layer 8 after solve()
