@@ -14,6 +14,7 @@ pre = pre.replace("SRC, OUT = sys.argv[1], sys.argv[2]", "").replace("d = json.l
 exec(pre)  # geometry helpers: pair, face, center, soften, build_run, Noise, ...
 
 d = json.load(open(SRC))
+ROCK_FACES = d.pop('svicov_rock', [])          # fix 1d: near-vertical faces (sraz.py)
 els = [e for e in d['elements'] if not e.get('isDeleted')]
 
 def run(specs, start, end, ext=0.0):
@@ -155,6 +156,7 @@ kc = Keys(globals().get('CONTOUR_KEYS', 'a'))   # phase files with many contours
 out_contours = []
 mask = ALLW.buffer(0.4)
 if FOOTPRINT is not None: mask = mask.union(FOOTPRINT)
+for f in ROCK_FACES: mask = mask.union(Polygon(f['top'] + f['foot']))
 for e in els:
     if not e['id'].startswith('vrst-') or e['type'] != 'line': continue
     pts = [(e['x'] + p[0], e['y'] + p[1]) for p in e['points']]
@@ -246,34 +248,51 @@ for (id_, pts, sw, style, color, closed, fill) in EXTRA_LINES:
 # ---------- rock edge of the garden outcrop ----------
 kr = Keys('b2')
 rock = []
-EDGE = [(147, -53), (199, -137), (185, -194)]
-rng = random.Random(5)
-el = LineString(EDGE); L = el.length
-# scalloped edge line (bumps facing downhill = to the east)
-pts = []; s = 0.0
-while s < L:
-    w = rng.uniform(3.5, 7.0); s1 = min(L, s + w)
-    a = el.interpolate(s); b = el.interpolate(s1)
-    tv = norm((b.x - a.x, b.y - a.y)) if s1 > s else (1, 0)
-    nr = (-tv[1], tv[0])  # normal towards the downhill (east) side
-    hgt = rng.uniform(0.8, 1.8)
-    for k in range(0, 7):
-        u = k / 6; q = el.interpolate(s + (s1 - s) * u)
-        bump = math.sin(math.pi * u) * hgt
-        pts.append((q.x + nr[0] * bump, q.y + nr[1] * bump))
-    s = s1
-rock.append(line_el("skala-hrana", pts, kr(), "skala", sw=0.8))
-# short irregular strokes down the rock face
-s = 2.0
-while s < L - 2:
-    a = el.interpolate(s); b = el.interpolate(min(L, s + 0.5))
-    tv = norm((b.x - a.x, b.y - a.y)); nr = (-tv[1], tv[0])
-    ln = rng.uniform(3, 7.5)
-    p0 = (a.x + nr[0] * 2.0, a.y + nr[1] * 2.0)
-    p1 = (p0[0] + nr[0] * ln * 0.5 + tv[0] * rng.uniform(-1, 1), p0[1] + nr[1] * ln * 0.5 + tv[1] * rng.uniform(-1, 1))
-    p2 = (p0[0] + nr[0] * ln + tv[0] * rng.uniform(-1.5, 1.5), p0[1] + nr[1] * ln + tv[1] * rng.uniform(-1.5, 1.5))
-    rock.append(line_el(f"skala-srafa-{int(s)}", [p0, p1, p2], kr(), "skala", sw=0.5))
-    s += rng.uniform(3.0, 6.0)
+def rock_edge(name, edge, seed, foot=None):
+    """scalloped edge with strokes down the face; with foot (polyline) the strokes span the face, long and short"""
+    rng = random.Random(seed)
+    el = LineString(edge); L = el.length
+    # scalloped edge line (bumps facing downhill = to the right of the walking direction on screen)
+    pts = []; s = 0.0
+    while s < L:
+        w = rng.uniform(3.5, 7.0); s1 = min(L, s + w)
+        a = el.interpolate(s); b = el.interpolate(s1)
+        tv = norm((b.x - a.x, b.y - a.y)) if s1 > s else (1, 0)
+        nr = (-tv[1], tv[0])  # normal towards the downhill side
+        hgt = rng.uniform(0.8, 1.8)
+        for k in range(0, 7):
+            u = k / 6; q = el.interpolate(s + (s1 - s) * u)
+            bump = math.sin(math.pi * u) * hgt
+            pts.append((q.x + nr[0] * bump, q.y + nr[1] * bump))
+        s = s1
+    rock.append(line_el(f"skala-hrana{name}", pts, kr(), "skala", sw=0.8))
+    # short irregular strokes down the rock face
+    s = 2.0; k = 0                    # k: every other stroke on a high face is long
+    if foot is not None:             # stroke from the edge towards the matching point of the foot (same length share)
+        fl = LineString(foot[::-1])
+        while s < L - 2:
+            a = el.interpolate(s); b = fl.interpolate(fl.length * s / L)
+            d = norm((b.x - a.x, b.y - a.y)); tv = (-d[1], d[0])
+            t = 1.0 if k % 2 == 0 else rng.uniform(0.35, 0.6)
+            p0 = (a.x + d[0] * 1.8, a.y + d[1] * 1.8)
+            p2 = (a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+            j = rng.uniform(-1, 1)
+            p1 = ((p0[0] + p2[0]) / 2 + tv[0] * j, (p0[1] + p2[1]) / 2 + tv[1] * j)
+            if math.dist((a.x, a.y), p2) > 3.0:
+                rock.append(line_el(f"skala-srafa{name}-{int(s)}", [p0, p1, p2], kr(), "skala", sw=0.5))
+            s += rng.uniform(2.6, 3.6); k += 1
+        return
+    while s < L - 2:
+        a = el.interpolate(s); b = el.interpolate(min(L, s + 0.5))
+        tv = norm((b.x - a.x, b.y - a.y)); nr = (-tv[1], tv[0])
+        ln = rng.uniform(3, 7.5)
+        p0 = (a.x + nr[0] * 2.0, a.y + nr[1] * 2.0)
+        p1 = (p0[0] + nr[0] * ln * 0.5 + tv[0] * rng.uniform(-1, 1), p0[1] + nr[1] * ln * 0.5 + tv[1] * rng.uniform(-1, 1))
+        p2 = (p0[0] + nr[0] * ln + tv[0] * rng.uniform(-1.5, 1.5), p0[1] + nr[1] * ln + tv[1] * rng.uniform(-1.5, 1.5))
+        rock.append(line_el(f"skala-srafa{name}-{int(s)}", [p0, p1, p2], kr(), "skala", sw=0.5))
+        s += rng.uniform(3.0, 6.0)
+rock_edge('', [(147, -53), (199, -137), (185, -194)], 5)             # garden outcrop
+for n, f in enumerate(ROCK_FACES): rock_edge(f"-{f['id']}", f['top'], 11 + n, f['foot'])
 
 # ---------- keep the rest of the user's plan ----------
 DROP = ('hCgN', 'yXnF', 'AV9Y', 'Gnii', '4tAc') + tuple(globals().get('DROP_EXTRA', ()))   # phase files may replace user elements
@@ -340,7 +359,7 @@ def width_for(e):
     if '-vypln-' in i: return 0.5
     if (e.get('customData') or {}).get('sw') is not None: return e['customData']['sw']
     if '-lic-' in i or i in ('leg-zdivo-l', 'leg-mladsi-l'): return 3.0
-    if i == 'skala-hrana' or i == 'leg-skala': return 2.0
+    if i.startswith('skala-hrana') or i == 'leg-skala': return 2.0
     if i.startswith('skala-srafa') or i.startswith('leg-skala-s'): return 1.5
     if i.startswith('leg-vrst'): return 1.5
     if e['type'] == 'line' and e['strokeColor'] == '#2f9e44': return 4.0

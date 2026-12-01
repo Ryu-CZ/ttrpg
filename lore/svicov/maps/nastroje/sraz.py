@@ -36,6 +36,20 @@ BRINK = [(-74, 160, None), (-50, 178, -0.5), (-24, 197, 0.5), (-2, 214, 1.5), (1
 LINES = (CROWN, FOOT, SHOULDER, BRINK)
 LINE_HALF = 1.5
 
+# --- near-vertical faces drawn as "skalní hrana" (step 2): top edge west -> east (downhill = south) and foot east ->
+# west; the two close into a lens, contours end only on it ---
+FACES = [
+    {'id': 'sraz',                                 # under the tower, contours 5..10
+     'top': [(-42, 99), (-25, 110.5), (0, 121), (21, 125.5), (50, 124.5), (66, 122.5), (80, 114), (97, 101.5)],
+     'foot': [(97, 101.5), (96, 122), (84, 141), (68, 150.5), (50, 152), (31, 153.5), (15, 153.5), (0, 151.5),
+              (-15, 148), (-28, 142.5), (-36, 125), (-42, 99)]},
+    {'id': 'reka',                                 # above the river south-west of the bridge, contours -6..1
+     'top': [(-31, 205.5), (-15, 204), (-5, 213), (5, 221.5), (15, 229.8), (25, 233.4), (31, 235), (40, 233.2),
+             (50, 230.8), (61, 243)],
+     'foot': [(61, 243), (50, 255), (40, 248.8), (31, 243.9), (25, 241.3), (15, 237.5), (5, 234.8), (-5, 229.9),
+              (-15, 224.5), (-25, 218), (-31, 205.5)]},
+]
+
 # --- rebuilt region: tower foot and gate (north), western bank, old river axis (south), road shoulder (east) ---
 _ARC = [(31 + 85 * math.cos(math.radians(a)), 37 + 85 * math.sin(math.radians(a))) for a in range(10, 151, 10)]
 NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8), (171, 67), (150, 64), (137, 50)] + _ARC + [(-48, 62)]
