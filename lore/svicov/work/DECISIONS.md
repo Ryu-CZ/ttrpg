@@ -97,3 +97,7 @@ Uživatel zadal etapu 3 náčrtem a vizí `maps/svicov-plan-etapa3-vize.excalidr
 - **Platí od etapy 1** (cesta vedla pod věží vždy). Mění se v1, v2 i v3; otisky v README se aktualizují.
 - Poznámka mastera: příchozí od mostu má hrad po levici (krytý štítem), opak pravidla Vitruvia 1.5.2. Uživatel rozhoduje podle palby a prostoru u brány; nechává se.
 - **Hotovo (master, 1. 12. 2026):** kroky K1–K8 podle `005-most-pod-vezi/navrh.md` a `kroky.md`; revize 1 (Sonnet) bez blokujících nálezů, nálezy 1–3 opraveny (K7, L1). Přijato: dlouhá rovná mostovka s nájezdem na plošině (revize 1, nález 4).
+
+## LORE — studna (uživatel, 1. 12. 2026)
+
+- Veřejně se ví, že Ramon studnu prohloubil, protože výkopové práce někdo viděl. Tajné (DM) je, že v ní našel jeskyni. Nahrazuje „o výkopu nikdo nevěděl“. Upraveno `LORE.md` (oddíl DM ONLY) a `ARCHITECTURE.md` (zmínka o jeskyni přesunuta jen do DM poznámek).

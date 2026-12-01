@@ -52,7 +52,7 @@ Otevřené: kudy se vynáší ostatní odpad (popel, kuchyňské zbytky); zda se
 
 ## Pracovní model vývoje
 
-1. **Původní tvrz:** malý obranný areál, věž, hradba, brána a hospodářské zázemí. Ramon nejdřív obývá věž (oprava střechy, nová podlaží, krb), opravuje ruinu, obnovuje a prohlubuje studnu z ruiny; nachází jeskyně. Igor si vedle věže staví přístřešek jako dílnu, k němu přibude kuchyně se společným ohněm, se sdíleným komínem a dvířky do zahrady. Viz LORE.md, část Neveřejné: počátky tvrze.
+1. **Původní tvrz:** malý obranný areál, věž, hradba, brána a hospodářské zázemí. Ramon nejdřív obývá věž (oprava střechy, nová podlaží, krb), opravuje ruinu, obnovuje a prohlubuje studnu z ruiny (podrobnosti jen pro DM v LORE.md). Igor si vedle věže staví přístřešek jako dílnu, k němu přibude kuchyně se společným ohněm, se sdíleným komínem a dvířky do zahrady. Viz LORE.md, část Neveřejné: počátky tvrze.
 2. **První řád:** vznikají společné ubikace a písárna, první samostatné knihovní prostory. Tvrz stále nabízí prostor na nádvoří. Počet členů roste, později se ustálí pod 20.
 3. **Gotická expanze:** první samostatnou stavbou je knihovna u západní hradby (viz výše). Dále přibývají vyšší kamenná křídla uvnitř opevnění, lomená okna, klenby, strmé střechy, galerie a mezipatra. Původní zdi jsou zachovány či obestavěny. Podzemí slouží zvlášť k izolaci nebezpečných sbírek.
 4. **Renesanční adaptace:** lepší světlo ve studovnách, praktické skříně, arkýře, dřevěné obložení a jemně zdobené portály. Předsazená patra, lávky a kryté průchody zmenšují plochu nádvoří a propojují nepravidelná podlaží.
