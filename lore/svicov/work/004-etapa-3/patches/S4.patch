@@ -1,0 +1,81 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 70d49b3..9e225b4 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -1156,7 +1156,7 @@ DZ_RIDGE = dz_roof(DZ_UM)
+ DZ_EL = DZ_EAVE + DZ_PLATE - DZ_OV * _dz_tan                       # eaves tip
+ assert abs(DZ_RIDGE - 13.8) < 0.1
+ ZSX0, ZSY0 = QSX1 + 14, LSY0                                       # third column of frames
+-ZSX1, ZSY1 = ZSX0 + (FX1 - FX0), ZSY0 + 280
++ZSX1, ZSY1 = ZSX0 + (FX1 - FX0), ZSY0 + 510                         # S3 above, end by the tower below
+ DZ_K = 1.4
+ ZX0, ZGY = ZSX0 + 140.0, ZSY0 + 220.0                              # x of the front face, y of courtyard level
+ def Zv(u_, h_): return (ZX0 + (u_ - E_GABLE) * DZ_K, ZGY - h_ * M1 * DZ_K)
+@@ -1239,6 +1239,67 @@ print("6: rez v", DZ_V, "| hradba u", round(DZ_UI, 2), round(DZ_UO, 2), "| nadez
+       "| chodba u", [round(x_, 2) for x_ in DZ_COR], "u komina", [round(x_, 2) for x_ in DZ_CORK],
+       "| podchozi +7 min m", round(min(dz_roof(DU_FR1), dz_roof(DZ_UI)) - H_WALL, 3), "| nadezdivka", round(DZ_EAVE - H_WALL, 2))
+ 
++# end by the tower (same frame, same scale): developed section along the corridor (x = v) and on along the footbridge
++# (x = distance along its axis), seen from the curtain side: house left, tower right. Yv(s, h).
++DY_S0, DY_GTOP, DY_DH, DY_TW = 84.0, 11.0, 2.05, 22.0              # left end; gable top; gable door; drawn tower wall
++DY_RLO, DY_RHI, DY_TOP = 4.0, 5.5, 14.8                            # annex lean-to: low end (sketch), high edge; break
++DY_WIN, DY_TDH = (12.2, 13.6), 2.0                                 # tower window and door height as in the v2 section
++DY_ST = DU_GV1 + DU_BAXIS.length                                   # tower face at the end of the footbridge
++DY_HIP = DU_GV1 - (DZ_RIDGE - DY_GTOP) / _dz_tan / UNIT_M          # half hip from the gable top up to the ridge
++DY_PAR = DU_GV1 - (DY_WIN[0] - DY_GTOP) / _dz_tan / UNIT_M         # half hip at the level of the window sill
++YX0, YGY = ZSX0 + 150.0, ZSY0 + 480.0
++def Yv(s_, h_): return (YX0 + (s_ - DY_S0) * DZ_K, YGY - h_ * M1 * DZ_K)
++def Yr(s0_, h0_, s1_, h1_): return Polygon([Yv(s0_, h0_), Yv(s1_, h0_), Yv(s1_, h1_), Yv(s0_, h1_)])
++NEW_BODIES += [
++    ("rez6-stit", Yr(DU_GV0, DZ_FOUND, DU_GV1, DY_GTOP).difference(Yr(DU_GV0 - 1, H_WALL, DU_GV1 + 1, H_WALL + DY_DH)),
++     'cross'),
++    ("rez6-vez", Yr(DY_ST, DZ_FOUND, DY_ST + DY_TW, DY_TOP).difference(
++        Yr(DY_ST - 1, H_WALL, DY_ST + DY_TW + 1, H_WALL + DY_TDH)), 'empty'),
++]
++def _YL(id_, pts_, **kw_): L(id_, [Yv(*p_) for p_ in pts_], **kw_)
++def _ybox(id_, s0_, h0_, s1_, h1_, **kw_):
++    _YL(id_, [(s0_, h0_), (s1_, h0_), (s1_, h1_), (s0_, h1_)], closed=True, **{'sw': 1.0, **kw_})
++for _i, _h in enumerate((3.8, H_WALL)):
++    _ybox(f"x-v-strop-{_i}", DY_S0, _h - DZ_BEAM, DU_GV0, _h, fill="#ffffff")
++_YL("x-v-podlaha-prizemi", [(DY_S0, 0.0), (DY_ST, 0.0)], sw=1.5)
++_YL("x-v-valba", [(DY_S0, DZ_RIDGE), (DY_HIP, DZ_RIDGE), (DU_GV1, DY_GTOP)], sw=2.5)
++_ybox("x-v-lavka", DU_GV1, H_WALL - 0.15, DY_ST, H_WALL, sw=2.0, fill="#ffffff")
++_YL("x-v-pult", [(DU_GV1, DY_RLO), (DY_ST, DY_RHI)], sw=2.5)
++_ybox("x-v-okno", DY_ST - 0.6, DY_WIN[0], DY_ST + 5.0, DY_WIN[1], style="dashed", fill="#ffffff")
++_YL("x-v-parapet", [(DY_PAR, DY_WIN[0]), (DY_ST - 0.6, DY_WIN[0])], sw=0.8, style="dotted")
++_YL("x-v-vez-zlom", [(DY_ST, DY_TOP), (DY_ST + 8, DY_TOP), (DY_ST + 10, DY_TOP + 0.4), (DY_ST + 12, DY_TOP - 0.4),
++                     (DY_ST + 14, DY_TOP), (DY_ST + DY_TW, DY_TOP)], sw=1.0)
++_YL("x-v-zaklad", [(DU_GV0 - 2, DZ_FOUND - 0.25), (DU_GV1 + 2, DZ_FOUND - 0.25)], sw=1.0, style="dashed")
++for _i, (_h, _t) in enumerate(((0.0, "±0 nádvoří"), (H_WALL, "+7,0 chodba, lávka, práh věže"),
++                               (DY_GTOP, f"{_kc(DY_GTOP)} vrchol štítu"), (DZ_RIDGE, f"{_kc(DZ_RIDGE)} hřeben"))):
++    _y = Yv(DY_S0, _h)[1]
++    L(f"x-v-kota-{_i}", [(ZSX0 + 133, _y), (ZSX0 + 143, _y)], sw=1.0)
++    EXTRA_TEXT.append((f"x-v-kota-t{_i}", ZSX0 + 131 - len(_t) * 3.2 * 0.55, _y - 2.4, _t, 3.2, INK))
++for _id, _h, _t, _to in (("okno", 14.2, f"okno věže +12,2 až +13,6", (DY_ST + 4, 13.2)),
++                         ("parapet", 12.3, "valba je ve výšce parapetu\n≈3,2 m od okna", None),
++                         ("dvere-vez", 9.6, "dveře věže +7,0", (DY_ST + 8, 8.4)),
++                         ("pult", 5.0, "pultová střecha přístavku,\nvysoká hrana +5,5", (DY_ST - 3, DY_RHI - 0.35))):
++    _y = Yv(DY_S0, _h)[1]
++    EXTRA_TEXT.append((f"x-v-t-{_id}", _zxr, _y, _t, 3.2, INK))
++    if _to: L(f"x-v-odkaz-{_id}", [(_zxr - 2, _y + 2.0), Yv(*_to)], sw=0.6)
++EXTRA_TEXT += [
++    ("x-v-t-valba", *Yv(DY_S0, 15.2), "polovalba 50°", 3.2, INK),
++    ("x-v-t-dvere", *Yv(DY_S0 + 3, 9.9), "dveře ve štítu\n0,9 × 2,05 m", 3.2, INK),
++    ("x-v-t-lavka", *Yv(DU_GV1 + 2.5, 8.1), "lávka", 3.2, INK),
++    ("x-v-t-lavka-m", *Yv(DU_GV1 + 2.0, 6.55), f"{(DY_ST - DU_GV1) * UNIT_M:.1f} m".replace('.', ','), 3.2, INK),
++    ("x-v-t-pristavek", *Yv(DU_GV1 + 2.0, 2.2), "přístavek", 3.2, INK),
++    ("x-v-t-vez", *Yv(DY_ST + 7, 3.0), "věž", 3.2, INK),
++    ("x-v-titul", ZSX0 + 6, ZSY0 + 288, "Konec u věže: rozvinutý řez podél chodby a lávky", 4.5, INK),
++    ("x-v-podtitul", ZSX0 + 6, ZSY0 + 296,
++     "pohled od hradby do nádvoří: vlevo hlavní dům, vpravo věž; polovalba za řezem obrysem", 3.2, INK),
++    ("x-v-pozn", ZSX0 + 6, ZSY1 - 14,
++     "Lávka je odnímatelná. Předpoklady: spodní konec pultu u štítu +4,0 (náčrt),\n"
++     "poloha okna po obvodu věže a tvar jejího zdiva se zde neřeší.", 3.2, INK),
++]
++print("6: konec u veze | stit", round(DU_GV0, 2), round(DU_GV1, 2), "| lavka m", round((DY_ST - DU_GV1) * UNIT_M, 3),
++      "| valba od v", round(DY_HIP, 2), "| valba v urovni parapetu od okna m", round((DY_ST - DY_PAR) * UNIT_M, 3),
++      "| stit pod parapetem m", round(DY_WIN[0] - DY_GTOP, 2), "| pult pod lavkou m", round(H_WALL - DY_RHI, 2))
++
+ # ---------- review 1, R1-4: neutral labels in v3 (the wording of v1/v2 stays frozen in the older scripts) ----------
+ _NEUTRAL = {"e0-studna-t": "studna", "t-p2-t": "světnice", "t-p3-t": "pracovna"}
+ assert set(_NEUTRAL) <= {t_[0] for t_ in EXTRA_TEXT}

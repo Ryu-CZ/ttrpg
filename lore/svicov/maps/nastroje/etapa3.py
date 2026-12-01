@@ -123,10 +123,12 @@ L("e3-okno-dilna", list(_wg.intersection(WS_WIN).coords), sw=1.0, style="dashed"
 EXTRA_LINES = [l_ for l_ in EXTRA_LINES if not l_[0].startswith("dv-pristresek")]
 _dp3 = _wface.interpolate(D3_T, normalized=True)
 swing("dv-dilna-dvur", (_dp3.x + WN[0] * WK - WU[0] * D3_HW, _dp3.y + WN[1] * WK - WU[1] * D3_HW), WU, WN, 2 * D3_HW)
-# roof drainage, rough: one arrow down to the courtyard, outlet beside the door (tower side)
+# roof drainage, rough: one arrow down to the courtyard, through the pier between window and door, so that it ends
+# in the courtyard north of the entry house (HR-4)
 _wfall = (-WN[0], -WN[1])
-WS_OUTLET = _along(_along(_wk, WU, 36.0), _wfall, 10.0)
-L("e3-odtok-dilna-osa", [_along(WS_OUTLET, _wfall, -38.0), _along(WS_OUTLET, _wfall, -2.0)], sw=2.0, color=WATER)
+_wo = _wface.interpolate((121.5 - _wu0) / (_wu1 - _wu0), normalized=True)
+WS_OUTLET = _along((_wo.x, _wo.y), _wfall, 12.0)
+L("e3-odtok-dilna-osa", [_along(WS_OUTLET, _wfall, -34.0), _along(WS_OUTLET, _wfall, -2.0)], sw=2.0, color=WATER)
 _chevron("e3-odtok-dilna-hrot", WS_OUTLET, _wfall, 7, WATER, 1.0, closed=True)
 
 EXTRA_TEXT = [(t_[0], t_[1], t_[2], "Igorova dílna\n(etapa 3)", *t_[4:]) if t_[0] == "e1-dilna-t" else t_ for t_ in EXTRA_TEXT]
@@ -258,13 +260,18 @@ EXTRA_LEGEND = [(i_, s_, "etapa 1: dřevo (prevét, rumpál)") if i_ == "drevo" 
 EXTRA_TEXT = [t_ for t_ in EXTRA_TEXT if t_[0] != "e0-vstup-t"]       # "from the timber gallery": no longer true
 EXTRA_TEXT = [(t_[0], -116.4, -97.1, "prevét\n(etapa 1)", *t_[4:]) if t_[0] == "e1-prevet-t" else t_ for t_ in EXTRA_TEXT]
 EXTRA_TEXT += [
-    ("e3-prijimna-t", 6.7, -49.4, "Přijímna\n(etapa 3)", 5, INK),
+    ("e3-prijimna-t", -53.1, -70.4, "Přijímna\n(etapa 3)", 4.5, INK),       # in the main house (HR-4)
+    ("e3-pristavek-t", 8.7, -48.0, "přístavek,\nsklad", 4, INK),
     ("e3-sin-t", -40.7, -76.5, "síň", 4, INK),
     ("e3-jizba-t", -19.2, -63.7, "jizba", 4, INK),
     ("e3-kamna-t", -27.7, -49.9, "kamna", 3.5, INK),
     ("e3-lavka-t", -9.8, -34.4, "lávka do\nvěže +7", 3.5, INK),
     ("e3-dvere-sal-t", -83.7, -111.7, "dveře do\nsálu +3,8", 3, INK),
 ]
+# summit: the marker stays where "vrchol ▲" drew it in Excalidraw (width of "vrchol " from measured labels), the word
+# moves up-left beside it into the free courtyard, clear of the new front wall and with no line between (HR-4). The trailing space widens the text box.
+VRCHOL = (34.3, -78, "▲ ")
+EXTRA_TEXT.append(("e3-vrchol-t", 3.2, -88.5, "vrchol", 9, "#9c6644"))
 L("e3-lavka-odkaz", [(-8.0, -24.8), (DU_BAXIS.interpolate(0.5, normalized=True).x, DU_BAXIS.interpolate(0.5, normalized=True).y)],
   sw=0.8)
 L("e3-dvere-sal-odkaz", [(-69.8, -112.3), P(E_GABLE, 26.5)], sw=0.8)   # former gable window, axis v = 26.5

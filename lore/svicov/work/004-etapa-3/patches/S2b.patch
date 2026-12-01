@@ -1,0 +1,52 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 0d1991a..57f236a 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -738,7 +738,7 @@ LQ_CR = LQ_FL + 3.0                                                # clear heigh
+ LQ_TIE1 = LQ_CR + 0.25                                             # tie beam on the crown
+ LQ_PITCH, LQ_OV = 30.0, 0.4                                        # roof pitch, eaves overhang (m)
+ LQ_B0, LQ_B1 = LQ_FL - 0.4, LQ_FL - 0.1                            # floor beam
+-LQ_SPR, LQ_APX = 2.0, 3.3                                          # arcade: springing and apex of the pointed arches
++LQ_SPR, LQ_APX = 1.8, 3.4                                          # arcade: springing (library vault, 4b) and apex
+ LQ_VAPX = 3.4                                                      # crown of the groin vault (springing as the arches)
+ LQ_MFL, LQ_MB0, LQ_MB1 = 3.8, 3.4, 3.7                             # mezzanine floor (= library hall floor), its beam
+ LQ_MSILL, LQ_MSPR, LQ_MAPX = 4.8, 5.8, 6.3                         # mezzanine windows, width as the upper ones
+@@ -746,7 +746,8 @@ LQ_WSILL, LQ_WSPR, LQ_WAPX, LQ_WW = 8.0, 9.0, 9.5, 0.7             # upper windo
+ LQ_FOUND = -1.0                                                    # drawn depth of the new foundations
+ _qtan = math.tan(math.radians(LQ_PITCH))
+ LQ_EAVE = LQ_TIE1 - LQ_OV * _qtan
+-assert LQ_APX < LQ_VAPX <= LQ_MB0 < LQ_MB1 < LQ_MFL < LQ_MSILL < LQ_MSPR < LQ_MAPX < LQ_B0
++assert LQ_APX <= LQ_VAPX <= LQ_MB0 < LQ_MB1 < LQ_MFL < LQ_MSILL < LQ_MSPR < LQ_MAPX < LQ_B0
++assert LQ_APX == LQ_VAPX                                           # one height mark in B-B for both
+ assert LQ_WAPX < LQ_EAVE and LQ_FL + LF_DH < LQ_CR
+ def lq_td(p_):
+     """(t along the arcade from LW_S, d from the courtyard line into the wing), metres"""
+@@ -840,7 +841,7 @@ for _nm, _n in (("a", LQ_CO), ("b", LQ_CI)):
+ def _kc2(x_): return f"{x_:+.2f}".replace('.', ',').replace('-', '−')
+ for _i, (_h, _ty, _t) in enumerate((
+         (0.0, 0.0, "±0 nádvoří"), (LQ_SPR, LQ_SPR, f"{_kc(LQ_SPR)} pata oblouků a klenby"),
+-        (LQ_APX, 3.05, f"{_kc(LQ_APX)} vrchol oblouku"), (LQ_VAPX, 3.5, f"{_kc(LQ_VAPX)} vrchol klenby"),
++        (LQ_APX, LQ_APX, f"{_kc(LQ_APX)} vrchol oblouků a klenby"),
+         (LQ_MFL, 3.95, f"{_kc(LQ_MFL)} podlaha mezipatra"), (LQ_MSILL, LQ_MSILL, f"{_kc(LQ_MSILL)} parapet okna"),
+         (LQ_MAPX, 6.25, f"{_kc(LQ_MAPX)} hrot okna"), (LQ_FL, 6.75, f"{_kc(LQ_FL)} podlaha patra"),
+         (H_WALL, 7.35, f"{_kc(H_WALL)} koruna hradby = ochoz"),
+@@ -887,7 +888,7 @@ EXTRA_TEXT += [
+      3.2, INK),
+     ("q-pozn", QSX0 + 6, QGY + 70,
+      "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, zadní zeď 0,5 m, světlá výška patra 3,0 m, pultová\n"
+-     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky +2,0 až +3,3, klenba do +3,4. Založení a terén vně\n"
++     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky a klenba +1,8 až +3,4. Založení a terén vně\n"
+      "SZ hradby nejsou určené. Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
+ ]
+ QSBX, QSBY = QSX1 - 60.0, QSY1 - 14.0                              # scale bar (2 m)
+@@ -1052,8 +1053,8 @@ EXTRA_TEXT += [
+      "kolmo na řadu pilířů: vlevo věžička (jihozápad), vpravo severovýchodní konec křídla; P1–P5 osy pilířů z půdorysu",
+      3.2, INK),
+     ("w-pozn", WSX0 + 6, WSY1 - 24,
+-     "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +2,0 až\n"
+-     "+3,3; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
++     "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +1,8 až\n"
++     "+3,4; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
+      "podloubí a podpora za oblouky, dveře věžička–dvůr, odvodnění.", 3.2, INK),
+ ]
+ WSBX, WSBY = WSX1 - 60.0, WSY1 - 36.0                              # scale bar (2 m)

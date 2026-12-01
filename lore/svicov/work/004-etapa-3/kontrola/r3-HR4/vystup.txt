@@ -1,0 +1,6 @@
+vrst-vrchol '▲ ' box [34.3, -78.0, 42.0, -66.8] | ke zdivu 8.5 | cary [(0.4, 'e-cesta'), (8.5, 'etapa3-prijimna-lic-2-0')] | texty [(1.4, 'e3-vrchol-t'), (12.5, 'e3-patro-t')] | vrstevnice [] 
+e3-vrchol-t 'vrchol' box [3.2, -88.5, 32.9, -77.2] | ke zdivu 3.0 | cary [(3.0, 'etapa3-prijimna-lic-2-0'), (3.4, 'etapa3-prijimna-srafa-45-22')] | texty [(1.4, 'vrst-vrchol'), (2.0, 'e3-patro-t')] | vrstevnice [] 
+e3-prijimna-t 'Přijímna\n(etapa 3)' box [-53.1, -70.4, -30.8, -59.2] | ke zdivu 1.1 | cary [(1.1, 'etapa3-prijimna-lic-2-0'), (1.2, 'e3-dum-chodba')] | texty [(1.1, 'e3-sin-t'), (9.8, 'e3-kamna-t')] | vrstevnice [] | cely v casti domu: True
+e3-pristavek-t 'přístavek,\nsklad' box [8.7, -48.0, 30.7, -38.0] | ke zdivu 3.2 | cary [(3.2, 'etapa3-prijimna-lic-2-0'), (3.5, 'etapa3-prijimna-srafa-135-56')] | texty [(4.8, 'e3-lavka-t'), (19.1, 'vrst-vrchol')] | vrstevnice [] | cely v casti domu: True
+sipka: k obrysu domu m 0.88 | hrot ke zdivu m 0.6 | pruchod licem dilny u 121.5 | od otvoru dveri/okna j 1.0 | hrot u 121.9
+sipka protina ['etapa3-dilna-lic-1-0', 'etapa3-dilna-srafa-135-12', 'etapa3-dilna-srafa-45-1', 'etapa3-dilna-srafa-45-3', 'etapa3-dilna-srafa-45-5']
