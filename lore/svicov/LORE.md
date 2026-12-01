@@ -42,7 +42,7 @@ Následující podrobnosti nemusí být veřejně známé.
 
 - Ramon nejdřív obýval věž. Stačilo opravit střechu a vestavět několik podlaží. Ve věži je krb.
 - Ramon s sebou přivedl sluhu Igora (pocta Igorům ze Zeměplochy). Igor si vedle věže postavil přístřešek jako malou dílnu.
-- K přístřešku časem přibyla kuchyně. Je v ní jediný otevřený oheň kromě krbu ve věži, proto se v ní scházejí všichni obyvatelé Svícova. Postupně se z ní stanou hlavní ubikace s kuchyní.
+- K přístřešku časem přibyla kuchyně. Je v ní jediný otevřený oheň kromě krbu ve věži, proto se v ní scházejí všichni obyvatelé Svícova. V etapách 1–2 slouží zároveň jako hlavní ubikace. V etapě 3 tuto roli převezme vstupní dům (pracovně Přijímna) s kamny; kamna se odstraní, až se do domu rozšíří knihovna (rozhodnutí uživatele 1. 12. 2026).
 - Igorova dílna se rozrostla hlavně o alchymické nástroje, protože se Igor zaměřil na výrobu svíček. Dílnu dodnes obývá Igor.
 - Studna na nádvoří je součástí románské ruiny (etapa 0). Ramon ji v etapě 1 obnovil a prohloubil.
 
