@@ -148,7 +148,8 @@ if SOUTH:
     # "vnitřní brána" is set on one line, its two-line box does not fit anywhere beside the gate
     LABEL_MOVE = {'51chL4zBETYnYP7Ki8v8N': {'x': 175.75, 'y': 29.56, 'angle': math.radians(15)},
                   'dwVu-g30RpSI4lMO4TyRN': {'x': 136.29, 'y': -261.74, 'angle': math.radians(10), 'width': 45.46,
-                                            'height': 9.47, 'text': 'vnitřní brána', 'originalText': 'vnitřní brána'}}
+                                            'height': 9.47, 'text': 'vnitřní brána', 'originalText': 'vnitřní brána'},
+                  'xBOTIFbaTfk_XRhvMMqM4': {'x': 233.2, 'y': 26.12}}      # fix 2: "stáje" off a contour
     _br = SOUTH['bridge']
     DECK_POLY = Polygon(_br['deck'])
     _axis = [tuple(q) for q in SOUTH['axis'] if q[1] >= -400]     # same north end of the drawn line as before

@@ -293,6 +293,11 @@ def rock_edge(name, edge, seed, foot=None):
         s += rng.uniform(3.0, 6.0)
 rock_edge('', [(147, -53), (199, -137), (185, -194)], 5)             # garden outcrop
 for n, f in enumerate(ROCK_FACES): rock_edge(f"-{f['id']}", f['top'], 11 + n, f['foot'])
+# fix 2: thin foot of the bluff under the tower; closes the contour mask, so every clipped contour ends on rock
+for f in ROCK_FACES:
+    if f['id'] == 'sraz':
+        rock.append(line_el(f"skala-pata-{f['id']}", [f['top'][-1]] + f['foot'] + [f['top'][0]], kr(), "skala",
+                            sw=1.5, data={'sw': 1.5}))
 
 # ---------- keep the rest of the user's plan ----------
 DROP = ('hCgN', 'yXnF', 'AV9Y', 'Gnii', '4tAc') + tuple(globals().get('DROP_EXTRA', ()))   # phase files may replace user elements

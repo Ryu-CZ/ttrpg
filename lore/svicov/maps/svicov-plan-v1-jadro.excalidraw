@@ -47200,6 +47200,103 @@
    "polygon": false
   },
   {
+   "id": "skala-pata-sraz",
+   "x": 388.0,
+   "y": 406.0,
+   "width": 556.0,
+   "height": 218.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b21t",
+   "seed": 975582518,
+   "version": 1,
+   "versionNonce": 618956840,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "skala"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -4.0,
+     82.0
+    ],
+    [
+     -52.0,
+     158.0
+    ],
+    [
+     -116.0,
+     196.0
+    ],
+    [
+     -188.0,
+     202.0
+    ],
+    [
+     -264.0,
+     208.0
+    ],
+    [
+     -328.0,
+     208.0
+    ],
+    [
+     -388.0,
+     200.0
+    ],
+    [
+     -448.0,
+     186.0
+    ],
+    [
+     -500.0,
+     164.0
+    ],
+    [
+     -532.0,
+     94.0
+    ],
+    [
+     -556.0,
+     -10.0
+    ],
+    [
+     -556.0,
+     -10.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false,
+   "customData": {
+    "sw": 1.5
+   }
+  },
+  {
    "id": "MzTsiKBz0AsC11sm4P0VU",
    "type": "text",
    "x": 54.0,
@@ -47242,8 +47339,8 @@
   {
    "id": "xBOTIFbaTfk_XRhvMMqM4",
    "type": "text",
-   "x": 932.79,
-   "y": 128.48,
+   "x": 932.8,
+   "y": 104.48,
    "width": 155.03,
    "height": 77.5,
    "angle": 4.943039079292913,
