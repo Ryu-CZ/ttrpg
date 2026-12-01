@@ -1,9 +1,87 @@
 """Phase 3 (key version v3, work in progress; proposal, not canon). Runs etapy_vez.py (v2) first.
 Executed by draw.py when ETAPY points here.
 
-Task 004, section 0: no new buildings yet, the geometry equals v2; only the plan title differs.
-Brief: work/004-etapa-3/build-brief.md."""
+Task 004. Section 1: the kitchen grows to the north (the old north gable comes down, one room, new gable),
+a store against the garden wall reaches to the lone wall by the inner gate.
+Brief: work/004-etapa-3/build-brief.md. Coordinates in sketch units (1 unit = 0.12 m)."""
 import os
 exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapy_vez.py')).read())
 
+def _largest(g_): return max(getattr(g_, 'geoms', [g_]), key=lambda p_: p_.area)
+def _cross(p_, r_, q_, s_):
+    """intersection of the lines p + t r and q + u s"""
+    t_ = ((q_[0] - p_[0]) * s_[1] - (q_[1] - p_[1]) * s_[0]) / (r_[0] * s_[1] - r_[1] * s_[0])
+    return (p_[0] + r_[0] * t_, p_[1] + r_[1] * t_)
+
+# ---------- section 1: kitchen extension ----------
+# new north face through the two points of the user's sketch; the side walls continue straight
+_NA, _NB = (113.0, -176.0), (165.0, -165.0)
+NU = _unit(_NA, _NB); NM = (-NU[1], NU[0])                       # along the gable (east), into the kitchen (south)
+_kw0, _ke0 = _ends(_west)[-1], _ends(_east)[-1]                   # old north corners: courtyard, curtain side
+K3_NW = _cross(_kw0, GD, _NA, NU)                                  # courtyard face x new north face
+K3_NE = _cross(_ke0, GD, _NA, NU)                                  # hidden in the curtain wall
+KIT3_OUT = _largest(KIT_OUT.union(Polygon([_kw0, K3_NW, K3_NE, _ke0])))
+KIT3_IN = KIT3_OUT.buffer(-WK, join_style=2)
+_k3face = LineString([_kw0, K3_NW])                                # new part of the courtyard face
+K3_WIN = face_open(_k3face, 0.5, 1.6, 4.0)
+def _ng(s_, w_): return (K3_NW[0] + NM[0] * s_ + NU[0] * w_, K3_NW[1] + NM[1] * s_ + NU[1] * w_)
+D1_W, D1_HW = 30.0, 4.0                                            # kitchen -> store: centre from the corner, half width
+K3_DOOR = Polygon([_ng(-3, D1_W - D1_HW), _ng(WK + 3, D1_W - D1_HW), _ng(WK + 3, D1_W + D1_HW), _ng(-3, D1_W + D1_HW)])
+assert K3_WIN.intersection(KIT_OUT).area < 1e-6 and K3_DOOR.intersection(KIT_OUT).area < 1e-6   # new masonry only
+KIT_KEEP = KIT.difference(KIT3_IN)                                 # old walls and openings; old north gable removed
+KIT_NEW = KIT3_OUT.difference(KIT3_IN).difference(unary_union([K3_WIN, K3_DOOR])).difference(KIT_OUT).difference(MAIN)
+
+# ---------- section 1: store ----------
+# between the new gable (south), the lone wall by the inner gate (north) and the curtain (east); only the
+# courtyard wall is new, the other three sides are the gable and the Romanesque walls
+_sb = (117.0, -229.0)                                              # courtyard face aims here (user's sketch)
+SU = _unit(K3_NW, _sb); SN = (-SU[1], SU[0])                       # along the face (north), into the store (east)
+_s0 = _along(K3_NW, SU, -6.0)                                      # start inside the kitchen, clipped below
+_s1 = _cross(K3_NW, SU, (117.0, -233.0), (1.0, 0.0))              # end inside the lone wall
+SK_STRIP = Polygon([_s0, _s1, _along(_s1, SN, WK), _along(_s0, SN, WK)])
+SK_FOOT = _largest(Polygon([_s0, _s1, (132.2, -230.9), (145.0, -229.6), (157.8, -227.9), (173.2, -226.2), (176.8, -227.0),
+                            (178.0, -196.0), _cross((169.0, 0.0), (0.0, 1.0), _NA, NU)]
+                           ).difference(KIT3_OUT).difference(MAIN))
+_sface = LineString([K3_NW, _sb])
+D2_T, D2_HW, V_T = 0.45, 4.5, 0.78                                 # door and high vent along the courtyard face
+SK_DOOR = face_open(_sface, D2_T, D2_HW)
+SK_VENT = face_open(_sface, V_T, 1.0, 2.5)
+SK_WALL = _largest(SK_STRIP.difference(KIT3_OUT).difference(MAIN))
+SK_IN = _largest(SK_FOOT.difference(SK_STRIP))
+SK = SK_WALL.difference(unary_union([SK_DOOR, SK_VENT]))
+
+NEW_BODIES = [(n_, KIT_KEEP if n_ == 'etapa1-kuchyne' else g_, s_) for n_, g_, s_ in NEW_BODIES]
+NEW_BODIES += [("etapa3-kuchyne", KIT_NEW, 'cross'), ("etapa3-sklad", SK, 'cross')]
+FOOTPRINT = FOOTPRINT.union(unary_union([KIT3_OUT.difference(MAIN), SK_FOOT, SK_WALL]))
+EXTRA_LEGEND.append(("etapa3", 'cross', "etapa 3: nové zdivo (prodloužení kuchyně, sklad)"))
+
+# glazing of the new kitchen window, shutter line of the high vent (dashed: above the cut of the plan)
+_g1, _g2 = _k3face.offset_curve(2.5), _k3face.offset_curve(-2.5)
+_g3 = (_g1 if _g1.centroid.x > _g2.centroid.x else _g2).intersection(K3_WIN)
+L("e3-sklo-kuchyne", list(_g3.coords), sw=1.0)
+_vp, _vd, _vn = face_frame(_sface, V_T)
+L("e3-vetrani", [(_vp[0] + _vn[0] * 1.5 - _vd[0] * 1.0, _vp[1] + _vn[1] * 1.5 - _vd[1] * 1.0),
+                 (_vp[0] + _vn[0] * 1.5 + _vd[0] * 1.0, _vp[1] + _vn[1] * 1.5 + _vd[1] * 1.0)], sw=1.0, style="dashed")
+# doors: both open into the store
+swing("dv-sklad-kuchyne", _ng(0, D1_W - D1_HW), NU, (-NM[0], -NM[1]), 2 * D1_HW)
+_dp2, _dd2, _dn2 = face_frame(_sface, D2_T)
+swing("dv-sklad-dvur", (_dp2[0] + _dn2[0] * WK - _dd2[0] * D2_HW, _dp2[1] + _dn2[1] * WK - _dd2[1] * D2_HW), _dd2, _dn2,
+      2 * D2_HW)
+# roof drainage, rough: both roofs fall from the curtain to the courtyard, one outlet at their joint
+_fall = (-GN[0], -GN[1])                                            # square to the garden wall, into the courtyard
+OUTLET = (102.0, -173.5)
+_o0 = _along(OUTLET, _fall, -49.0)
+L("e3-odtok-osa", [_o0, _along(OUTLET, _fall, -2.0)], sw=2.0, color=WATER)
+_chevron("e3-odtok-hrot", OUTLET, _fall, 7, WATER, 1.0, closed=True)
+L("e3-odtok-vyusteni", list(circle(_along(OUTLET, _fall, 3.0), 2.0, 16).exterior.coords), sw=1.5, color=WATER, closed=True)
+
+# the well label stood where the kitchen now grows: moved below the well
+EXTRA_TEXT = [(t_[0], 58.0, -133.0, *t_[3:]) if t_[0] == "e0-studna-t" else t_ for t_ in EXTRA_TEXT]
+EXTRA_TEXT += [
+    ("e3-sklad-t", 128.0, -215.0, "sklad (etapa 3)", 5, INK),
+    ("e3-vetrani-t", 126.0, -224.0, "← větrání nahoře", 3.5, INK),
+    ("e3-odtok-t", 75.0, -188.0, "spád obou střech,\nvyústění do dvora", 3.5, WATER),
+]
+
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1))
