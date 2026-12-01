@@ -10,6 +10,7 @@ Section 4a: upper floor of the library, plan only (dashed outline, pier axes, th
 Section 4b: cross-section A-A of the upper floor in its own frame, section mark in the main plan.
 Fix of 4b: the upper floor ends in a north gable clear of the stair turret, the turret superstructure is raised above
 the new ridge, a door and a short landing join them, longitudinal sketch of the north end in its own frame.
+Section 4c: the courtyard facade with the upper floor, seen from the courtyard, in its own frame.
 Brief: work/004-etapa-3/build-brief.md. Coordinates in sketch units (1 unit = 0.12 m)."""
 import os
 exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapy_vez.py')).read())
@@ -458,6 +459,149 @@ for _i in range(3):
 EXTRA_TEXT.append(("s-meritko-t", SNBX + 2 * M1 * NK + 3, SNBY - 2.5, "2 m", 3.5, INK))
 print("oprava 4b: stit u", LF_U0, "=", round(LF_U0 * UNIT_M, 2), "m | hreben max", round(LS_RMAX, 3), "| vez", VT_TOP,
       "| nadstavba steny do", round(VT_EAVE, 2))
+
+# ---------- section 4c: the courtyard facade with the upper floor, seen from the courtyard ----------
+# Looking from the courtyard: south (the gable) left, north (the turret) right. Cv(u, h): u as in the plan, h in metres.
+# Heights of the upper floor, roof, turret, door and landing are those of 4b and its fix; pier axes those of 4a.
+# Everything marked LC_* is an assumption of this view.
+LC_PW = 5.0                                                        # pier width along the wall (as in the 4b sketch)
+LC_WW = _m(0.7)                                                    # upper windows: width
+LC_SILL, LC_SPRING, LC_APEX = 9.5, 10.5, 11.1                      # upper windows: heights
+LC_WIN = CENT[1:]                                                  # one per field, over the hall windows
+assert LC_APEX < LS_EAVE < LS_TIE0
+assert all(u_ - LC_WW / 2 > a_ + LC_PW / 2 for u_, a_ in zip(LC_WIN, LF_AX_Y))
+assert all(u_ + LC_WW / 2 < b_ - LC_PW / 2 for u_, b_ in zip(LC_WIN, LF_AX_Y[1:] + [LF_U1 - LS_T + LC_PW / 2]))
+CSX0, CSY0, CSX1, CSY1 = FX0, NSY1 + 14, FX1, NSY1 + 324
+CK = 1.5                                                           # 1.5 x the scale of the section
+CX0, CGY = FX0 + 280.0, CSY0 + 270.0                               # x of u = 0, y of courtyard level
+def Cv(u_, h_): return (CX0 - u_ * CK, CGY - h_ * M1 * CK)
+def Cp(pts_): return Polygon([Cv(*p_) for p_ in pts_])
+def Cr(u0_, h0_, u1_, h1_): return Cp([(u0_, h0_), (u1_, h0_), (u1_, h1_), (u0_, h1_)])
+def _CL(id_, pts_, **kw_): L(id_, [Cv(*p_) for p_ in pts_], **kw_)
+def _cbox(id_, u0_, h0_, u1_, h1_, sw=1.5, **kw_):
+    _CL(id_, [(u0_, h0_), (u1_, h0_), (u1_, h1_), (u0_, h1_)], sw=sw, closed=True, **kw_)
+def _clancet(c_, w_, sill_, spring_, apex_):
+    return [(c_ - w_ / 2, sill_), (c_ + w_ / 2, sill_), (c_ + w_ / 2, spring_), (c_, apex_), (c_ - w_ / 2, spring_)]
+FOOTPRINT = FOOTPRINT.union(rect(CSX0, CSY0, CSX1, CSY1))
+L("c-ramec", [(CSX0, CSY0), (CSX1, CSY0), (CSX1, CSY1), (CSX0, CSY1)], sw=1.0, closed=True)
+LC_U0 = -1.0                                                       # north end of the courtyard wall (LIB_SHELL)
+LC_HALL_W = 9.0                                                    # hall windows at the courtyard face (win_yard)
+_c_hw = unary_union([Cp(_clancet(c_, LC_HALL_W, H_SILL, H_SPRING, H_APEX)) for c_ in CENT])
+# buttresses of phase 2 (head 6.2-7.0 as assumed in 4b), the south corner one, thickening of phase 3 in front
+_c_but = [Cp([(u_ - 4, 0), (u_ + 4, 0), (u_ + 4, H_WALL), (u_ - 4, H_WALL)]) for u_ in LF_AX_Y]
+_c_corner = Cr(E_GABLE - 4, 0, E_GABLE + 7.5, H_WALL)
+_c_pad = [Cr(u_ - 3.75, 0, u_ + 3.75, 6.0) for u_ in LF_AX_Y]
+_c_pier = [Cr(u_ - LC_PW / 2, LS_FL2, u_ + LC_PW / 2, 11.3) for u_ in LF_AX_Y]
+_c_uw = unary_union([Cp(_clancet(c_, LC_WW, LC_SILL, LC_SPRING, LC_APEX)) for c_ in LC_WIN])
+NEW_BODIES += [
+    ("pohled4c-zed", Cr(LC_U0, 0, E_GABLE, H_EAVE).difference(unary_union([_c_hw, _c_corner] + _c_but)), 'solid'),
+    ("pohled4c-operaky", unary_union(_c_but + [_c_corner]).difference(unary_union(_c_pad)), 'solid'),
+    ("pohled4c-priloz", unary_union(_c_pad), 'cross'),
+    ("pohled4c-patro", Cr(LF_U0, LS_FL2, LF_U1, LS_EAVE).difference(unary_union([_c_uw] + _c_pier)), 'cross'),
+    ("pohled4c-pilire", unary_union(_c_pier), 'cross'),
+]
+for k_, c_ in enumerate(CENT):
+    _CL(f"c-okno-sal-{k_}", _clancet(c_, LC_HALL_W, H_SILL, H_SPRING, H_APEX), sw=2.0, closed=True)
+    _CL(f"c-okno-sal-sloupek-{k_}", [(c_, H_SILL), (c_, H_SPRING + 0.3)], sw=1.0)
+for k_, u_ in enumerate(LF_AX_Y):
+    _CL(f"c-operak-hlava-{k_}", [(u_ - 4, 6.2), (u_ + 4, 6.2)], sw=1.0)
+    _CL(f"c-priloz-hlava-{k_}", [(u_ - 3.75, 5.4), (u_ + 3.75, 5.4)], sw=1.0)
+    _cbox(f"c-pilir-{k_}", u_ - LC_PW / 2, LS_FL2, u_ + LC_PW / 2, 11.3, sw=2.0)
+    _CL(f"c-pilir-hlava-{k_}", [(u_ - LC_PW / 2, 10.9), (u_ + LC_PW / 2, 10.9)], sw=1.0)
+    _CL(f"c-osa-{k_}", [(u_, -0.15), (u_, -0.6)], sw=1.0)
+    _lab = f"{k_ + 1}"
+    EXTRA_TEXT.append((f"c-osa-t{k_}", Cv(u_, -0.72)[0] - 1.0, Cv(u_, -0.72)[1], _lab, 3.2, INK))
+_CL("c-operak-hlava-roh", [(E_GABLE - 4, 6.2), (E_GABLE + 7.5, 6.2)], sw=1.0)
+for k_, c_ in enumerate(LC_WIN):
+    _CL(f"c-okno-patro-{k_}", _clancet(c_, LC_WW, LC_SILL, LC_SPRING, LC_APEX), sw=1.5, closed=True, fill="#ffffff")
+_CL("c-rimsa", [(LC_U0, H_EAVE), (E_GABLE, H_EAVE)], sw=2.0)
+# upper floor ends and the saddle roof (heights of 4b)
+_CL("c-patro-stit", [(LF_U0, H_EAVE), (LF_U0, LS_EAVE)], sw=2.0)
+_CL("c-patro-jih", [(LF_U1, H_EAVE), (LF_U1, LS_EAVE)], sw=2.0)
+_CL("c-strecha", [(LF_U0, LS_EAVE), (LF_U0, lf_ridge(LF_U0)), (LF_U1, lf_ridge(LF_U1)), (LF_U1, LS_EAVE)], sw=2.0,
+    closed=True, fill="#ffffff")
+for k_ in range(1, 10):
+    _f = k_ / 10
+    _CL(f"c-strecha-s{k_}", [(LF_U0, LS_EAVE + (lf_ridge(LF_U0) - LS_EAVE) * _f),
+                             (LF_U1, LS_EAVE + (lf_ridge(LF_U1) - LS_EAVE) * _f)], sw=0.8)
+# south gable window: seen edge-on inside the gable wall, heights assumed as the other hall windows
+_cbox("c-jizni-okno", UL, H_SILL, E_GABLE, H_APEX, sw=1.0, style="dashed")
+_CL("c-jizni-sklo", [(UL + 4.5, H_SILL), (UL + 4.5, H_APEX)], sw=1.0, style="dashed")
+# stair turret behind the north end: only what the courtyard wall does not hide
+_c_hide = Polygon([(LC_U0, -3), (E_GABLE, -3), (E_GABLE, H_EAVE), (LC_U0, H_EAVE)])
+def _cvis(id_, poly_, **kw_):
+    g_ = poly_.difference(_c_hide)
+    for j_, q_ in enumerate(getattr(g_, 'geoms', [g_])):
+        _CL(f"{id_}-{j_}", list(q_.exterior.coords), closed=True, **kw_)
+def _uh(u0_, h0_, u1_, h1_): return Polygon([(u0_, h0_), (u1_, h0_), (u1_, h1_), (u0_, h1_)])
+_cvis("c-vez-drik", _uh(-TW, 0.0, TW, H_SUP0), sw=2.0, fill="#ffffff")
+_CL("c-vez-kosnik", [(-TW, H_SUP0 - 0.9), (CXT - (SW_ - 0.5), H_SUP0)], sw=1.0)
+_cvis("c-vez-tram", _uh(CXT - SW_ - 1, H_SUP0, CXT + SW_ + 1, H_SUP0 + 0.3), sw=1.5, fill="#ffffff")
+_cvis("c-vez-nadstavba", _uh(CXT - SW_, H_SUP0 + 0.3, CXT + SW_, VT_EAVE), sw=2.0, fill="#ffffff")
+for k_ in range(1, int(2 * SW_ / 3) + 1):
+    _u = CXT - SW_ + 3 * k_
+    if _u < CXT + SW_ - 1:
+        _CL(f"c-vez-prkno-{k_}", [(_u, H_EAVE if _u > LC_U0 else H_SUP0 + 0.3), (_u, VT_EAVE)], sw=0.6)
+_CL("c-vez-strecha", vt_roof(CXT), sw=2.0, closed=True, fill="#ffffff")
+for k_ in range(1, 7):
+    _h = VT_EAVE + (VT_TOP - VT_EAVE) * k_ / 7
+    _hw2 = EW_ + (KW_ - EW_) * (_h - VT_EAVE) / (VT_KINK - VT_EAVE) if _h <= VT_KINK else \
+        KW_ * (VT_TOP - _h) / (VT_TOP - VT_KINK)
+    _CL(f"c-vez-strecha-s{k_}", [(CXT - _hw2, _h), (CXT + _hw2, _h)], sw=0.8)
+_CL("c-vez-makovice-tyc", [(CXT, VT_TOP), (CXT, VT_TOP + 1.0)], sw=1.5)
+L("c-vez-makovice", list(circle(Cv(CXT, VT_TOP + 0.55), 0.3 * M1 * CK, 16).exterior.coords), sw=1.0, closed=True,
+  fill="#ffffff")
+# door in the gable (edge-on) and the landing with a step at each door (both hidden: dashed)
+_cbox("c-dvere", LF_U0, H_EAVE, LF_U0 + LF_GT, H_EAVE + LF_DH, sw=1.5, style="dashed", fill="#ffffff")
+_cbox("c-podesta", CXT + SW_, H_SUP0 + 0.3, LF_U0, H_SUP0 + 0.45, sw=1.0, style="dashed", fill="#ffffff")
+_CL("c-stupne", [(CXT + SW_, H_SUP0 + 0.3), (CXT + SW_, H_SUP0 + 0.45), (LF_U0, H_SUP0 + 0.45), (LF_U0, H_EAVE),
+                 (LF_U0 + LF_GT, H_EAVE)], sw=1.5, style="dashed")
+# gap between the eaves of the superstructure and the gable
+_CL("c-mezera", [(CXT + EW_, VT_EAVE), (LF_U0, VT_EAVE)], sw=1.0)
+_gm = (CXT + EW_ + LF_U0) / 2
+_CL("c-mezera-odkaz", [(_gm, VT_EAVE), (_gm, 17.75), (_gm + 5, 17.75)], sw=0.6)
+EXTRA_TEXT.append(("c-t-mezera", *Cv(76, 18.1), f"mezera okap nadstavby → štít {(LF_U0 - CXT - EW_) * UNIT_M:.2f} m"
+                   .replace('.', ','), 3.2, INK))
+_CL("c-nadvori", [(E_GABLE + 14, 0.0), (-26, 0.0)], sw=2.0)
+# height marks on the left (south): (id, h, h of the text, text)
+for _id, _h, _ty, _t in (("nadvori", 0.0, 0.0, "±0 nádvoří"), ("sal", LS_FL1, LS_FL1, f"{_kc(LS_FL1)} podlaha sálu"),
+                         ("hrot", H_APEX, 7.6, f"{_kc(H_APEX)} hrot oken sálu"),
+                         ("podlaha", LS_FL2, 8.8, f"{_kc(LS_FL2)} podlaha patra"),
+                         ("okap", LS_EAVE, 10.85, f"{_kc(LS_EAVE)} okap"),
+                         ("koruna", LS_TIE0, 12.15, f"{_kc(LS_TIE0)} koruna (skrytá)"),
+                         ("hreben", lf_ridge(LF_U1), lf_ridge(LF_U1), f"{_kc(lf_ridge(LF_U1))} hřeben")):
+    _x = CSX0 + 48
+    L(f"c-kota-{_id}", [(_x, Cv(0, _ty)[1]), (_x + 5, Cv(0, _ty)[1]), (_x + 10, Cv(0, _h)[1])], sw=0.6)
+    EXTRA_TEXT.append((f"c-kota-t-{_id}", _x - len(_t) * 3.2 * 0.55 - 2, Cv(0, _ty)[1] - 2.0, _t, 3.2, INK))
+_CL("c-koruna-skryta", [(LF_U0, LS_TIE0), (LF_U1, LS_TIE0)], sw=0.6, style="dashed")
+# labels: (id, x, h of the text's top, text, leader in (u, h) or None); south ones left, north ones right
+_xr = CSX0 + 316
+for _id, _x, _h, _t, _lead in (
+        ("jih", CSX0 + 5, 14.6, "jižní konec patra 0,70 m\nza čelem štítu (4a)", [(135, 13.6), (LF_U1, 12.4)]),
+        ("jokno", CSX0 + 5, 6.4, "jižní štítové\nokno z boku,\npod patrem", [(143, 5.5), (UL + 4.5, 6.0)]),
+        ("vrchol", Cv(-14, 0)[0], 18.3, f"{_kc(VT_TOP)} vrchol věžičky", [(-13, 18.0), (CXT, VT_TOP)]),
+        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 1,9 m, +8,6\n(z boku, skryté)", [(-25, 7.0), (LF_U0 + 2.5, 9.0)]),
+        ("podesta", _xr, 5.0, "podesta +8,45,\nstupně 0,15 m\nz +8,3 na +8,6\n(za zdí)",
+         [(-25, 4.8), ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.4)]),
+        ("sever", _xr, 2.4, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
+         [(-25, 2.2), (9, H_EAVE)])):
+    EXTRA_TEXT.append((f"c-t-{_id}", _x, Cv(0, _h)[1], _t, 3.2, INK))
+    if _lead: _CL(f"c-odkaz-{_id}", _lead, sw=0.6)
+EXTRA_TEXT += [
+    ("c-titul", CSX0 + 6, CSY0 + 4, "Knihovna, etapa 3 (návrh): pohled z nádvoří", 6, INK),
+    ("c-podtitul", CSX0 + 6, CSY0 + 15,
+     "dvorní fasáda: vlevo jih, vpravo sever; čísla pod terénem jsou osy pilířů (4a)", 3.6, INK),
+    ("c-pozn", CSX0 + 6, CSY1 - 25,
+     "Předpoklady: pilíře široké 0,6 m; okna patra 0,7 m, parapet +9,5, hrot +11,1; dvorní okna sálu a jižní okno\n"
+     "ve výškách oken v hradbě; opěráky +6,2 až +7,0 (i nárožní). Nekresleno: přízemní otvory, severozápadní hradba\n"
+     "a dveře před věžičkou, okna nadstavby, odvodnění.", 3.2, INK),
+]
+CSBX, CSBY = CSX1 - 60.0, CSY1 - 31.0                              # scale bar (2 m)
+L("c-meritko", [(CSBX, CSBY), (CSBX + 2 * M1 * CK, CSBY)], sw=2.0)
+for _i in range(3):
+    L(f"c-meritko-{_i}", [(CSBX + M1 * CK * _i, CSBY - 2.5), (CSBX + M1 * CK * _i, CSBY + 2.5)], sw=1.0)
+EXTRA_TEXT.append(("c-meritko-t", CSBX + 2 * M1 * CK + 3, CSBY - 2.5, "2 m", 3.5, INK))
+print("4c: okna patra u", [round(u_, 2) for u_ in LC_WIN], "| osy", [round(u_, 2) for u_ in LF_AX_Y])
 
 _finish_v2 = FINISH_PLAN
 def FINISH_PLAN():
