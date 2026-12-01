@@ -96,3 +96,4 @@ Uživatel zadal etapu 3 náčrtem a vizí `maps/svicov-plan-etapa3-vize.excalidr
 - Místo starého mostu na JV: most odstraněn, svah upraven na sráz (bílé vrstevnice v náčrtu). Stará cesta od mostu k bráně zaniká.
 - **Platí od etapy 1** (cesta vedla pod věží vždy). Mění se v1, v2 i v3; otisky v README se aktualizují.
 - Poznámka mastera: příchozí od mostu má hrad po levici (krytý štítem), opak pravidla Vitruvia 1.5.2. Uživatel rozhoduje podle palby a prostoru u brány; nechává se.
+- **Hotovo (master, 1. 12. 2026):** kroky K1–K8 podle `005-most-pod-vezi/navrh.md` a `kroky.md`; revize 1 (Sonnet) bez blokujících nálezů, nálezy 1–3 opraveny (K7, L1). Přijato: dlouhá rovná mostovka s nájezdem na plošině (revize 1, nález 4).

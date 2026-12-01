@@ -1,8 +1,7 @@
-# HANDOFF (master, 1. 12. 2026, ~15:45) — Claude kvóta téměř vyčerpaná
-1. Stav v gitu: v3 s variantou C schodiště věžičky (R2-1d) a posunutými popisky věžičky (`patches/AB-codex.patch`, záznam `r3/AB-integrace.md`); v1/v2 otisky beze změny. 003 (sraz) hotovo.
-2. A/B test builderů (oba gpt-6.2-sol, `ab-zadani.md`, `r3/AB-codex.md`, `r3/AB-pi.md`): výsledky rovnocenné; codex čistší kód, ale stál na schvalovacím dialogu; pi bez zdržení. Dialogy codexu v /tmp a projektu smí master potvrdit (uživatel 1. 12.).
-3. Builder-codex wA:p9 (worktree a), builder-pi wA:pA (worktree b), oba gpt-6.2-sol; týdenní limit codex/pi ~17 % (reset 2. 12. 21:53).
-4. Pak revize 3 (reviewer codex, wA:p8): `004-etapa-3/review-2-brief.md` + ověřit nálezy `review-2.md`. Pokud builder je GPT/pi, revizi udělat jiným modelem.
-5. Přijaté nálezy (neopravovat): hrdlo ochozu 0,92 m; nadpraží výstupu z věžičky +10,50; na podestě věžičky 0,51 m² pod 1,90 m (trámy mezipatra); za otevřeným křídlem dveří do dvora jen 0,12 m podesty; pilíř 0,33 m mezi oknem a dveřmi dílny; statika (oblouky podloubí bez klenáků pod trámy, průvlak 4,9 m, uložení patra knihovny 0,38 m) neověřena.
-6. Otevřené pro uživatele: plošina pod srázem vs. plynulý ostroh z náčrtu; rozpor LORE (veřejně „prohloubil studnu“ vs. DM „nikdo nevěděl“); kontrola v3 v aplikaci Excalidraw (nález 4 revize 2); most A.
-7. Pravidla: kroky ≤10 min, paralelní buildery jen ve worktree (~/sandbox/ttrpg-wt/a|b|c) s patchi do `004-etapa-3/patches/`, regeneraci dělá jen jeden builder. Netknout: maps/svicov-plan-etapa3-vize.excalidraw, svicov-tom-plan*.excalidraw, lore/svicov/.claude/.
+# HANDOFF (master, 1. 12. 2026, ~20:30)
+1. Stav v gitu: HEAD po commitu „005 K7 + L1“. Etapa 3 (004): věžička, dveře +1,5/+3,8, schody v pohledu a řezu, popisky po revizích 3–5 hotové. 005 most pod věží na JZ hotový ve v1–v3, otisky v README aktuální.
+2. Přijaté nálezy 004 (neopravovat): hrdlo ochozu 0,92 m; nadpraží výstupu z věžičky +10,50; 0,51 m² podesty pod 1,90 m; 0,12 m podesty za křídlem dveří; pilíř 0,33 m u dílny; statika neověřena; dlouhý odkaz „uvnitř 10 stupňů“; legenda tečkované čáry; tenké skryté hrany za P1.
+3. Otevřené pro uživatele: rozpor LORE (veřejně „prohloubil studnu“ vs. DM „nikdo nevěděl“); kontrola v3 v aplikaci Excalidraw.
+4. Agenti (Herdr wA): designer (Claude Opus, p5, nečinný), designer-sol (codex, p8), builder-codex (p9, worktree a), builder-pi (pA, worktree b), reviewer-sonnet (p7). Kvóta codex/pi ~5 % do 2. 12. 21:53; Claude volná. Využít obě předplatná podle kvóty, Claude ne v pi.
+5. Postup: malé kroky ≤10 min ve worktree → patch do `work/<úkol>/patches/` → jeden builder integruje v hlavním repu (regenerace v1–v3, otisky) → vizuální revize Sonnet → commit a push.
+6. Netknout: maps/svicov-plan-etapa3-vize.excalidraw, svicov-tom-plan.excalidraw (ruční náčrt), lore/svicov/.claude/. `svicov-tom-plan-teren.excalidraw` je generovaná kopie v1.

@@ -1014,7 +1014,6 @@ LW_MD = Polygon([_md(a_, b_ * LW_MDW / 2) for a_, b_ in ((TUR_r - 1, -1), (TUR_R
 L("e3-szk-dvm-otvor", list(LW_MD.exterior.coords), sw=1.5, style="dashed", closed=True)
 swing("e3-szk-dvm", _md(TW, -LW_MDW / 2), uvv(_dt), uvv(_dn), LW_MDW)   # opens into the passage, hinged on the support side
 EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]
-EXTRA_TEXT.append(("e3-szk-dvm-t", 11.0, -267.5, "dveře z věžičky\ndo mezipatra +3,8", 3.5, INK))
 # review 1, R1-2: the wing is closed towards the turret: light infills 0.5 m (LW_WT) across the two openings beside the
 # end wall, from the mezzanine (+3.8) up to the roof; above the cut: dashed. They follow the two oblique sides of the
 # clearance octagon and are mitred to the end wall. Support side: on the turret side of that line (the leaf of the door
@@ -2239,13 +2238,11 @@ L("e3-r2-venku-smer", [_r2_tail, _r2_tip], sw=1.0)
 _chevron("e3-r2-venku-sipka", _r2_tip, _unit(_r2_tail, _r2_tip), 3.5, INK, 1.0)
 EXTRA_TEXT += [
     ("e3-r2-nahoru-t", 14.0, -233.0, "nahoru", 3.2, INK),
-    ("e3-r2-venku-t", 23.0, -254.0, "dveře do dvora +1,5,\nvenku 7 stupňů\na podesta", 3.2, INK),
+    ("e3-r2-dvere-t", 16.0, -264.0, "dveře nad sebou:\n+1,5 do dvora,\n+3,8 do mezipatra", 3.5, INK),
     ("e3-r2-uvnitr-t", -16.0, -325.0, "uvnitř 10 stupňů\nna podestu +3,8", 3.2, INK),
 ]
 _r2_door_face = uoct(TUR_C, TUR_R).boundary.intersection(LineString([_r2sw(0, 0), _r2sw(R2_PS, 0)]))
-_r2_mez_opening = LW_MD.difference(R2_PLAT).representative_point()
-L("e3-r2-venku-odkaz", [(22.0, -248.0), _r2_door_face.coords[0]], sw=0.6)
-L("e3-szk-dvm-odkaz", [(10.0, -263.8), _r2_mez_opening.coords[0]], sw=0.6)
+L("e3-r2-dvere-odkaz", [(15.0, -256.5), _r2_door_face.coords[0]], sw=0.6)
 L("e3-r2-uvnitr-odkaz", [(-13.0, -315.0), rt_pol(R2_E1 + R2_SWI * 2 / (R2_NI - 1), R2_WALK_R)], sw=0.6)
 # the leaf of the courtyard door opens outwards over the platform
 _r2sec = {l_[0]: l_[1] for l_ in EXTRA_LINES if l_[0].startswith("dv-vez-dvur")}
@@ -2360,7 +2357,7 @@ EXTRA_TEXT += [
     ("j-podtitul", JSX0 + 6, JSY0 + 15, "Rozvinutý řez po trase chůze z nádvoří do mezipatra", 3.6, INK),
 ]
 
-if SOUTH:
+if SOUTH and "water_level" not in SOUTH['bridge']:
     LABEL_MOVE["51chL4zBETYnYP7Ki8v8N"].update(x=169.75, y=26.56)
 
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"

@@ -168,6 +168,7 @@ if SOUTH:
     _a0, _a1 = (tuple(q) for q in SOUTH['arrow'])
     _most_xy, _voskovice_xy = (171.0, 263.0), (28.0, 424.0)
     if "water_level" in _br:  # southwest crossing (005)
+        LABEL_MOVE['51chL4zBETYnYP7Ki8v8N'].update(x=169.75, y=23.56)  # clear of the relocated road
         _bx, _by = _br['center']
         _most_xy = (_bx - 7.5, _by + 8.5)
         _voskovice_xy = (_a1[0] - 13.0, _a1[1] + 4.0)

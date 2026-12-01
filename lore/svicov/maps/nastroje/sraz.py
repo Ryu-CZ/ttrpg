@@ -50,8 +50,8 @@ SE_LINES = (
      (196, 163, 2.25), (221, 156, 2.2), (250, 135, None)],
     [(43, 223, None), (73, 221, 0.2), (101, 210, 0.2), (127, 192, 0.15), (149, 183, 0.15),
      (176, 178, 0.1), (210, 175, 0.1), (233, 164, 0.1), (253, 149, None)],
-    [(61, 243, None), (70, 258, -4.25), (110, 257, -4.25), (149, 253, -3.75),
-     (175, 247, -3.25), (215, 226, -2.75), (244, 204, -2.55), (269, 175, None)],
+    [(61, 243, None), (77, 263, -4.6), (114, 259, -4.75), (151, 246, -4.75),
+     (185, 230, -4.75), (218, 213, -4.6), (248, 194, -4.05), (269, 175, None)],
 )
 
 def road_axis(start, via, end, arc_step=3.0):
@@ -184,10 +184,10 @@ NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8)] + [(x, y) 
 # western edge from the corner at the privy down the west flank (fix 3b)
 WEST = [(-88, -37), (-92, -15), (-92, 10), (-92, 35), (-90, 62), (-87, 90), (-84, 130), (-80, 152), (-74, 170)]
 EAST = [(185, 265), (235, 225), (285, 170), (305, 115)]
-# The west edge follows the last part of the rock face. The south edge stays on the castle bank.
+# The southern edge of the southeast solve follows the river axis between these two parts.
 SE_REGION = [(31, 202), (75, 192), (139, 156), (169, 125), (188, 84), (212, 76), (227, 84),
-             (264, 101), (300, 100), (324, 146), (327, 227), (294, 296), (246, 340), (160, 316),
-             (108, 302), (73, 275), (61, 257), (61, 243), (50, 230.8), (40, 233.2), (34, 219)]
+             (264, 101), (300, 100), (324, 146), (327, 227), (342, 264), (334, 330)]
+SE_ROCK_JOIN = [(61, 243), (50, 230.8), (40, 233.2), (34, 219)]
 OMEGA, TOL, MAX_IT = 1.93, 2e-5, 4000
 
 def new_south(old):
@@ -325,7 +325,7 @@ class Bluff:
                 if e <= LINE_HALF and (best is None or e < best[0]): best = (e, a[2] + u * (b[2] - a[2]))
         return best[1] if best else None
 
-    def _relax(self, V, X0, Y0, D, region, fixed):
+    def _relax(self, V, X0, Y0, D, region, fixed, *, bed_half=BED_HALF):
         free, inner = [], []
         for j in range(1, len(V) - 1):
             y = Y0 + j * D
@@ -334,7 +334,7 @@ class Bluff:
                 if not self.t['inside'](p, region): continue
                 inner.append((j, i))
                 d, s, _ = self.S.nearest(p)
-                z = self.S.bed(s) if d <= BED_HALF else fixed(p)
+                z = self.S.bed(s) if d <= bed_half else fixed(p)
                 if z is None: free.append((j, i))
                 else: V[j][i] = z
         for it in range(MAX_IT):
@@ -361,8 +361,9 @@ class Bluff:
                     + fy * ((1 - fx) * V[j + 1][i] + fx * V[j + 1][i + 1]))
 
         lines = [[(x, y, at_003(x, y) if z is None else z) for x, y, z in ln] for ln in SE_LINES]
-        se_inner, se_free, se_iterations = self._relax(V, X0, Y0, D, SE_REGION,
-                                                        lambda p: self._line_height(p, lines))
+        bank = [p for p in reversed(self.S.south) if 61 <= p[0] <= 319]
+        se_inner, se_free, se_iterations = self._relax(V, X0, Y0, D, SE_REGION + bank + SE_ROCK_JOIN,
+                                                        lambda p: self._line_height(p, lines), bed_half=0)
         solved = set(inner).union(se_inner)
         for approach in (self.castle, self.village):
             solved.update(approach.grade_grid(V, X0, Y0, D, self.t['seg_proj']))
