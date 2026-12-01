@@ -1,8 +1,8 @@
-# HANDOFF (master, 1. 12. 2026) — práce přerušena kvůli přesunu PC
-1. HEAD = 0f91615 (004/5b), pushnuto. Pracovní kopie: necommitnutá oprava 003/fix-3a.
-2. fix-3a (`work/003-prirozeny-kopec/fix-3.md`): builder přepsal `maps/nastroje/sraz.py` (záloha diffu `fix-3a-sraz-wip.diff`), regenerace v1–v3 přerušena uprostřed. Mapy/PNG v pracovní kopii mohou být rozbité.
-3. Další krok: znovu spustit buildera na fix-3a (dokončit regeneraci, měření, výřezy `kontrola/fix-3a/`, result.md), pak vizuálně porovnat s `uzivatel-nacrt-sraz-u-veze.png`. Při selhání: `git checkout -- lore/svicov/maps` a začít od diffu.
-4. Hashe v1/v2 se kvůli terénu změní; README aktualizuje master po kontrole. Pak commit + push, potom fix-3b (běh 1 k převětu).
-5. 004: revize 1 hotová (`work/004-etapa-3/review-1.md`, 9 nálezů, 4 blokující). Designer napsal `fix-r1.md` (8 kroků R1-1a…R1-8). Spustit až po commitu 003/fix-3; řádek 7 (vstupní terén) upravit na nový terén. Builderovi zadávat vždy jen jeden oddíl.
-6. Pak revize 2 pro 004 a souhrn uživateli (otevřené volby: Přijímna, podloubí, most A).
-7. Netknout: `maps/svicov-plan-etapa3-vize.excalidraw`, `maps/svicov-tom-plan*.excalidraw`, `lore/svicov/.claude/`. work/ je v .gitignore.
+# HANDOFF (master, 1. 12. 2026, ~10:40)
+1. 003 hotovo: sraz až ke zdivu 3a/3a2/3b/3c (commity 57300d3, 70e91b3, bcedb70). Zbývá jen možná výtka: plošina pod srázem vs. plynulý ostroh v náčrtu (nabídnuto uživateli).
+2. 004 rozhodnutí uživatele v DECISIONS.md (Přijímna V2 nižší N2, SZ křídlo 2a-A, kamna). Plán: 004-etapa-3/fix-r1.md v3, paralelní buildery: paralelne.md.
+3. Vlna H + R1-4/7/8 + HR-4 commitnuto (630b667, 84f1aee). Patche v 004-etapa-3/patches, poznámky r3/.
+4. Běží: builder-a (wA:p9, worktree ~/sandbox/ttrpg-wt/a) S5a→S5b; builder-b (wA:pA, wt/b) S2b (lomené oblouky patka +1,8, hrot +3,4, i v řezu B–B). S1–S4 hotové jako patche.
+5. Další: SR v hlavním repu builderem (wA:p6): aplikovat S1, S2, S2b, S3, S4, S5a, S5b (`git apply --3way`), regenerace v3, výřezy, kontrola mastera, commit. Pak vlna R1 (R1-1a… R1-6c) stejně, pak R1R a revize 2 (reviewer codex wA:p8, limit týdne ~22 %).
+6. Otevřené pro uživatele: plošina pod srázem; rozpor LORE (veřejně „prohloubil studnu“ vs. DM „nikdo nevěděl“); pilíř 0,33 m mezi oknem a dveřmi dílny; most A; statika neověřena.
+7. Netknout: maps/svicov-plan-etapa3-vize.excalidraw, svicov-tom-plan*.excalidraw (jen čtení), lore/svicov/.claude/.
