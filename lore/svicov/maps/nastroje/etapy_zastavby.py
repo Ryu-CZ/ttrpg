@@ -249,6 +249,7 @@ ROM_E = unary_union([ROM_E] + merl).difference(WINS_E)
 if HILL:    # the wall is visible down to the terrain at its outer face (same field and datum as the plan)
     GE, GE_LINE = ground('knihovna')
     ROM_E = Polygon([Ev(u, h) for u, h in GE_LINE(U0, U1)] + [Ev(U1, H_WALL), Ev(U0, H_WALL)])
+    ROM_E = ROM_E.intersection(Polygon([Ev(U0, H_FOOT), Ev(U1, H_FOOT), Ev(U1, H_WALL), Ev(U0, H_WALL)]))  # no masonry below the original foot
     ROM_E = unary_union([ROM_E] + merl).difference(WINS_E)
 GOT_E = Polygon([Ev(TUR_C[0], H_WALL), Ev(E_GABLE, H_WALL), Ev(E_GABLE, H_EAVE), Ev(TUR_C[0], H_EAVE)])
 NEW_BODIES += [("pohled-hradba", ROM_E, 'empty'), ("pohled-nadezdeni", GOT_E.difference(WINS_E), 'solid')]
@@ -411,7 +412,7 @@ EXTRA_TEXT = [t for t in EXTRA_TEXT if t[0] not in ("e0-studna-t", "e0-vstup-t")
 EXTRA_TEXT += [
     ("e1-schody-t", *_sp(30, SV1 + 6), "dřevěné schody\nk ochozu a věži\n(etapa 1)", 4, INK),
     ("e0-vstup-t", _lv[0] + 4, _lv[1] - 38, "vstup do věže +7 m\nz dřevěného ochozu\n(etapa 1)", 4, INK),
-    ("e1-prevet-t", _pv(0, PO_)[0] - 27, _pv(0, PO_)[1] + 5, "prevét\nz ochozu\n(etapa 1)", 4, INK),
+    ("e1-prevet-t", _pv(0, PO_)[0] + (29 if HILL else -27), _pv(0, PO_)[1] + (-21 if HILL else 5), "prevét\nz ochozu\n(etapa 1)", 4, INK),
     ("e0-studna-t", WELL_C[0] + WR_O + 11, WELL_C[1] - 17, "studna z ruiny,\nobnovená\na prohloubená\nv etapě 1,\ns rumpálem", 4, INK),
 ]
 if SOUTH:   # all lines of the labels are visible now: nudge two of them off the road and the kitchen wall
