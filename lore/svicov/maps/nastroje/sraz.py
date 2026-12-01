@@ -4,10 +4,14 @@ Layer on top of the finished field of kopec.py (called H1 here, the state after 
 Brief: work/003-prirozeny-kopec/fix-1d.md, fix-3.md and most.md, section "Návrh designera" (proposal, not canon).
 Coordinates: sketch units (x east, y south, 1 unit = 0.12 m). Heights: contour steps (about 1 m, estimate).
 
-Inside REGION the ground is rebuilt: heights are fixed on the river bed, on the road and on a few break lines,
+Inside the 003 region the ground is rebuilt: heights are fixed on the river bed and on a few break lines,
 and everything between them is the harmonic (Laplace) interpolation on the contour grid. The region edge keeps
 H1, so nothing changes outside it. The far bank of the moved river reach is outside the region (south of the
-old axis); the strip between the new and the old axis lies at bed height."""
+old axis); the strip between the new and the old axis lies at bed height.
+
+005 adds a local solve across the former southeast approach, tied to the finished 003 field at its boundary.
+The masonry crown and river rock edge still use 003. The southwest approaches are graded on top of both solves."""
+from bisect import bisect_right
 import copy, math
 import jih
 
@@ -17,10 +21,16 @@ REJOIN = (102.0, 312.35)
 J0_TOWARDS = (-58.0, 222.0)                        # old tangent at J0 (jih.CTRL_BEFORE[1])
 BED_HALF = 8.0                                     # fixed bed on each side of the axis (kopec.CH_W)
 
-# --- road Av .. G: corner points from the castle end of the deck, with the radius of the tangent arc ---
-ROAD_VIA = [((166.0, 217.0), 40.0), ((201.0, 172.0), 40.0), ((244.0, 125.0), 20.83), ((183.4, 109.40), 20.83)]
-ROAD_EASE = 3.0 / jih.UNIT_M                       # from level to the constant grade over the first 3 m
-ROAD_HALF = 11.0                                   # fixed road surface on each side of the axis
+# 003 alignment still locates the end of the masonry crown, as in the southeast solve.
+ROAD_VIA_003 = [((166.0, 217.0), 40.0), ((201.0, 172.0), 40.0), ((244.0, 125.0), 20.83), ((183.4, 109.40), 20.83)]
+ROAD_VIA = [((-10, 150.86), 42), ((13, 149.5), 55), ((72, 158.7), 85),
+            ((105, 156.3), 60), ((145, 145.5), 35), ((157, 136.5), 30),
+            ((168, 121), 45), ((182, 97.3), 35), ((193.8, 84.6), 30)]
+VILLAGE_VIA = [((-154, 208.45), 40)]
+VILLAGE_END, VILLAGE_Z = (-201, 238), 0.11
+GATE_Z = 3.862
+ROAD_HALF, GATE_HALF = 1.32 / jih.UNIT_M, 1.25 / jih.UNIT_M
+ROAD_FADE = 1.8 / jih.UNIT_M
 
 # --- bluff: (x, y, height); None = H1 at that point (the line fades into the kept ground). CROWN is derived from
 # the masonry foot M, see below ---
@@ -34,11 +44,21 @@ BRINK = [(-74, 160, None), (-50, 178, -0.5), (-24, 197, 0.5), (-2, 214, 1.5), (1
          (47, 231, 1.5), (62, 220, 1.5), (76, 205, 1.5), (94, 194, 1.5)]
 LINE_HALF = 1.5
 
-def road_axis():
-    """polyline Av(castle end) .. G with the corners rounded by tangent arcs"""
-    pts = [jih.AN] + [v for v, _ in ROAD_VIA] + [jih.ROAD_G]
+# 005: southeast crown, break below the steep upper band, and toe. The ends tie into 003.
+SE_LINES = (
+    [(39, 210, None), (73, 206, 2.5), (117, 183, 2.5), (143, 172, 2.35),
+     (196, 163, 2.25), (221, 156, 2.2), (250, 135, None)],
+    [(43, 223, None), (73, 221, 0.2), (101, 210, 0.2), (127, 192, 0.15), (149, 183, 0.15),
+     (176, 178, 0.1), (210, 175, 0.1), (233, 164, 0.1), (253, 149, None)],
+    [(61, 243, None), (70, 258, -4.25), (110, 257, -4.25), (149, 253, -3.75),
+     (175, 247, -3.25), (215, 226, -2.75), (244, 204, -2.55), (269, 175, None)],
+)
+
+def road_axis(start, via, end, arc_step=3.0):
+    """Polyline with the corners rounded by tangent arcs."""
+    pts = [start] + [v for v, _ in via] + [end]
     out = [pts[0]]
-    for i, (v, r) in enumerate(ROAD_VIA, 1):
+    for i, (v, r) in enumerate(via, 1):
         u0, u1 = jih.unit(pts[i - 1], v), jih.unit(v, pts[i + 1])
         turn = math.atan2(u0[0] * u1[1] - u0[1] * u1[0], u0[0] * u1[0] + u0[1] * u1[1])
         t = r * math.tan(abs(turn) / 2)
@@ -46,7 +66,7 @@ def road_axis():
         sg = 1 if turn > 0 else -1
         c = jih.add(a, (-u0[1] * sg, u0[0] * sg), r)
         a0 = math.atan2(a[1] - c[1], a[0] - c[0])
-        n = max(2, int(abs(turn) * r / 3.0) + 1)
+        n = max(2, int(abs(turn) * r / arc_step) + 1)
         out += [(c[0] + r * math.cos(a0 + turn * k / n), c[1] + r * math.sin(a0 + turn * k / n)) for k in range(n + 1)]
     return out + [pts[-1]]
 
@@ -109,7 +129,7 @@ def masonry_foot():
     jw = _ring_hit(*WEST_FACE)
     je = _ring_hit(EAST_FACE[1], EAST_FACE[0])
     ring = _arc(_angle(jw), RING_W)[:-1] + _arc(RING_W, _angle(je))
-    return _to_road(WEST_FACE[:1] + ring + EAST_FACE + ENTR_FACE + GATE_FOOT, road_axis())
+    return _to_road(WEST_FACE[:1] + ring + EAST_FACE + ENTR_FACE + GATE_FOOT, ROAD_003)
 
 def offset(line, off, step=4.0):
     """the polyline moved `off` to the downhill side (right of the walking direction on screen)"""
@@ -136,8 +156,9 @@ def offset(line, off, step=4.0):
         if near >= off - 0.03 and (not out or math.dist(out[-1], p) > 0.6): out.append(p)
     return out
 
+ROAD_003 = road_axis(jih.AN, ROAD_VIA_003, jih.ROAD_G)
 M = masonry_foot()
-CROWN = [(x, y, None) for x, y in _to_road(offset(M, CROWN_OFF), road_axis())]
+CROWN = [(x, y, None) for x, y in _to_road(offset(M, CROWN_OFF), ROAD_003)]
 LINES = (CROWN, FOOT, SHOULDER, BRINK)
 # top edge of 'sraz': M + TOP_OFF from the west end to the corner at the entrance wall
 TOP = [(round(x, 3), round(y, 3)) for x, y in offset(M[:M.index(ENTR_FACE[0]) + 2], TOP_OFF) if x <= 139.0]
@@ -163,6 +184,10 @@ NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8)] + [(x, y) 
 # western edge from the corner at the privy down the west flank (fix 3b)
 WEST = [(-88, -37), (-92, -15), (-92, 10), (-92, 35), (-90, 62), (-87, 90), (-84, 130), (-80, 152), (-74, 170)]
 EAST = [(185, 265), (235, 225), (285, 170), (305, 115)]
+# The west edge follows the last part of the rock face. The south edge stays on the castle bank.
+SE_REGION = [(31, 202), (75, 192), (139, 156), (169, 125), (188, 84), (212, 76), (227, 84),
+             (264, 101), (300, 100), (324, 146), (327, 227), (294, 296), (246, 340), (160, 316),
+             (108, 302), (73, 275), (61, 257), (61, 243), (50, 230.8), (40, 233.2), (34, 219)]
 OMEGA, TOL, MAX_IT = 1.93, 2e-5, 4000
 
 def new_south(old):
@@ -193,55 +218,123 @@ def new_south(old):
     S.level = lambda v: (S.rlev - (S.rlev - lb) * max(0.0, v) / sb) if v <= sb else lb - jih.LEVEL_FALL * (v - sb)
     return S
 
+class Approach:
+    def __init__(self, start, via, end, end_z, castle=False):
+        self.axis = road_axis(start, via, end, arc_step=1.0)
+        self.distances = [0.0]
+        for a, b in zip(self.axis, self.axis[1:]):
+            self.distances.append(self.distances[-1] + math.dist(a, b) * jih.UNIT_M)
+        self.length = length = self.distances[-1]
+        self.castle = castle
+        self.start_dir = jih.unit(self.axis[0], self.axis[1])
+        self.end_dir = jih.unit(self.axis[-2], self.axis[-1])
+
+        deck_z = jih.BRIDGE_005_Z
+        if castle:
+            stations = [0, 2, 10, 12, 24, 26, length - 3, length]
+            grades = [0, 0.18, 0.18, 0.01, 0.01, 0.067, 0.067]
+            # Integrate the grades through L - 3, then fit the final grade to the gate threshold.
+            rise = sum((b - a) * (g + h) / 2
+                       for a, b, g, h in zip(stations, stations[1:], grades, grades[1:]))
+            grades.append(2 * (end_z - deck_z - rise) / (length - stations[-2]) - grades[-1])
+        else:
+            stations = [0, 1, length - 1, length]
+            grade = (end_z - deck_z) / (length - 1)
+            grades = [0, grade, grade, 0]
+        self.stations, self.grades = stations, grades
+        self.heights = [deck_z]
+        for a, b, g, h in zip(stations, stations[1:], grades, grades[1:]):
+            self.heights.append(self.heights[-1] + (b - a) * (g + h) / 2)
+
+    def height(self, station):
+        s = min(max(0.0, station), self.length)
+        i = min(bisect_right(self.stations, s) - 1, len(self.stations) - 2)
+        run = s - self.stations[i]
+        rate = (self.grades[i + 1] - self.grades[i]) / (self.stations[i + 1] - self.stations[i])
+        return self.heights[i] + run * (self.grades[i] + rate * run / 2)
+
+    def half_width(self, station):
+        gate = jih.smooth((station - (self.length - 3)) / 3) if self.castle else 0
+        return ROAD_HALF + (GATE_HALF - ROAD_HALF) * gate
+
+    def grade_grid(self, V, X0, Y0, D, seg_proj):
+        """Grade the roadbed and smoothly tie its shoulders into the finished slope."""
+        xs, ys = zip(*self.axis)
+        half_deck = jih.BRIDGE_005_W / 2
+        margin = half_deck + ROAD_FADE
+        i0 = max(1, math.floor((min(xs) - margin - X0) / D))
+        i1 = min(len(V[0]) - 1, math.ceil((max(xs) + margin - X0) / D))
+        j0 = max(1, math.floor((min(ys) - margin - Y0) / D))
+        j1 = min(len(V) - 1, math.ceil((max(ys) + margin - Y0) / D))
+        segments = list(zip(self.axis, self.axis[1:]))
+        ax, ay = self.axis[0]
+        bx, by = self.axis[-1]
+        ux, uy = self.start_dir
+        vx, vy = self.end_dir
+        changed = []
+        for j in range(j0, j1):
+            for i in range(i0, i1):
+                p = (X0 + i * D, Y0 + j * D)
+                start = (p[0] - ax) * ux + (p[1] - ay) * uy
+                end = (p[0] - bx) * vx + (p[1] - by) * vy
+                if start < -2 * D or end > 4 * D:
+                    continue
+                station, off = 0.0, math.inf
+                for k, (a, b) in enumerate(segments):
+                    t, dist = seg_proj(p, a, b)
+                    if dist < off:
+                        off = dist
+                        station = self.distances[k] + t * (self.distances[k + 1] - self.distances[k])
+                # Full deck width at each seat, narrowing to the road on the land side.
+                half = self.half_width(station)
+                half += (half_deck - half) * (1 - jih.smooth(station / 1.2))
+                w = 1 - jih.smooth((off - half) / ROAD_FADE)
+                # Extend by a grid cell at the joins so interpolation reaches the design height.
+                w *= jih.smooth((start + 2 * D) / D) * (1 - jih.smooth((end - D) / (3 * D)))
+                if w:
+                    z = self.height(station)
+                    if station >= self.length:
+                        z += max(0.0, end) * jih.UNIT_M * self.grades[-1]
+                    V[j][i] += (z - V[j][i]) * w
+                    changed.append((j, i))
+        return changed
+
+
 class Bluff:
     def __init__(self, t, old, base):
         """t: namespace of terrain.py, old: South of fix 1a, base: H1(p)"""
-        self.t, self.old, self.base = t, old, base
+        self.t = t
         self.S = new_south(old)
-        self.road = road_axis()
-        cum = [0.0]
-        for a, b in zip(self.road, self.road[1:]): cum.append(cum[-1] + math.dist(a, b))
-        self.cum, self.L = cum, cum[-1]
-        self.zg = old.road_z0
-        self.m = self.zg / (self.L - ROAD_EASE / 2)
+        self.castle = Approach(jih.BRIDGE_005_AN, ROAD_VIA, jih.ROAD_G, GATE_Z, castle=True)
+        self.village = Approach(jih.BRIDGE_005_AV, VILLAGE_VIA, VILLAGE_END, VILLAGE_Z)
+        self.road = self.castle.axis
         old_reach = [q for q in old.south if q[0] < REJOIN[0]]
         self.region = EAST + NORTH + WEST + old_reach + [REJOIN, jih.AN]
         self.lines = [[(x, y, base((x, y)) if z is None else z) for x, y, z in ln] for ln in LINES]
         self.grid = None
 
-    def road_height(self, a):
-        """a = distance from the castle end of the deck"""
-        if a < ROAD_EASE: return self.m * a * a / (2 * ROAD_EASE)
-        return self.m * (min(a, self.L) - ROAD_EASE / 2)
-
     def _fixed(self, p):
-        """prescribed height at p, or None (order: river bed, road, break lines)"""
-        d, s, _ = self.S.nearest(p)
-        if d <= BED_HALF: return self.S.bed(s)
+        """Prescribed 003 break-line height. The approaches are graded after both solves."""
+        return self._line_height(p, self.lines)
+
+    def _line_height(self, p, lines):
         best = None
-        for i in range(len(self.road) - 1):
-            u, e = self.t['seg_proj'](p, self.road[i], self.road[i + 1])
-            if e <= ROAD_HALF and (best is None or e < best[0]):
-                best = (e, self.cum[i] + u * (self.cum[i + 1] - self.cum[i]))
-        if best: return self.road_height(best[1])
-        for ln in self.lines:
+        for ln in lines:
             for a, b in zip(ln, ln[1:]):
                 u, e = self.t['seg_proj'](p, a[:2], b[:2])
                 if e <= LINE_HALF and (best is None or e < best[0]): best = (e, a[2] + u * (b[2] - a[2]))
         return best[1] if best else None
 
-    def solve(self, X0, Y0, D, grid):
-        """grid[j][i] = H1 on the contour grid; changes it in place and keeps the difference for delta()"""
-        ny, nx = len(grid), len(grid[0])
-        V = [row[:] for row in grid]
+    def _relax(self, V, X0, Y0, D, region, fixed):
         free, inner = [], []
-        for j in range(1, ny - 1):
+        for j in range(1, len(V) - 1):
             y = Y0 + j * D
-            for i in range(1, nx - 1):
+            for i in range(1, len(V[j]) - 1):
                 p = (X0 + i * D, y)
-                if not self.t['inside'](p, self.region): continue
+                if not self.t['inside'](p, region): continue
                 inner.append((j, i))
-                z = self._fixed(p)
+                d, s, _ = self.S.nearest(p)
+                z = self.S.bed(s) if d <= BED_HALF else fixed(p)
                 if z is None: free.append((j, i))
                 else: V[j][i] = z
         for it in range(MAX_IT):
@@ -252,18 +345,44 @@ class Bluff:
                 if abs(c) > big: big = abs(c)
             if big < TOL: break
         assert big < TOL, 'relaxation did not converge'
+        return inner, len(free), it + 1
+
+    def solve(self, X0, Y0, D, grid):
+        """Rebuild H1 on the contour grid in place and retain the height corrections."""
+        ny, nx = len(grid), len(grid[0])
+        V = [row[:] for row in grid]
+        inner, free, iterations = self._relax(V, X0, Y0, D, self.region, self._fixed)
+
+        def at_003(x, y):
+            x, y = (x - X0) / D, (y - Y0) / D
+            i, j = int(x), int(y)
+            fx, fy = x - i, y - j
+            return ((1 - fy) * ((1 - fx) * V[j][i] + fx * V[j][i + 1])
+                    + fy * ((1 - fx) * V[j + 1][i] + fx * V[j + 1][i + 1]))
+
+        lines = [[(x, y, at_003(x, y) if z is None else z) for x, y, z in ln] for ln in SE_LINES]
+        se_inner, se_free, se_iterations = self._relax(V, X0, Y0, D, SE_REGION,
+                                                        lambda p: self._line_height(p, lines))
+        solved = set(inner).union(se_inner)
+        for approach in (self.castle, self.village):
+            solved.update(approach.grade_grid(V, X0, Y0, D, self.t['seg_proj']))
         C = [[0.0] * nx for _ in range(ny)]
-        for j, i in inner:
+        for j, i in solved:
             C[j][i] = V[j][i] - grid[j][i]
             grid[j][i] = V[j][i]
         self.grid = (X0, Y0, D, nx, ny, C)
-        self.stats = {'inner': len(inner), 'free': len(free), 'iterations': it + 1, 'road_m': self.L * jih.UNIT_M,
-                      'grade_max': self.m / jih.UNIT_M, 'grade_mean': self.zg / (self.L * jih.UNIT_M)}
+        # Count work across both solves, including nodes visited by both.
+        self.stats = {'inner': len(inner) + len(se_inner), 'free': free + se_free,
+                      'iterations': iterations + se_iterations, 'road_m': self.castle.length,
+                      'grade_max': max(self.castle.grades),
+                      'grade_mean': (GATE_Z - jih.BRIDGE_005_Z) / self.castle.length}
         return grid
 
     def data(self):
         """values for etapa0.py: moved axis and new outer road (G .. bridge .. Voskovice)"""
         d = self.S.data()
-        o = self.old.data()['road']
-        d['road'] = [[round(x, 3), round(y, 3)] for x, y in reversed(self.road)] + o[2:]
+        # The consecutive ends AN and AV define the straight segment across the shared deck.
+        d['road'] = [list(p) for p in list(reversed(self.road)) + self.village.axis]
+        tip = self.village.axis[-1]
+        d['arrow'] = [list(jih.add(tip, self.village.end_dir, -42)), list(tip)]
         return d

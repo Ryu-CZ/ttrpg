@@ -165,11 +165,16 @@ if SOUTH:
     _chevron("e-tok-hrot", _along(_fc, _fd, 15), _fd, 8, WATER, 1.0, closed=True)
     L("e-cesta-vnejsi", SOUTH['road'], sw=4.0, style="dotted", color="#2f9e44")
     _bridge("e0-most", tuple(_br['castle_end']), tuple(_br['village_end']), math.dist(_br['deck'][0], _br['deck'][3]) / 2, 6.0)
-    EXTRA_TEXT.append(("e0-most-t", 171.0, 263.0, "most", 6, INK))
     _a0, _a1 = (tuple(q) for q in SOUTH['arrow'])
+    _most_xy, _voskovice_xy = (171.0, 263.0), (28.0, 424.0)
+    if "water_level" in _br:  # southwest crossing (005)
+        _bx, _by = _br['center']
+        _most_xy = (_bx - 7.5, _by + 8.5)
+        _voskovice_xy = (_a1[0] - 13.0, _a1[1] + 4.0)
+    EXTRA_TEXT.append(("e0-most-t", *_most_xy, "most", 6, INK))
     L("e-voskovice-osa", [_a0, _a1], sw=4.0, color="#2f9e44")
     _chevron("e-voskovice-hrot", _a1, _unit(_a0, _a1), 13, "#2f9e44", 4.0)
-    EXTRA_TEXT.append(("e-voskovice-t", 28.0, 424.0, "Voskovice", 7, "#2f9e44"))
+    EXTRA_TEXT.append(("e-voskovice-t", *_voskovice_xy, "Voskovice", 7, "#2f9e44"))
     _gaps = [rect(x_ - 1, y_ - 0.5, x_ + len(s_) * fs_ * 0.6 + 1, y_ + fs_ * 1.25 + 0.5)
              for id_, x_, y_, s_, fs_, _ in EXTRA_TEXT if id_ in ("e-reka-t", "e0-most-t")]
     FOOTPRINT = unary_union([FOOTPRINT, DECK_POLY] + _gaps)   # no contours through the deck and the new labels
