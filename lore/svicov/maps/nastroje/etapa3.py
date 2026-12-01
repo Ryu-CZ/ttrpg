@@ -11,6 +11,8 @@ Section 4b: cross-section A-A of the upper floor in its own frame, section mark 
 Fix of 4b: the upper floor ends in a north gable clear of the stair turret, the turret superstructure is raised above
 the new ridge, a door and a short landing join them, longitudinal sketch of the north end in its own frame.
 Section 4c: the courtyard facade with the upper floor, seen from the courtyard, in its own frame.
+Section 5a: north-west wing, plan only (dashed upper floor, inner support along the curtain, open arcade below,
+door and landing at the stair turret).
 Brief: work/004-etapa-3/build-brief.md. Coordinates in sketch units (1 unit = 0.12 m)."""
 import os
 exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapy_vez.py')).read())
@@ -603,13 +605,105 @@ for _i in range(3):
 EXTRA_TEXT.append(("c-meritko-t", CSBX + 2 * M1 * CK + 3, CSBY - 2.5, "2 m", 3.5, INK))
 print("4c: okna patra u", [round(u_, 2) for u_ in LC_WIN], "| osy", [round(u_, 2) for u_ in LF_AX_Y])
 
+# ---------- section 5a: north-west wing, plan only ----------
+# Upper floor (+7, dashed outline) from the stair turret along the NW curtain to its tip and on along the north wall to
+# the courtyard line of the user's sketch; ground floor = open arcade (working variant, not decided by the user).
+# The wall walk stays on the curtain crown: the wing rests on its own inner support beside the curtain.
+# Drawing proposal, no structural calculation; curtain, turret, library and well are not touched.
+LW_SUP = _m(0.5)                                                   # inner support = bearing of the wall-side wing wall
+LW_PIL = _m(0.6)                                                   # arcade pier, square
+LW_WT = _m(0.5)                                                    # upper end wall with the door
+LW_DW, LW_LAND = _m(0.9), _m(0.9)                                  # door and landing width
+def _inner_face(a_, b_, f0_, f1_):
+    """straight line fitted to the drawn courtyard face of a curtain stretch a-b (sketch points of that face);
+    returns point, direction, normal into the courtyard"""
+    d_ = _unit(a_, b_); n_ = (-d_[1], d_[0])                        # to the right of travel on screen = courtyard
+    l_ = math.dist(a_, b_); xs_, ys_ = [], []
+    for k_ in range(41):
+        s_ = l_ * (f0_ + (f1_ - f0_) * k_ / 40); q_ = _along(a_, d_, s_)
+        g_ = LineString([_along(q_, n_, -12), _along(q_, n_, 6)]).intersection(MAIN)
+        xs_.append(s_)
+        ys_.append(max((c_[0] - q_[0]) * n_[0] + (c_[1] - q_[1]) * n_[1]
+                       for p_ in getattr(g_, 'geoms', [g_]) for c_ in p_.coords))
+    xm_, ym_ = sum(xs_) / 41, sum(ys_) / 41
+    k_ = sum((x_ - xm_) * (y_ - ym_) for x_, y_ in zip(xs_, ys_)) / sum((x_ - xm_) ** 2 for x_ in xs_)
+    p0_ = _along(_along(a_, d_, 0.0), n_, ym_ - k_ * xm_)
+    p1_ = _along(_along(a_, d_, l_), n_, ym_ + k_ * (l_ - xm_))
+    d2_ = _unit(p0_, p1_)
+    return p0_, d2_, (-d2_[1], d2_[0])
+LW_NWP, LW_NWD, LW_NWN = _inner_face((-25.0, -243.0), (45.0, -307.0), 0.25, 0.85)       # NW curtain
+LW_NP, LW_ND, LW_NN = _inner_face((44.0, -308.0), (198.0, -286.0), 0.08, 0.45)          # north curtain
+_ca, _cb = (22.0, -216.0), (102.0, -298.0)                          # courtyard line of the user's sketch
+LW_CD = _unit(_ca, _cb); LW_CN = (LW_CD[1], -LW_CD[0])              # along the arcade (north-east), into the wing
+_ra, _rb = (-22.0, -243.0), (20.0, -218.0)                          # north face of the remnant cross wall (library end)
+_rd = _unit(_ra, _rb)
+LW_TIP = _cross(LW_NWP, LW_NWD, LW_NP, LW_ND)                       # bend of the curtain = NW tip
+LW_E = _cross(_ca, LW_CD, LW_NP, LW_ND)                             # end: courtyard line x north curtain
+LW_S = _cross(_ca, LW_CD, _ra, _rd)                                 # start: courtyard line x library end
+_lw_w = _cross(LW_NWP, LW_NWD, _ra, _rd)
+LW_BASE = Polygon([LW_S, LW_E, LW_TIP, _lw_w])
+# clear of the turret superstructure: octagon 0.3 m outside its eaves (same gap as the library gable, fix of 4b)
+LW_A = EW_ + _m(0.3)                                                # apothem around (CXT, TUR_C[1])
+LW_CLEAR = uoct((CXT, TUR_C[1]), LW_A / math.cos(math.pi / 8))
+LW_OUT = _largest(LW_BASE.difference(LW_CLEAR).difference(MAIN))     # upper floor, +7 m
+# support: strip along both curtain faces under the wing (1.5 units into the wall, then clipped by it)
+def _strip(p_, d_, n_, s0_, s1_, w_):
+    return Polygon([_along(_along(p_, d_, s_), n_, v_) for s_, v_ in ((s0_, -1.5), (s1_, -1.5), (s1_, w_), (s0_, w_))])
+_lw_l1, _lw_l2 = math.dist(LW_NWP, LW_TIP), math.dist(LW_NP, LW_E)
+_lw_band = unary_union([_strip(LW_NWP, LW_NWD, LW_NWN, -5.0, _lw_l1 + 5.0, LW_SUP),
+                        _strip(LW_NP, LW_ND, LW_NN, math.dist(LW_NP, LW_TIP) * -1.0 - 5.0, _lw_l2 + 8.0, LW_SUP)])
+_lw_lim = LW_BASE.buffer(2.0, join_style=2).intersection(Polygon([LW_S, LW_E, _along(LW_E, LW_CN, 60), _along(LW_S, LW_CN, 60)]))
+LW_SUPP = _largest(_lw_band.intersection(_lw_lim).difference(MAIN).difference(LW_CLEAR))
+# arcade piers: outer face on the courtyard line; first against the library end, last against the support
+def _pier(t_):
+    q_ = _along(LW_S, LW_CD, t_)
+    return Polygon([_along(_along(q_, LW_CD, a_), LW_CN, b_)
+                    for a_, b_ in ((-LW_PIL / 2, 0), (LW_PIL / 2, 0), (LW_PIL / 2, LW_PIL), (-LW_PIL / 2, LW_PIL))])
+_lw_lib = Polygon([_along(_ra, _rd, -60), _along(_ra, _rd, 90), (60.0, -150.0), (-80.0, -230.0)])   # library side
+_lw_hard = unary_union([MAIN, LW_SUPP])
+_lw_len = math.dist(LW_S, LW_E)
+LW_T0 = next(k_ * 0.05 for k_ in range(4000) if _pier(k_ * 0.05).intersection(unary_union([_lw_lib, MAIN])).area < 1e-3)
+LW_T1 = next(_lw_len - k_ * 0.05 for k_ in range(4000)
+             if _pier(_lw_len - k_ * 0.05).intersection(_lw_hard).area < 1e-3
+             and _pier(_lw_len - k_ * 0.05).within(LW_BASE.buffer(0.05)))
+LW_BAY = (UL - 5) / (len(BAYS) - 1)                                 # mean bay of the library hall
+LW_N = round((LW_T1 - LW_T0) / LW_BAY)
+LW_AX = [LW_T0 + (LW_T1 - LW_T0) * k_ / LW_N for k_ in range(LW_N + 1)]
+LW_PIERS = [_pier(t_) for t_ in LW_AX]
+NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'), ("etapa3-szk-pilire", unary_union(LW_PIERS), 'cross')]
+FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP] + LW_PIERS))
+EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (kuchyně, sklad, dílna, Přijímna, zesílení knihovny, SZ křídlo)")
+                if i_ == "etapa3" else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
+# upper floor: outline, end wall with the lockable door on the diagonal face towards the turret, landing
+L("e3-szk-obrys", list(LW_OUT.exterior.coords), sw=3.0, style="dashed", closed=True)
+_dn = (-math.sqrt(0.5), math.sqrt(0.5)); _dt = (math.sqrt(0.5), math.sqrt(0.5))   # (u, v): out of the turret, along face
+_dh = LW_A * math.tan(math.pi / 8)                                  # half length of that face
+def _dq(n_, t_): return (CXT + _dn[0] * n_ + _dt[0] * t_, TUR_C[1] + _dn[1] * n_ + _dt[1] * t_)
+for _nm, _t0, _t1 in (("a", -_dh, -LW_DW / 2), ("b", LW_DW / 2, _dh)):
+    L(f"e3-szk-celo-{_nm}", [P(*_dq(*q_)) for q_ in ((LW_A, _t0), (LW_A + LW_WT, _t0), (LW_A + LW_WT, _t1), (LW_A, _t1))],
+      sw=1.0, style="dashed", closed=True)
+swing("e3-szk-dv", P(*_dq(LW_A + LW_WT, -LW_DW / 2)), uvv(_dt), uvv(_dn), LW_DW)     # opens into the wing
+EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]        # above the cut
+_dc0 = (TUR_C[0] - CXT) * _dt[0]                                    # turret axis seen along that face (offset CXT)
+LW_SHAFT = TUR_R * math.cos(math.pi / 8) + (TUR_C[0] - CXT) * _dn[0]   # shaft face, measured from (CXT, ..)
+assert abs(_dc0) + LW_LAND / 2 <= TUR_R * math.sin(math.pi / 8)     # landing meets one face of the shaft
+LW_LANDP = Polygon([P(*_dq(*q_)) for q_ in ((LW_SHAFT, -LW_LAND / 2), (LW_A, -LW_LAND / 2), (LW_A, LW_LAND / 2),
+                                              (LW_SHAFT, LW_LAND / 2))])
+L("e3-szk-podesta", list(LW_LANDP.exterior.coords), sw=0.8, style="dashed", closed=True)
+EXTRA_TEXT = [(t_[0], 37.0, -229.0, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of piers and path
+EXTRA_TEXT.append(("e3-szk-t", 40.0, -281.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
+print("5a: obrys", [(round(x_, 1), round(y_, 1)) for x_, y_ in LW_OUT.exterior.coords][:-1], "| pilire", LW_N + 1,
+      "roztec m", round((LW_T1 - LW_T0) / LW_N * UNIT_M, 2))
+
 _finish_v2 = FINISH_PLAN
 def FINISH_PLAN():
     """legend row of the dashed outline, between the style rows and the line rows of etapa0.py"""
     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
-    EXTRA_LEGEND.append(None); _finish_v2(); EXTRA_LEGEND.pop()
-    L("leg-patro", [(x_, y_ + 3.5), (x_ + 22, y_ + 3.5)], sw=3.0, style="dashed")
-    EXTRA_TEXT.append(("leg-patro-t", x_ + 28, y_ - 1, "patro knihovny (etapa 3), obrys", 7, INK))
+    EXTRA_LEGEND.extend([None, None]); _finish_v2(); del EXTRA_LEGEND[-2:]
+    for id_, dy_, txt_ in (("leg-patro", 0, "patro knihovny (etapa 3), obrys"),
+                           ("leg-szk", 12, "SZ křídlo (etapa 3), patro +7 m, obrys")):
+        L(id_, [(x_, y_ + dy_ + 3.5), (x_ + 22, y_ + dy_ + 3.5)], sw=3.0, style="dashed")
+        EXTRA_TEXT.append((id_ + "-t", x_ + 28, y_ + dy_ - 1, txt_, 7, INK))
 
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
 print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
