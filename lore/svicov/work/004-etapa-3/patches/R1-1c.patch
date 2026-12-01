@@ -1,0 +1,45 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 183e0ca..9b9db2e 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -845,6 +845,18 @@ EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]
+ EXTRA_TEXT.append(("e3-szk-dv-t", 15.0, -253.0, "zamykací dveře\nna ochoz +7", 3.5, INK))
+ EXTRA_TEXT = [(t_[0], 37.5, -223.5, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of buttresses
+ EXTRA_TEXT.append(("e3-szk-t", 40.0, -281.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
++# review 1, R1-1c: door from the turret shaft to the mezzanine (+3.8), on the shaft face towards the wing; the passage
++# into the wing runs under the upper end wall, about 1.1 m from that face. Above the cut: dashed, no masonry erased
++# (the courtyard door of the ground floor lies partly under it). (s, w): out of the shaft axis, along the face
++LW_MDW, LW_MDH = _m(0.9), 2.05                                      # clear width (units), clear height (m)
++def _md(s_, w_): return P(TUR_C[0] + _dn[0] * s_ + _dt[0] * w_, TUR_C[1] + _dn[1] * s_ + _dt[1] * w_)
++LW_MD = Polygon([_md(a_, b_ * LW_MDW / 2) for a_, b_ in ((TUR_r - 1, -1), (TUR_R + 1, -1), (TUR_R + 1, 1), (TUR_r - 1, 1))]
++                ).intersection(uoct(TUR_C, TUR_R).difference(ucirc(TUR_C, TUR_r)))
++L("e3-szk-dvm-otvor", list(LW_MD.exterior.coords), sw=1.5, style="dashed", closed=True)
++swing("e3-szk-dvm", _md(TW, -LW_MDW / 2), uvv(_dt), uvv(_dn), LW_MDW)   # opens into the passage, hinged on the support side
++EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]
++L("e3-szk-dvm-odkaz", [(7.0, -257.8), _md(TW - 1.5, 0.0)], sw=0.6)
++EXTRA_TEXT.append(("e3-szk-dvm-t", 8.0, -261.5, "dveře z věžičky\ndo mezipatra +3,8", 3.5, INK))
+ print("5a: obrys", [(round(x_, 1), round(y_, 1)) for x_, y_ in LW_OUT.exterior.coords][:-1], "| pilire", LW_N + 1,
+       "roztec m", round((LW_T1 - LW_T0) / LW_N * UNIT_M, 2))
+ 
+@@ -1147,6 +1159,12 @@ for _kk in range(1, 7):
+ _WL("w-vez-makovice-tyc", [(LQ_TN, VT_TOP), (LQ_TN, VT_TOP + 1.0)], sw=1.5)
+ L("w-vez-makovice", list(circle(Wv(LQ_TN, VT_TOP + 0.55), 0.3 * M1, 16).exterior.coords), sw=1.0, closed=True,
+   fill="#ffffff")
++# R1-1c: the mezzanine door in the shaft face, seen obliquely; drawn over the turret, dashed:
++# hidden by the library in front (not drawn)
++LQ_MDT = sorted(lq_td(_md(TW, b_ * LW_MDW / 2))[0] for b_ in (-1, 1))
++assert LQ_MFL + LW_MDH < LQ_B0
++_WL("w-dvere-mez", [(LQ_MDT[0], LQ_MFL), (LQ_MDT[0], LQ_MFL + LW_MDH), (LQ_MDT[1], LQ_MFL + LW_MDH), (LQ_MDT[1], LQ_MFL),
++                    (LQ_MDT[0], LQ_MFL)], sw=1.5, style="dashed")
+ _WL("w-nadvori", [(LQ_TS - _tw - 0.5, 0.0), (LQ_LEN + 1.6, 0.0)], sw=2.0)
+ for _i, (_h, _ty, _t) in enumerate((
+         (0.0, 0.0, "±0 nádvoří"), (LQ_SPR, LQ_SPR, f"{_kc(LQ_SPR)} pata oblouku"),
+@@ -1175,7 +1193,7 @@ EXTRA_TEXT += [
+     ("w-pozn", WSX0 + 6, WSY1 - 24,
+      "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +1,8 až\n"
+      "+3,4; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
+-     "podloubí a podpora za oblouky, dveře věžička–dvůr, odvodnění.", 3.2, INK),
++     "podloubí a podpora za oblouky, dveře věžička–dvůr, odvodnění. Dveře z věžičky do mezipatra +3,8 čárkovaně.", 3.2, INK),
+ ]
+ WSBX, WSBY = WSX1 - 60.0, WSY1 - 36.0                              # scale bar (2 m)
+ L("w-meritko", [(WSBX, WSBY), (WSBX + 2 * M1 * LQ_VK, WSBY)], sw=2.0)

@@ -1,0 +1,43 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index c67bffc..edac653 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -931,6 +931,19 @@ LQ_NY = _qn(_cross(_nwq(LQ_S, 0.0), LW_NWN, LW_S, LW_CD))          # courtyard f
+ _qcos = LW_NWN[0] * -LW_CN[0] + LW_NWN[1] * -LW_CN[1]
+ LQ_NYI = LQ_NY - LW_PIL / _qcos                                    # inner face of the arcade wall
+ def lq_hn(n_): return lq_h(lq_td(_nwq(LQ_S, n_))[1])                # roof height at n (units) of the section
++# review 1, R1-3: the cut runs through the windows of this field (view w: pentagons on the axis of the field); their
++# opening in B-B is the pentagon taken at the position along the arcade that the section plane has on each wall face
++LQ_QWC = sum(lq_td(LW_PIERS[k_].centroid.coords[0])[0] for k_ in (LQ_FIELD, LQ_FIELD + 1)) / 2
++def lq_qwin(sill_, spring_, apex_):
++    """(n, h) polygon of the window opening in the courtyard wall of the section"""
++    t_ = lambda n_: lq_td(_nwq(LQ_S, n_))[0]
++    t0_, t1_ = t_(LQ_NYI), t_(LQ_NY)
++    assert max(abs(t0_ - LQ_QWC), abs(t1_ - LQ_QWC)) < LQ_WW / 2   # both faces are cut inside the window
++    ns_ = [LQ_NYI, LQ_NY]
++    if (t0_ - LQ_QWC) * (t1_ - LQ_QWC) < 0:                        # the apex falls inside the wall
++        ns_.insert(1, LQ_NYI + (LQ_NY - LQ_NYI) * (LQ_QWC - t0_) / (t1_ - t0_))
++    top_ = [(n_, apex_ - (apex_ - spring_) * abs(t_(n_) - LQ_QWC) / (LQ_WW / 2)) for n_ in ns_]
++    return [(LQ_NYI, sill_), (LQ_NY, sill_)] + top_[::-1]
+ assert LW_DS1 < LQ_S - _m(0.5) and abs(LQ_CI) < 0.5
+ QSX0, QSY0 = FX1 + 14, LSY0
+ QSX1, QSY1 = QSX0 + (FX1 - FX0), QSY0 + 390
+@@ -954,7 +967,8 @@ NEW_BODIES += [
+     ("rez5b-hradba", Qr(LQ_CO, H_FOOT, LQ_CI, H_WALL), 'empty'),
+     ("rez5b-podpora", Qr(LQ_CI, LQ_FOUND, LW_SUP, LQ_FL).difference(_qpk), 'cross'),
+     ("rez5b-zadni-zed", _qback.difference(_qpk), 'cross'),
+-    ("rez5b-zed-dvur", Qr(LQ_NYI, LQ_APX, LQ_NY, LQ_CR).difference(_qpk), 'cross'),
++    ("rez5b-zed-dvur", Qr(LQ_NYI, LQ_APX, LQ_NY, LQ_CR).difference(unary_union(
++        [_qpk, Qp(lq_qwin(LQ_WSILL, LQ_WSPR, LQ_WAPX))])), 'cross'),
+ ]
+ # floor, tie beam, roof (rafter, wall plate, post under a middle purlin)
+ _qbox("q-tram", LQ_BN0, LQ_B0, LQ_BN1, LQ_B1, fill="#ffffff")
+@@ -1014,7 +1028,7 @@ for _id, _x, _h, _t, _lead in (
+          (13.6, Qv(LW_SUP + 14, lq_hn(LW_SUP + 14)))),
+         ("okap", _xr, 11.1, f"okap, přesah {LQ_OV:.1f} m".replace('.', ','),
+          (10.8, Qv(LQ_NY + _ov, LQ_EAVE))),
+-        ("zdd", _xr, 8.9, "horní zeď ke dvoru 0,6 m", (8.6, Qv(LQ_NY - 1, 8.4))),
++        ("zdd", _xr, 8.9, "horní zeď ke dvoru 0,6 m", (8.6, Qv(LQ_NY - 1, 7.55))),
+         ("tram", _xr, 7.3, f"trámy a podlahy\n{_kc(LQ_B0)[1:]}–{_kc(LQ_FL)[1:]} a {_kc(LQ_MB0)[1:]}–{_kc(LQ_MFL)[1:]}",
+          (7.0, Qv(LQ_NY - 2, 6.75))),
+         ("okno-mez", _xr, 6.35, "okno mezipatra\n0,7 m (jen obrys)", (6.15, Qv(LQ_NY - 1, 5.6))),

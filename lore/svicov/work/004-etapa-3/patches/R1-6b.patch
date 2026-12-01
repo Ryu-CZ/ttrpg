@@ -1,0 +1,130 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 4d06b92..06f5175 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -612,6 +612,125 @@ EXTRA_TEXT.append(("s-meritko-t", SNBX + 2 * M1 * NK + 3, SNBY - 2.5, "2 m", 3.5
+ print("oprava 4b: stit u", LF_U0, "=", round(LF_U0 * UNIT_M, 2), "m | hreben max", round(LS_RMAX, 3), "| vez", VT_TOP,
+       "| nadstavba steny do", round(VT_EAVE, 2))
+ 
++# ---------- review 1, R1-6b: lean-to behind the north gable, local section at the footbridge and the longitudinal sketch ----------
++# Master's decision (1. 12. 2026), proposal, not canon: the lean-to falls across the hall from the curtain (+9.15) to
++# the courtyard (+8.65), ends at the walls of the turret superstructure, sheet metal (lead or copper, low pitch is an
++# assumption). Under the footbridge (u CXT+SW_ .. LF_U0) a lowered sheet gutter falls the same way (+8.29 to +8.09)
++# and leaves through the courtyard wall as a spout, clear of the wall walk and the turret.
++R16_U0, R16_U1 = CXT + SW_, LF_U0                                  # the gutter band under the footbridge
++R16_HW, R16_HY, R16_GW, R16_GY = 9.15, 8.65, 8.29, 8.09            # lean-to and gutter: at the curtain, at the courtyard
++R16_US = 16.4                      # u of the local section: under the bridge, beside the curtain window (u >= 17.5)
++R16_BV0, R16_BV1 = LF_DV - SW_, LF_DV + SW_                        # superstructure across (assumed square, as in 4b)
++R16_LV0, R16_LV1 = LF_DV - LF_DW / 2, LF_DV + LF_DW / 2            # footbridge
++R16_SP = 62 + _m(0.4)                                              # tip of the spout
++_r16w, _r16i = lf_west(R16_US), _curtain_v(R16_US)[1]
++_r16o = _curtain_v(R16_US)[0]
++def r16_roof(v_): return R16_HW + (R16_HY - R16_HW) * (v_ - _r16w) / (LF_V_Y - _r16w)
++def r16_gut(v_): return R16_GW + (R16_GY - R16_GW) * (v_ - _r16w) / (62 - _r16w)
++R16_PITCH = math.degrees(math.atan((R16_HW - R16_HY) / ((LF_V_Y - _r16w) * UNIT_M)))
++R16_GPITCH = math.degrees(math.atan((R16_GW - R16_GY) / ((62 - _r16w) * UNIT_M)))
++assert max(r16_gut(R16_LV0), r16_gut(R16_LV1)) < H_SUP0 + 0.3 and H_APEX < R16_GY   # under the bridge, over the windows
++USX0, USY0, USX1, USY1 = FX1 + 14, FY0, FX1 + 14 + (FX1 - FX0), FY1       # free field above the section B-B
++assert USY1 < LSY0
++FOOTPRINT = FOOTPRINT.union(rect(USX0, USY0, USX1, USY1))
++L("u-ramec", [(USX0, USY0), (USX1, USY0), (USX1, USY1), (USX0, USY1)], sw=1.0, closed=True)
++UK, UH0 = 2.0, 3.5                                                 # twice the scale of A-A; lowest drawn height
++def Uv(v_, h_): return (USX0 + 122.0 + v_ * UK, USY1 - 50.0 - (h_ - UH0) * M1 * UK)
++def _Up(pts_): return Polygon([Uv(*q_) for q_ in pts_])
++def _UL(id_, pts_, **kw_): L(id_, [Uv(*q_) for q_ in pts_], **kw_)
++def _r16_win(c_, v0_, v1_):
++    """opening of the hall window centred at u = c_ where the cut crosses it (arch height straight between spring and apex)"""
++    off_ = abs(R16_US - c_)
++    if off_ >= 4.5: return Polygon()
++    return _Up([(v0_, H_SILL), (v1_, H_SILL), (v1_, H_SPRING + (H_APEX - H_SPRING) * (1 - off_ / 4.5)),
++                (v0_, H_SPRING + (H_APEX - H_SPRING) * (1 - off_ / 4.5))])
++_r16_ww = unary_union([_r16_win(c_, _r16o - 1, _r16i + 1) for c_ in WIN_U])
++_r16_wy = unary_union([_r16_win(c_, 52, 63) for c_ in CENT])
++_r16_slot = _Up([(52, r16_gut(52) - 0.04), (63, r16_gut(63) - 0.04), (63, r16_gut(63) + 0.12), (52, r16_gut(52) + 0.12)])
++NEW_BODIES += [
++    ("rez16-hradba", _Up([(_r16o, UH0), (_r16i, UH0), (_r16i, H_WALL), (_r16o, H_WALL)]).difference(_r16_ww), 'empty'),
++    ("rez16-nadezdeni", _Up([(_r16w, H_WALL), (_r16i, H_WALL), (_r16i, r16_gut(_r16i)), (_r16w, r16_gut(_r16w))]
++                            ).difference(_r16_ww), 'solid'),
++    ("rez16-zed-dvur", _Up([(53, UH0), (62, UH0), (62, H_EAVE), (53, H_EAVE)]
++                           ).difference(unary_union([_r16_wy, _r16_slot])), 'solid'),
++    ("rez16-lavka", _Up([(R16_LV0, H_SUP0 + 0.3), (R16_LV1, H_SUP0 + 0.3), (R16_LV1, H_SUP0 + 0.45),
++                         (R16_LV0, H_SUP0 + 0.45)]), 'empty'),
++]
++_UL("u-zlab", [(_r16w, r16_gut(_r16w)), (62, R16_GY), (R16_SP, R16_GY - 0.02)], sw=2.5)
++# beyond the cut (looking north): the faces between gutter and lean-to (side flashings), ending at the superstructure
++for _nm, _a, _b in (("hradba", _r16w, R16_BV0), ("dvur", R16_BV1, LF_V_Y)):
++    _UL(f"u-lem-{_nm}", [(_a, r16_gut(_a)), (_a, r16_roof(_a)), (_b, r16_roof(_b)), (_b, r16_gut(_b))], sw=1.0)
++    _UL(f"u-pult-{_nm}", [(_a, r16_roof(_a)), (_b, r16_roof(_b))], sw=2.5)
++UHT = 10.9                                                         # the superstructure is broken off here
++_UL("u-nadstavba", [(R16_BV0, UHT), (R16_BV0, H_SUP0 + 0.3), (R16_BV1, H_SUP0 + 0.3), (R16_BV1, UHT)], sw=1.5)
++_uc = (R16_BV0 + R16_BV1) / 2
++_UL("u-nadstavba-zlom", [(R16_BV0, UHT), (_uc - 3, UHT), (_uc - 1, UHT + 0.18), (_uc + 1, UHT - 0.18), (_uc + 3, UHT),
++                         (R16_BV1, UHT)], sw=1.0)
++_UL("u-tram", [(_r16i, H_SUP0), (R16_BV1 + 1, H_SUP0), (R16_BV1 + 1, H_SUP0 + 0.3), (R16_BV1, H_SUP0 + 0.3)],
++    sw=1.0)                                                         # beyond the cut: starts at the cut raising
++for _j, _v in enumerate((58.5, 56.5)):                             # glazing line of the cut hall window
++    _UL(f"u-okno-{_j}", [(_v, H_SILL), (_v, H_SPRING + (H_APEX - H_SPRING) * (1 - abs(R16_US - CENT[0]) / 4.5))], sw=0.6)
++_UL("u-profil", [(R16_LV0, H_SUP0 + 0.45), (R16_LV0, H_SUP0 + 2.45), (R16_LV1, H_SUP0 + 2.45), (R16_LV1, H_SUP0 + 0.45)],
++    sw=0.8, style="dashed")
++_UL("u-podlaha-salu", [(_r16i, 3.8), (53, 3.8)])
++# height marks: curtain side left, courtyard side right
++for _id, _h, _ty, _t, _to in (("pult-h", R16_HW, 10.0, "+9,15 pult u hradby", _r16w),
++                              ("lavka", H_SUP0 + 0.45, 9.35, "+8,30 až +8,45 lávka", R16_LV0),
++                              ("zlab-h", R16_GW, 8.1, "+8,29 žlab u hradby", _r16w),
++                              ("hradba", H_WALL, 7.0, "+7,0 koruna hradby", _r16o),
++                              ("sal", 3.8, 3.8, "+3,8 podlaha sálu", _r16o)):
++    _x = Uv(-22, 0)[0]
++    L(f"u-kota-{_id}", [(_x, Uv(0, _ty)[1]), (_x + 4, Uv(0, _ty)[1]), Uv(_to, _h)], sw=0.6)
++    EXTRA_TEXT.append((f"u-kota-t-{_id}", _x - len(_t) * 3.2 * 0.55 - 3, Uv(0, _ty)[1] - 2.0, _t, 3.2, INK))
++for _id, _ty, _t, _to in (
++        ("nadstavba", 11.2, "nadstavba věžičky za řezem", (R16_BV1 - 2, 10.8)),
++        ("profil", 10.5, "průchozí profil lávky 0,9 × 2,0 m", (R16_LV1, 10.2)),
++        ("pult", 9.8, f"nižší pult: olověný nebo měděný plech,\nsklon {R16_PITCH:.1f}° (předpoklad)".replace('.', ','),
++         (45.0, r16_roof(45.0))),
++        ("pult-d", 8.85, "+8,65 pult u dvora", (LF_V_Y, R16_HY)),
++        ("lem", 8.35, "boční lemy mimo průchozí profil", (50.0, (r16_roof(50.0) + r16_gut(50.0)) / 2)),
++        ("chrlic", 7.65, "+8,09 žlab, chrlič skrz dvorní zeď", (R16_SP - 1, R16_GY - 0.02)),
++        ("zed", 6.0, "dvorní zeď +8,6,\nv řezu okno sálu", (58.5, 6.0))):
++    _x = Uv(80, 0)[0]
++    L(f"u-odkaz-{_id}", [(_x - 2, Uv(0, _ty)[1]), Uv(*_to)], sw=0.6)
++    EXTRA_TEXT.append((f"u-t-{_id}", _x, Uv(0, _ty)[1] - 2.0, _t, 3.2, INK))
++EXTRA_TEXT += [
++    ("u-t-hradba", *Uv(_r16o - 15, 5.6), "hradba", 3.2, INK),
++    ("u-t-sal", *Uv(18, 5.6), "sál (etapa 2)", 3.2, INK),
++    ("u-t-nadvori", *Uv(68, 4.4), "nádvoří", 3.2, INK),
++    ("u-titul", USX0 + 6, USY0 + 4, "Knihovna, etapa 3 (návrh): řez za severním štítem", 6, INK),
++    ("u-podtitul", USX0 + 6, USY0 + 15,
++     f"napříč pruhem sálu pod lávkou, {R16_US * UNIT_M:.1f} m od severozápadního rohu, pohled k severu: vlevo hradba, "
++     .replace('.', ',') + "vpravo nádvoří", 3.6, INK),
++    ("u-pozn", USX0 + 6, USY1 - 30,
++     "Předpoklady (návrh, bez statického výpočtu): plech na nízkém sklonu (pult " + f"{R16_PITCH:.1f}°, žlab "
++     f"{R16_GPITCH:.1f}°);\n".replace('.', ',') +
++     "podepření pultu nad hradbou, uložení žlabu, chrlič a okraj koruny dvorní zdi pod okapem neřešeny.\n"
++     "Dveře ve štítu a výstup z věžičky nejsou v tomto řezu.", 3.2, INK),
++]
++USBX, USBY = USX1 - 45.0, USY1 - 8.0                               # scale bar (1 m)
++L("u-meritko", [(USBX, USBY), (USBX + M1 * UK, USBY)], sw=2.0)
++for _i in range(2):
++    L(f"u-meritko-{_i}", [(USBX + M1 * UK * _i, USBY - 2.5), (USBX + M1 * UK * _i, USBY + 2.5)], sw=1.0)
++EXTRA_TEXT.append(("u-meritko-t", USBX + M1 * UK + 3, USBY - 2.5, "1 m", 3.5, INK))
++# longitudinal sketch (seen from the curtain): upper edge of the lean-to, the gutter under the bridge, side flashings
++# from the curtain the lean-to north of the bridge lies behind the superstructure: hidden, dashed
++_NL("s-pult-skryty", [(0.0, H_EAVE), (0.0, R16_HW), (R16_U0, R16_HW)], sw=1.0, style="dashed")
++_NL("s-pult", [(R16_U0, R16_HW), (R16_U0, R16_GW), (R16_U1, R16_GW), (R16_U1, R16_HW)], sw=2.0)
++for _id, _ty, _t, _to in (("pult", 9.0, "nižší pult +9,15 (u dvora +8,65),\nplech, spád ke dvoru", (5.0, R16_HW)),
++                          ("zlab", 6.4, "žlab pod lávkou +8,29 → +8,09,\nchrlič do dvora, viz řez u lávky",
++                           (R16_U0 + 0.6, R16_GW))):
++    _x = Nv(NU1, 0)[0] + 12
++    L(f"s-odkaz-{_id}", [(_x - 2, Nv(0, _ty)[1]), Nv(*_to)], sw=0.6)
++    EXTRA_TEXT.append((f"s-t-{_id}", _x, Nv(0, _ty)[1] - 2.0, _t, 3.2, INK))
++_S16 = ("Náčrt bez statického výpočtu. Podepření štítu a podesty není vyřešené. Pruh sálu severně od štítu kryje\n"
++        "nižší pult z plechu (předpoklad). Okna sálu a nadstavby nejsou zakreslená.")
++assert "s-pozn" in {t_[0] for t_ in EXTRA_TEXT}
++EXTRA_TEXT = [(t_[0], t_[1], t_[2], _S16, *t_[4:]) if t_[0] == "s-pozn" else t_ for t_ in EXTRA_TEXT]
++print("R1-6b: rez u", R16_US, "| pult u", round(_r16w, 2), "..", round(LF_V_Y, 2), "sklon", round(R16_PITCH, 2),
++      "| zlab sklon", round(R16_GPITCH, 2), "| zlab pod lavkou", round(r16_gut(R16_LV0), 3), round(r16_gut(R16_LV1), 3),
++      "| chrlic nad hrotem oken", round(R16_GY - 0.04 - H_APEX, 2))
++
+ # ---------- section 4c: the courtyard facade with the upper floor, seen from the courtyard ----------
+ # Looking from the courtyard: south (the gable) left, north (the turret) right. Cv(u, h): u as in the plan, h in metres.
+ # Heights of the upper floor, roof, turret, door and landing are those of 4b and its fix; pier axes those of 4a.

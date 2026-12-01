@@ -14,3 +14,15 @@ Kroky jsou v `fix-r1.md` (verze 3), oddíl „Vlna H“. Pravidla tamtéž. Dopl
 - Krok nad ~10 minut: zastav se, zapiš stav do `r3/<krok>.md` a skonči.
 
 - **Terén pro HR-1 (master):** oprava 3b je commitnutá (70e91b3) a běží 3c (řez věže). HR-1 regeneruje v hlavním repu s aktuálním terénem; terén z HR-0 slouží jen rychlým běhům ve worktree.
+
+## Vlna R1 (master, 1. 12. 2026) — worktrees přepnuté na d54b1ef
+
+| Builder | Worktree | Kroky (po jednom, bez čekání, stop při kolizi/nejasnosti/>10 min) |
+|---|---|---|
+| builder-a | wt/a | R1-1a-1 → R1-1a-2 → R1-1a-3 → R1-1b-1 → R1-1b-2 |
+| builder-b | wt/b | R1-1c → R1-2 → R1-3a → R1-3b |
+| builder | wt/c (`/home/tomt/sandbox/ttrpg-wt/c`) | R1-6a → R1-6b → R1-6c → R1-9 |
+
+**R1-9 (nový, master):** v pohledu na Přijímnu (S5) dej hroty oken horního podlaží pod přesah střechy (nejvýš okap +9,1 − 0,2 m) a ověř tvar jižního konce knihovny v pohledu proti 4a/4b/4c (patro ustupuje za jižní štít; štít spodní lodi +14,6). Zapiš rozdíl a oprav jen pohled S5.
+
+Terén pro rychlé běhy: vygeneruj si ho jednou do svého scratchpadu z d54b1ef (starý `teren/` po 3c padá).

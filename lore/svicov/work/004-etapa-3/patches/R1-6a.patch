@@ -1,0 +1,29 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 183e0ca..4d06b92 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -362,6 +362,24 @@ _R18 = {"e2-vez-t": "schodišťová věžička\nviz pohled z nádvoří\nSZ kř
+ assert set(_R18) <= {t_[0] for t_ in EXTRA_TEXT}
+ EXTRA_TEXT = [(t_[0], t_[1], t_[2], _R18.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
+ 
++# review 1, R1-6a: the strip of the hall that the set-back upper floor leaves open north of its gable (u 0 .. LF_U0,
++# the same width as the upper floor) gets its own lower lean-to roof; plan only: outline of the strip without the
++# turret shaft. Heights and fall are drawn by R1-6b. Proposal, not canon.
++R16_POLY = UV([(0.0, lf_west(0.0)), (LF_U0, lf_west(LF_U0)), (LF_U0, LF_V_Y), (0.0, LF_V_Y)]
++              ).difference(uoct(TUR_C, TUR_R))
++for _pre, _cv in (("e3", lambda q_: q_), ("v-e3", lambda q_: (lambda a_: I(*a_))(_uv(q_)))):
++    for j_, part_ in enumerate(getattr(R16_POLY, 'geoms', [R16_POLY])):
++        L(f"{_pre}-pult-obrys-{j_}", [_cv(c_) for c_ in part_.exterior.coords], sw=1.5, style="dashed", closed=True)
++_r16_finish = FINISH_PLAN
++def FINISH_PLAN():
++    """legend row of the lean-to outline, before the rows of the earlier sections"""
++    x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
++    EXTRA_LEGEND.append(None); _r16_finish(); EXTRA_LEGEND.pop()
++    L("leg-pult", [(x_, y_ + 3.5), (x_ + 22, y_ + 3.5)], sw=1.5, style="dashed")
++    EXTRA_TEXT.append(("leg-pult-t", x_ + 28, y_ - 1, "nižší pult nad sálem za štítem (etapa 3), obrys", 7, INK))
++print("R1-6a: pruh u 0..", LF_U0, "| plocha m2", round(R16_POLY.area * UNIT_M ** 2, 2), "| casti",
++      len(getattr(R16_POLY, 'geoms', [R16_POLY])))
++
+ # ---------- section 4b: upper floor of the library, cross-section A-A ----------
+ # Cut at the 4th pier axis (courtyard and west axes coincide, solid masonry on both sides, widest clearance from the
+ # reveals), looking north: curtain left, courtyard right. Rv(v, h): v as in the plan (sketch units), h in metres.

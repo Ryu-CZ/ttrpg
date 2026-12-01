@@ -1,0 +1,36 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index edac653..015141f 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -968,7 +968,7 @@ NEW_BODIES += [
+     ("rez5b-podpora", Qr(LQ_CI, LQ_FOUND, LW_SUP, LQ_FL).difference(_qpk), 'cross'),
+     ("rez5b-zadni-zed", _qback.difference(_qpk), 'cross'),
+     ("rez5b-zed-dvur", Qr(LQ_NYI, LQ_APX, LQ_NY, LQ_CR).difference(unary_union(
+-        [_qpk, Qp(lq_qwin(LQ_WSILL, LQ_WSPR, LQ_WAPX))])), 'cross'),
++        [_qpk, Qp(lq_qwin(LQ_WSILL, LQ_WSPR, LQ_WAPX)), Qp(lq_qwin(LQ_MSILL, LQ_MSPR, LQ_MAPX))])), 'cross'),
+ ]
+ # floor, tie beam, roof (rafter, wall plate, post under a middle purlin)
+ _qbox("q-tram", LQ_BN0, LQ_B0, LQ_BN1, LQ_B1, fill="#ffffff")
+@@ -978,12 +978,11 @@ _QL("q-krokev", [(LQ_CI, lq_hn(LQ_CI)), (LQ_NY + _ov, lq_hn(LQ_NY + _ov))], sw=3
+ LQ_PN = (LW_SUP + LQ_NYI) / 2
+ _qbox("q-sloupek", LQ_PN - _m(0.08), LQ_TIE1, LQ_PN + _m(0.08), lq_hn(LQ_PN) - 0.25, fill="#ffffff")
+ _qbox("q-vaznice", LQ_PN - _m(0.1), lq_hn(LQ_PN) - 0.25, LQ_PN + _m(0.1), lq_hn(LQ_PN + _m(0.1)), fill="#ffffff")
+-# mezzanine floor, groin vault of the arcade below it, mezzanine window (outline only)
++# mezzanine floor and the groin vault of the arcade below it
+ _qbox("q-mez-tram", LQ_BN0, LQ_MB0, LQ_BN1, LQ_MB1, fill="#ffffff")
+ _qbox("q-podlaha-mez", LW_SUP, LQ_MB1, LQ_NYI, LQ_MFL, fill="#ffffff")
+ _QL("q-klenba", [(LW_SUP + (LQ_NYI - LW_SUP) * k_ / 32, LQ_SPR + (LQ_VAPX - LQ_SPR) * math.sin(math.pi * k_ / 32))
+                  for k_ in range(33)], sw=2.0)
+-_qbox("q-okno-mez", LQ_NYI, LQ_MSILL, LQ_NY, LQ_MAPX, sw=1.5)
+ # buttress on the next pier, beyond the cut (dashed): depths of the plan 5a (block 8, thickening in front up to 13
+ # units out of the courtyard line), heads as at the library (4b, 4c)
+ LQ_BUT1, LQ_BUT2 = LQ_NY + 8 / _qcos, LQ_NY + 13 / _qcos
+@@ -1031,7 +1030,7 @@ for _id, _x, _h, _t, _lead in (
+         ("zdd", _xr, 8.9, "horní zeď ke dvoru 0,6 m", (8.6, Qv(LQ_NY - 1, 7.55))),
+         ("tram", _xr, 7.3, f"trámy a podlahy\n{_kc(LQ_B0)[1:]}–{_kc(LQ_FL)[1:]} a {_kc(LQ_MB0)[1:]}–{_kc(LQ_MFL)[1:]}",
+          (7.0, Qv(LQ_NY - 2, 6.75))),
+-        ("okno-mez", _xr, 6.35, "okno mezipatra\n0,7 m (jen obrys)", (6.15, Qv(LQ_NY - 1, 5.6))),
++        ("okno-mez", _xr, 6.35, "okno mezipatra\n0,7 m", (6.15, Qv(LQ_NY - 1, 5.6))),
+         ("operak", _xr, 5.0, "opěrák za řezem\n(čárkovaně)\n0,96 + 0,60 m,\nhlavy +6,2/7,0\na +5,4",
+          (4.4, Qv(LQ_BUT2 - 1, 4.4))),
+         ("pilir", _xr, 3.2, "pilíř 0,6 m za řezem\n(čárkovaně), otevřené\npodloubí", (2.8, Qv(LQ_NY - 1, 2.6))),

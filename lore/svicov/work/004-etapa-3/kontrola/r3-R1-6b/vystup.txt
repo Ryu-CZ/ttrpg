@@ -1,0 +1,23 @@
+== ramec u [856.0, 112.0, 1233.0, 382.0]
+mimo ramec: []
+text x text: []
+krizeni odkazu a kot: []
+== ramec s [465.0, 660.0, 842.0, 935.0]
+mimo ramec: []
+text x text: []
+krizeni odkazu a kot: []
+prekryv okenka u s jinymi: [] | cizi cary v okenku u: []
+meritko z kot, odchylka m 0.0
+u-pult-hradba +9.14 az +9.15
+u-pult-dvur +8.65 az +8.88
+u-zlab +8.07 az +8.29
+u-nadstavba +8.30 az +10.90
+u-tram +8.00 az +8.30
+u-profil +8.45 az +10.45
+rez16-hradba ['+3.50 az +7.00']
+rez16-nadezdeni ['+7.00 az +8.29']
+rez16-zed-dvur ['+3.50 az +4.80', '+7.68 az +8.08', '+8.21 az +8.60']
+rez16-lavka ['+8.30 az +8.45']
+mezera lavka (spod) - zlab: 0.051 az 0.073 m
+u-pult-hradba zasah do prufilu lavky: False
+u-pult-dvur zasah do prufilu lavky: False

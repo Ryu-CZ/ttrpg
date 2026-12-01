@@ -1,0 +1,75 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 4eba097..000a03c 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -1534,20 +1534,23 @@ def Fr(v0_, h0_, v1_, h1_): return Fp([(v0_, h0_), (v1_, h0_), (v1_, h1_), (v0_,
+ def _FL(id_, pts_, **kw_): L(id_, [Fv(*p_) for p_ in pts_], **kw_)
+ FOOTPRINT = FOOTPRINT.union(rect(PSX0, PSY0, PSX1, PSY1))
+ L("y-ramec", [(PSX0, PSY0), (PSX1, PSY0), (PSX1, PSY1), (PSX0, PSY1)], sw=1.0, closed=True)
+-# library as the context in front: its south end (walls of phase 2 to +8.6, the end of the upper floor of phase 3
+-# behind the old gable face, heights of 4b) and the corner buttress (as in 4c)
++# library as the context in front: its south end. R1-9 (master): the south gable of the lower hall stays (walls of
++# phase 2 to +8.6, gable to H_RIDGE = +14.6) and the upper floor of phase 3 stands back behind it (4a: 0.7 m), so of
++# the upper floor only what rises above the gable shows (heights of 4b). Corner buttress as in 4c.
+ _df_w = lf_west(LF_U1)
+-_df_lib = [(-3.0, 0.0), (62.0, 0.0), (62.0, H_EAVE), (LF_V_Y, H_EAVE), (LF_V_Y, LS_EAVE),
+-           (LF_V_Y + _m(LS_OV), LS_EAVE), ((_df_w + LF_V_Y) / 2, lf_ridge(LF_U1)), (_df_w - _m(LS_OV), LS_EAVE),
+-           (_df_w, LS_EAVE), (_df_w, H_EAVE), (-3.0, H_EAVE)]
++_df_lib = [(-3.0, 0.0), (62.0, 0.0), (62.0, H_EAVE), ((-3.0 + 62.0) / 2, H_RIDGE), (-3.0, H_EAVE)]   # lower hall
++_df_up = [(_df_w, H_EAVE), (LF_V_Y, H_EAVE), (LF_V_Y, LS_EAVE), (LF_V_Y + _m(LS_OV), LS_EAVE),
++          ((_df_w + LF_V_Y) / 2, lf_ridge(LF_U1)), (_df_w - _m(LS_OV), LS_EAVE), (_df_w, LS_EAVE)]       # upper floor
+ _df_but = Fr(DF_HIPV, 0.0, 69.5, H_WALL)
+-_df_front = unary_union([Fp(_df_lib), _df_but])
++_df_upvis = Fp(_df_up).difference(Fp(_df_lib))                     # behind the gable
++_df_front = unary_union([Fp(_df_lib), Fp(_df_up), _df_but])
+ DF_ROOF = Fp([(DF_VN0, DZ_EL), (DF_VN1, DZ_RIDGE), (DY_HIP, DZ_RIDGE), (DU_GV1, DY_GTOP), (DU_GV1, DZ_EL)])
+ DF_ANNEX = Fp([(DU_GV1, DF_AEAVE), (DY_ST, DY_RHI), (DF_AEND, DY_RHI), (DF_AEND, DF_AEAVE)])      # lean-to roof
+ _df_house = unary_union([Fr(DF_HIPV, 0.0, DU_GV1, DZ_EL), Fr(DU_GV1, 0.0, DF_AEND, DF_AEAVE)])
+ _df_tow = Fr(DF_TV, 0.0, DF_VL, DF_TTOP).difference(unary_union([_df_house, DF_ANNEX, DF_ROOF]))
+ NEW_BODIES += [
+     ("pohled6-knihovna", Fp(_df_lib).difference(_df_but), 'solid'),
++    ("pohled6-patro", _df_upvis, 'cross'),
+     ("pohled6-operak", _df_but, 'solid'),
+     ("pohled6-celo", _df_house.difference(_df_front), 'cross'),
+     ("pohled6-vez", _df_tow, 'empty'),
+@@ -1575,6 +1578,7 @@ for _i, (_h, _ty, _t) in enumerate((
+         (DY_RHI, 5.8, f"{_kc(DY_RHI)} hrana pultu"), (DZ_EAVE, 8.9, f"{_kc(DZ_EAVE)} okap"),
+         (DY_GTOP, DY_GTOP, f"{_kc(DY_GTOP)} vrchol štítu"), (DZ_RIDGE, DZ_RIDGE - 0.1, f"{_kc(DZ_RIDGE)} hřeben"),
+         (DZ_CHH, DZ_CHH + 0.2, f"{_kc(DZ_CHH)} hlava komína"),
++        (H_RIDGE, 15.5, f"{_kc(H_RIDGE)} štít knihovny"),
+         (lf_ridge(LF_U1), lf_ridge(LF_U1), f"{_kc(lf_ridge(LF_U1))} hřeben knihovny"))):
+     _x = PSX0 + 60
+     L(f"y-kota-{_i}", [(_x, Fv(0, _ty)[1]), (_x + 4, Fv(0, _ty)[1]), (_x + 9, Fv(0, _h)[1])], sw=0.6)
+@@ -1588,6 +1592,7 @@ for _id, _v, _h, _t, _lead in (
+         ("vez", 185.0, 12.5, "věž", None),
+         ("dum", 95.0, -0.5, "hlavní dům", None),
+         ("knihovna", 47.0, 2.9, "knihovna,\njižní konec", None),
++        ("patro", 22.0, 17.9, "patro (etapa 3)\nza štítem", [(17.0, 17.0), (22.0, 15.7)]),
+         ("operak", 54.0, -0.5, "nárožní opěrák", [(54.5, -0.6), (63.0, 0.8)])):
+     EXTRA_TEXT.append((f"y-t-{_id}", *Fv(_v, _h), _t, 3.2, INK))
+     if _lead: _FL(f"y-odkaz-{_id}", _lead, sw=0.6)
+@@ -1595,11 +1600,12 @@ TOP_TEXT = (*globals().get('TOP_TEXT', ()), "y-t-knihovna")       # above the fi
+ EXTRA_TEXT += [
+     ("y-titul", PSX0 + 6, PSY0 + 4, "Přijímna, etapa 3 (návrh): pohled z nádvoří", 6, INK),
+     ("y-podtitul", PSX0 + 6, PSY0 + 15,
+-     "kolmo na průčelí: vlevo věž, vpravo knihovna (zjednodušena na obrys jižního konce s patrem etapy 3)", 3.2, INK),
++     "kolmo na průčelí: vlevo věž, vpravo knihovna (zjednodušeně: jižní štít spodní lodi, patro etapy 3 za ním)",
++     3.2, INK),
+     ("y-pozn", PSX0 + 6, PSY1 - 28,
+      "Předpoklady (návrh): severní valba ≈65° od okapu +9,1 u v = 58; okap přístavku vodorovný +4,0; pult stoupá\n"
+      "k věži nejvýš na +5,5; dveře vysoké 2,05 m; osy oken; okno přístavku s parapetem +1,5. Okna: 0,5 × 0,9 m od\n"
+-     "+1,5; lomená 0,7 m na +4,8 / 5,8 / 6,3 a +7,9 / 8,4 / 8,8. Nekresleno: dílna, střecha nad klínem, okno věže.", 3.2, INK),
++     "+1,5; lomená 0,7 m na +4,8 / 5,8 / 6,3 a +7,7 / 8,2 / 8,6. Nekresleno: dílna, střecha nad klínem, okno věže.", 3.2, INK),
+ ]
+ # windows and doors of the front (navrh-r2.md 5.4) and the head of the chimney. Axes: over the door and in the
+ # middle of the parlour; annex window between the gable and its door. DF_DH and the axes are assumptions.
+@@ -1607,7 +1613,8 @@ DF_DH = 2.05                                                       # door height
+ DF_AXH, DF_AXJ = (70.0 + 79.0) / 2, (DU_PV1 + DU_GV0) / 2          # axis of the main door, of the parlour
+ DF_AXA, DF_ASILL = 130.0, 1.5                                      # annex window: axis, sill
+ DF_SW, DF_SH, DF_LW = _m(0.5), 0.9, _m(0.7)                        # small window; pointed window width
+-DF_L1, DF_L2 = (4.8, 5.8, 6.3), (7.9, 8.4, 8.8)                    # sill, springing, apex on +3.8 and +7.0
++DF_L1, DF_L2 = (4.8, 5.8, 6.3), (7.7, 8.2, 8.6)                    # sill, springing, apex on +3.8 and +7.0
++assert DF_L2[2] <= DZ_EAVE - 0.2 and DF_L2[2] < DZ_EL             # R1-9: upper windows below the roof overhang
+ _df_open = [(f"y-dvere-{n_}", [(v0_, 0.0), (v1_, 0.0), (v1_, DF_DH), (v0_, DF_DH)])
+             for n_, (_, v0_, v1_, _h) in zip(("hlavni", "pristavek"), DU_DOORS)]
+ _df_open += [(f"y-okno-{n_}", [(c_ - DF_SW / 2, s_), (c_ + DF_SW / 2, s_), (c_ + DF_SW / 2, s_ + DF_SH),

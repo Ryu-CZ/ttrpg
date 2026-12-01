@@ -1,0 +1,93 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 183e0ca..a70f4a2 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -1494,6 +1494,88 @@ def FINISH_PLAN():
+         L(id_, [(x_, y_ + dy_ + 3.5), (x_ + 22, y_ + dy_ + 3.5)], sw=3.0, style="dashed")
+         EXTRA_TEXT.append((id_ + "-t", x_ + 28, y_ + dy_ - 1, txt_, 7, INK))
+ 
++# ---------- section 8 (fix-r1, R1-1a/b): way from the wall walk through the stair turret to the library ----------
++# Decision of the master, 1. 12. 2026 (variant A): the opening is in the diagonal face of the turret shaft turned to
++# the wall walk, square to it, towards the newel. (w, t): along that face, from the newel axis outwards.
++RT_A, RT_E = (-math.sqrt(0.5), -math.sqrt(0.5)), (math.sqrt(0.5), -math.sqrt(0.5))     # (u, v) directions
++RT_W = 0.9 / UNIT_M                                                # width of the opening
++RT_H0, RT_H1 = H_WALL, H_WALL + 2.05                               # threshold = wall walk, lintel
++RT_BM0, RT_BM1 = H_SUP0, H_SUP0 + 0.3                              # beam, floor of the superstructure
++def rt_uv(w_, t_): return (TUR_C[0] + RT_A[0] * t_ + RT_E[0] * w_, TUR_C[1] + RT_A[1] * t_ + RT_E[1] * w_)
++def rt_xy(w_, t_): return P(*rt_uv(w_, t_))
++def rt_strip(t0_, t1_, hw_=RT_W / 2):
++    return Polygon([rt_xy(w_, t_) for w_, t_ in ((-hw_, t0_), (hw_, t0_), (hw_, t1_), (-hw_, t1_))])
++RT_SHAFT, RT_WELL = uoct(TUR_C, TUR_R), ucirc(TUR_C, TUR_r)
++RT_OPEN = _largest(rt_strip(0.0, TW + 0.01).intersection(RT_SHAFT).difference(RT_WELL))
++RT_JAMB = TUR_R * math.sin(math.pi / 8) - RT_W / 2
++assert RT_JAMB > 0.2 / UNIT_M and RT_OPEN.distance(RT_WELL) < 1e-6
++def rt_t(oct_, w_=0.0):
++    """t from - to of the outline oct_ along the line parallel to the axis at offset w_"""
++    s_ = LineString([rt_xy(w_, -60), rt_xy(w_, 60)]).intersection(oct_)
++    ts_ = [(_uvp(c_)[0] - TUR_C[0]) * RT_A[0] + (_uvp(c_)[1] - TUR_C[1]) * RT_A[1] for c_ in s_.coords]
++    return min(ts_), max(ts_)
++RT_SUP = uoct((CXT, TUR_C[1]), SW_ / math.cos(math.pi / 8))           # body of the superstructure
++RT_BEAM = uoct((CXT, TUR_C[1]), (SW_ + 1) / math.cos(math.pi / 8))    # its beams reach 1 unit further
++RT_TS, RT_TB = rt_t(RT_SUP), rt_t(RT_BEAM)
++_rt_cr = LineString([rt_xy(0, TW), rt_xy(0, 45)]).intersection(MAIN.buffer(0))
++RT_TC = rt_t(getattr(_rt_cr, 'geoms', [_rt_cr])[0].buffer(0.01))[1]   # outer edge of the crown on the axis
++L("e3-vez-otvor", list(RT_OPEN.exterior.coords), sw=2.0, style="dashed", closed=True)           # +7: above the cut
++L("e3-vez-otvor-odkaz", [(-24.0, -261.0), rt_xy(0.0, TW)], sw=0.8)
++EXTRA_TEXT.append(("e3-vez-otvor-t", -36.9, -270.2, "vstup z\nochozu +7", 3.5, INK))
++# detail frame of the turret, above the third column of frames
++KSX0, KSY1 = QSX1 + 14, LSY0 - 14
++KSX1, KSY0 = KSX0 + (FX1 - FX0), KSY1 - 430
++FOOTPRINT = FOOTPRINT.union(rect(KSX0, KSY0, KSX1, KSY1))
++L("k-ramec", [(KSX0, KSY0), (KSX1, KSY0), (KSX1, KSY1), (KSX0, KSY1)], sw=1.0, closed=True)
++# A: section along the axis of the opening, outside (wall walk) left, newel and far wall right
++KAK, KA_H = 3.0, 6.0                                               # scale; lowest drawn height
++KAX, KAY = KSX0 + 150.0, KSY0 + 178.0                              # x of the newel axis, y of KA_H
++def Kv(t_, h_): return (KAX - t_ * KAK, KAY - (h_ - KA_H) * M1 * KAK)
++def Kr(t0_, h0_, t1_, h1_): return Polygon([Kv(t0_, h0_), Kv(t1_, h0_), Kv(t1_, h1_), Kv(t0_, h1_)])
++def _KL(id_, pts_, **kw_): L(id_, [Kv(*p_) for p_ in pts_], **kw_)
++def _kbox(id_, t0_, h0_, t1_, h1_, **kw_):
++    _KL(id_, [(t0_, h0_), (t1_, h0_), (t1_, h1_), (t0_, h1_)], closed=True, **{'sw': 1.0, **kw_})
++NEW_BODIES += [
++    ("rez8-ochoz", Kr(TW, KA_H, RT_TC, RT_H0), 'empty'),
++    ("rez8-drik", unary_union([Kr(TUR_r, KA_H, TW, RT_H0), Kr(-TW, KA_H, -TUR_r, RT_BM0)]), 'solid'),
++    ("rez8-vreteno", Kr(-1.6, KA_H, 1.6, RT_BM0), 'solid'),
++]
++_KL("k-a-podlaha7", [(1.6, RT_H0), (TUR_r, RT_H0)], sw=1.5)
++_kbox("k-a-tram", RT_TB[0], RT_BM0, RT_TB[1], RT_BM1, fill="#ffffff")
++for _nm, _t in (("blizsi", RT_TS[1]), ("dalsi", RT_TS[0])):
++    _KL(f"k-a-nadstavba-{_nm}", [(_t, RT_BM1), (_t, 10.9)], sw=2.0)
++_KL("k-a-zlom", [(RT_TS[1], 10.9), (2.0, 10.9), (1.0, 11.05), (-1.0, 10.75), (-2.0, 10.9), (RT_TS[0], 10.9)], sw=1.0)
++_kbox("k-a-otvor", TUR_r, RT_H0, TW, RT_H1, sw=2.0, style="dashed")
++for _i, (_h, _t) in enumerate(((RT_H0, "+7,0 ochoz, práh"), (RT_BM0, "+8,0 trám"), (RT_BM1, "+8,3 podlaha nadstavby"),
++                               (RT_H1, f"+{RT_H1:.2f} nadpraží".replace('.', ',')))):
++    _y = Kv(0, _h)[1]
++    L(f"k-a-kota-{_i}", [(KSX0 + 64, _y), (KSX0 + 72, _y)], sw=1.0)
++    EXTRA_TEXT.append((f"k-a-kota-t{_i}", KSX0 + 62 - len(_t) * 3.0 * 0.55, _y - 2.2, _t, 3.0, INK))
++for _id, _t, _h, _s in (("ochoz", 21.5, 7.45, "ochoz"), ("vreteno", -2.5, 7.55, "vřeteno"),
++                        ("nadstavba", 8.5, 10.45, "nadstavba"), ("otvor", 10.5, 9.6, "otvor 0,9 × 2,05")):
++    EXTRA_TEXT.append((f"k-a-t-{_id}", *Kv(_t, _h), _s, 3.0, INK))
++_KL("k-a-odkaz-otvor", [(11.0, 9.4), (TW - 1.5, RT_H1)], sw=0.6)
++EXTRA_TEXT += [
++    ("k-titul", KSX0 + 6, KSY0 + 4, "Věžička: z ochozu do knihovny (návrh)", 6, INK),
++    ("k-a-titul", KSX0 + 6, KSY0 + 17, "A. řez osou nového otvoru: vlevo ochoz, vpravo vřeteno", 3.6, INK),
++    ("k-pozn", KSX0 + 6, KSY1 - 24,
++     "Návrh bez statického výpočtu. Otvor v severní šikmé stěně dříku, osa kolmo na stěnu do středu vřetene\n"
++     "(rozhodnutí mastera, varianta A). Schody uvnitř dříku pod +7,0 se zde neřeší.", 3.2, INK),
++]
++# longitudinal sketch of the north end (s frame), seen from outside: the opening in the diagonal face
++RT_SU = sorted(rt_uv(w_, TW)[0] for w_ in (-RT_W / 2, RT_W / 2))
++_NL("s-r1-otvor", [(RT_SU[0], RT_BM0), (RT_SU[0], RT_H0), (RT_SU[1], RT_H0), (RT_SU[1], RT_BM0)], sw=2.0)
++_NL("s-r1-otvor-skryty", [(RT_SU[0], RT_BM0), (RT_SU[0], RT_H1), (RT_SU[1], RT_H1), (RT_SU[1], RT_BM0)], sw=1.5,
++    style="dashed")
++_x = Nv(NU0, 0)[0] - 4
++_t7 = "+7,0 vstup z ochozu"
++L("s-kota-r1-vstup", [(_x, Nv(0, 6.45)[1]), (_x + 4, Nv(0, 6.45)[1]), Nv(RT_SU[0], RT_H0)], sw=0.6)
++EXTRA_TEXT.append(("s-kota-t-r1-vstup", _x - len(_t7) * 3.2 * 0.55 - 3, Nv(0, 6.45)[1] - 2.0, _t7, 3.2, INK))
++print("R1-1a-1: otvor w m", round(RT_W * UNIT_M, 2), "h", RT_H0, round(RT_H1, 2), "| osteni m", round(RT_JAMB * UNIT_M, 3),
++      "| stena na ose m", round((TW - TUR_r) * UNIT_M, 3), "| koruna na ose t", round(TW, 2), round(RT_TC, 2),
++      "| plocha otvoru v zdi m2", round(RT_OPEN.area * UNIT_M ** 2, 3), "| pohled s u", [round(u_, 2) for u_ in RT_SU],
++      "| nadstavba t", [round(x_, 2) for x_ in RT_TS], "tram t", [round(x_, 2) for x_ in RT_TB])
++
+ PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+ print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
+       "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),

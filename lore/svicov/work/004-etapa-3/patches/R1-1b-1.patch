@@ -1,0 +1,90 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index ebe6895..30c3a6d 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -305,7 +305,7 @@ LF_U0 = math.ceil((CXT + EW_ + 0.3 / UNIT_M) * 10) / 10
+ LF_U1 = E_GABLE - LF_SET_S
+ LF_GT = 0.6 / UNIT_M                                               # thickness of the north gable (as the upper walls)
+ LF_DV, LF_DW = TUR_C[1], 0.9 / UNIT_M                              # door in the gable: on the turret axis, width
+-LF_DH = 1.9                                                        # door height in metres
++LF_DH = 2.05                        # door height in metres (R1-1b-1: wing door +7.0, gable door +8.6, both 2.05)
+ LF_POLY = UV([(LF_U0, lf_west(LF_U0)), (LF_U1, lf_west(LF_U1)), (LF_U1, LF_V_Y), (LF_U0, LF_V_Y)])
+ LF_LINE = LF_POLY.exterior
+ assert LF_POLY.distance(uoct(TUR_C, TUR_R)) > 0
+@@ -560,7 +560,7 @@ _NL("s-odstup", [(CXT + EW_, VT_EAVE), (LF_U0, VT_EAVE)], sw=0.8)
+ _NL("s-uroven-podlahy", [(NU0, H_EAVE), (LF_U0, H_EAVE)], sw=0.6, style="dashed")
+ # height marks and labels
+ for _id, _h, _ty, _t, _to in (("drik", H_SUP0, 7.35, f"{_kc(H_SUP0)} dřík věžičky", -TW),
+-                              ("ochoz", H_SUP0 + 0.3, 8.25, f"{_kc(H_SUP0 + 0.3)} podlaha nadstavby, dveře na ochoz", CXT - SW_),
++                              ("ochoz", H_SUP0 + 0.3, 8.25, f"{_kc(H_SUP0 + 0.3)} podlaha nadstavby", CXT - SW_),
+                               ("podlaha", H_EAVE, 9.15, f"{_kc(H_EAVE)} podlaha patra", NU0),
+                               ("vrchol", VT_TOP, VT_TOP, f"{_kc(VT_TOP)} nový vrchol věžičky", CXT)):
+     _x = Nv(NU0, 0)[0] - 4
+@@ -574,7 +574,7 @@ for _id, _ty, _t, _to in (
+         ("stit", 13.2, f"severní štít patra, zeď 0,6 m:\n{LF_U0 * UNIT_M:.2f} m jižně od u = 0".replace('.', ','),
+          (LF_U0, 12.6)),
+         ("okap", 11.7, f"okap {_kc(LS_EAVE)}", (NU1, LS_EAVE)),
+-        ("dvere", 10.2, f"dveře do patra {_kc(H_EAVE)}:\n0,9 × 1,9 m ve štítu", (LF_U0 + LF_GT, 9.7)),
++        ("dvere", 10.2, f"dveře do patra {_kc(H_EAVE)}:\n0,9 × 2,05 m ve štítu, do +10,65", (LF_U0 + LF_GT, 9.7)),
+         ("podesta", 7.5, "podesta ve výšce +8,45,\nu obou dveří stupeň 0,15 m", ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.3))):
+     _x = Nv(NU1, 0)[0] + 12
+     L(f"s-odkaz-{_id}", [(_x - 2, Nv(0, _ty)[1]), Nv(*_to)], sw=0.6)
+@@ -715,7 +715,7 @@ for _id, _x, _h, _t, _lead in (
+         ("jih", CSX0 + 5, 14.6, "jižní konec patra 0,70 m\nza čelem štítu (4a)", [(135, 13.6), (LF_U1, 12.4)]),
+         ("jokno", CSX0 + 5, 6.4, "jižní štítové\nokno z boku,\npod patrem", [(143, 5.5), (UL + 4.5, 6.0)]),
+         ("vrchol", Cv(-14, 0)[0], 18.3, f"{_kc(VT_TOP)} vrchol věžičky", [(-13, 18.0), (CXT, VT_TOP)]),
+-        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 1,9 m, +8,6\n(z boku, skryté)", [(_ur, 7.0), (LF_U0 + 2.5, 9.9)]),
++        ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 2,05 m, +8,6\n(z boku, skryté)", [(_ur, 7.0), (LF_U0 + 2.5, 9.9)]),
+         # rows ordered so that the three leaders do not cross
+         ("sever", _xr, 5.0, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
+          [(_ur, 4.8), (9, H_EAVE)]),
+@@ -1161,7 +1161,7 @@ for _i, (_h, _ty, _t) in enumerate((
+     L(f"w-kota-{_i}", [(_x, Wv(0, _ty)[1]), (_x + 5, Wv(0, _ty)[1]), (_x + 12, Wv(0, _h)[1])], sw=0.6)
+     EXTRA_TEXT.append((f"w-kota-t{_i}", _x - len(_t) * 3.2 * 0.55 - 2, Wv(0, _ty)[1] - 2.0, _t, 3.2, INK))
+ for _id, _t0, _h, _t, _lead in (
+-        ("dvere", 2.6, 16.2, "dveře na ochoz 0,9 × 1,9 m\nv zadní zdi (za křídlem, skryté)",
++        ("dvere", 2.6, 16.2, "dveře na ochoz 0,9 × 2,05 m\nv zadní zdi (za křídlem, skryté)",
+          [(2.9, 15.5), (LQ_DT[1], LQ_FL + LF_DH)]),
+         ("ochoz", 9.0, 15.0, "ochoz +7,0 za křídlem (čárkovaně),\nza severovýchodním koncem viditelný",
+          [(13.9, 14.0), (LQ_LEN + 0.8, H_WALL)])):
+@@ -1675,7 +1675,10 @@ _KCL("k-c-podchod", [(s_, h_ + 2.0) for s_, h_ in RT_PROFILE], sw=0.8, style="do
+ RT_SLIN = RT_S0T - RT_TS[1]                                        # near wall of the superstructure on the way in
+ _KCL("k-c-stena-vstup", [(RT_SLIN, RT_H1), (RT_SLIN, 10.5)], sw=2.0)
+ _KCL("k-c-nadpraz", [(RT_SLIN - 0.7, RT_H1), (RT_SLIN + 0.7, RT_H1)], sw=3.0)
+-_KCL("k-c-stena-vystup", [(RT_SEND, RT_BM1), (RT_SEND, 10.5)], sw=1.0, style="dashed")
++RT_XH = H_SUP0 + 0.45 + LF_DH          # R1-1b-1: lintel of the way out, 2.05 above the landing +8.45 = +10.50
++_KCL("k-c-stena-vystup", [(RT_SEND, RT_XH), (RT_SEND, 10.75)], sw=2.0)
++_KCL("k-c-vystup", [(RT_SEND, RT_BM1), (RT_SEND, RT_XH)], sw=1.0, style="dashed")           # the opening, 2.05 high
++_KCL("k-c-vystup-nadpraz", [(RT_SEND - 0.7, RT_XH), (RT_SEND + 0.7, RT_XH)], sw=3.0)
+ for _i, (_s, _txt) in enumerate(((RT_S0T - TW, "líc dříku"), (RT_STURN, "osa vstupu"))):
+     _KCL(f"k-c-znak-{_i}", [(_s, RT_H0 - 0.05), (_s, RT_H0 - 0.25)], sw=1.0)
+     EXTRA_TEXT.append((f"k-c-znak-t{_i}", KC(_s, 0)[0] - len(_txt) * 3.0 * 0.55 / 2, KC(0, RT_H0 - 0.3)[1], _txt, 3.0, INK))
+@@ -1686,13 +1689,27 @@ for _i, (_h, _txt) in enumerate(((RT_H0, "+7,0"), (RT_BM1, "+8,3"), (RT_H1, "+9,
+ EXTRA_TEXT += [
+     ("k-c-titul", KSX0 + 6, KSY0 + 214, "C. rozvinutý řez po výstupní čáře: z ochozu po podlahu nadstavby", 3.6, INK),
+     ("k-c-t-nadpraz", *KC(RT_SLIN + 1.5, 9.25), "nadpraží", 3.0, INK),
+-    ("k-c-t-vystup", *KC(RT_SEND - 9.5, 10.75), "stěna k výstupu", 3.0, INK),
++    ("k-c-t-vystup", *KC(RT_SEND + 1.5, 10.5), "výstup, nadpraží +10,50", 3.0, INK),
+     ("k-c-t-podchod", *KC(RT_STURN + 2.0, 10.55), "tečkovaně 2,0 m nad nášlapem", 3.0, INK),
+     ("k-c-t-popis", KSX0 + 262, KSY0 + 262,
+      f"{RT_NSTEP} stupňů po {RT_RISE:.3f} m\nnášlap {RT_TREAD * UNIT_M:.2f} m na výstupní čáře\n"
+      f"(poloměr {RT_RW * UNIT_M:.2f} m)\nšířka ramene {(TUR_r - RT_NR) * UNIT_M:.2f} m\n"
+      f"vstupní otvor {RT_W * UNIT_M:.2f} m".replace('.', ','), 3.2, INK),
+ ]
++# R1-1b-1: the way out on the face of the superstructure towards the library (axis of the gable door, same width)
++RT_XV = (LF_DV - LF_DW / 2, LF_DV + LF_DW / 2)
++L("e3-vez-vystup", [P(RT_UEXIT, RT_XV[0]), P(RT_UEXIT, RT_XV[1])], sw=3.0, style="dashed")            # above the cut
++_NL("s-r1-vystup", [(RT_UEXIT, RT_BM1), (RT_UEXIT, RT_XH)], sw=3.5)                                   # seen edge-on
++_NL("s-r1-vystup-nadpraz", [(RT_UEXIT - 1.2, RT_XH), (RT_UEXIT + 1.2, RT_XH)], sw=2.0)
++_x = Nv(NU1, 0)[0] + 12
++L("s-odkaz-r1-vystup", [(_x - 2, Nv(0, 8.95)[1]), Nv(RT_UEXIT, 9.5)], sw=0.6)
++EXTRA_TEXT.append(("s-t-r1-vystup", _x, Nv(0, 8.95)[1] - 2.0, "výstup z věžičky +8,3: šířka 0,9 m,\ndo +10,50 (2,05 m nad podestou)", 3.2, INK))
++_cbox("c-r1-vystup", RT_UEXIT - 0.8, RT_BM1, RT_UEXIT, RT_XH, sw=1.0, style="dashed")                 # edge-on, hidden
++assert abs(RT_XH - 10.5) < 1e-9
++print("R1-1b-1: nadprazi kridlo", LQ_FL + LF_DH, "| stit", H_EAVE + LF_DH, "| vystup z vezicky", RT_XH,
++      "| rezervy: vazny tram kridla", round(LQ_CR - (LQ_FL + LF_DH), 3), "okap horni zdi", round(LS_EAVE - (H_EAVE + LF_DH), 3),
++      "| podchod od podesty +8,45 pod vystupem", round(RT_XH - (H_SUP0 + 0.45), 3), "pod stitem",
++      round(H_EAVE + LF_DH - (H_SUP0 + 0.45), 3))
+ print("R1-1a-3: stupne", RT_NSTEP, "po", round(RT_RISE, 4), "| naslap m", round(RT_TREAD * UNIT_M, 3), "| polomer vystupni cary m",
+       round(RT_RW * UNIT_M, 3), "| sirka m", round((TUR_r - RT_NR) * UNIT_M, 3), "| risery th", RT_RISERS, "| delka po vystup m",
+       round(RT_SEND * UNIT_M, 2), "| podlaha nad stupni (musi byt 0 m2)", round(RT_PLATE.intersection(Polygon(

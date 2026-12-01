@@ -1,0 +1,8 @@
+ramecky ['c', 'q', 'r', 's', 't', 'v', 'w', 'x', 'y'] -> ['c', 'k', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y']
+prvku 4572 -> 4888
+== ramecky pres sebe: celkem 0 (dřív 0), nove 0, zmizelo 0
+== pres hranu ramecku: celkem 0 (dřív 0), nove 0, zmizelo 0
+== text x text: celkem 0 (dřív 0), nove 0, zmizelo 0
+== text x cara: celkem 2 (dřív 2), nove 0, zmizelo 0
+== krizeni odkazu a kot: celkem 4 (dřív 4), nove 0, zmizelo 0
+index jedinecne a vzestupne: True
