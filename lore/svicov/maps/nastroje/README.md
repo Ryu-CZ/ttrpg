@@ -56,6 +56,16 @@ RS=0.6 python3 render.py ../svicov-plan-v2-etapa1-2.excalidraw /tmp/nahled.png
 rsvg-convert /tmp/nahled.svg -o ../svicov-plan-v2-etapa1-2-nahled.png
 ```
 
+Tmavý náhled (volba `--dark`; barvy se převádějí stejně jako v tmavém režimu Excalidraw, včetně pozadí z `viewBackgroundColor`; PNG ze SVG dělá opět `rsvg-convert`). Ukládá se do samostatných souborů `*-dark.png`, světlé náhledy zůstávají:
+
+```bash
+RS=0.6 python3 render.py ../svicov-plan-v1-jadro.excalidraw /tmp/nahled-dark.png --dark
+rsvg-convert /tmp/nahled-dark.svg -o ../svicov-plan-v1-jadro-nahled-dark.png
+RS=0.6 python3 render.py ../svicov-plan-v2-etapa1-2.excalidraw /tmp/nahled-dark.png --dark
+rsvg-convert /tmp/nahled-dark.svg -o ../svicov-plan-v2-etapa1-2-nahled-dark.png
+cp ../svicov-plan-v2-etapa1-2-nahled-dark.png ../navrhy/svicov-zastavba-etapa1-2-nahled-dark.png
+```
+
 Náhled je jen přibližný (jiné písmo, tečkovaná cesta vypadá plná). Skutečný vzhled ověří Excalidraw.
 
 Kontrola regrese a reprodukovatelnosti (staré režimy proti referenčním hashům, nové v1/v2 dvakrát a proti odevzdaným souborům, asi 5 minut):
