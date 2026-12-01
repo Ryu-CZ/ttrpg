@@ -12,7 +12,8 @@ Fix of 4b: the upper floor ends in a north gable clear of the stair turret, the 
 the new ridge, a door and a short landing join them, longitudinal sketch of the north end in its own frame.
 Section 4c: the courtyard facade with the upper floor, seen from the courtyard, in its own frame.
 Section 5a: north-west wing, plan only (dashed upper floor, inner support along the curtain, open arcade below,
-door and landing at the stair turret).
+lockable door in the back wall straight onto the wall walk, +7 m).
+Section 5b: north-west wing, cross-section B-B and view from the courtyard in two frames, section mark in the main plan.
 Brief: work/004-etapa-3/build-brief.md. Coordinates in sketch units (1 unit = 0.12 m)."""
 import os
 exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapy_vez.py')).read())
@@ -612,8 +613,8 @@ print("4c: okna patra u", [round(u_, 2) for u_ in LC_WIN], "| osy", [round(u_, 2
 # Drawing proposal, no structural calculation; curtain, turret, library and well are not touched.
 LW_SUP = _m(0.5)                                                   # inner support = bearing of the wall-side wing wall
 LW_PIL = _m(0.6)                                                   # arcade pier, square
-LW_WT = _m(0.5)                                                    # upper end wall with the door
-LW_DW, LW_LAND = _m(0.9), _m(0.9)                                  # door and landing width
+LW_WT = _m(0.5)                                                    # upper end wall towards the turret
+LW_DW, LW_JAMB = _m(0.9), _m(0.35)                                 # door onto the wall walk: width, jamb
 def _inner_face(a_, b_, f0_, f1_):
     """straight line fitted to the drawn courtyard face of a curtain stretch a-b (sketch points of that face);
     returns point, direction, normal into the courtyard"""
@@ -674,26 +675,323 @@ NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'), ("etapa3-szk-pilire", u
 FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP] + LW_PIERS))
 EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (kuchyně, sklad, dílna, Přijímna, zesílení knihovny, SZ křídlo)")
                 if i_ == "etapa3" else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
-# upper floor: outline, end wall with the lockable door on the diagonal face towards the turret, landing
+# upper floor: outline and end wall on the diagonal face towards the turret
 L("e3-szk-obrys", list(LW_OUT.exterior.coords), sw=3.0, style="dashed", closed=True)
 _dn = (-math.sqrt(0.5), math.sqrt(0.5)); _dt = (math.sqrt(0.5), math.sqrt(0.5))   # (u, v): out of the turret, along face
 _dh = LW_A * math.tan(math.pi / 8)                                  # half length of that face
 def _dq(n_, t_): return (CXT + _dn[0] * n_ + _dt[0] * t_, TUR_C[1] + _dn[1] * n_ + _dt[1] * t_)
-for _nm, _t0, _t1 in (("a", -_dh, -LW_DW / 2), ("b", LW_DW / 2, _dh)):
-    L(f"e3-szk-celo-{_nm}", [P(*_dq(*q_)) for q_ in ((LW_A, _t0), (LW_A + LW_WT, _t0), (LW_A + LW_WT, _t1), (LW_A, _t1))],
-      sw=1.0, style="dashed", closed=True)
-swing("e3-szk-dv", P(*_dq(LW_A + LW_WT, -LW_DW / 2)), uvv(_dt), uvv(_dn), LW_DW)     # opens into the wing
+L("e3-szk-celo", [P(*_dq(*q_)) for q_ in ((LW_A, -_dh), (LW_A + LW_WT, -_dh), (LW_A + LW_WT, _dh), (LW_A, _dh))],
+  sw=1.0, style="dashed", closed=True)
+# lockable door in the back wall (on the inner support), floor level = crown = wall walk (+7 m): as close to the turret
+# as the start of the support and one jamb allow; (s, n): along the NW curtain, into the courtyard from its inner face
+def _nwq(s_, n_): return _along(_along(LW_NWP, LW_NWD, s_), LW_NWN, n_)
+_g = LineString([_nwq(-20.0, LW_SUP - 0.05), _nwq(150.0, LW_SUP - 0.05)]).intersection(LW_SUPP)
+LW_S_SUP = min((c_[0] - LW_NWP[0]) * LW_NWD[0] + (c_[1] - LW_NWP[1]) * LW_NWD[1]
+               for p_ in getattr(_g, 'geoms', [_g]) for c_ in p_.coords)          # support start at its inner face
+LW_DS0 = LW_S_SUP + LW_JAMB
+LW_DS1 = LW_DS0 + LW_DW
+L("e3-szk-dv-otvor", [_nwq(LW_DS0, 0.0), _nwq(LW_DS1, 0.0), _nwq(LW_DS1, LW_SUP), _nwq(LW_DS0, LW_SUP)], sw=1.5,
+  style="dashed", closed=True, fill="#ffffff")                     # opening at +7, the support below stays solid
+swing("e3-szk-dv", _nwq(LW_DS0, LW_SUP), LW_NWD, LW_NWN, LW_DW)       # opens into the wing
 EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]        # above the cut
-_dc0 = (TUR_C[0] - CXT) * _dt[0]                                    # turret axis seen along that face (offset CXT)
-LW_SHAFT = TUR_R * math.cos(math.pi / 8) + (TUR_C[0] - CXT) * _dn[0]   # shaft face, measured from (CXT, ..)
-assert abs(_dc0) + LW_LAND / 2 <= TUR_R * math.sin(math.pi / 8)     # landing meets one face of the shaft
-LW_LANDP = Polygon([P(*_dq(*q_)) for q_ in ((LW_SHAFT, -LW_LAND / 2), (LW_A, -LW_LAND / 2), (LW_A, LW_LAND / 2),
-                                              (LW_SHAFT, LW_LAND / 2))])
-L("e3-szk-podesta", list(LW_LANDP.exterior.coords), sw=0.8, style="dashed", closed=True)
+EXTRA_TEXT.append(("e3-szk-dv-t", 15.0, -253.0, "zamykací dveře\nna ochoz +7", 3.5, INK))
 EXTRA_TEXT = [(t_[0], 37.0, -229.0, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of piers and path
 EXTRA_TEXT.append(("e3-szk-t", 40.0, -281.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
 print("5a: obrys", [(round(x_, 1), round(y_, 1)) for x_, y_ in LW_OUT.exterior.coords][:-1], "| pilire", LW_N + 1,
       "roztec m", round((LW_T1 - LW_T0) / LW_N * UNIT_M, 2))
+
+# ---------- section 5b: north-west wing, cross-section B-B and view from the courtyard ----------
+# Upper floor = crown of the curtain = wall walk (+7 m, master's decision, proposal). Lean-to roof falling to the
+# courtyard: high edge over the back wall on the inner support, no overhang over the walk. Everything marked LQ_* is
+# an assumption of the drawing proposal; the existing heights are H_* of etapy_zastavby.py.
+LQ_T = 0.6                                                         # upper courtyard wall (m)
+LQ_FL = H_WALL                                                     # upper floor
+LQ_CR = LQ_FL + 3.0                                                # clear height 3.0 -> crown of the courtyard wall
+LQ_TIE1 = LQ_CR + 0.25                                             # tie beam on the crown
+LQ_PITCH, LQ_OV = 30.0, 0.4                                        # roof pitch, eaves overhang (m)
+LQ_B0, LQ_B1 = LQ_FL - 0.4, LQ_FL - 0.1                            # floor beam
+LQ_SPR, LQ_APX = 4.5, 6.2                                          # arcade: springing and apex of the pointed arches
+LQ_WSILL, LQ_WSPR, LQ_WAPX, LQ_WW = 8.0, 9.0, 9.5, 0.7             # upper windows
+LQ_FOUND = -1.0                                                    # drawn depth of the new foundations
+_qtan = math.tan(math.radians(LQ_PITCH))
+LQ_EAVE = LQ_TIE1 - LQ_OV * _qtan
+assert LQ_APX < LQ_B0 and LQ_WAPX < LQ_EAVE and LQ_FL + LF_DH < LQ_CR
+def lq_td(p_):
+    """(t along the arcade from LW_S, d from the courtyard line into the wing), metres"""
+    dx_, dy_ = p_[0] - LW_S[0], p_[1] - LW_S[1]
+    return ((dx_ * LW_CD[0] + dy_ * LW_CD[1]) * UNIT_M, (dx_ * LW_CN[0] + dy_ * LW_CN[1]) * UNIT_M)
+def lq_h(d_): return LQ_TIE1 + d_ * _qtan                           # roof plane (underside)
+# roof footprint: upper floor and the eaves strip on the courtyard side, never over the curtain
+_ov = _m(LQ_OV)
+_qstrip = Polygon([_along(_along(LW_S, LW_CD, a_), LW_CN, b_) for a_, b_ in
+                   ((0.0, 0.5), (_lw_len + 12.0, 0.5), (_lw_len + 12.0, -_ov), (0.0, -_ov))])
+LQ_ROOF = _largest(unary_union([LW_OUT, _largest(_qstrip.difference(MAIN))]).difference(MAIN))
+LQ_HTOP = max(lq_h(lq_td(c_)[1]) for c_ in LQ_ROOF.exterior.coords)
+
+# --- section B-B: square to the NW curtain through the middle of the 2nd arcade field, looking north-east ---
+LQ_FIELD = 1                                                       # between piers 2 and 3
+LQ_TM = (LW_AX[LQ_FIELD] + LW_AX[LQ_FIELD + 1]) / 2
+_qm = _along(_along(LW_S, LW_CD, LQ_TM), LW_CN, LW_PIL / 2)
+LQ_S = (_qm[0] - LW_NWP[0]) * LW_NWD[0] + (_qm[1] - LW_NWP[1]) * LW_NWD[1]
+def _qn(c_): return (c_[0] - LW_NWP[0]) * LW_NWN[0] + (c_[1] - LW_NWP[1]) * LW_NWN[1]
+_g = LineString([_nwq(LQ_S, -25.0), _nwq(LQ_S, 8.0)]).intersection(MAIN)
+_vv = [_qn(c_) for p_ in getattr(_g, 'geoms', [_g]) for c_ in p_.coords]
+LQ_CO, LQ_CI = min(_vv), max(_vv)                                   # curtain faces at the section (units)
+LQ_NY = _qn(_cross(_nwq(LQ_S, 0.0), LW_NWN, LW_S, LW_CD))          # courtyard face of the arcade (units)
+_qcos = LW_NWN[0] * -LW_CN[0] + LW_NWN[1] * -LW_CN[1]
+LQ_NYI = LQ_NY - LW_PIL / _qcos                                    # inner face of the arcade wall
+def lq_hn(n_): return lq_h(lq_td(_nwq(LQ_S, n_))[1])                # roof height at n (units) of the section
+assert LW_DS1 < LQ_S - _m(0.5) and abs(LQ_CI) < 0.5
+QSX0, QSY0 = FX1 + 14, LSY0
+QSX1, QSY1 = QSX0 + (FX1 - FX0), QSY0 + 390
+QK = 2.0                                                           # twice the scale of section A-A
+QX0, QGY = QSX0 + 150.0, QSY0 + 272.0                              # x of n = 0 (curtain face), y of courtyard level
+def Qv(n_, h_): return (QX0 + n_ * QK, QGY - h_ * M1 * QK)
+def Qp(pts_): return Polygon([Qv(*p_) for p_ in pts_])
+def Qr(n0_, h0_, n1_, h1_): return Qp([(n0_, h0_), (n1_, h0_), (n1_, h1_), (n0_, h1_)])
+def _QL(id_, pts_, **kw_): L(id_, [Qv(*p_) for p_ in pts_], **kw_)
+def _qbox(id_, n0_, h0_, n1_, h1_, sw=1.0, **kw_):
+    _QL(id_, [(n0_, h0_), (n1_, h0_), (n1_, h1_), (n0_, h1_)], sw=sw, closed=True, **kw_)
+FOOTPRINT = FOOTPRINT.union(rect(QSX0, QSY0, QSX1, QSY1))
+L("q-ramec", [(QSX0, QSY0), (QSX1, QSY0), (QSX1, QSY1), (QSX0, QSY1)], sw=1.0, closed=True)
+LQ_BN0, LQ_BN1 = LQ_CI + _m(0.25), LQ_NYI + _m(0.35)               # ends of the floor beam
+LQ_BW = LW_SUP                                                     # back wall: inner face = inner face of the support
+_qpk = unary_union([Qr(LQ_BN0, LQ_B0, LW_SUP, LQ_B1), Qr(LQ_NYI, LQ_B0, LQ_BN1, LQ_B1),
+                    Qr(LQ_BN0, LQ_CR, LW_SUP, LQ_TIE1)])
+_qback = Qp([(LQ_CI, LQ_FL), (LQ_BW, LQ_FL), (LQ_BW, lq_hn(LQ_BW)), (LQ_CI, lq_hn(LQ_CI))])
+NEW_BODIES += [
+    ("rez5b-hradba", Qr(LQ_CO, H_FOOT, LQ_CI, H_WALL), 'empty'),
+    ("rez5b-podpora", Qr(LQ_CI, LQ_FOUND, LW_SUP, LQ_FL).difference(_qpk), 'cross'),
+    ("rez5b-zadni-zed", _qback.difference(_qpk), 'cross'),
+    ("rez5b-zed-dvur", Qr(LQ_NYI, LQ_APX, LQ_NY, LQ_CR).difference(_qpk), 'cross'),
+]
+# floor, tie beam, roof (rafter, wall plate, post under a middle purlin)
+_qbox("q-tram", LQ_BN0, LQ_B0, LQ_BN1, LQ_B1, fill="#ffffff")
+_qbox("q-podlaha-patra", LW_SUP, LQ_B1, LQ_NYI, LQ_FL, fill="#ffffff")
+_qbox("q-vazny-tram", LQ_BN0, LQ_CR, LQ_NY, LQ_TIE1, fill="#ffffff")
+_QL("q-krokev", [(LQ_CI, lq_hn(LQ_CI)), (LQ_NY + _ov, lq_hn(LQ_NY + _ov))], sw=3.0)
+LQ_PN = (LW_SUP + LQ_NYI) / 2
+_qbox("q-sloupek", LQ_PN - _m(0.08), LQ_TIE1, LQ_PN + _m(0.08), lq_hn(LQ_PN) - 0.25, fill="#ffffff")
+_qbox("q-vaznice", LQ_PN - _m(0.1), lq_hn(LQ_PN) - 0.25, LQ_PN + _m(0.1), lq_hn(LQ_PN + _m(0.1)), fill="#ffffff")
+# pier beyond the cut (dashed), springing of the arch, its foundation
+_QL("q-pilir", [(LQ_NYI, 0.0), (LQ_NYI, LQ_APX), (LQ_NY, LQ_APX), (LQ_NY, 0.0)], sw=1.2, style="dashed")
+_QL("q-pilir-patka", [(LQ_NYI, LQ_SPR), (LQ_NY, LQ_SPR)], sw=0.8, style="dashed")
+_QL("q-pilir-zaklad", [(LQ_NYI, 0.0), (LQ_NYI, LQ_FOUND), (LQ_NY, LQ_FOUND), (LQ_NY, 0.0)], sw=0.8, style="dashed")
+# merlons: height from the v2 elevation, thickness not given by the generator
+_QL("q-cimburi", [(LQ_CO, H_WALL), (LQ_CO, H_WALL + 1.0)], sw=1.2, style="dashed")
+_QL("q-cimburi-hlava", [(LQ_CO, H_WALL + 1.0), (LQ_CO + 2.0, H_WALL + 1.0)], sw=1.2, style="dashed")
+# ground and foundations
+_QL("q-podlaha-prizemi", [(LW_SUP, 0.0), (LQ_NYI, 0.0)])
+_QL("q-nadvori", [(LQ_NY, 0.0), (LQ_NY + 16, 0.0)], sw=2.0)
+for _i in range(4):
+    _n = LQ_NY + 5 + 3.5 * _i
+    _QL(f"q-nadvori-s{_i}", [(_n, 0.0), (_n - 2.5, -0.35)], sw=0.8)
+_QL("q-zaklad-podpora", [(LQ_CI - 1, LQ_FOUND - 0.25), (LW_SUP + 2, LQ_FOUND - 0.25)], sw=1.0, style="dashed")
+_QL("q-zaklad-hradba", [(LQ_CO - 2, H_FOOT - 0.25), (LQ_CI + 2, H_FOOT - 0.25)], sw=1.0, style="dashed")
+# clear width of the walk
+_QL("q-koruna-kota", [(LQ_CO, H_WALL + 1.35), (LQ_CI, H_WALL + 1.35)], sw=0.6)
+for _nm, _n in (("a", LQ_CO), ("b", LQ_CI)):
+    _QL(f"q-koruna-kota-{_nm}", [(_n, H_WALL + 1.2), (_n, H_WALL + 1.5)], sw=0.6)
+# height marks on the left: (h, h of the text, text)
+def _kc2(x_): return f"{x_:+.2f}".replace('.', ',').replace('-', '−')
+for _i, (_h, _ty, _t) in enumerate((
+        (0.0, 0.0, "±0 nádvoří"), (LQ_SPR, LQ_SPR, f"{_kc(LQ_SPR)} pata oblouku"),
+        (LQ_APX, 5.85, f"{_kc(LQ_APX)} vrchol oblouku"),
+        (LQ_FL, 6.75, f"{_kc(LQ_FL)} podlaha patra"),
+        (H_WALL, 7.35, f"{_kc(H_WALL)} koruna hradby = ochoz"),
+        (LQ_CR, 9.85, f"{_kc(LQ_CR)} koruna dvorní zdi"), (LQ_EAVE, 10.6, f"{_kc2(LQ_EAVE)} okap"),
+        (lq_hn(LQ_CI), lq_hn(LQ_CI), f"{_kc2(lq_hn(LQ_CI))} horní hrana střechy"))):
+    _x = QSX0 + 100
+    L(f"q-kota-{_i}", [(_x, Qv(0, _ty)[1]), (_x + 5, Qv(0, _ty)[1]), (_x + 12, Qv(0, _h)[1])], sw=0.6)
+    EXTRA_TEXT.append((f"q-kota-t{_i}", _x - len(_t) * 3.2 * 0.55 - 2, Qv(0, _ty)[1] - 2.0, _t, 3.2, INK))
+# labels: (id, x, h of the text's top, text, leader or None); right column with leaders, the rest placed in the section
+_xr = QSX0 + 272
+for _id, _x, _h, _t, _lead in (
+        ("strecha", _xr, 13.9, "pultová střecha, šindel, 30°,\nspád do nádvoří",
+         (13.6, Qv(LW_SUP + 14, lq_hn(LW_SUP + 14)))),
+        ("okap", _xr, 11.1, f"okap, přesah {LQ_OV:.1f} m".replace('.', ','),
+         (10.8, Qv(LQ_NY + _ov, LQ_EAVE))),
+        ("zdd", _xr, 8.9, "horní zeď ke dvoru 0,6 m", (8.6, Qv(LQ_NY - 1, 8.4))),
+        ("tram", _xr, 7.3, f"trám a podlaha {_kc(LQ_B0)[1:]}–{_kc(LQ_FL)[1:]}", (7.0, Qv(LQ_NY - 2, 6.75))),
+        ("pilir", _xr, 3.2, "pilíř 0,6 m za řezem\n(čárkovaně), otevřené\npodloubí", (2.8, Qv(LQ_NY - 1, 2.6))),
+        ("zaklad", _xr, -1.3, "založení neověřeno", (-1.5, Qv(LQ_NY, LQ_FOUND))),
+        ("patro", Qv(12, 0)[0], 8.9, "patro,\nsvětlá výška 3,0 m", None),
+        ("podloubi", Qv(15, 0)[0], 2.6, "podloubí", None),
+        ("nadvori", Qv(LQ_NY + 4, 0)[0], 0.8, "nádvoří", None)):
+    EXTRA_TEXT.append((f"q-t-{_id}", _x, Qv(0, _h)[1], _t, 3.2, INK))
+    if _lead: L(f"q-odkaz-{_id}", [(_xr - 3, Qv(0, _lead[0])[1]), _lead[1]], sw=0.6)
+for _id, _y, _t, _n, _h in (
+        ("ochoz", 9.45, f"ochoz {(LQ_CI - LQ_CO) * UNIT_M:.2f} m\nbez střechy".replace('.', ','),
+         (LQ_CO + LQ_CI) / 2, H_WALL + 1.35),
+        ("cimburi", 8.6, "cimbuří do +8,0\n(tloušťka neurčená)", LQ_CO, H_WALL + 0.8),
+        ("zadni", 3.2, "zadní zeď 0,5 m\nna vnitřní podpoře\n0,5 m (návrh)", LQ_CI + 1.0, 3.0),
+        ("hradba", 0.9, "hradba", None, None)):
+    _x = QSX0 + 62
+    EXTRA_TEXT.append((f"q-t-{_id}", _x, Qv(0, _y)[1], _t, 3.2, INK))
+    if _n is not None:
+        L(f"q-odkaz-{_id}", [(_x + len(max(_t.split('\n'), key=len)) * 3.2 * 0.55 + 2, Qv(0, _y)[1] + 3), Qv(_n, _h)], sw=0.6)
+EXTRA_TEXT += [
+    ("q-titul", QSX0 + 6, QSY0 + 4, "SZ křídlo, etapa 3 (návrh): příčný řez", 6, INK),
+    ("q-podtitul", QSX0 + 6, QSY0 + 15,
+     "řez B–B kolmo na SZ hradbu v ose pole mezi 2. a 3. pilířem, pohled k severovýchodu: vlevo hradba, vpravo nádvoří",
+     3.2, INK),
+    ("q-pozn", QSX0 + 6, QGY + 70,
+     "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, zadní zeď 0,5 m, světlá výška patra 3,0 m, pultová\n"
+     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky +4,5 až +6,2. Hloubka založení a terén vně SZ hradby\n"
+     "nejsou určené. Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
+]
+QSBX, QSBY = QSX1 - 60.0, QSY1 - 14.0                              # scale bar (2 m)
+L("q-meritko", [(QSBX, QSBY), (QSBX + 2 * M1 * QK, QSBY)], sw=2.0)
+for _i in range(3):
+    L(f"q-meritko-{_i}", [(QSBX + M1 * QK * _i, QSBY - 2.5), (QSBX + M1 * QK * _i, QSBY + 2.5)], sw=1.0)
+EXTRA_TEXT.append(("q-meritko-t", QSBX + 2 * M1 * QK + 3, QSBY - 2.5, "2 m", 3.5, INK))
+# section mark B-B in the main plan: end strokes outside the wing and the curtain, arrows to the north-east
+for _nm, _n0, _n1, _end, _tn, _ts in (("z", LQ_CO - 11.0, LQ_CO - 3.0, LQ_CO - 11.0, LQ_CO - 17.0, 0.0),
+                                      ("d", LQ_NY + 3.0, LQ_NY + 10.0, LQ_NY + 10.0, LQ_NY + 12.0, -5.0)):
+    L(f"e3-rez-B-{_nm}", [_nwq(LQ_S, _n0), _nwq(LQ_S, _n1)], sw=4.0)
+    L(f"e3-rez-B-{_nm}-sipka", [_nwq(LQ_S, _end), _nwq(LQ_S + 7, _end)], sw=1.5)
+    _chevron(f"e3-rez-B-{_nm}-hrot", _nwq(LQ_S + 10, _end), LW_NWD, 4.5, INK, 1.0, closed=True)
+    _bx, _by = _nwq(LQ_S + _ts, _tn)
+    EXTRA_TEXT.append((f"e3-rez-B-{_nm}-t", _bx - 2.0, _by - 4.0, "B", 6, INK))
+
+# --- view from the courtyard, square to the arcade: south-west (library, turret) left, north-east (tip) right ---
+WSY0 = QSY1 + 14
+WSX0, WSX1, WSY1 = QSX0, QSX1, WSY0 + 340
+LQ_VK = 1.5
+WX0, WGY = WSX0 + 150.0, WSY0 + 285.0                              # x of t = 0, y of courtyard level
+def Wv(t_, h_): return (WX0 + t_ * M1 * LQ_VK, WGY - h_ * M1 * LQ_VK)
+def Wp(pts_): return Polygon([Wv(*p_) for p_ in pts_])
+def Wr(t0_, h0_, t1_, h1_): return Wp([(t0_, h0_), (t1_, h0_), (t1_, h1_), (t0_, h1_)])
+def _WL(id_, pts_, **kw_): L(id_, [Wv(*p_) for p_ in pts_], **kw_)
+FOOTPRINT = FOOTPRINT.union(rect(WSX0, WSY0, WSX1, WSY1))
+L("w-ramec", [(WSX0, WSY0), (WSX1, WSY0), (WSX1, WSY1), (WSX0, WSY1)], sw=1.0, closed=True)
+LQ_PT = [lq_td((p_.centroid.x, p_.centroid.y))[0] for p_ in LW_PIERS]      # pier axes from the plan (m)
+LQ_PW = LW_PIL * UNIT_M
+LQ_LEN = _lw_len * UNIT_M
+def _warch(a_, b_, n_=16):
+    """pointed arch opening between the pier faces a and b"""
+    h_, r_ = (b_ - a_) / 2, LQ_APX - LQ_SPR
+    c_ = (r_ * r_ - h_ * h_) / (2 * h_); R_ = c_ + h_; m_ = (a_ + b_) / 2
+    top_ = math.atan2(r_, -c_)                                     # left arc: centre (m + c, spring)
+    left_ = [(m_ + c_ + R_ * math.cos(math.pi - (math.pi - top_) * k_ / n_),
+              LQ_SPR + R_ * math.sin(math.pi - (math.pi - top_) * k_ / n_)) for k_ in range(n_ + 1)]
+    return [(a_, 0.0)] + left_ + [(2 * m_ - t_, y_) for t_, y_ in left_[::-1][1:]] + [(b_, 0.0)]
+LQ_ARCH = [(a_ + LQ_PW / 2, b_ - LQ_PW / 2) for a_, b_ in zip(LQ_PT, LQ_PT[1:])]
+LQ_WINT = [(a_ + b_) / 2 for a_, b_ in zip(LQ_PT, LQ_PT[1:])]
+_w_arch = unary_union([Wp(_warch(a_, b_)) for a_, b_ in LQ_ARCH])
+_w_win = unary_union([Wp([(c_ - LQ_WW / 2, LQ_WSILL), (c_ + LQ_WW / 2, LQ_WSILL), (c_ + LQ_WW / 2, LQ_WSPR),
+                          (c_, LQ_WAPX), (c_ - LQ_WW / 2, LQ_WSPR)]) for c_ in LQ_WINT])
+_w_front = Wr(0.0, 0.0, LQ_LEN, LQ_EAVE).difference(unary_union([_w_arch, _w_win]))
+# roof silhouette: highest point of the roof over each t
+_qtd = Polygon([lq_td(c_) for c_ in LQ_ROOF.exterior.coords])
+LQ_T0, LQ_T1 = _qtd.bounds[0], _qtd.bounds[2]
+_ts = sorted(set([LQ_T0 + (LQ_T1 - LQ_T0) * k_ / 200 for k_ in range(201)] + [c_[0] for c_ in _qtd.exterior.coords]))
+_prof = []
+for _t in _ts:
+    _g = LineString([(min(max(_t, LQ_T0 + 1e-6), LQ_T1 - 1e-6), -9.0),
+                     (min(max(_t, LQ_T0 + 1e-6), LQ_T1 - 1e-6), 15.0)]).intersection(_qtd)
+    if not _g.is_empty: _prof.append((_t, max(LQ_EAVE, lq_h(_g.bounds[3]))))
+_prof = list(LineString(_prof).simplify(0.02).coords)
+LQ_PROF = _prof
+_w_roof = Wp([(_prof[0][0], LQ_EAVE)] + _prof + [(_prof[-1][0], LQ_EAVE)])
+_w_end = Wr(LQ_T0, LQ_FL, 0.0, LQ_EAVE)                             # end walls of the upper floor, library side
+NEW_BODIES += [("pohled5b-zed", _w_front, 'cross')]
+_WL("w-celo-knihovna", [(0.0, LQ_FL), (LQ_T0, LQ_FL), (LQ_T0, LQ_EAVE), (0.0, LQ_EAVE)], sw=1.5)
+for _kk, (_a, _b) in enumerate(LQ_ARCH):
+    _WL(f"w-oblouk-{_kk}", _warch(_a, _b), sw=2.0)
+for _kk, _c in enumerate(LQ_WINT):
+    _WL(f"w-okno-{_kk}", [(_c - LQ_WW / 2, LQ_WSILL), (_c + LQ_WW / 2, LQ_WSILL), (_c + LQ_WW / 2, LQ_WSPR),
+                         (_c, LQ_WAPX), (_c - LQ_WW / 2, LQ_WSPR)], sw=1.5, closed=True, fill="#ffffff")
+for _kk, _t in enumerate(LQ_PT):
+    _WL(f"w-pilir-{_kk}", [(_t - LQ_PW / 2, 0.0), (_t - LQ_PW / 2, LQ_SPR), (_t + LQ_PW / 2, LQ_SPR),
+                          (_t + LQ_PW / 2, 0.0)], sw=2.0)
+    _WL(f"w-osa-{_kk}", [(_t, -0.15), (_t, -0.6)], sw=1.0)
+    EXTRA_TEXT.append((f"w-osa-t{_kk}", Wv(_t, -0.72)[0] - 3.0, Wv(_t, -0.72)[1], f"P{_kk + 1}", 3.2, INK))
+_WL("w-konec", [(LQ_LEN, 0.0), (LQ_LEN, LQ_EAVE)], sw=2.0)
+_WL("w-strecha", [(_prof[0][0], LQ_EAVE)] + _prof + [(_prof[-1][0], LQ_EAVE)], sw=2.0, closed=True, fill="#ffffff")
+for _kk in range(1, 8):                                              # shingle courses below the silhouette
+    _h = LQ_EAVE + (LQ_HTOP - LQ_EAVE) * _kk / 8
+    _g = Wp([(_prof[0][0], LQ_EAVE)] + _prof + [(_prof[-1][0], LQ_EAVE)]).intersection(LineString(
+        [Wv(LQ_T0 - 1, _h), Wv(LQ_T1 + 1, _h)]))
+    for _j, _q in enumerate(getattr(_g, 'geoms', [_g])):
+        if not _q.is_empty: L(f"w-strecha-s{_kk}-{_j}", list(_q.coords), sw=0.8)
+# wall walk and the door of point 0: behind the wing, dashed; the walk solid where it shows beyond the north-east end
+_WL("w-ochoz-skryty", [(0.0, H_WALL), (LQ_LEN, H_WALL)], sw=1.8, style="dashed")
+_WL("w-ochoz-sv", [(LQ_LEN, H_WALL), (LQ_LEN + 1.6, H_WALL)], sw=2.0)
+LQ_DT = sorted(lq_td(_nwq(s_, 0.0))[0] for s_ in (LW_DS0, LW_DS1))
+_WL("w-dvere", [(LQ_DT[0], LQ_FL), (LQ_DT[0], LQ_FL + LF_DH), (LQ_DT[1], LQ_FL + LF_DH), (LQ_DT[1], LQ_FL)], sw=2.0,
+    style="dashed")
+# stair turret behind the library end: only what the wing does not hide (library in front of it not drawn)
+LQ_TS = lq_td(P(*TUR_C))[0]                                         # axis of the shaft
+LQ_TN = lq_td(P(CXT, TUR_C[1]))[0]                                  # axis of the superstructure
+_tw, _sw, _ew, _kw = (x_ * UNIT_M for x_ in (TW, SW_, EW_, KW_))
+_w_hide = unary_union([Wr(0.0, 0.0, LQ_LEN, LQ_EAVE).difference(_w_arch), _w_end, _w_roof])
+def _wvis(id_, pts_, **kw_):
+    g_ = Wp(pts_).difference(_w_hide)
+    for j_, q_ in enumerate(getattr(g_, 'geoms', [g_])):
+        if q_.area > 0.5: L(f"{id_}-{j_}", list(q_.exterior.coords), closed=True, **kw_)
+def _wline(id_, pts_, **kw_):
+    g_ = LineString([Wv(*p_) for p_ in pts_]).difference(_w_hide.buffer(0.01))
+    for j_, q_ in enumerate(getattr(g_, 'geoms', [g_])):
+        if q_.length > 0.5: L(f"{id_}-{j_}", list(q_.coords), **kw_)
+_wvis("w-vez-drik", [(LQ_TS - _tw, 0.0), (LQ_TS + _tw, 0.0), (LQ_TS + _tw, H_SUP0), (LQ_TS - _tw, H_SUP0)], sw=2.0,
+      fill="#ffffff")
+for _sg, _nm in ((-1, "l"), (1, "p")):
+    _wline(f"w-vez-kosnik-{_nm}", [(LQ_TS + _sg * _tw, H_SUP0 - 0.9),
+                                   (LQ_TN + _sg * (_sw - 0.5 * UNIT_M), H_SUP0)], sw=1.0)
+_wvis("w-vez-tram", [(LQ_TN - _sw - UNIT_M, H_SUP0), (LQ_TN + _sw + UNIT_M, H_SUP0),
+                     (LQ_TN + _sw + UNIT_M, H_SUP0 + 0.3), (LQ_TN - _sw - UNIT_M, H_SUP0 + 0.3)], sw=1.5, fill="#ffffff")
+_wvis("w-vez-nadstavba", [(LQ_TN - _sw, H_SUP0 + 0.3), (LQ_TN + _sw, H_SUP0 + 0.3), (LQ_TN + _sw, VT_EAVE),
+                          (LQ_TN - _sw, VT_EAVE)], sw=2.0, fill="#ffffff")
+for _kk in range(1, int(2 * _sw / (3 * UNIT_M)) + 1):
+    _t = LQ_TN - _sw + 3 * UNIT_M * _kk
+    if _t < LQ_TN + _sw - UNIT_M: _wline(f"w-vez-prkno-{_kk}", [(_t, H_SUP0 + 0.3), (_t, VT_EAVE)], sw=0.6)
+_wr = [(LQ_TN - _ew, VT_EAVE), (LQ_TN - _kw, VT_KINK), (LQ_TN, VT_TOP), (LQ_TN + _kw, VT_KINK), (LQ_TN + _ew, VT_EAVE)]
+_wvis("w-vez-strecha", _wr, sw=2.0, fill="#ffffff")
+for _kk in range(1, 7):
+    _h = VT_EAVE + (VT_TOP - VT_EAVE) * _kk / 7
+    _hw3 = _ew + (_kw - _ew) * (_h - VT_EAVE) / (VT_KINK - VT_EAVE) if _h <= VT_KINK else \
+        _kw * (VT_TOP - _h) / (VT_TOP - VT_KINK)
+    _wline(f"w-vez-strecha-s{_kk}", [(LQ_TN - _hw3, _h), (LQ_TN + _hw3, _h)], sw=0.8)
+_WL("w-vez-makovice-tyc", [(LQ_TN, VT_TOP), (LQ_TN, VT_TOP + 1.0)], sw=1.5)
+L("w-vez-makovice", list(circle(Wv(LQ_TN, VT_TOP + 0.55), 0.3 * M1, 16).exterior.coords), sw=1.0, closed=True,
+  fill="#ffffff")
+_WL("w-nadvori", [(LQ_TS - _tw - 0.5, 0.0), (LQ_LEN + 1.6, 0.0)], sw=2.0)
+for _i, (_h, _ty, _t) in enumerate((
+        (0.0, 0.0, "±0 nádvoří"), (LQ_SPR, LQ_SPR, f"{_kc(LQ_SPR)} pata oblouku"),
+        (LQ_APX, 5.85, f"{_kc(LQ_APX)} vrchol oblouku"),
+        (LQ_FL, 7.2, f"{_kc(LQ_FL)} podlaha patra = ochoz"),
+        (H_SUP0, 8.55, f"{_kc(H_SUP0)} dřík věžičky"),
+        (LQ_EAVE, 10.1, f"{_kc2(LQ_EAVE)} okap"), (LQ_HTOP, LQ_HTOP, f"{_kc2(LQ_HTOP)} horní hrana střechy"),
+        (VT_TOP, VT_TOP, f"{_kc(VT_TOP)} vrchol věžičky"))):
+    _x = WSX0 + 58
+    L(f"w-kota-{_i}", [(_x, Wv(0, _ty)[1]), (_x + 5, Wv(0, _ty)[1]), (_x + 12, Wv(0, _h)[1])], sw=0.6)
+    EXTRA_TEXT.append((f"w-kota-t{_i}", _x - len(_t) * 3.2 * 0.55 - 2, Wv(0, _ty)[1] - 2.0, _t, 3.2, INK))
+for _id, _t0, _h, _t, _lead in (
+        ("dvere", 2.6, 16.2, "dveře na ochoz 0,9 × 1,9 m\nv zadní zdi (za křídlem, skryté)",
+         [(2.9, 15.5), (LQ_DT[1], LQ_FL + LF_DH)]),
+        ("ochoz", 9.0, 15.0, "ochoz +7,0 za křídlem (čárkovaně),\nza severovýchodním koncem viditelný",
+         [(13.9, 14.0), (LQ_LEN + 0.8, H_WALL)])):
+    EXTRA_TEXT.append((f"w-t-{_id}", *Wv(_t0, _h), _t, 3.2, INK))
+    _WL(f"w-odkaz-{_id}", _lead, sw=0.6)
+EXTRA_TEXT += [
+    ("w-titul", WSX0 + 6, WSY0 + 4, "SZ křídlo, etapa 3 (návrh): pohled z nádvoří", 6, INK),
+    ("w-podtitul", WSX0 + 6, WSY0 + 15,
+     "kolmo na řadu pilířů: vlevo věžička (jihozápad), vpravo severovýchodní konec křídla; P1–P5 osy pilířů z půdorysu",
+     3.2, INK),
+    ("w-pozn", WSX0 + 6, WSY1 - 24,
+     "Předpoklady: okna patra 0,7 m (jedno na pole), parapet +8,0, hrot +9,5; oblouky lomené +4,5 až +6,2. Nekresleno:\n"
+     "knihovna (stojí před patou věžičky), věž, vnitřek podloubí a podpora za oblouky, dveře věžička–dvůr, odvodnění.",
+     3.2, INK),
+]
+WSBX, WSBY = WSX1 - 60.0, WSY1 - 36.0                              # scale bar (2 m)
+L("w-meritko", [(WSBX, WSBY), (WSBX + 2 * M1 * LQ_VK, WSBY)], sw=2.0)
+for _i in range(3):
+    L(f"w-meritko-{_i}", [(WSBX + M1 * LQ_VK * _i, WSBY - 2.5), (WSBX + M1 * LQ_VK * _i, WSBY + 2.5)], sw=1.0)
+EXTRA_TEXT.append(("w-meritko-t", WSBX + 2 * M1 * LQ_VK + 3, WSBY - 2.5, "2 m", 3.5, INK))
+print("5b: rez s m", round(LQ_S * UNIT_M, 3), "| hradba", round((LQ_CI - LQ_CO) * UNIT_M, 3), "| dvur n m",
+      round(LQ_NY * UNIT_M, 3), "| okap", round(LQ_EAVE, 3), "| horni hrana rez", round(lq_hn(LQ_CI), 3), "max",
+      round(LQ_HTOP, 3), "| dvere s m", round(LW_DS0 * UNIT_M, 3), round(LW_DS1 * UNIT_M, 3), "t", [round(t_, 3) for t_ in LQ_DT])
 
 _finish_v2 = FINISH_PLAN
 def FINISH_PLAN():
