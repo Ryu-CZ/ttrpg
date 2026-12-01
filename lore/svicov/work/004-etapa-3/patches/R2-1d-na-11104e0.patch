@@ -1,0 +1,66 @@
+--- a/lore/svicov/maps/nastroje/etapa3.py	2026-12-01 14:56:36.877551607 +0100
++++ b/lore/svicov/maps/nastroje/etapa3.py	2026-12-01 14:56:36.878250881 +0100
+@@ -2059,8 +2059,8 @@
+ R2_STEP, R2_RISE = 18.5, (H_WALL - R2_H) / 14                       # flight above: step angle (deg), riser (m)
+ R2_SOFFIT = 0.2                                                     # assumed thickness under a tread (m)
+ R2_HEAD = math.ceil((360.0 - (R2_TH1 - R2_TH0)) / R2_STEP) * R2_RISE - R2_SOFFIT     # lowest point above the landing
+-R2_DOOR_COURT = 2.1                                                 # lintel of the courtyard door below
+-R2_TXY, R2_LEAD = (-49.0, -282.5), (-13.0, -277.5)                  # plan label, start of its leader
++R2_SILL, R2_DOOR_COURT = 1.5, 3.3                                   # courtyard door below: threshold, lintel (R2-1d)
++R2_TXY, R2_LEAD = (-49.0, -286.0), (-13.0, -279.5)                  # plan label, start of its leader
+ _r2a = math.degrees(math.asin(4.5 / TUR_r)), math.degrees(math.asin(LW_MDW / 2 / TUR_r))   # half angles of the doors
+ assert R2_TH0 <= -_r2a[0] and R2_TH1 >= 135.0 + _r2a[1]             # both doorways lie wholly at the landing
+ assert R2_HEAD >= 2.0 and R2_STEP * math.pi / 180 * 6.1 * UNIT_M >= 0.22      # tread on the walking line (r 6.1 units)
+@@ -2099,7 +2099,7 @@
+     R2_JOISTS.append((LineString([_r2nt(_n0 - R2_BEAR, _t), _r2nt(R2_TRN, _t)]), _n0))
+     assert R2_JOISTS[-1][0].intersection(uoct(TUR_C, TUR_R)).length >= R2_BEAR - 0.05
+     L(f"e3-r2-tram-{_i}", list(R2_JOISTS[-1][0].coords), sw=1.2, style="dashed")
+-EXTRA_TEXT.append(("e3-r2-t", *R2_TXY, "podesta a podlaha +3,8\nnad sebou: dvůr ±0 /\nmezipatro +3,8", 3.2, INK))
++EXTRA_TEXT.append(("e3-r2-t", *R2_TXY, "podesta a podlaha +3,8\nnad sebou: dvůr +1,5 /\nmezipatro +3,8; venku\n7 stupňů a podesta", 3.2, INK))
+ L("e3-r2-odkaz", [R2_LEAD, _r2nt(18.0, -4.0)], sw=0.6)
+ # longitudinal sketch (frame s): the levels below the frame range, drawn in a shortened strip under the shaft
+ _r2u = [_uvp(c_)[0] for c_ in R2_FLOOR.exterior.coords]
+@@ -2184,6 +2184,43 @@
+       "| prunik stit x patro", round(SG_WALL.intersection(SG_UPPER).area, 6), "| pohled c u", round(SG_IN, 2), E_GABLE,
+       "| hreben patra", round(SG_TOP, 3))
+ 
++# R2-1d (variant C of r3/R2-1b, decision of the master): the courtyard door is raised to +1.5. Inside, a flat sector at
++# the door and 10 risers up to the +3.8 landing; outside, a platform at the door and 7 risers down to the courtyard.
++R2_E1 = 156.0                                                       # entry sector from the door (100 deg) to the first riser
++R2_NI, R2_NO, R2_TRO = 10, 7, 0.26                                  # risers inside, outside; outer tread (m)
++R2_SWI = (R2_TH0 + 360.0) - R2_E1                                   # inner flight: first riser -> edge of the landing
++R2_RI, R2_RO = (R2_H - R2_SILL) / R2_NI, R2_SILL / R2_NO
++R2_E0 = math.degrees(math.atan2(BIS_UV[1], BIS_UV[0])) - math.degrees(math.asin(4.5 / TUR_r))    # doorway edge
++assert R2_E0 >= 99.0 and math.degrees(math.atan2(BIS_UV[1], BIS_UV[0])) + math.degrees(math.asin(4.5 / TUR_r)) <= R2_E1
++assert R2_SILL + R2_SOFFIT + 2.0 <= R2_H and R2_DOOR_COURT - R2_SILL >= 1.8 - 1e-9
++assert math.radians(R2_SWI / (R2_NI - 1)) * 6.1 * UNIT_M >= 0.22    # tread on the walking line
++EXTRA_LINES[:] = [l_ for l_ in EXTRA_LINES if not l_[0].startswith("e2-stupen-")]   # generic treads of phase 2 give way
++for _j in range(R2_NI - 1):                                         # risers inside (above the cut: dashed)
++    _a = R2_E1 + R2_SWI * _j / (R2_NI - 1)
++    L(f"e3-r2-stupen-{_j}", [rt_pol(_a, R2_NR), rt_pol(_a, TUR_r)], sw=1.0, style="dashed")
++L("e3-r2-vstup", [rt_pol(R2_E0, R2_NR), rt_pol(R2_E0, TUR_r)], sw=1.0, style="dashed")
++def _r2sw(s_, w_): return P(*tq(s_, w_))                            # s out along the axis of the door, w along it
++def _r2box(s0_, s1_, hw_): return Polygon([_r2sw(*q_) for q_ in ((s0_, -hw_), (s1_, -hw_), (s1_, hw_), (s0_, hw_))])
++R2_OW, R2_PW, R2_PS = _m(1.2) / 2, _m(1.56) / 2, 26.0               # half widths of flight and platform, its outer edge
++R2_PLAT = _largest(_r2box(10.0, R2_PS, R2_PW).difference(unary_union([uoct(TUR_C, TUR_R), MAIN, LIB_SHELL])))
++R2_STEPS = _r2box(R2_PS, R2_PS + _m(R2_TRO) * (R2_NO - 1), R2_OW)
++L("e3-r2-venku-podesta", list(R2_PLAT.exterior.coords), sw=1.5, closed=True)
++L("e3-r2-venku-schody", list(R2_STEPS.exterior.coords), sw=1.5, closed=True)
++for _j in range(1, R2_NO - 1):
++    _s = R2_PS + _m(R2_TRO) * _j
++    L(f"e3-r2-venku-stupen-{_j}", [_r2sw(_s, -R2_OW), _r2sw(_s, R2_OW)], sw=1.0)
++_chevron("e3-r2-venku-sipka", _r2sw(R2_PS + 1.5, 0.0), (_r2sw(0, 0)[0] - _r2sw(1, 0)[0], _r2sw(0, 0)[1] - _r2sw(1, 0)[1]),
++         3.5, INK, 1.0, closed=True)
++# the leaf of the courtyard door opens outwards over the platform
++_r2sec = {l_[0]: l_[1] for l_ in EXTRA_LINES if l_[0].startswith("dv-vez-dvur")}
++R2_SWING = Polygon([_r2sec["dv-vez-dvur-kridlo"][0]] + _r2sec["dv-vez-dvur-oblouk"])
++assert R2_SWING.difference(unary_union([R2_PLAT, uoct(TUR_C, TUR_R)]).buffer(0.05)).area < 0.05
++R2_OUT = unary_union([R2_PLAT, R2_STEPS])
++assert R2_OUT.intersection(unary_union([MAIN, LW_SUPP, LW_BUTT] + LW_PIERS)).area < 0.05
++print("R2-1d: uvnitr", R2_NI, "po", round(R2_RI, 3), "naslap", round(math.radians(R2_SWI / (R2_NI - 1)) * 6.1 * UNIT_M, 3),
++      "| venku", R2_NO, "po", round(R2_RO, 3), "delka m", round(_m(R2_TRO) * (R2_NO - 1) * UNIT_M, 2), "| podesta m2",
++      round(R2_PLAT.area * UNIT_M ** 2, 2))
++
+ PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+ print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
+       "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),

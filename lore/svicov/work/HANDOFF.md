@@ -1,8 +1,8 @@
-# HANDOFF (master, 1. 12. 2026, ~10:40)
-1. 003 hotovo: sraz až ke zdivu 3a/3a2/3b/3c (commity 57300d3, 70e91b3, bcedb70). Zbývá jen možná výtka: plošina pod srázem vs. plynulý ostroh v náčrtu (nabídnuto uživateli).
-2. 004 rozhodnutí uživatele v DECISIONS.md (Přijímna V2 nižší N2, SZ křídlo 2a-A, kamna). Plán: 004-etapa-3/fix-r1.md v3, paralelní buildery: paralelne.md.
-3. Vlna H + R1-4/7/8 + HR-4 commitnuto (630b667, 84f1aee). Patche v 004-etapa-3/patches, poznámky r3/.
-4. Běží: builder-a (wA:p9, worktree ~/sandbox/ttrpg-wt/a) S5a→S5b; builder-b (wA:pA, wt/b) S2b (lomené oblouky patka +1,8, hrot +3,4, i v řezu B–B). S1–S4 hotové jako patche.
-5. Další: SR v hlavním repu builderem (wA:p6): aplikovat S1, S2, S2b, S3, S4, S5a, S5b (`git apply --3way`), regenerace v3, výřezy, kontrola mastera, commit. Pak vlna R1 (R1-1a… R1-6c) stejně, pak R1R a revize 2 (reviewer codex wA:p8, limit týdne ~22 %).
-6. Otevřené pro uživatele: plošina pod srázem; rozpor LORE (veřejně „prohloubil studnu“ vs. DM „nikdo nevěděl“); pilíř 0,33 m mezi oknem a dveřmi dílny; most A; statika neověřena.
-7. Netknout: maps/svicov-plan-etapa3-vize.excalidraw, svicov-tom-plan*.excalidraw (jen čtení), lore/svicov/.claude/.
+# HANDOFF (master, 1. 12. 2026, ~15:00) — Claude kvóta téměř vyčerpaná
+1. Stav v gitu: 11104e0 (v3 s opravami po revizi 2: podesta +3,8 ve věžičce, štít knihovny ztenčený nad +8,6, střecha nad čelem SZ křídla). 003 (sraz) hotovo.
+2. Nezaintegrováno: `004-etapa-3/patches/R2-1d-na-11104e0.patch` (varianta C: dveře věžička→dvůr práh +1,5, nadpraží +3,3, uvnitř 10 stupňů, venku 7 stupňů s podestou; rozhodnutí mastera, předpoklad). Poznámky `r3/R2-1b.md`, `R2-1c.md`, `R2-1d.md`.
+3. Další krok (jeden builder, hlavní repo): `git apply --3way` R2-1d-na-11104e0.patch na `maps/nastroje/etapa3.py`; posunout popisek podesty, který kříží odkaz dveří do mezipatra (`r3/R2R.md` bod 2); regenerace v3 + PNG postupem `004-etapa-3/result.md` oddíl 0; otisky v1/v2 proti `maps/nastroje/README.md`; výřez okolí věžičky; commit a push.
+4. Pak revize 3 (reviewer codex, wA:p8): `004-etapa-3/review-2-brief.md` + ověřit nálezy `review-2.md`. Pokud builder je GPT/pi, revizi udělat jiným modelem.
+5. Přijaté nálezy (neopravovat): hrdlo ochozu 0,92 m; nadpraží výstupu z věžičky +10,50; na podestě věžičky 0,51 m² pod 1,90 m (trámy mezipatra); za otevřeným křídlem dveří do dvora jen 0,12 m podesty; pilíř 0,33 m mezi oknem a dveřmi dílny; statika (oblouky podloubí bez klenáků pod trámy, průvlak 4,9 m, uložení patra knihovny 0,38 m) neověřena.
+6. Otevřené pro uživatele: plošina pod srázem vs. plynulý ostroh z náčrtu; rozpor LORE (veřejně „prohloubil studnu“ vs. DM „nikdo nevěděl“); kontrola v3 v aplikaci Excalidraw (nález 4 revize 2); most A.
+7. Pravidla: kroky ≤10 min, paralelní buildery jen ve worktree (~/sandbox/ttrpg-wt/a|b|c) s patchi do `004-etapa-3/patches/`, regeneraci dělá jen jeden builder. Netknout: maps/svicov-plan-etapa3-vize.excalidraw, svicov-tom-plan*.excalidraw, lore/svicov/.claude/.

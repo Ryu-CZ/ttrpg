@@ -1,0 +1,31 @@
+-- odstupy v pudorysu (m): podesta / schody
+  operaky a pilire: 1.82 / 1.40 | prekryv m2 0.00
+  hradba a stare zdi: 0.00 / 0.95 | prekryv m2 0.00
+  zdivo knihovny: 0.39 / 1.32 | prekryv m2 0.00
+  podpora kridla: 1.40 / 2.08 | prekryv m2 0.00
+  vypln a (od +3,8): 0.16 / 0.59 | prekryv m2 0.00
+  vypln b (od +3,8): 0.00 / 0.00 | prekryv m2 0.11
+-- podesta m2 2.28 | sirka 1.56 | od lice driku v ose dveri k hrane m 1.43 | schody sirka 1.2 delka 1.56
+-- vysec kridla (polomer m 1.08): mimo podestu a drik m2 0.000 | volne od hrany schodu m 0.12 | pred kridlem k hrane podesty v ose m 0.12
+  pruchod 0,9 m z dvora -> pata schodu (nastup), bez schodu: ano (od jadra 0.00 m)
+  pruchod 0,9 m z dvora -> pata schodu (nastup), se schody: ano (od jadra 0.00 m)
+  pruchod 0,9 m z dvora -> prostor pod mezipatrem za P1, bez schodu: ano (od jadra 0.00 m)
+  pruchod 0,9 m z dvora -> prostor pod mezipatrem za P1, se schody: ano (od jadra 0.00 m)
+  pruchod 0,9 m z dvora -> kout u hradby pod pruchodem, bez schodu: ano (od jadra 0.00 m)
+  pruchod 0,9 m z dvora -> kout u hradby pod pruchodem, se schody: ano (od jadra 0.00 m)
+  pruchod 0,9 m z dvora -> kout u knihovny, bez schodu: ne (od jadra 0.79 m)
+  pruchod 0,9 m z dvora -> kout u knihovny, se schody: ne (od jadra 0.83 m)
+  mezera schody+podesta - operaky a pilire 1.4 m
+  mezera schody+podesta - hradba a stare zdi 0.0 m
+  mezera schody+podesta - zdivo knihovny 0.39 m
+  mezera schody+podesta - podpora kridla 1.4 m
+-- nad podestou (+1,5): [('pod podlahou pruchodu', 1.769), ('pod obrysem kridla', 0.511)] | vyska k tramum pruchodu 2.05 | k tramum mezipatra 1.9
+  stupen 1: +1.29, pod obrysem kridla 100 %, vyska k +3,4: 2.11
+  stupen 2: +1.07, pod obrysem kridla 100 %, vyska k +3,4: 2.33
+  stupen 3: +0.86, pod obrysem kridla 100 %, vyska k +3,4: 2.54
+  stupen 4: +0.64, pod obrysem kridla 100 %, vyska k +3,4: 2.76
+  stupen 5: +0.43, pod obrysem kridla 100 %, vyska k +3,4: 2.97
+  stupen 6: +0.21, pod obrysem kridla 100 %, vyska k +3,4: 3.19
+-- uvnitr: vyhovuje True | nejmensi podchozi vyska 2.086 | stupen 0.23 | naslap 0.253 | dvere 1.5 .. 3.3 | pod tramy 0.25
+-- prvky: stare stupne e2 v planu 0 | stupne uvnitr 9
+popisek e3-r2-t protina []

@@ -1,0 +1,13 @@
+polovicni uhel dveri 0,9 m: 20.9 | stred mimo podestu jen v 176.9 az 313.1
+volny vystup 0,9 x 0,9 m a spojeni s dvorem (bez ohledu na podestu): [(117, 181)]
+dvere cele mimo podestu: [(177, 313)]
+oboji zaroven: [(177, 181)]
+  125 deg: pod podestou True | pred dvermi zasahuje (m2) {} | spojeni s dvorem True
+  178 deg: pod podestou False | pred dvermi zasahuje (m2) {} | spojeni s dvorem True
+  190 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.21} | spojeni s dvorem False
+  205 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.73} | spojeni s dvorem False
+  225 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.78} | spojeni s dvorem False
+  245 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.59} | spojeni s dvorem False
+  270 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.67, 'knihovna': 0.02} | spojeni s dvorem False
+  290 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.78, 'knihovna': 0.02} | spojeni s dvorem False
+  312 deg: pod podestou False | pred dvermi zasahuje (m2) {'hradba a stare zdi': 0.73} | spojeni s dvorem False
