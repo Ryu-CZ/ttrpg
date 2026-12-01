@@ -3,6 +3,7 @@ Executed by draw.py when ETAPY points here.
 
 Task 004. Section 1: the kitchen grows to the north (the old north gable comes down, one room, new gable),
 a store against the garden wall reaches to the lone wall by the inner gate.
+Section 2: the timber front of Igor's workshop becomes a stone wall with a courtyard door and one high window.
 Brief: work/004-etapa-3/build-brief.md. Coordinates in sketch units (1 unit = 0.12 m)."""
 import os
 exec(open(os.path.join(os.path.dirname(os.environ['ETAPY']) or '.', 'etapy_vez.py')).read())
@@ -83,5 +84,40 @@ EXTRA_TEXT += [
     ("e3-odtok-t", 75.0, -188.0, "spád obou střech,\nvyústění do dvora", 3.5, WATER),
 ]
 
+# ---------- section 2: Igor's workshop ----------
+# the timber front becomes a stone wall as thick as in section 1: courtyard face from the kitchen corner to the
+# tower (on the axis of the old front), thickness inwards; athanor, hearth, chimney and the kitchen door stay
+_wk = (X_W, Y_S)                                                   # south corner of the kitchen courtyard face
+WU = _unit(_wk, p1); WN = (WU[1], -WU[0])                          # along the front (to the tower), into the workshop
+_wface = LineString([_wk, p1])
+_w0, _w1 = _along(_wk, WU, -8.0), _along(p1, WU, 8.0)              # both ends overshoot, clipped by the masonry
+WS_WALL = _largest(Polygon([_w0, _w1, _along(_w1, WN, WK), _along(_w0, WN, WK)])
+                   .difference(rect(_w0[0] - 20, _w0[1] - 20, _w0[0] + 30, Y_S)).difference(KIT3_OUT).difference(MAIN))
+D3_T = _wface.project(front.interpolate(0.5, normalized=True), normalized=True)   # today's way in
+D3_HW, W3_T = 4.5, 0.18                                            # door half width; window between kitchen and door
+WS_DOOR = face_open(_wface, D3_T, D3_HW)
+WS_WIN = face_open(_wface, W3_T, 2.0, 4.0)
+WS = WS_WALL.difference(unary_union([WS_DOOR, WS_WIN]))
+
+NEW_BODIES = [b_ for b_ in NEW_BODIES if b_[0] != "etapa1-pristresek"] + [("etapa3-dilna", WS, 'cross')]
+FOOTPRINT = FOOTPRINT.union(WS_WALL)
+EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna)") if i_ == "etapa3" else (i_, s_, t_)
+                for i_, s_, t_ in EXTRA_LEGEND]
+
+_wg = _wface.parallel_offset(2.5, 'left') if WN == (-WU[1], WU[0]) else _wface.parallel_offset(2.5, 'right')
+L("e3-okno-dilna", list(_wg.intersection(WS_WIN).coords), sw=1.0, style="dashed")   # dashed: high window
+# courtyard door: opens inwards, hinge on the kitchen side as before, now on the inner face of the wall
+EXTRA_LINES = [l_ for l_ in EXTRA_LINES if not l_[0].startswith("dv-pristresek")]
+_dp3 = _wface.interpolate(D3_T, normalized=True)
+swing("dv-dilna-dvur", (_dp3.x + WN[0] * WK - WU[0] * D3_HW, _dp3.y + WN[1] * WK - WU[1] * D3_HW), WU, WN, 2 * D3_HW)
+# roof drainage, rough: one arrow down to the courtyard, outlet beside the door (tower side)
+_wfall = (-WN[0], -WN[1])
+WS_OUTLET = _along(_along(_wk, WU, 36.0), _wfall, 10.0)
+L("e3-odtok-dilna-osa", [_along(WS_OUTLET, _wfall, -38.0), _along(WS_OUTLET, _wfall, -2.0)], sw=2.0, color=WATER)
+_chevron("e3-odtok-dilna-hrot", WS_OUTLET, _wfall, 7, WATER, 1.0, closed=True)
+
+EXTRA_TEXT = [(t_[0], t_[1], t_[2], "Igorova dílna\n(etapa 3)", *t_[4:]) if t_[0] == "e1-dilna-t" else t_ for t_ in EXTRA_TEXT]
+
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
-print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1))
+print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
+      "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1))
