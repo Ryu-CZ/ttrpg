@@ -24,7 +24,7 @@ ROAD_HALF = 11.0                                   # fixed road surface on each 
 
 # --- bluff: (x, y, height); None = H1 at that point (the line fades into the kept ground). CROWN is derived from
 # the masonry foot M, see below ---
-FOOT = [(-70, 92, None), (-32.3, 97.8, 5.5), (-19, 118.5, 4.6), (23, 129, 4.5), (58.5, 122, 4.6), (84.5, 106.5, 5.6),
+FOOT = [(-87, 90, None), (-32.3, 97.8, 5.5), (-19, 118.5, 4.6), (23, 129, 4.5), (58.5, 122, 4.6), (84.5, 106.5, 5.6),
         (103, 89, 5.5), (146, 78, None)]
 # rounded spur below the foot: two U-shaped lines of nearly one height, the lower one is the edge above the river
 # (temporary heights, kept between whole steps so that no contour runs along a line)
@@ -50,11 +50,14 @@ def road_axis():
         out += [(c[0] + r * math.cos(a0 + turn * k / n), c[1] + r * math.sin(a0 + turn * k / n)) for k in range(n + 1)]
     return out + [pts[-1]]
 
-# --- fix 3a: outer foot of the masonry M, west -> east (downhill = south) ---
-# copies of generator geometry: tower ring etapa0.py:55-64 (centre draw.py:50), east curtain wall face etapa0.py:63
-# and walls.py:134 (run 2), entrance wall draw.py:68, gatehouse walls.py:168
+# --- fix 3a + 3b: outer foot of the masonry M, from the corner at the privy to the gate (downhill = outwards) ---
+# copies of generator geometry: tower ring etapa0.py:55-64 (centre draw.py:50), west curtain wall face etapa0.py:62
+# and walls.py:127 (run 1), east curtain wall face etapa0.py:63 and walls.py:134 (run 2), entrance wall draw.py:68,
+# gatehouse walls.py:168
 TC, TR_O = (30.9, 36.7), 7.25 / jih.UNIT_M
-RING_W, RING_STEP = 150.0, 5.0                     # M starts on the ring at this angle (deg, clockwise from east)
+WEST_FACE = [(-81.0, -48.0), (-32.0, -18.0)]       # run 1, from the corner towards the ring
+# ring sampling (deg, clockwise from east); RING_W splits it so that the points east of it stay as in fix 3a
+RING_W, RING_STEP = 150.0, 5.0
 EAST_FACE = [(112.0, 54.0), (137.0, 48.0), (139.8, 47.35)]             # up to the entrance wall
 ENTR_FACE = [(139.8, 48.2), (171.2, 55.5)]
 GATE_FOOT = [(170.5, 65.5), (230.5, 73.5)]         # south face of the gatehouse, cut at the road edge
@@ -85,18 +88,28 @@ def _to_road(line, axis):
         return out + [at(lo)]
     raise AssertionError('the line does not reach the road')
 
+def _ring_hit(a, b):
+    """first hit of the tower ring by the wall face a-b extended beyond b (as _ext of etapa0.py does)"""
+    d = jih.unit(a, b)
+    f = (a[0] - TC[0], a[1] - TC[1])
+    q = f[0] * d[0] + f[1] * d[1]
+    return jih.add(a, d, -q - math.sqrt(q * q - (f[0]**2 + f[1]**2 - TR_O**2)))
+
+def _angle(p):
+    return math.degrees(math.atan2(p[1] - TC[1], p[0] - TC[0])) % 360
+
+def _arc(a0, a1):
+    """ring points from angle a0 to a1, both ends included, step at most RING_STEP"""
+    n = math.ceil(abs(a0 - a1) / RING_STEP)
+    angles = [math.radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+    return [(TC[0] + TR_O * math.cos(a), TC[1] + TR_O * math.sin(a)) for a in angles]
+
 def masonry_foot():
-    # junction: first hit of the ring by the face line (112, 54) towards (82.8, 61), i.e. EXT_E of etapa0.py
-    d = jih.unit((137.0, 48.0), (112.0, 54.0))
-    f = (EAST_FACE[0][0] - TC[0], EAST_FACE[0][1] - TC[1])
-    b = f[0] * d[0] + f[1] * d[1]
-    k = -b - math.sqrt(b * b - (f[0]**2 + f[1]**2 - TR_O**2))
-    j = jih.add(EAST_FACE[0], d, k)
-    end = math.degrees(math.atan2(j[1] - TC[1], j[0] - TC[0]))
-    n = math.ceil((RING_W - end) / RING_STEP)
-    angles = [math.radians(RING_W + (end - RING_W) * i / n) for i in range(n + 1)]
-    ring = [(TC[0] + TR_O * math.cos(a), TC[1] + TR_O * math.sin(a)) for a in angles]
-    return _to_road(ring + EAST_FACE + ENTR_FACE + GATE_FOOT, road_axis())
+    # junctions of the two curtain wall faces with the ring (EXT_W and EXT_E of etapa0.py)
+    jw = _ring_hit(*WEST_FACE)
+    je = _ring_hit(EAST_FACE[1], EAST_FACE[0])
+    ring = _arc(_angle(jw), RING_W)[:-1] + _arc(RING_W, _angle(je))
+    return _to_road(WEST_FACE[:1] + ring + EAST_FACE + ENTR_FACE + GATE_FOOT, road_axis())
 
 def offset(line, off, step=4.0):
     """the polyline moved `off` to the downhill side (right of the walking direction on screen)"""
@@ -145,9 +158,10 @@ FACES = [
 ]
 
 # --- rebuilt region: masonry foot (north), western bank, old river axis (south), road shoulder (east) ---
-NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8)] + [(x, y) for x, y, _ in CROWN[::-1]] \
-    + [(-48, 62)]
-WEST = [(-66, 82), (-78, 105), (-84, 130), (-80, 152), (-74, 170)]
+NORTH = [(300, 100), (264, 101), (227, 84), (212, 76), (195.4, 74.8)] + [(x, y) for x, y, _ in CROWN[::-1]]
+
+# western edge from the corner at the privy down the west flank (fix 3b)
+WEST = [(-88, -37), (-92, -15), (-92, 10), (-92, 35), (-90, 62), (-87, 90), (-84, 130), (-80, 152), (-74, 170)]
 EAST = [(185, 265), (235, 225), (285, 170), (305, 115)]
 OMEGA, TOL, MAX_IT = 1.93, 2e-5, 4000
 

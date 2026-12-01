@@ -513,3 +513,68 @@ Pod jižní patou (90°) jsou to hladiny 10, 9, 8 ve vzdálenosti 0,52, 1,02 a 1
 - `maps/nastroje/README.md` neměněn.
 - Otevřené body z 3a (založení věže v řezu, žlab u vstupní zdi) trvají. `kontrola/fix-3a/mereni.py` platí jen pro mapy 3a (hledá hranu `sraz`).
 - Měření 3a2: `kontrola/fix-3a2/mereni.py <mapa>`, výpis pro v1 ve `vystup.txt`.
+
+## Oprava 3b: sraz podél věže na západě a běhu 1 k převětu (1. 12. 2026)
+
+Návrh kresby, ne kánon. Čeká na kontrolu mastera. Necommitováno. Výšky ve vrstevnicových krocích (1 krok ≈ 1 m, odhad).
+
+### Provedeno (jen `maps/nastroje/sraz.py`)
+
+- **M** nově začíná v rohu u převětu (−81; −48), jde po vnějším líci běhu 1 (`etapa0.EXT_W`) k napojení na prstenec (−12,05; −5,79) a po prstenci k úhlu 150°. Východně od 150° je shodná s 3a. CROWN = M + 1 j., výška H1.
+- **Body M mezi napojením a 150°:** (−15,58; −1,90) (−18,75; 2,28) (−21,55; 6,72) (−23,96; 11,39) (−25,95; 16,24) (−27,51; 21,25) (−28,63; 26,38) (−29,30; 31,59) (−29,52; 36,83) (−29,28; 42,07) (−28,58; 47,28) (−27,44; 52,40) (−25,86; 57,40) (−23,85; 62,25).
+- **Oblast:** `NORTH` končí na CROWN u rohu (bod (−48; 62) zrušen). Nový `WEST`: (−88; −37) (−92; −15) (−92; 10) (−92; 35) (−90; 62) (−87; 90), dál beze změny (−84; 130) (−80; 152) (−74; 170). Mezi zdivem a CROWN není volný pás.
+- **FOOT:** západní bod bez pevné výšky posunut z (−70; 92) na novou hranu (−87; 90), aby čára dál vyznívala do zachovaného terénu; jinak by uvnitř oblasti držela starou plošinu. Pevné výšky beze změny.
+- **Čočka `sraz`:** `foot` neměněn, horní hrana se odvozuje z M; čočka je platná (od 3a2 se nekreslí).
+- Řeka, `SHOULDER`, `BRINK`, `reka`, cesta a most beze změny.
+
+### Vrstevnice na zdivu (v1; v2 a v3 stejné)
+
+| Zdivo | Konce | Hladina |
+|---|---|---|
+| běh 1 | **1** | 12, (−27,3; −14,7) |
+| západní bok věže (napojení až 150°) | **1** | 12, (−17,4; −0,4) |
+| západní hradba za rohem u převětu | 1 | 11, (−84,0; −59,6), stejně jako před 3b |
+
+Oba konce hladiny 12 patří jedné krátké čáře v koutě u napojení (už před 3b).
+
+**Cíl „končí na zdivu“ splněn jen zčásti.** Koruna má podle zadání výšku H1 a ta je od rohu po 150° jen 11,10 až 12,06. Žádná další celá hladina ji tedy neprotíná; hladiny 10 a nižší běží podél zdiva a pokračují po západním svahu na sever. Aby jich na běhu 1 končilo víc, musela by výška koruny směrem k převětu klesat (rozhodnutí designera, neděláno).
+
+### Rozestupy od zdiva (m, hladiny 11 / 10 / 9)
+
+| Kolmice | 11 | 10 | 9 |
+|---|---|---|---|
+| běh 1 u rohu | 0,60 | 1,67 | 2,43 |
+| běh 1, ⅓ délky | 0,88 | 1,85 | 2,74 |
+| běh 1, ⅔ délky | 1,72 | 3,20 | 4,64 |
+| věž 200° | 1,29 | 2,70 | 4,17 |
+| věž 180° | 0,56 | 1,51 | 2,45 |
+| věž 160° | 0,47 | 1,17 | 2,00 |
+
+Směrem k převětu se vrstevnice sbíhají.
+
+### Nejmenší rozestup a slité čáry
+
+- **Do 3 m od zdiva:** 0,27 m u (−97; −38), hladiny 9/10.
+- **Celá západní oblast** (x −100 … 5, y −75 … 100): 0,17 m u (−100; 63), hladiny 0/−1, na břehu řeky; stejné jako před 3b.
+- **Slité (blíž než 0,10 m): žádné.**
+- **0,10–0,20 m:** jen u řeky, x −100 … −99: hladiny −1/0 (y 60 … 65) a 0/1 (y 0 … 13).
+- **0,20–0,30 m:** pruh x −100 … −89 na západním svahu (y −10 … 100) a sbíhání u rohu (x −100 … −90, y −56 … −10).
+
+### Porovnání, hashe, kontrola
+
+- `kontrola/fix-3b/porovnani.png` (v2 vlevo, náčrt vpravo; výřez a měřítko jako 3a2). Renderováno z SVG, v Excalidraw nekontrolováno.
+- V mapách se proti 3a2 liší jen vrstevnice. Východně od x = 20 (y 40 … 180) se posunuly nejvýš o 0,10 m, protože se terén v oblasti počítá najednou. Tabulky 3a2 jsem znovu neměřil.
+
+| Soubor (`maps/svicov-plan-…`) | 3a2 | 3b |
+|---|---|---|
+| `v1-jadro.excalidraw` | `b75b7a8492466101` | `3ec7faa4afca611e` |
+| `v1-jadro-nahled.png` | `46e57f72c5c87b54` | `ad1f16a5404f4649` |
+| `v1-jadro-nahled-dark.png` | `031c09807b84b018` | `668e266105dbe294` |
+| `v2-etapa1-2.excalidraw` | `5a3833a617ec4a91` | `7f4cb40ef216046b` |
+| `v2-etapa1-2-nahled.png` | `a2cb3d7a018c8877` | `d9f4831d7609188e` |
+| `v2-etapa1-2-nahled-dark.png` | `f76816e2f1043aab` | `aaf0792233a72c35` |
+| `v3-etapa3.excalidraw` | `72e90fe723190ea1` | `57e1932cdbab7d5a` |
+| `v3-etapa3-nahled.png` | `89050942cfcc4741` | `28cee18b20b9fd70` |
+
+- `overeni/overeni.sh`: kód 1 jen kvůli dvěma známým řádkům „south bez hill (001)“; ostatní prošly. v3 nekontroluje. `README.md` neměněn.
+- Měření: `kontrola/fix-3b/mereni.py <mapa>`, výpis pro v1 ve `vystup.txt`.
