@@ -886,7 +886,7 @@ _CL("c-pult", [(0.0, R16_HY), (R16_U0, R16_HY), (R16_U0, _c_ht), (0.0, _c_ht)], 
 _cbox("c-chrlic", R16_SU - 1.2, R16_GY - 0.04, R16_SU + 1.2, R16_GY + 0.14, sw=2.0, fill="#ffffff")
 for _id, _h, _t, _lead in (
         ("pult", 10.2, "nižší pult za štítem,\nplech, spád ke dvoru", [(_ur, 9.95), (2.0, (R16_HY + _c_ht) / 2)]),
-        ("chrlic", 1.0, "chrlič žlabu +8,09,\nmimo ochoz a věžičku", [(_ur, 0.85), (R16_SU - 0.4, R16_GY - 0.04)])):
+        ("chrlic", 0.7, "chrlič žlabu +8,09,\nmimo ochoz a věžičku", [(_ur, 0.55), (R16_SU - 0.4, R16_GY - 0.04)])):
     EXTRA_TEXT.append((f"c-t-{_id}", _xr, Cv(0, _h)[1], _t, 3.2, INK))
     _CL(f"c-odkaz-{_id}", _lead, sw=0.6)
 _C16 = ("Předpoklady: pilíře široké 0,6 m; okna patra 0,7 m, parapet +9,5, hrot +11,1; dvorní okna sálu a jižní okno\n"
@@ -1075,7 +1075,21 @@ def lq_h(d_): return LQ_TIE1 + d_ * _qtan                           # roof plane
 _ov = _m(LQ_OV)
 _qstrip = Polygon([_along(_along(LW_S, LW_CD, a_), LW_CN, b_) for a_, b_ in
                    ((0.0, 0.5), (_lw_len + 12.0, 0.5), (_lw_len + 12.0, -_ov), (0.0, -_ov))])
-LQ_ROOF = _largest(unary_union([LW_OUT, _largest(_qstrip.difference(MAIN))]).difference(MAIN))
+# review 2, R2-3: the support-side infill stands on the turret side of the floor outline: the roof covers all of it, in
+# the plan (outline of the wing drawn around it) and in the view (silhouette); under the eaves of the superstructure
+_qfill = LW_FILLS[0].buffer(0.02, join_style=2)
+LQ_ROOF = _largest(unary_union([LW_OUT, _largest(_qstrip.difference(MAIN)), _qfill]).difference(MAIN))
+_qlem = LQ_ROOF.difference(unary_union([LW_OUT, _qstrip]))
+_qout = _largest(unary_union([LW_OUT, _qfill]).difference(MAIN))
+assert LW_FILLS[0].difference(LQ_ROOF).area < 1e-3 and LW_FILLS[0].difference(_qout).area < 1e-3
+assert LQ_ROOF.intersection(uoct((CXT, TUR_C[1]), SW_ / math.cos(math.pi / 8))).area < 1e-6    # clear of its body
+assert max(lq_h(lq_td(c_)[1]) for c_ in _qlem.convex_hull.exterior.coords) < VT_EAVE            # below its eaves
+assert "e3-szk-obrys" in {l_[0] for l_ in EXTRA_LINES}
+EXTRA_LINES[:] = [(l_[0], list(_qout.exterior.coords), *l_[2:]) if l_[0] == "e3-szk-obrys" else l_ for l_ in EXTRA_LINES]
+print("R2-3: vypln a mimo strechu m2", round(LW_FILLS[0].difference(LQ_ROOF).area * UNIT_M ** 2, 4), "| pridano m2",
+      round(_qlem.area * UNIT_M ** 2, 2), "| od telesa nadstavby m", round(_qlem.distance(uoct((CXT, TUR_C[1]),
+      SW_ / math.cos(math.pi / 8))) * UNIT_M, 3), "| strecha nad lemem max", round(max(lq_h(lq_td(c_)[1])
+      for c_ in _qlem.convex_hull.exterior.coords), 3), "| okap nadstavby", VT_EAVE)
 LQ_HTOP = max(lq_h(lq_td(c_)[1]) for c_ in LQ_ROOF.exterior.coords)
 
 # --- section B-B: square to the NW curtain through the middle of the 2nd arcade field, looking north-east ---
@@ -1397,7 +1411,7 @@ EXTRA_TEXT += [
      "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +1,8 až\n"
      "+3,4; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
      "podloubí a podpora za oblouky, dveře věžička–dvůr, odvodnění. Dveře z věžičky do mezipatra +3,8 čárkovaně.\n"
-     "Čelo u věžičky je od +3,8 po střechu uzavřené lehkými výplněmi 0,5 m.", 3.2, INK),
+     "Čelo u věžičky je od +3,8 po střechu uzavřené lehkými výplněmi 0,5 m; střecha kryje i výplň u podpory.", 3.2, INK),
 ]
 WSBX, WSBY = WSX1 - 60.0, WSY1 - 36.0                              # scale bar (2 m)
 L("w-meritko", [(WSBX, WSBY), (WSBX + 2 * M1 * LQ_VK, WSBY)], sw=2.0)
@@ -2035,6 +2049,140 @@ print("R1-1b-2: delka v pudorysu m", round(sum(LineString([q_ for q_, _ in p_]).
       "| pohled s u od", round(_uvp(_rt_wing[0][0])[0], 2), "do", RT_LIBU, "| vyska nad podlahou: kridlo",
       LQ_FL + LF_DH - 7.0, "vstup", round(RT_H1 - RT_H0, 2), "vystup nad podestou", round(RT_XH - H_SUP0 - 0.45, 2),
       "stit", round(H_EAVE + LF_DH - H_SUP0 - 0.45, 2))
+
+# ---------- review 2, R2-1: way from the turret into the mezzanine (+3.8) ----------
+# Proposal, not canon, no structural calculation. In the turret one flat sector of the stair at +3.8 serves both doors
+# (hall at 0 deg, mezzanine at 135 deg, angles in (u, v)); the next flight climbs on with growing angle, as the seven
+# steps of R1-1a-3 do. Outside, a timber floor on joists bridges the gap between the shaft and the end of the wing.
+R2_H = LQ_MFL                                                       # landing and passage floor
+R2_TH0, R2_TH1, R2_NR = -26.0, 156.0, 1.6                           # landing sector (deg), newel radius (units)
+R2_STEP, R2_RISE = 18.5, (H_WALL - R2_H) / 14                       # flight above: step angle (deg), riser (m)
+R2_SOFFIT = 0.2                                                     # assumed thickness under a tread (m)
+R2_HEAD = math.ceil((360.0 - (R2_TH1 - R2_TH0)) / R2_STEP) * R2_RISE - R2_SOFFIT     # lowest point above the landing
+R2_DOOR_COURT = 2.1                                                 # lintel of the courtyard door below
+R2_TXY, R2_LEAD = (-49.0, -282.5), (-13.0, -277.5)                  # plan label, start of its leader
+_r2a = math.degrees(math.asin(4.5 / TUR_r)), math.degrees(math.asin(LW_MDW / 2 / TUR_r))   # half angles of the doors
+assert R2_TH0 <= -_r2a[0] and R2_TH1 >= 135.0 + _r2a[1]             # both doorways lie wholly at the landing
+assert R2_HEAD >= 2.0 and R2_STEP * math.pi / 180 * 6.1 * UNIT_M >= 0.22      # tread on the walking line (r 6.1 units)
+assert (H_WALL - R2_SOFFIT) - R2_H >= 2.0                           # flat sector at +7 above the landing, later turn
+R2_JB = 3.55                                                        # underside of the joists (boards from +3.75)
+assert R2_DOOR_COURT < R2_JB and R2_DOOR_COURT < R2_H - R2_SOFFIT
+def _r2arc(r_, a0_, a1_, n_=36): return [rt_pol(a0_ + (a1_ - a0_) * k_ / n_, r_) for k_ in range(n_ + 1)]
+R2_LAND = Polygon(_r2arc(TUR_r, R2_TH0, R2_TH1) + _r2arc(R2_NR, R2_TH1, R2_TH0))
+L("e3-r2-podesta", list(R2_LAND.exterior.coords), sw=1.5, style="dashed", closed=True)
+def _r2nt(n_, t_): return P(*_dq(n_, t_))                           # (n, t) of the wing end, as _dq
+# passage floor: between the shaft, the infills and the line of the end wall (the mezzanine floor goes on from there)
+_r2reg = Polygon([_r2nt(*q_) for q_ in ((10.0, -28.0), (LW_A, -28.0), (LW_A, _dh), (10.0, _dh + LW_A - 10.0))])
+_r2reg = _r2reg.difference(unary_union([MAIN, LW_SUPP, LIB_SHELL, uoct(TUR_C, TUR_R)] + LW_FILLS))
+R2_FLOOR = max((p_ for p_ in getattr(_r2reg, 'geoms', [_r2reg]) if p_.distance(Point(_md(TW + 3, 0.0))) < 0.5),
+               key=lambda p_: p_.area)
+L("e3-r2-podlaha", list(R2_FLOOR.exterior.coords), sw=0.8, style="dashed", closed=True)
+# trimmer under the end wall, borne by the inner support and by the remnant cross wall; joists from the shaft to it
+R2_TRN = LW_A + LW_WT / 2
+_r2l = LineString([_r2nt(R2_TRN, -30.0), _r2nt(R2_TRN, 30.0)])
+def _r2hit(g_):
+    x_ = _r2l.intersection(g_)
+    return [((c_[0] - _r2nt(R2_TRN, -30.0)[0]) ** 2 + (c_[1] - _r2nt(R2_TRN, -30.0)[1]) ** 2) ** 0.5 - 30.0
+            for p_ in getattr(x_, 'geoms', [x_]) for c_ in p_.coords]
+R2_BEAR = _m(0.15)
+R2_T0 = max(_r2hit(LW_SUPP))                                        # face of the support
+R2_T1 = min(t_ for t_ in _r2hit(MAIN) if t_ > 0)                    # face of the cross wall
+R2_TRIM = LineString([_r2nt(R2_TRN, R2_T0 - R2_BEAR), _r2nt(R2_TRN, R2_T1 + R2_BEAR)])
+assert R2_TRIM.intersection(LW_SUPP).length >= R2_BEAR - 0.05 and R2_TRIM.intersection(MAIN).length >= R2_BEAR - 0.05
+L("e3-r2-pruvlak", list(R2_TRIM.coords), sw=2.0, style="dashed")
+R2_JOISTS = []
+for _i, _w in enumerate((-LW_MDW / 2 - 0.5, 0.0, LW_MDW / 2 + 0.5)):     # offsets from the axis of the new door
+    _t = 0.707 + _w
+    _ln = LineString([_r2nt(8.0, _t), _r2nt(R2_TRN, _t)])
+    _x = _ln.intersection(uoct(TUR_C, TUR_R))
+    _n0 = max(math.dist(_r2nt(8.0, _t), c_) for p_ in getattr(_x, 'geoms', [_x]) for c_ in p_.coords) + 8.0   # shaft face
+    R2_JOISTS.append((LineString([_r2nt(_n0 - R2_BEAR, _t), _r2nt(R2_TRN, _t)]), _n0))
+    assert R2_JOISTS[-1][0].intersection(uoct(TUR_C, TUR_R)).length >= R2_BEAR - 0.05
+    L(f"e3-r2-tram-{_i}", list(R2_JOISTS[-1][0].coords), sw=1.2, style="dashed")
+EXTRA_TEXT.append(("e3-r2-t", *R2_TXY, "podesta a podlaha +3,8\nnad sebou: dvůr ±0 /\nmezipatro +3,8", 3.2, INK))
+L("e3-r2-odkaz", [R2_LEAD, _r2nt(18.0, -4.0)], sw=0.6)
+# longitudinal sketch (frame s): the levels below the frame range, drawn in a shortened strip under the shaft
+_r2u = [_uvp(c_)[0] for c_ in R2_FLOOR.exterior.coords]
+_r2y = Nv(0, NH0)[1] + 2.5                                          # +3.8, shortened: not to the height scale
+for _id, _u0, _u1 in (("podlaha", min(_r2u), -TW), ("podesta", -TUR_r, TUR_r)):
+    L(f"s-r2-{_id}", [(Nv(_u0, 0)[0], _r2y), (Nv(_u1, 0)[0], _r2y), (Nv(_u1, 0)[0], _r2y + 3.0),
+                      (Nv(_u0, 0)[0], _r2y + 3.0)], sw=1.0, style="dashed", closed=True)
+L("s-r2-tramy", [(Nv(min(_r2u), 0)[0], _r2y + 4.4), (Nv(-TW, 0)[0], _r2y + 4.4)], sw=2.0, style="dashed")
+for _i, _u in enumerate((-TW, TW)):                                 # break marks at the foot of the shaft
+    _x, _y = Nv(_u, NH0)
+    L(f"s-r2-zlom-{_i}", [(_x, _y), (_x - 2.0, _y + 1.4), (_x + 2.0, _y + 2.8), (_x, _y + 4.2)], sw=1.0)
+EXTRA_TEXT.append(("s-r2-t", Nv(TW, 0)[0] + 4.0, _r2y - 0.5,
+                   "+3,8 podesta a podlaha na trámech (zkráceno), nad podestou " + f"{R2_HEAD:.2f} m".replace('.', ','), 3.2, INK))
+print("R2-1: podesta uhly", R2_TH0, R2_TH1, "| sirka m", round((TUR_r - R2_NR) * UNIT_M, 3), "| oblouk r 6.1 m",
+      round(math.radians(R2_TH1 - R2_TH0) * 6.1 * UNIT_M, 2), "| nad podestou m", round(R2_HEAD, 3),
+      "| stupen", round(R2_RISE, 4), "naslap", round(math.radians(R2_STEP) * 6.1 * UNIT_M, 3),
+      "| podlaha m2", round(R2_FLOOR.area * UNIT_M ** 2, 2), "| pruvlak m", round((R2_T1 - R2_T0) * UNIT_M, 2),
+      "| tramy m", [round((R2_TRN - n_) * UNIT_M, 2) for _l, n_ in R2_JOISTS])
+
+# ---------- review 2, R2-2: the south gable of the lower hall in phase 3 ----------
+# Decision of the master, 1. 12. 2026 (proposal, not canon): the gable of phase 2 stays up to +14.6; above +8.6 it is
+# thinned from inside by 0.38 m (to the face of the set-back upper floor), so the two do not meet in one body; the ledge
+# carries the south wall of the upper floor. The upper floor does not move.
+SG_IN = LF_U1                                                      # inner face of the gable above +8.6
+SG_LEDGE, SG_THIN = SG_IN - UL, E_GABLE - SG_IN                    # ledge and remaining thickness (sketch units)
+assert abs(SG_LEDGE * UNIT_M - 0.38) < 0.006 and abs(SG_THIN * UNIT_M - 0.70) < 0.006
+# view c (edge-on): the gable stands in front of the set-back upper floor; its inner profile with the ledge is hidden
+NEW_BODIES += [("pohled4c-stit", Cr(SG_IN, H_EAVE, E_GABLE, H_RIDGE), 'solid')]
+_cbox("c-sg-obrys", SG_IN, H_EAVE, E_GABLE, H_RIDGE, sw=2.0)
+_CL("c-sg-lic-skryty", [(UL, H_SPRING + 1.0), (UL, H_EAVE), (SG_IN, H_EAVE)], sw=1.0, style="dashed")
+EXTRA_TEXT = [(t_[0], t_[1], t_[2], "jižní štít spodní lodi\ndo +14,6 před ustoupeným\npatrem (viz řez štítem)",
+               *t_[4:]) if t_[0] == "c-t-jih" else t_ for t_ in EXTRA_TEXT]
+EXTRA_LINES = [l_ for l_ in EXTRA_LINES if l_[0] != "c-odkaz-jih"]
+_CL("c-odkaz-jih", [(150.0, 13.5), (E_GABLE - SG_THIN / 2, 12.4)], sw=0.6)
+# detail below view c: vertical section through the gable beside its window, south left
+GSX0, GSY0, GSX1, GSY1 = CSX0, CSY1 + 14, CSX1, CSY1 + 264
+GK, GH0 = 2.4, 7.9                                                 # scale; foot of the drawn part (above the window)
+GX0, GY0 = GSX0 + 105.0, GSY1 - 38.0                               # x of the outer face of the gable, y of GH0
+def Gv(u_, h_): return (GX0 + (E_GABLE - u_) * GK, GY0 - (h_ - GH0) * M1 * GK)
+def Gr(u0_, h0_, u1_, h1_): return Polygon([Gv(u0_, h0_), Gv(u1_, h0_), Gv(u1_, h1_), Gv(u0_, h1_)])
+def _GL(id_, pts_, **kw_): L(id_, [Gv(*p_) for p_ in pts_], **kw_)
+FOOTPRINT = FOOTPRINT.union(rect(GSX0, GSY0, GSX1, GSY1))
+L("g-ramec", [(GSX0, GSY0), (GSX1, GSY0), (GSX1, GSY1), (GSX0, GSY1)], sw=1.0, closed=True)
+SG_TOP = lf_ridge(LF_U1)
+SG_WALL = unary_union([Gr(UL, GH0, E_GABLE, H_EAVE), Gr(SG_IN, H_EAVE, E_GABLE, H_RIDGE)])
+SG_UPPER = Gr(SG_IN - LS_T, H_EAVE, SG_IN, SG_TOP - 0.15)
+assert SG_WALL.intersection(SG_UPPER).area < 1e-6
+NEW_BODIES += [("rez9-stit", SG_WALL, 'solid'), ("rez9-patro", SG_UPPER, 'cross')]
+_SGN = SG_IN - LS_T - 14.0                                         # north end of the drawn part
+_GL("g-strecha", [(SG_IN, SG_TOP), (_SGN, SG_TOP - 0.05)], sw=2.5)
+_GL("g-podlaha", [(SG_IN - LS_T, H_EAVE), (_SGN, H_EAVE)], sw=1.5)
+_GL("g-zlom", [(E_GABLE + 2, GH0), (E_GABLE - 3, GH0), (E_GABLE - 4, GH0 - 0.1), (E_GABLE - 5, GH0 + 0.1),
+               (E_GABLE - 6, GH0), (UL - 2, GH0)], sw=1.0)
+for _id, _u0, _u1, _h, _t, _dy in (("spodni", UL, E_GABLE, GH0 - 0.35, f"{(E_GABLE - UL) * UNIT_M:.2f} m", -0.08),
+                                   ("tenci", SG_IN, E_GABLE, 14.95, f"{SG_THIN * UNIT_M:.2f} m", 0.45),
+                                   ("odstupek", UL, SG_IN, H_EAVE, None, 0.0)):
+    if _t:
+        _GL(f"g-kota-{_id}", [(_u0, _h), (_u1, _h)], sw=0.6)
+        for _j, _u in enumerate((_u0, _u1)):
+            _GL(f"g-kota-{_id}-{_j}", [(_u, _h - 0.1), (_u, _h + 0.1)], sw=0.6)
+        EXTRA_TEXT.append((f"g-kota-t-{_id}", Gv(_u1, 0)[0] - len(_t) * 3.2 * 0.55 - 3, Gv(0, _h + _dy)[1] - 2.0,
+                           _t.replace('.', ','), 3.2, INK))
+_gx = GSX0 + 190.0
+for _id, _h, _t, _to in (
+        ("hreben", 16.9, f"hřeben patra {_kc(SG_TOP)}", (_SGN + 8, SG_TOP)),
+        ("stit", 14.6, f"jižní štít spodní lodi do {_kc(H_RIDGE)},\nnad {_kc(H_EAVE)} ztenčený zevnitř", (SG_IN + 1.5, 14.2)),
+        ("patro", 12.0, "jižní stěna patra 0,6 m\n(líc na líc se štítem)", (SG_IN - LS_T / 2, 11.5)),
+        ("odstupek", 9.9, f"odstupek {SG_LEDGE * UNIT_M:.2f} m na {_kc(H_EAVE)}:\nuložení stěny patra,\n"
+                          f"{(LS_T - SG_LEDGE) * UNIT_M:.2f} m přesahuje nad sál".replace('.', ','),
+         (SG_IN - SG_LEDGE / 2, H_EAVE))):
+    _y = Gv(0, _h)[1]
+    EXTRA_TEXT.append((f"g-t-{_id}", _gx, _y - 2.0, _t, 3.2, INK))
+    L(f"g-odkaz-{_id}", [(_gx - 3, _y), Gv(*_to)], sw=0.6)
+EXTRA_TEXT += [
+    ("g-titul", GSX0 + 6, GSY0 + 4, "Jižní štít knihovny (návrh): svislý řez", 6, INK),
+    ("g-podtitul", GSX0 + 6, GSY0 + 15, "řez vedle štítového okna, nad jeho hrotem: vlevo jih, vpravo patro", 3.6, INK),
+    ("g-pozn", GSX0 + 6, GSY1 - 14,
+     "Rozhodnutí mastera, návrh bez statického výpočtu. Uložení a přesah stěny patra nejsou ověřené.", 3.2, INK),
+]
+print("R2-2: stit do", H_RIDGE, "| tl. spodni m", round((E_GABLE - UL) * UNIT_M, 3), "nad +8.6 m", round(SG_THIN * UNIT_M, 3),
+      "| odstupek m", round(SG_LEDGE * UNIT_M, 3), "| presah steny patra m", round((LS_T - SG_LEDGE) * UNIT_M, 3),
+      "| prunik stit x patro", round(SG_WALL.intersection(SG_UPPER).area, 6), "| pohled c u", round(SG_IN, 2), E_GABLE,
+      "| hreben patra", round(SG_TOP, 3))
 
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
 print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),

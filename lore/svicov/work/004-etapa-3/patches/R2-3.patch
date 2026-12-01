@@ -1,0 +1,45 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index b27becb..e8e26c9 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -886,7 +886,7 @@ _CL("c-pult", [(0.0, R16_HY), (R16_U0, R16_HY), (R16_U0, _c_ht), (0.0, _c_ht)],
+ _cbox("c-chrlic", R16_SU - 1.2, R16_GY - 0.04, R16_SU + 1.2, R16_GY + 0.14, sw=2.0, fill="#ffffff")
+ for _id, _h, _t, _lead in (
+         ("pult", 10.2, "nižší pult za štítem,\nplech, spád ke dvoru", [(_ur, 9.95), (2.0, (R16_HY + _c_ht) / 2)]),
+-        ("chrlic", 1.0, "chrlič žlabu +8,09,\nmimo ochoz a věžičku", [(_ur, 0.85), (R16_SU - 0.4, R16_GY - 0.04)])):
++        ("chrlic", 0.7, "chrlič žlabu +8,09,\nmimo ochoz a věžičku", [(_ur, 0.55), (R16_SU - 0.4, R16_GY - 0.04)])):
+     EXTRA_TEXT.append((f"c-t-{_id}", _xr, Cv(0, _h)[1], _t, 3.2, INK))
+     _CL(f"c-odkaz-{_id}", _lead, sw=0.6)
+ _C16 = ("Předpoklady: pilíře široké 0,6 m; okna patra 0,7 m, parapet +9,5, hrot +11,1; dvorní okna sálu a jižní okno\n"
+@@ -1075,7 +1075,21 @@ def lq_h(d_): return LQ_TIE1 + d_ * _qtan                           # roof plane
+ _ov = _m(LQ_OV)
+ _qstrip = Polygon([_along(_along(LW_S, LW_CD, a_), LW_CN, b_) for a_, b_ in
+                    ((0.0, 0.5), (_lw_len + 12.0, 0.5), (_lw_len + 12.0, -_ov), (0.0, -_ov))])
+-LQ_ROOF = _largest(unary_union([LW_OUT, _largest(_qstrip.difference(MAIN))]).difference(MAIN))
++# review 2, R2-3: the support-side infill stands on the turret side of the floor outline: the roof covers all of it, in
++# the plan (outline of the wing drawn around it) and in the view (silhouette); under the eaves of the superstructure
++_qfill = LW_FILLS[0].buffer(0.02, join_style=2)
++LQ_ROOF = _largest(unary_union([LW_OUT, _largest(_qstrip.difference(MAIN)), _qfill]).difference(MAIN))
++_qlem = LQ_ROOF.difference(unary_union([LW_OUT, _qstrip]))
++_qout = _largest(unary_union([LW_OUT, _qfill]).difference(MAIN))
++assert LW_FILLS[0].difference(LQ_ROOF).area < 1e-3 and LW_FILLS[0].difference(_qout).area < 1e-3
++assert LQ_ROOF.intersection(uoct((CXT, TUR_C[1]), SW_ / math.cos(math.pi / 8))).area < 1e-6    # clear of its body
++assert max(lq_h(lq_td(c_)[1]) for c_ in _qlem.convex_hull.exterior.coords) < VT_EAVE            # below its eaves
++assert "e3-szk-obrys" in {l_[0] for l_ in EXTRA_LINES}
++EXTRA_LINES[:] = [(l_[0], list(_qout.exterior.coords), *l_[2:]) if l_[0] == "e3-szk-obrys" else l_ for l_ in EXTRA_LINES]
++print("R2-3: vypln a mimo strechu m2", round(LW_FILLS[0].difference(LQ_ROOF).area * UNIT_M ** 2, 4), "| pridano m2",
++      round(_qlem.area * UNIT_M ** 2, 2), "| od telesa nadstavby m", round(_qlem.distance(uoct((CXT, TUR_C[1]),
++      SW_ / math.cos(math.pi / 8))) * UNIT_M, 3), "| strecha nad lemem max", round(max(lq_h(lq_td(c_)[1])
++      for c_ in _qlem.convex_hull.exterior.coords), 3), "| okap nadstavby", VT_EAVE)
+ LQ_HTOP = max(lq_h(lq_td(c_)[1]) for c_ in LQ_ROOF.exterior.coords)
+ 
+ # --- section B-B: square to the NW curtain through the middle of the 2nd arcade field, looking north-east ---
+@@ -1397,7 +1411,7 @@ EXTRA_TEXT += [
+      "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +1,8 až\n"
+      "+3,4; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
+      "podloubí a podpora za oblouky, dveře věžička–dvůr, odvodnění. Dveře z věžičky do mezipatra +3,8 čárkovaně.\n"
+-     "Čelo u věžičky je od +3,8 po střechu uzavřené lehkými výplněmi 0,5 m.", 3.2, INK),
++     "Čelo u věžičky je od +3,8 po střechu uzavřené lehkými výplněmi 0,5 m; střecha kryje i výplň u podpory.", 3.2, INK),
+ ]
+ WSBX, WSBY = WSX1 - 60.0, WSY1 - 36.0                              # scale bar (2 m)
+ L("w-meritko", [(WSBX, WSBY), (WSBX + 2 * M1 * LQ_VK, WSBY)], sw=2.0)

@@ -1,0 +1,76 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index b27becb..df86a16 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -2036,6 +2036,71 @@ print("R1-1b-2: delka v pudorysu m", round(sum(LineString([q_ for q_, _ in p_]).
+       LQ_FL + LF_DH - 7.0, "vstup", round(RT_H1 - RT_H0, 2), "vystup nad podestou", round(RT_XH - H_SUP0 - 0.45, 2),
+       "stit", round(H_EAVE + LF_DH - H_SUP0 - 0.45, 2))
+ 
++# ---------- review 2, R2-2: the south gable of the lower hall in phase 3 ----------
++# Decision of the master, 1. 12. 2026 (proposal, not canon): the gable of phase 2 stays up to +14.6; above +8.6 it is
++# thinned from inside by 0.38 m (to the face of the set-back upper floor), so the two do not meet in one body; the ledge
++# carries the south wall of the upper floor. The upper floor does not move.
++SG_IN = LF_U1                                                      # inner face of the gable above +8.6
++SG_LEDGE, SG_THIN = SG_IN - UL, E_GABLE - SG_IN                    # ledge and remaining thickness (sketch units)
++assert abs(SG_LEDGE * UNIT_M - 0.38) < 0.006 and abs(SG_THIN * UNIT_M - 0.70) < 0.006
++# view c (edge-on): the gable stands in front of the set-back upper floor; its inner profile with the ledge is hidden
++NEW_BODIES += [("pohled4c-stit", Cr(SG_IN, H_EAVE, E_GABLE, H_RIDGE), 'solid')]
++_cbox("c-sg-obrys", SG_IN, H_EAVE, E_GABLE, H_RIDGE, sw=2.0)
++_CL("c-sg-lic-skryty", [(UL, H_SPRING + 1.0), (UL, H_EAVE), (SG_IN, H_EAVE)], sw=1.0, style="dashed")
++EXTRA_TEXT = [(t_[0], t_[1], t_[2], "jižní štít spodní lodi\ndo +14,6 před ustoupeným\npatrem (viz řez štítem)",
++               *t_[4:]) if t_[0] == "c-t-jih" else t_ for t_ in EXTRA_TEXT]
++EXTRA_LINES = [l_ for l_ in EXTRA_LINES if l_[0] != "c-odkaz-jih"]
++_CL("c-odkaz-jih", [(150.0, 13.5), (E_GABLE - SG_THIN / 2, 12.4)], sw=0.6)
++# detail below view c: vertical section through the gable beside its window, south left
++GSX0, GSY0, GSX1, GSY1 = CSX0, CSY1 + 14, CSX1, CSY1 + 264
++GK, GH0 = 2.4, 7.9                                                 # scale; foot of the drawn part (above the window)
++GX0, GY0 = GSX0 + 105.0, GSY1 - 38.0                               # x of the outer face of the gable, y of GH0
++def Gv(u_, h_): return (GX0 + (E_GABLE - u_) * GK, GY0 - (h_ - GH0) * M1 * GK)
++def Gr(u0_, h0_, u1_, h1_): return Polygon([Gv(u0_, h0_), Gv(u1_, h0_), Gv(u1_, h1_), Gv(u0_, h1_)])
++def _GL(id_, pts_, **kw_): L(id_, [Gv(*p_) for p_ in pts_], **kw_)
++FOOTPRINT = FOOTPRINT.union(rect(GSX0, GSY0, GSX1, GSY1))
++L("g-ramec", [(GSX0, GSY0), (GSX1, GSY0), (GSX1, GSY1), (GSX0, GSY1)], sw=1.0, closed=True)
++SG_TOP = lf_ridge(LF_U1)
++SG_WALL = unary_union([Gr(UL, GH0, E_GABLE, H_EAVE), Gr(SG_IN, H_EAVE, E_GABLE, H_RIDGE)])
++SG_UPPER = Gr(SG_IN - LS_T, H_EAVE, SG_IN, SG_TOP - 0.15)
++assert SG_WALL.intersection(SG_UPPER).area < 1e-6
++NEW_BODIES += [("rez9-stit", SG_WALL, 'solid'), ("rez9-patro", SG_UPPER, 'cross')]
++_SGN = SG_IN - LS_T - 14.0                                         # north end of the drawn part
++_GL("g-strecha", [(SG_IN, SG_TOP), (_SGN, SG_TOP - 0.05)], sw=2.5)
++_GL("g-podlaha", [(SG_IN - LS_T, H_EAVE), (_SGN, H_EAVE)], sw=1.5)
++_GL("g-zlom", [(E_GABLE + 2, GH0), (E_GABLE - 3, GH0), (E_GABLE - 4, GH0 - 0.1), (E_GABLE - 5, GH0 + 0.1),
++               (E_GABLE - 6, GH0), (UL - 2, GH0)], sw=1.0)
++for _id, _u0, _u1, _h, _t, _dy in (("spodni", UL, E_GABLE, GH0 - 0.35, f"{(E_GABLE - UL) * UNIT_M:.2f} m", -0.08),
++                                   ("tenci", SG_IN, E_GABLE, 14.95, f"{SG_THIN * UNIT_M:.2f} m", 0.45),
++                                   ("odstupek", UL, SG_IN, H_EAVE, None, 0.0)):
++    if _t:
++        _GL(f"g-kota-{_id}", [(_u0, _h), (_u1, _h)], sw=0.6)
++        for _j, _u in enumerate((_u0, _u1)):
++            _GL(f"g-kota-{_id}-{_j}", [(_u, _h - 0.1), (_u, _h + 0.1)], sw=0.6)
++        EXTRA_TEXT.append((f"g-kota-t-{_id}", Gv(_u1, 0)[0] - len(_t) * 3.2 * 0.55 - 3, Gv(0, _h + _dy)[1] - 2.0,
++                           _t.replace('.', ','), 3.2, INK))
++_gx = GSX0 + 190.0
++for _id, _h, _t, _to in (
++        ("hreben", 16.9, f"hřeben patra {_kc(SG_TOP)}", (_SGN + 8, SG_TOP)),
++        ("stit", 14.6, f"jižní štít spodní lodi do {_kc(H_RIDGE)},\nnad {_kc(H_EAVE)} ztenčený zevnitř", (SG_IN + 1.5, 14.2)),
++        ("patro", 12.0, "jižní stěna patra 0,6 m\n(líc na líc se štítem)", (SG_IN - LS_T / 2, 11.5)),
++        ("odstupek", 9.9, f"odstupek {SG_LEDGE * UNIT_M:.2f} m na {_kc(H_EAVE)}:\nuložení stěny patra,\n"
++                          f"{(LS_T - SG_LEDGE) * UNIT_M:.2f} m přesahuje nad sál".replace('.', ','),
++         (SG_IN - SG_LEDGE / 2, H_EAVE))):
++    _y = Gv(0, _h)[1]
++    EXTRA_TEXT.append((f"g-t-{_id}", _gx, _y - 2.0, _t, 3.2, INK))
++    L(f"g-odkaz-{_id}", [(_gx - 3, _y), Gv(*_to)], sw=0.6)
++EXTRA_TEXT += [
++    ("g-titul", GSX0 + 6, GSY0 + 4, "Jižní štít knihovny (návrh): svislý řez", 6, INK),
++    ("g-podtitul", GSX0 + 6, GSY0 + 15, "řez vedle štítového okna, nad jeho hrotem: vlevo jih, vpravo patro", 3.6, INK),
++    ("g-pozn", GSX0 + 6, GSY1 - 14,
++     "Rozhodnutí mastera, návrh bez statického výpočtu. Uložení a přesah stěny patra nejsou ověřené.", 3.2, INK),
++]
++print("R2-2: stit do", H_RIDGE, "| tl. spodni m", round((E_GABLE - UL) * UNIT_M, 3), "nad +8.6 m", round(SG_THIN * UNIT_M, 3),
++      "| odstupek m", round(SG_LEDGE * UNIT_M, 3), "| presah steny patra m", round((LS_T - SG_LEDGE) * UNIT_M, 3),
++      "| prunik stit x patro", round(SG_WALL.intersection(SG_UPPER).area, 6), "| pohled c u", round(SG_IN, 2), E_GABLE,
++      "| hreben patra", round(SG_TOP, 3))
++
+ PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+ print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
+       "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),

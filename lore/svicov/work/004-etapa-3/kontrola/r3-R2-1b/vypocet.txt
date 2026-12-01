@@ -1,0 +1,19 @@
+A) zadani mastera: od 151 deg, 543 deg, 30 stupnu
+  vysek 30 stupnu po 0.127 m, 29 naslapu po 18.7 deg = 0.239 m
+  nejmensi podchozi vyska 1.07 m: uhel, spodni plocha, +m, horni plocha, +m = (146.9, 'rameno s=356', 2.53, 'podesta', 3.8)
+  nad nadprazim +2.1: nejmensi rezerva -0.15 m (100.0, 'rameno s=309', 2.15)
+  NEVYHOVUJE rameno pod "podesta": 1.07 az 1.95 m, v uhlovem rozsahu 140 deg
+  NEVYHOVUJE vstup pod "rameno": 1.95 az 1.95 m, v uhlovem rozsahu 9 deg
+  NEVYHOVUJE rameno pod "horni": 1.17 az 1.98 m, v uhlovem rozsahu 144 deg
+  vyhovuje: False
+  vyska otacky 2.52 m
+B) tyz tvar, jiny pocet stupnu a zacatek (rovnomerne rameno koncici u 334 deg, delka 1 az 2 otacky)
+  zkouseno 899 kombinaci: podchozi vysku splni 0; nejlepsi 1.28 m (zacatek, delka, stupnu) (200, 494.0, 18)
+C) navrh: prah dveri do dvora +1,5, uvnitr rovny vysek 100-156 deg a 10 stupnu 156 -> 334 deg
+  nadprazi +3.3: nejmensi podchozi vyska 2.086 m, vyhovuje True | svetla vyska dveri 1.80 | nad otvorem do spodku podesty 0.30, do spodku tramu 0.25
+  nadprazi +3.5: nejmensi podchozi vyska 2.086 m, vyhovuje True | svetla vyska dveri 2.00 | nad otvorem do spodku podesty 0.10, do spodku tramu 0.05
+  vysek 10 stupnu po 0.230 m, 9 naslapu po 19.8 deg = 0.253 m
+  nejmensi podchozi vyska 2.09 m: uhel, spodni plocha, +m, horni plocha, +m = (334.1, 'podesta', 3.8, 'horni u=178', 6.09)
+  nad nadprazim +3.3: nejmensi rezerva +0.30 m (100.0, 'podesta', 3.8)
+  rozsah prahu: nejvys 1.6 | nejniz pri 10 stupnich po 0,23: 1.5
+  venkovni schody: 7 stupnu po 0.214 m, delka pri naslapu 0,26 m: 1.56 m + podesta 0,9 m

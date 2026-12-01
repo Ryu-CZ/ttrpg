@@ -1,0 +1,80 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index b27becb..803a7e0 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -2036,6 +2036,75 @@ print("R1-1b-2: delka v pudorysu m", round(sum(LineString([q_ for q_, _ in p_]).
+       LQ_FL + LF_DH - 7.0, "vstup", round(RT_H1 - RT_H0, 2), "vystup nad podestou", round(RT_XH - H_SUP0 - 0.45, 2),
+       "stit", round(H_EAVE + LF_DH - H_SUP0 - 0.45, 2))
+ 
++# ---------- review 2, R2-1: way from the turret into the mezzanine (+3.8) ----------
++# Proposal, not canon, no structural calculation. In the turret one flat sector of the stair at +3.8 serves both doors
++# (hall at 0 deg, mezzanine at 135 deg, angles in (u, v)); the next flight climbs on with growing angle, as the seven
++# steps of R1-1a-3 do. Outside, a timber floor on joists bridges the gap between the shaft and the end of the wing.
++R2_H = LQ_MFL                                                       # landing and passage floor
++R2_TH0, R2_TH1, R2_NR = -26.0, 156.0, 1.6                           # landing sector (deg), newel radius (units)
++R2_STEP, R2_RISE = 18.5, (H_WALL - R2_H) / 14                       # flight above: step angle (deg), riser (m)
++R2_SOFFIT = 0.2                                                     # assumed thickness under a tread (m)
++R2_HEAD = math.ceil((360.0 - (R2_TH1 - R2_TH0)) / R2_STEP) * R2_RISE - R2_SOFFIT     # lowest point above the landing
++R2_DOOR_COURT = 2.1                                                 # lintel of the courtyard door below
++R2_TXY, R2_LEAD = (-49.0, -282.5), (-13.0, -277.5)                  # plan label, start of its leader
++_r2a = math.degrees(math.asin(4.5 / TUR_r)), math.degrees(math.asin(LW_MDW / 2 / TUR_r))   # half angles of the doors
++assert R2_TH0 <= -_r2a[0] and R2_TH1 >= 135.0 + _r2a[1]             # both doorways lie wholly at the landing
++assert R2_HEAD >= 2.0 and R2_STEP * math.pi / 180 * 6.1 * UNIT_M >= 0.22      # tread on the walking line (r 6.1 units)
++assert (H_WALL - R2_SOFFIT) - R2_H >= 2.0                           # flat sector at +7 above the landing, later turn
++R2_JB = 3.55                                                        # underside of the joists (boards from +3.75)
++assert R2_DOOR_COURT < R2_JB and R2_DOOR_COURT < R2_H - R2_SOFFIT
++def _r2arc(r_, a0_, a1_, n_=36): return [rt_pol(a0_ + (a1_ - a0_) * k_ / n_, r_) for k_ in range(n_ + 1)]
++R2_LAND = Polygon(_r2arc(TUR_r, R2_TH0, R2_TH1) + _r2arc(R2_NR, R2_TH1, R2_TH0))
++L("e3-r2-podesta", list(R2_LAND.exterior.coords), sw=1.5, style="dashed", closed=True)
++def _r2nt(n_, t_): return P(*_dq(n_, t_))                           # (n, t) of the wing end, as _dq
++# passage floor: between the shaft, the infills and the line of the end wall (the mezzanine floor goes on from there)
++_r2reg = Polygon([_r2nt(*q_) for q_ in ((10.0, -28.0), (LW_A, -28.0), (LW_A, _dh), (10.0, _dh + LW_A - 10.0))])
++_r2reg = _r2reg.difference(unary_union([MAIN, LW_SUPP, LIB_SHELL, uoct(TUR_C, TUR_R)] + LW_FILLS))
++R2_FLOOR = max((p_ for p_ in getattr(_r2reg, 'geoms', [_r2reg]) if p_.distance(Point(_md(TW + 3, 0.0))) < 0.5),
++               key=lambda p_: p_.area)
++L("e3-r2-podlaha", list(R2_FLOOR.exterior.coords), sw=0.8, style="dashed", closed=True)
++# trimmer under the end wall, borne by the inner support and by the remnant cross wall; joists from the shaft to it
++R2_TRN = LW_A + LW_WT / 2
++_r2l = LineString([_r2nt(R2_TRN, -30.0), _r2nt(R2_TRN, 30.0)])
++def _r2hit(g_):
++    x_ = _r2l.intersection(g_)
++    return [((c_[0] - _r2nt(R2_TRN, -30.0)[0]) ** 2 + (c_[1] - _r2nt(R2_TRN, -30.0)[1]) ** 2) ** 0.5 - 30.0
++            for p_ in getattr(x_, 'geoms', [x_]) for c_ in p_.coords]
++R2_BEAR = _m(0.15)
++R2_T0 = max(_r2hit(LW_SUPP))                                        # face of the support
++R2_T1 = min(t_ for t_ in _r2hit(MAIN) if t_ > 0)                    # face of the cross wall
++R2_TRIM = LineString([_r2nt(R2_TRN, R2_T0 - R2_BEAR), _r2nt(R2_TRN, R2_T1 + R2_BEAR)])
++assert R2_TRIM.intersection(LW_SUPP).length >= R2_BEAR - 0.05 and R2_TRIM.intersection(MAIN).length >= R2_BEAR - 0.05
++L("e3-r2-pruvlak", list(R2_TRIM.coords), sw=2.0, style="dashed")
++R2_JOISTS = []
++for _i, _w in enumerate((-LW_MDW / 2 - 0.5, 0.0, LW_MDW / 2 + 0.5)):     # offsets from the axis of the new door
++    _t = 0.707 + _w
++    _ln = LineString([_r2nt(8.0, _t), _r2nt(R2_TRN, _t)])
++    _x = _ln.intersection(uoct(TUR_C, TUR_R))
++    _n0 = max(math.dist(_r2nt(8.0, _t), c_) for p_ in getattr(_x, 'geoms', [_x]) for c_ in p_.coords) + 8.0   # shaft face
++    R2_JOISTS.append((LineString([_r2nt(_n0 - R2_BEAR, _t), _r2nt(R2_TRN, _t)]), _n0))
++    assert R2_JOISTS[-1][0].intersection(uoct(TUR_C, TUR_R)).length >= R2_BEAR - 0.05
++    L(f"e3-r2-tram-{_i}", list(R2_JOISTS[-1][0].coords), sw=1.2, style="dashed")
++EXTRA_TEXT.append(("e3-r2-t", *R2_TXY, "podesta a podlaha +3,8\nnad sebou: dvůr ±0 /\nmezipatro +3,8", 3.2, INK))
++L("e3-r2-odkaz", [R2_LEAD, _r2nt(18.0, -4.0)], sw=0.6)
++# longitudinal sketch (frame s): the levels below the frame range, drawn in a shortened strip under the shaft
++_r2u = [_uvp(c_)[0] for c_ in R2_FLOOR.exterior.coords]
++_r2y = Nv(0, NH0)[1] + 2.5                                          # +3.8, shortened: not to the height scale
++for _id, _u0, _u1 in (("podlaha", min(_r2u), -TW), ("podesta", -TUR_r, TUR_r)):
++    L(f"s-r2-{_id}", [(Nv(_u0, 0)[0], _r2y), (Nv(_u1, 0)[0], _r2y), (Nv(_u1, 0)[0], _r2y + 3.0),
++                      (Nv(_u0, 0)[0], _r2y + 3.0)], sw=1.0, style="dashed", closed=True)
++L("s-r2-tramy", [(Nv(min(_r2u), 0)[0], _r2y + 4.4), (Nv(-TW, 0)[0], _r2y + 4.4)], sw=2.0, style="dashed")
++for _i, _u in enumerate((-TW, TW)):                                 # break marks at the foot of the shaft
++    _x, _y = Nv(_u, NH0)
++    L(f"s-r2-zlom-{_i}", [(_x, _y), (_x - 2.0, _y + 1.4), (_x + 2.0, _y + 2.8), (_x, _y + 4.2)], sw=1.0)
++EXTRA_TEXT.append(("s-r2-t", Nv(TW, 0)[0] + 4.0, _r2y - 0.5,
++                   "+3,8 podesta a podlaha na trámech (zkráceno), nad podestou " + f"{R2_HEAD:.2f} m".replace('.', ','), 3.2, INK))
++print("R2-1: podesta uhly", R2_TH0, R2_TH1, "| sirka m", round((TUR_r - R2_NR) * UNIT_M, 3), "| oblouk r 6.1 m",
++      round(math.radians(R2_TH1 - R2_TH0) * 6.1 * UNIT_M, 2), "| nad podestou m", round(R2_HEAD, 3),
++      "| stupen", round(R2_RISE, 4), "naslap", round(math.radians(R2_STEP) * 6.1 * UNIT_M, 3),
++      "| podlaha m2", round(R2_FLOOR.area * UNIT_M ** 2, 2), "| pruvlak m", round((R2_T1 - R2_T0) * UNIT_M, 2),
++      "| tramy m", [round((R2_TRN - n_) * UNIT_M, 2) for _l, n_ in R2_JOISTS])
++
+ PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+ print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
+       "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),

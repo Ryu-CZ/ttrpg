@@ -1,0 +1,22 @@
+== R2-1
+podesta: uhly -26.0 156.0 | sirka m 1.068 | plocha m2 2.46
+podchozi vyska nad podestou (po 0,1 deg): nejmene (2.086, -26.0) | nejvice (3.0, 156.0)
+dvere do salu uhly -25.4 25.4 | cele u podesty True
+dvere do mezipatra uhly 114.1 155.9 | cele u podesty True
+dvere do dvora (dole) uhly 100.0 150.7 | cele u podesty True
+pas 0,9 m od dveri k celu: delka m 1.105 | mimo podlahu m2 0.0 | x vyplne m2 0.0
+vyska nad pruchodem: pod celem k tramum m 2.8 | mezi drikem a celem bez konstrukce nad
+podlaha m2 3.03 | x podpora 0.0 | x hradba 0.0
+pruvlak m 5.21 | ulozeni v podpore / zdi m 0.15 0.15
+tram 0 delka m 1.5 | ulozeni v driku m 0.15 | konec na pruvlaku m 0.0 | x otvor dveri do dvora m 0.0
+tram 1 delka m 1.5 | ulozeni v driku m 0.15 | konec na pruvlaku m 0.0 | x otvor dveri do dvora m 0.678
+tram 2 delka m 1.5 | ulozeni v driku m 0.15 | konec na pruvlaku m 0.0 | x otvor dveri do dvora m 0.591
+dvere do dvora: nadprazi 2.1 | spodek tramu 3.55 | spodek podesty 3.5999999999999996
+e3-r2-t protina []
+s-r2-t protina []
+== R2-2 / R2-3 (vypis generatoru)
+R2-3: vypln a mimo strechu m2 0.0 | pridano m2 0.91 | od telesa nadstavby m 0.217 | strecha nad lemem max 13.782 | okap nadstavby 15.1
+R2-2: stit do 14.6 | tl. spodni m 1.08 nad +8.6 m 0.7 | odstupek m 0.38 | presah steny patra m 0.22 | prunik stit x patro 0.0 | pohled c u 127.05 132.8834075421006 | hreben patra 16.607
+== R2-3 popisky
+c-t-chrlic -> c-t-podesta svisly odstup j. 5.25
+c-t-chrlic -> c-pozn svisly odstup j. 15.75
