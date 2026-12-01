@@ -47,8 +47,24 @@ SEC = unary_union([srect(-RO, -1.0, -RI, H_EAV), srect(RI, -1.0, RO, H_EAV), VAU
 # curtain wall with the wall walk, seen beyond the section on the left
 CUR = unary_union([srect(-RO - 6.0, -1.0, -RO, H_F1)] +
                   [srect(-RO - 6.0 + 1.8 * k, H_F1, -RO - 6.0 + 1.8 * k + 0.9, H_F1 + 1.0) for k in range(3)])
+XR, XFOOT = RO + 1.5, RO                          # outer end of the drawn ground and foot of the masonry on the right
 if HILL:    # section along the entrance axis TC + RD*x (metres); the curtain wall beyond shows above the soil
     GT, GT_LINE = ground('vez')
+    # fix 3c (proposal, not canon): on the bluff side the tower stands on rock; a battered base runs down the outer
+    # face to the ground and the foundation goes at least F_UNDER below the lowest ground within XR - RO of the face
+    TAL_TOP, TAL_DEG, F_UNDER, XR = 1.0, 75.0, 0.5, RO + 2.0    # chosen: top of the batter (m), its slope (deg)
+    _tk = math.tan(math.radians(TAL_DEG))
+    _gap = [(x, TAL_TOP - _tk * (x - RO) - h) for x, h in GT_LINE(RO, XR)]   # batter above the ground
+    assert _gap[0][1] > 0 and any(g_ <= 0 for _, g_ in _gap), 'the batter does not meet the ground'
+    (_xa, _ga), (_xb, _gb) = next((a_, b_) for a_, b_ in zip(_gap, _gap[1:]) if b_[1] <= 0)
+    XFOOT = _xa + (_xb - _xa) * _ga / (_ga - _gb)               # toe of the batter on the ground
+    TAL_FOOT = TAL_TOP - _tk * (XFOOT - RO)
+    G_MIN = min(h for _, h in GT_LINE(RO, XR))
+    FND = math.floor((G_MIN - F_UNDER) * 10) / 10               # underside of the foundation
+    SEC = SEC.union(Polygon([Sv(RI, FND), Sv(RI, TAL_TOP), Sv(RO, TAL_TOP), Sv(XFOOT, TAL_FOOT), Sv(XFOOT, FND)]))
+    print('rez veze: teren u lice %.2f m, nejniz do 2 m %.2f | prikos %.0f st, od %+.2f po %.2f m (vyska %.2f, predstup %.2f) | '
+          'zaklad %.2f m, %.2f pod terenem u lice' % (GT(RO), G_MIN, TAL_DEG, TAL_TOP, TAL_FOOT, TAL_TOP - TAL_FOOT,
+                                                  XFOOT - RO, FND, GT(RO) - FND))
     CUR = CUR.intersection(Polygon([Sv(x, h) for x, h in GT_LINE(-RO - 6.0, -RO)] +
                                    [Sv(-RO, H_F1 + 2.0), Sv(-RO - 6.0, H_F1 + 2.0)]))
 NEW_BODIES += [("rez-vez", SEC, 'empty'), ("rez-hradba", CUR, 'empty')]
@@ -82,15 +98,17 @@ _kx = RI + 0.45; _kh = H_ZLOM + (ZX - _kx) / ZX * (H_APX - H_ZLOM)      # roof h
 L("t-komin", [Sv(_kx - 0.45, H_EAV + 0.35), Sv(_kx + 0.45, H_EAV + 0.35), Sv(_kx + 0.45, _kh + 1.6), Sv(_kx - 0.45, _kh + 1.6)], sw=1.5, closed=True, fill="#ffffff")
 if HILL:    # soil outside the masonry from the height field; the floor inside the tower stays at +-0
     L("t-teren", [Sv(x, h) for x, h in GT_LINE(-RO - 7.0, -RO)], sw=1.5)
-    L("t-teren-v", [Sv(x, h) for x, h in GT_LINE(RO, RO + 1.5)], sw=1.5)
+    L("t-teren-v", [Sv(x, h) for x, h in GT_LINE(XFOOT, XR)], sw=1.5)
     L("t-podlaha", [Sv(-RI, 0), Sv(RI, 0)], sw=1.5)
+    L("t-zaklad-odkaz", [Sv(RO + 2.55, -1.3), Sv(RO + (TAL_TOP + 0.6) / _tk, -0.6)], sw=0.8)
+    EXTRA_TEXT.append(("t-zaklad-t", *Sv(RO + 2.65, -0.8), "založeno na skále,\npříkos (návrh)", 3.2, INK))
 else:
     L("t-teren", [Sv(-RO - 7.0, 0), Sv(RO + 1.5, 0)], sw=1.5)
-for k in range(int((2 * RO + 8.5) / 0.75) + 1):
+for k in range(int((XR + RO + 7.0) / 0.75) + 1):
     x_ = -RO - 7.0 + 0.75 * k
     h0_ = h1_ = 0.0
     if HILL:
-        if x_ <= -RO or x_ - 0.35 >= RO:
+        if x_ <= -RO or x_ - 0.35 >= XFOOT:
             h0_ = GT(x_); h1_ = min(h0_, GT(max(x_ - 0.35, -RO - 7.0)))
         elif not (x_ - 0.35 >= -RI and x_ <= RI):
             continue                                       # no soil strokes inside the masonry

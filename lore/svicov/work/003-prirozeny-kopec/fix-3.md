@@ -1,4 +1,14 @@
-## TEĎ: oprava 3b „Sraz podél věže na západě a běhu 1 k převětu“ (master, 1. 12. 2026)
+## TEĎ: oprava 3c „Založení věže na skále v řezu“ (master, 1. 12. 2026)
+
+Krátký krok (~10 min). Po 3a terén v řezu věže na straně srazu klesá 2,6 m do 1,5 m od líce (na −3,4 m), ale nakreslený základ končí v −1,0 m, takže věž v řezu visí nad svahem (`result.md`, oddíl 3a, „Řez věže“).
+
+1. V řezu věže (`maps/nastroje/etapy_vez.py`, terén `GT_LINE` ř. ~84–97) na straně srazu prodluž zdivo věže dolů na skálu: šikmý sokl (příkos) po líci věže až k terénu a pod ním základ nejméně 0,5 m pod nejnižší bod terénu do 2 m od líce. Na straně nádvoří nic neměň. Popisek „založeno na skále, příkos (návrh)“ s odkazovou čarou.
+2. Hodnoty ber z terénu v generátoru (ne odhadem): zapiš hloubku základu, sklon a výšku příkosu.
+3. Regeneruj v1–v3 a PNG, hashe do `result.md` (oddíl „Oprava 3c“), README neměň. Výřez řezu do `kontrola/fix-3c/rez-veze.png`.
+
+Nic dalšího. Při nejasnosti `returned.md` a konec. Necommituj.
+
+## Hotovo (commit 70e91b3): oprava 3b „Sraz podél věže na západě a běhu 1 k převětu“ (master, 1. 12. 2026)
 
 Krátký krok (~10 min). Stejný princip jako 3a a 3a2, teď na západ od úhlu 150° prstence věže.
 
@@ -43,4 +53,4 @@ Bez jemného ladění, bez odvodnění a kaluží. Max ~30 minut. Při nejasnost
 
 ## Později (nedělat teď)
 
-- **3c:** založení věže v řezu (okénko věže) na skálu na straně srazu, terén dnes klesá pod nakreslený základ.
+- (prázdné)

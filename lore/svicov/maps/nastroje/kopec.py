@@ -516,7 +516,7 @@ TOWER_C = (30.9, 36.7)                             # draw.TC
 _pd = (-9.005078106524891, -8.662521451339765)     # etapa0.PD (door on the outer face)
 _r = math.dist(_pd, TOWER_C)
 TOWER_RD = ((TOWER_C[0] - _pd[0]) / _r, (TOWER_C[1] - _pd[1]) / _r)
-def tower_line(x0=-14.25, x1=8.75, dx=0.25):
+def tower_line(x0=-14.25, x1=9.25, dx=0.25):
     """(x in metres, X, Y) along the radial axis of the raised entrance, as drawn in the section"""
     n = int(round((x1 - x0) / dx))
     return [(x0 + k * dx, TOWER_C[0] + TOWER_RD[0] * (x0 + k * dx) / 0.12, TOWER_C[1] + TOWER_RD[1] * (x0 + k * dx) / 0.12) for k in range(n + 1)]

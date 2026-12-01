@@ -9,11 +9,11 @@ Klíčové verze 1–2 vznikly z jednoho generátoru. Každá verze spouští so
 | Soubor | Stav | sha256 |
 |---|---|---|
 | `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. `ETAPY=etapa0.py` | `3ec7faa4afca611ea298136e36e303492cc14ca171986cce42f56b55c833fd26` |
-| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `7f4cb40ef216046bad5445d17e1091fd6b9392c3cea8e8d7a7ac58fa87292555` |
+| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `74b0f911cbba813c0cdfe57b08fae67dd788b6bf793d883b5b73b69ace2b4be8` |
 
 Původní podoba v1 a v2 je v git tazích `svicov-plan-v1` a `svicov-plan-v2`. Bývalá samostatná v3 (v2 s výřezem věže) je v tagu `svicov-plan-v3`; uživatel ji 30. 11. 2026 sloučil do v2. Původní v1 vyrobí i dnešní `draw.py` bez `ETAPY` s terénem `t=0.6 gdrop=1.0` (sha256 `62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748`).
 
-Náhledy: v1 `ad1f16a5404f4649eee8ab514e3ced565460ae11fd84b0cc200be711ed3ffcbc`, v2 `d9f4831d7609188e70458e5f4bd0cd055ac6ac4f8af42938a043a36e767b0e45`.
+Náhledy: v1 `ad1f16a5404f4649eee8ab514e3ced565460ae11fd84b0cc200be711ed3ffcbc`, v2 `c13351f3258201100efb22b9bbca37e7ba1e596eca66f71d9135ec991b89596c`.
 
 Stav před skalním srázem pod věží a přeložením mostu (úkol 003, oprava 1d) je v commitu `d9f8527`: v1 `181db253…b662`, v2 `a8a3e949…884a`.
 

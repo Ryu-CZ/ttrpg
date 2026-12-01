@@ -578,3 +578,49 @@ Směrem k převětu se vrstevnice sbíhají.
 
 - `overeni/overeni.sh`: kód 1 jen kvůli dvěma známým řádkům „south bez hill (001)“; ostatní prošly. v3 nekontroluje. `README.md` neměněn.
 - Měření: `kontrola/fix-3b/mereni.py <mapa>`, výpis pro v1 ve `vystup.txt`.
+
+## Oprava 3c: založení věže na skále v řezu (1. 12. 2026)
+
+Návrh kresby, ne kánon. Čeká na kontrolu mastera. Necommitováno.
+
+### Změny
+
+- `maps/nastroje/etapy_vez.py` (jen `hill=1`): na straně srazu má věž v řezu šikmý sokl (příkos) po líci až k terénu a pod ním základ. Zemní čára začíná u paty příkosu a vede do 2 m od líce (dřív 1,5 m). Popisek „založeno na skále, příkos (návrh)“ s odkazovou čarou. Strana nádvoří beze změny.
+- `maps/nastroje/kopec.py`: `tower_line` prodloužena z x = 8,75 na 9,25 m, aby profil dosáhl 2 m od líce. Bylo to nutné navíc k zadání; výškové pole se tím nemění.
+
+### Hodnoty
+
+Terén je z profilu `vez` generátoru. Výšky jsou v metrech řezu proti ±0 nádvoří (1 krok pole ≈ 1 m, odhad). Řez vede osou vstupu, strana srazu tedy míří asi k JV.
+
+| Veličina | Hodnota | Původ |
+|---|---|---|
+| terén u líce | −0,73 | terén |
+| nejnižší terén do 2 m od líce | −4,31 | terén |
+| sklon příkosu | 75° od vodorovné | zvoleno |
+| horní hrana příkosu | +1,00 | zvoleno |
+| pata příkosu | −1,92 | průsečík s terénem |
+| výška příkosu | 2,92 | z hodnot výše |
+| předstup paty před líc | 0,78 | z hodnot výše |
+| spodek základu | −4,90 | terén −0,5, zaokrouhleno dolů na 0,1 |
+| hloubka základu pod terénem u líce | 4,17 (pod patou příkosu 2,98) | z hodnot výše |
+
+Sklon a horní hranu nelze odvodit z terénu, jsou to návrhové volby (konstanty `TAL_DEG`, `TAL_TOP`).
+
+**Pro designera:** základ je kreslený jako plný blok s vodorovným spodkem. Zda má být na skále spíš odstupňovaný nebo mělčí, se z modelu terénu určit nedá (model nerozlišuje skálu a zeminu).
+
+### Hashe a kontrola
+
+| Soubor (`maps/svicov-plan-…`) | 3b | 3c |
+|---|---|---|
+| `v1-jadro.excalidraw` | `3ec7faa4afca611e` | beze změny |
+| `v1-jadro-nahled.png` | `ad1f16a5404f4649` | beze změny |
+| `v1-jadro-nahled-dark.png` | `668e266105dbe294` | beze změny |
+| `v2-etapa1-2.excalidraw` | `7f4cb40ef216046b` | `74b0f911cbba813c` |
+| `v2-etapa1-2-nahled.png` | `d9f4831d7609188e` | `c13351f325820110` |
+| `v2-etapa1-2-nahled-dark.png` | `aaf0792233a72c35` | `04a7fb428d56bf65` |
+| `v3-etapa3.excalidraw` | `57e1932cdbab7d5a` | `4f520234cbca5d1d` |
+| `v3-etapa3-nahled.png` | `28cee18b20b9fd70` | `f52df5d233e27feb` |
+
+- Ve v2 a v3 se mění jen prvky řezu: obrys `rez-vez`, `t-teren-v`, jedna zemní šrafa a nový popisek s čarou. Popisek ani čára nic neprotínají.
+- `overeni/overeni.sh`: kód 1 jen kvůli dvěma známým řádkům „south bez hill (001)“; ostatní prošly. v3 nekontroluje. `README.md` neměněn.
+- Výřez `kontrola/fix-3c/rez-veze.png` (v2, z SVG náhledu; v Excalidraw nekontrolováno).
