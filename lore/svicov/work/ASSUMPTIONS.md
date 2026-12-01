@@ -38,8 +38,10 @@ Podrobnosti jsou v `004-etapa-3/navrh-r2.md`. Nejde o kánon, čeká se na volbu
 |---|---|---|---|
 | 004-A1 | navrženo | Průčelí Přijímny leží v rovině jižního štítu knihovny u = E_GABLE. Červená čára vize se od ní odchyluje nejvýš o 0,6 m. | Plocha domu je hrubě 107 m², 96,5 m² na podlaží. Dům končí na lící dílny, takže se dveře dílny musí posunout asi o 1 m. |
 | 004-A2 | navrženo | Odhad lůžek počítá s 5 m² na lůžko včetně truhly a uličky. Číslo není doložené. | V1 7–8, V2 14–16, V3 19–21 lůžek. Při 4 m² na lůžko asi o čtvrtinu víc. |
-| 004-A3 | navrženo | Výšky podlaží: +3,8 jako sál knihovny, +7,0 jako ochoz a vstup do věže. Okap +10,0 jako SZ křídlo, sedlo 50° jako patro knihovny. | Při jiném svislém měřítku (001-A1) se přepočítají všechny výšky. |
+| 004-A3 | navrženo (R2b) | Výšky podlaží: +3,8 jako sál knihovny, +7,0 jako ochoz a vstup do věže. Nižší obal N2: okap +9,1 (nadezdívka 2,1 m), sedlo 50°, hřeben ≈+13,8, polovalba u věže se štítem do +11,0. | Při jiném svislém měřítku (001-A1) se přepočítají všechny výšky. |
 | 004-A4 | navrženo | Čelní zeď domu je 0,78 m (WK), hradba se nadezdí z +7,0 na +10,0. | Pro tři podlaží je zeď na spodní hranici. Mokřice měla zdivo 1,2–1,4 m. Statika neověřena. |
 | 004-A5 | navrženo | Odnímatelná lávka k věži je dlouhá asi 2 m a přístavek za ní má střechu nejvýš +5,5. | Věž zůstane samostatně uzavíratelná. Okno věže na +12,2 zůstane volné jen při valbě na východním konci domu. |
 | 004-A6 | navrženo | Opěráky SZ křídla mají tvar knihovny v3 a do dvora sahají 1,56 m. | Nejužší průchod ke studni a skladu klesne z 6,64 na 5,08 m, ke dveřím věžička–dvůr na 2,09 m. |
 | 004-A7 | navrženo | Nižší podloubí: oblouk 2,0/3,3, klenba do +3,4, podlaha +3,8. | Pod patkou oblouku je průchod 2,0 m. Klenby dávají opěrákům konstrukční důvod. |
+| 004-A8 | navrženo (R2b) | Kachlová kamna 1,1 × 1,1 m v jizbě, přikládání ze síně. Samostatný komín 0,75 × 0,6 m u hradby s hlavou ≈+14,4. | Komín jde odstranit bez zásahu do hradby. Při severozápadním větru může kouř táhnout k oknu věže +13,6 (5,4 m od komína). Pak komín posunout na v ≈ 70. |
+| 004-A9 | navrženo (R2b) | Dveře prevétu v nadezdění mají 0,7 × 1,8 m, tedy pod cílem 2,0 m. | Platí jen pro latrínu. Pro 2,05 m by byl potřeba vikýř nebo okap ≥ +9,35. |

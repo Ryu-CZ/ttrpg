@@ -4,6 +4,8 @@ Designer, 1. 12. 2026. Pro mastera. **Návrh, ne kánon.** Čísla jsou návrhov
 
 Zdroj geometrie: generátor z commitu `0f91615`, spuštěný v kopii mimo repozitář. Terén byl vzat z HEAD. Půdorysy na terénu nezávisí. Výšky terénu u domu jsem neověřoval, protože oprava 003/fix-3a ještě běží. Červené čáry ve vizi mají souřadnice ve výstupu ×4, po přepočtu sedí na generátor.
 
+**Stav po rozhodnutí uživatele (1. 12. 2026):** Přijímna V2 v nižším provedení **N2** (okap +9,1), SZ křídlo **2a-A**, kachlová kamna. Dopracování je v oddílu 5. Oddíly 1–4 zůstávají jako podklad k volbě.
+
 ## Doporučení v kostce
 
 | Téma | Doporučeno | Alternativy |
@@ -139,3 +141,67 @@ Přepsáno na kroky do 10 minut s uvedenými závislostmi a paralelními větvem
 3. Posun dveří a okna dílny asi o 1 m (nutný pro V1–V3)?
 4. Nahrazení dřevěných schodů z etapy 1 vnitřním schodištěm (V2, V3)? Ve V1 schody zůstanou.
 5. Má být Přijímna vytápěná? Jde o nový oheň v kánonu.
+
+## 5. R2b: dopracování po rozhodnutí uživatele
+
+Náčrty: `kontrola/navrh-r2/prijimna-rezy-nizsi.png` (N1, N2 a konec u věže) a `kontrola/navrh-r2/prijimna-pudorys-V2.png` (upraveno: síň, jizba, kamna, komín, pavlač k prevétu). Původní `prijimna-rezy.png` zůstává pro srovnání. Terén z opravy 003/fix-3a je commitnutý (57300d3). Půdorys domu na něm nezávisí.
+
+### 5.1 Nižší obal Přijímny
+
+Úrovně podlaží ±0 / +3,8 / +7,0 zůstávají. Nižší je jen obal: horní podlaží +7,0 je zčásti v krovu nad nadezdívkou. Střecha je sedlová, 50° jako u patra knihovny, s okapem na průčelí i na nadezděné hradbě.
+
+| | N1: okap +8,6 (= knihovna) | **N2: okap +9,1** | V2 z R2 (pro srovnání) |
+|---|---|---|---|
+| Nadezdívka nad +7,0 | 1,6 m | **2,1 m** | 3,0 m (plné podlaží) |
+| Hřeben | ≈+13,3 | **≈+13,8** | ≈+14,7 |
+| Užitná plocha ≥2,0 m na +7,0 | 5,20 z 5,87 m šířky (88 %). U obou okapových zdí pás 0,34 m nižší než 2,0 m | **celá šířka 5,87 m** (2,1 m už u zdi) | celá |
+| Chodba +7,0 podél hradby (1,2 m) | Musí se odsunout 0,35 m od hradby | Beze změny | Beze změny |
+| Pavlač k prevétu nad 1. ramenem | **Kolize:** mezi zdí a otvorem 2. ramene zbývá 0,73 m s výškou ≥2,0 m (cíl 0,9 m) | V pořádku: u zdi 2,2 m | V pořádku |
+| Dveře v nadezdění (prevét) | Jen s vikýřem | Dveře 0,7 × 1,8 m pod pozednicí, bez vikýře | Bez omezení |
+| Styk s knihovnou | Okap na průčelí navazuje na římsu knihovny +8,6. Hřeben je 1,3 m pod vrcholem štítu knihovny +14,6. | Okap je o 0,5 m výš než římsa knihovny, na nároží je předěl nárožním opěrákem. Hřeben je 0,8 m pod vrcholem štítu knihovny. | Hřeben je téměř u vrcholu štítu |
+| Kapacita (odhad 004-A2) | 13–15 | **14–16** | 14–16 |
+
+**Doporučení N2.** Hřeben je o 0,9 m nižší než ve V2 z R2 a celé horní podlaží má podchozí výšku aspoň 2,0 m. Chodba i pavlač k prevétu zůstávají v dosavadních polohách bez vikýřů. N1 drží okap knihovny, ale potřebuje vikýř nad dveřmi prevétu a užší pavlač, nebo přesun prevétu. Jinou výhodu nemá.
+
+**Styk se střechou knihovny (N2).** Dům přiléhá k jižnímu štítu knihovny, střechy se navzájem nedotýkají. Nad klínem stoupá od hradby zlom–ohyb šikmá valba. Podél štítu knihovny je lemování s kamennou okapnicí, od zlomu až k hřebeni. Ten štít dosáhne asi 5 m od zlomu. Na v ≈ 44–58 je krátký úžlabní žlab podél štítu (≈+8,2), vyústěný do nádvoří u nárožního opěráku. Dveře v bývalém okně štítu mají záklenek ≈+5,9, jsou tedy pod žlabem. Jižní konec patra knihovny z etapy 3 stojí 0,7 m za lícem štítu, na druhé straně. Případná okna v něm hledí přes dům, to se ověří v pohledu.
+
+**Konec u věže a okno +12,2 (N2).** Východní konec hlavního domu (v = 109) je **polovalba**: štít do +11,0 s dveřmi 0,9 × 2,05 m na lávku, nad ním valba k hřebeni +13,8. Štít je 1,2 m pod parapetem okna věže. Valba se v úrovni parapetu nachází asi 3,2 m od okna. Okno tak má výhled na oblohu nad střechou, výhled dolů zakrývá střecha (výškový úhel k hřebeni asi 21°). Plná valba by nedovolila dveře na lávku bez vikýře.
+
+### 5.2 Schodiště a souvislá trasa
+
+Dům nahrazuje dřevěné schody z etapy 1. Trasa (souřadnice s, v soustavy `_sp` dřevěných schodů; s = 0 u ohybu hradby):
+
+1. Nádvoří → hlavní dveře v čele, v 70–79 (posunuto kvůli nárožnímu opěráku knihovny, který sahá do v ≈ 66) → **síň**.
+2. **1. rameno** ±0 → +3,8: s 8 → 40, 16 stupňů po 0,24 m, nášlap ≈0,26 m, šířka 1,0 m. Stropní otvor v podlaze +3,8 nad ramenem je v úseku s 20–40, podchozí výška ≥2,0 m.
+3. **Podesta +3,8** (s 40–49) u štítu knihovny → dveře do sálu knihovny (bývalé okno štítu) a do ložnic +3,8.
+4. **2. rameno** +3,8 → +7,0: s 40 → 12, 14 stupňů po 0,23 m. Otvor v podlaze +7,0 je v úseku s 12–33. Nad ramenem je krov, u hlavy schodů podchozí výška ≈2,9 m.
+5. **Horní podlaží +7,0** (ložnice) a **chodba +7,0** (1,2 m) podél hradby od hlavy schodů po štít v = 109, asi 6,8 m. U komína se chodba na délce asi 1,5 m posune o 0,6 m do domu, šířka zůstává 1,2 m.
+6. **Lávka** asi 2,2 m, odnímatelná, k úzkým dveřím věže se závorou. Od hlavy schodů ke dveřím věže je to asi 9 m, stejně jako v etapě 1.
+7. **Prevét:** z hlavy schodů pavlačí +7,0 nad 1. ramenem asi 2,9 m (s 12 → 36), šířka 1,0 m, výška ≥2,2 m (N2). Dveře v nadezdění 0,7 × 1,8 m. Prevét zůstává na místě z etapy 1.
+
+Trasa je souvislá: nádvoří → +3,8 → +7,0 → věž, a z +7,0 k prevétu. Na každém úseku je šířka ≥0,9 m (schody a pavlač 1,0 m, chodba 1,2 m). Podchozí výška ≥2,0 m s jedinou výjimkou: dveře prevétu mají 1,8 m (u latríny přijatelné). Ochoz SZ hradby je dál dostupný věžičkou (R1-1a). Přijímna obsluhuje +7,0 jen na JZ hradbě.
+
+### 5.3 Kachlová kamna (etapa 3, v další etapě se odstraní)
+
+- **Dispozice přízemí:** příčná zeď na v ≈ 86 dělí **síň** (západ, se vstupem a schodištěm, v ≈ 50–86) od **jizby** (východ, v 86–109, asi 18 m², vytápěná denní místnost). Patra +3,8 a +7,0 jsou ložnice, prohřívá je těleso komína.
+- **Kamna** stojí v jizbě u hradby hned za příčnou zdí, půdorys asi 1,1 × 1,1 m, výška asi 1,9 m, na kamenné podezdívce. **Přikládá se ze síně** otvorem v příčné zdi, takže jizba zůstává bez kouře.
+- **Komín** stojí na straně síně u hradby (v ≈ 79,5–85,7), průřez asi 0,75 × 0,6 m. Vede podlažími +3,8 a +7,0 výměnami trámů a střechou v rámu u okapu jižní plochy. Hlava je ≈+14,4, tedy 0,6 m nad hřebenem.
+- **Pozdější odstranění:** komín stojí samostatně na vlastním základu, přisazený k hradbě, ne provázaný s ní ani s nadezděním. Rozebere se shora dolů, otvory ve stropech a ve střeše se zaplátují a hradba zůstane nedotčena.
+- **Odstup od knih:** od jižních dveří knihovny asi 8–9 m, od štítu knihovny nejméně asi 6 m, mezi nimi je příčná zeď a síň. Skladem knih ani podestou u štítu komín neprochází.
+- **Riziko:** hlava komína je asi 5,4 m od dveří věže a 0,8 m nad horní hranou okna věže +13,6. Při severozápadním větru může kouř táhnout k oknu Ramonovy světnice. Pokud to bude vadit, posunout komín k příčné zdi dál od věže (v ≈ 70).
+- **Historický doklad:** kachlová kamna jsou na českých hradech obecně doložena nálezy kachlů. Konkrétní obdobu s přikládáním ze síně jsem neověřoval, je to úkol pro rešerši.
+
+### 5.4 Okna Přijímny (návrh pro řezy a pohled)
+
+- Do nádvoří (čelo v 58–109): přízemí jen dveře a jedno malé okno jizby 0,5 × 0,9 m, parapet +1,5. Podlaží +3,8: dvě lomená okna 0,7 m (+4,8 / 5,8 / 6,3), jedno nad síní a jedno nad jizbou. Podlaží +7,0: dvě okna 0,7 m (+7,9 / 8,4 / 8,8), hrot je 0,3 m pod okapem.
+- Přístavek: jedno malé okno 0,5 × 0,9 m.
+- Klín u štítu: světlo shora ze schodiště a z podesty. Volitelně jedno úzké okno 0,3 m v nadezdění hradby nad srázem.
+
+### 5.5 SZ křídlo 2a-A
+
+Beze změny proti oddílu 2a: nižší podloubí s oblouky +2,0 / +3,3 a křížovou klenbou do +3,4, mezipatro +3,8 (okna 0,7 m: +4,8 / 5,8 / 6,3), patro +7,0 a obal jako dnes. Opěráky mají tvar knihovny (1,56 m), P1 a P5 jsou přizděné. Do mezipatra se vchází nově dveřmi z dříku věžičky na +3,8 (R1-1c). Náčrt `szk-rez-A.png`.
+
+### 5.6 Otevřené
+
+- Výška pozednice N2 (+9,1) a sklon 50° jsou návrh. Při jiném sklonu se hřeben posune (40° → ≈+12,5).
+- Statika čelní zdi 0,78 m pro tři podlaží (004-A4) a založení komína nejsou ověřené.
