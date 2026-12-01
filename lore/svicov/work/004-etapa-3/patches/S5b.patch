@@ -1,0 +1,64 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 1a82649..5966a86 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -1361,7 +1361,8 @@ _FL("y-nadvori", [(DF_VL, 0.0), (DF_VR, 0.0)], sw=2.0)
+ for _i, (_h, _ty, _t) in enumerate((
+         (0.0, 0.0, "±0 nádvoří"), (DF_AEAVE, 3.7, f"{_kc(DF_AEAVE)} okap přístavku"),
+         (DY_RHI, 5.8, f"{_kc(DY_RHI)} hrana pultu"), (DZ_EAVE, 8.9, f"{_kc(DZ_EAVE)} okap"),
+-        (DY_GTOP, DY_GTOP, f"{_kc(DY_GTOP)} vrchol štítu"), (DZ_RIDGE, DZ_RIDGE, f"{_kc(DZ_RIDGE)} hřeben"),
++        (DY_GTOP, DY_GTOP, f"{_kc(DY_GTOP)} vrchol štítu"), (DZ_RIDGE, DZ_RIDGE - 0.1, f"{_kc(DZ_RIDGE)} hřeben"),
++        (DZ_CHH, DZ_CHH + 0.2, f"{_kc(DZ_CHH)} hlava komína"),
+         (lf_ridge(LF_U1), lf_ridge(LF_U1), f"{_kc(lf_ridge(LF_U1))} hřeben knihovny"))):
+     _x = PSX0 + 60
+     L(f"y-kota-{_i}", [(_x, Fv(0, _ty)[1]), (_x + 4, Fv(0, _ty)[1]), (_x + 9, Fv(0, _h)[1])], sw=0.6)
+@@ -1369,7 +1370,7 @@ for _i, (_h, _ty, _t) in enumerate((
+ # labels: (id, v of the text's left edge, h of its top, text, leader from (v, h) to (v, h) or None)
+ for _id, _v, _h, _t, _lead in (
+         ("polovalba", 139.0, 15.0, "polovalba 50°", [(121.0, 14.7), (103.0, 12.6)]),
+-        ("valba", 112.0, 16.9, "severní valba ≈65°", [(91.0, 16.2), (DF_HIPV + 11, 11.7)]),
++        ("valba", 74.0, 15.6, "severní valba ≈65°", [(68.0, 15.15), (DF_HIPV + 13.2, 12.5)]),
+         ("pult", 160.0, 7.4, "přístavek,\npultová střecha", [(150.0, 6.4), (143.0, 4.9)]),
+         ("lavka", 150.0, 8.8, "lávka +7,0", [(135.0, 8.2), (120.0, 7.05)]),
+         ("vez", 185.0, 12.5, "věž", None),
+@@ -1385,8 +1386,39 @@ EXTRA_TEXT += [
+      "kolmo na průčelí: vlevo věž, vpravo knihovna (zjednodušena na obrys jižního konce s patrem etapy 3)", 3.2, INK),
+     ("y-pozn", PSX0 + 6, PSY1 - 28,
+      "Předpoklady (návrh): severní valba ≈65° od okapu +9,1 u v = 58; okap přístavku vodorovný +4,0; pult stoupá\n"
+-     "k věži nejvýš na +5,5. Nekresleno: dílna (vlevo před věží), střecha nad klínem za knihovnou a okno věže.", 3.2, INK),
++     "k věži nejvýš na +5,5; dveře vysoké 2,05 m; osy oken; okno přístavku s parapetem +1,5. Okna: 0,5 × 0,9 m od\n"
++     "+1,5; lomená 0,7 m na +4,8 / 5,8 / 6,3 a +7,9 / 8,4 / 8,8. Nekresleno: dílna, střecha nad klínem, okno věže.", 3.2, INK),
+ ]
++# windows and doors of the front (navrh-r2.md 5.4) and the head of the chimney. Axes: over the door and in the
++# middle of the parlour; annex window between the gable and its door. DF_DH and the axes are assumptions.
++DF_DH = 2.05                                                       # door height, as the door in the gable
++DF_AXH, DF_AXJ = (70.0 + 79.0) / 2, (DU_PV1 + DU_GV0) / 2          # axis of the main door, of the parlour
++DF_AXA, DF_ASILL = 130.0, 1.5                                      # annex window: axis, sill
++DF_SW, DF_SH, DF_LW = _m(0.5), 0.9, _m(0.7)                        # small window; pointed window width
++DF_L1, DF_L2 = (4.8, 5.8, 6.3), (7.9, 8.4, 8.8)                    # sill, springing, apex on +3.8 and +7.0
++_df_open = [(f"y-dvere-{n_}", [(v0_, 0.0), (v1_, 0.0), (v1_, DF_DH), (v0_, DF_DH)])
++            for n_, (_, v0_, v1_, _h) in zip(("hlavni", "pristavek"), DU_DOORS)]
++_df_open += [(f"y-okno-{n_}", [(c_ - DF_SW / 2, s_), (c_ + DF_SW / 2, s_), (c_ + DF_SW / 2, s_ + DF_SH),
++                               (c_ - DF_SW / 2, s_ + DF_SH)])
++             for n_, c_, s_ in (("jizba-0", DF_AXJ, 1.5), ("pristavek", DF_AXA, DF_ASILL))]
++_df_open += [(f"y-okno-{n_}-{k_}", _clancet(c_, DF_LW, *h_))
++             for k_, h_ in ((1, DF_L1), (2, DF_L2)) for n_, c_ in (("sin", DF_AXH), ("jizba", DF_AXJ))]
++_df_holes = unary_union([Fp(q_) for _, q_ in _df_open])
++assert _df_holes.intersection(_df_front).area < 1e-6 and _df_holes.difference(_df_house).area < 1e-6   # all on the wall
++NEW_BODIES = [(n_, g_.difference(_df_holes), s_) if n_ == "pohled6-celo" else (n_, g_, s_) for n_, g_, s_ in NEW_BODIES]
++for id_, q_ in _df_open:
++    _FL(id_, q_, sw=1.5, closed=True, fill="#ffffff")
++DF_CH = (DU_CHV0, DU_CHV1)                                         # chimney: behind the roof, only its head shows
++assert DF_VN1 < DF_CH[0] and DF_CH[1] < DY_HIP                     # behind the ridge
++_FL("y-komin", [(DF_CH[0], DZ_RIDGE), (DF_CH[0], DZ_CHH), (DF_CH[1], DZ_CHH), (DF_CH[1], DZ_RIDGE)], sw=1.5,
++    closed=True, fill="#ffffff")
++for _id, _v, _t in (("dvere-hlavni", 78.0, "dveře"), ("dvere-pristavek", 156.0, "dveře")):
++    EXTRA_TEXT.append((f"y-t-{_id}", *Fv(_v, -0.5), _t, 3.2, INK))
++EXTRA_TEXT.append(("y-t-komin", *Fv(106.0, 15.1), "hlava komína", 3.2, INK))
++_FL("y-odkaz-komin", [(90.0, 14.85), (DF_CH[1] + 0.5, 14.2)], sw=0.6)
++print("7: okna a dvere | osy v", DF_AXH, round(DF_AXJ, 2), DF_AXA, "| hrot +7 oken", DF_L2[2], "spicka okapu",
++      round(DZ_EL, 3), "| komin nad hrebenem m", round(DZ_CHH - DZ_RIDGE, 3), "| od operaku m",
++      round((DF_AXH - DF_LW / 2 - 69.5) * UNIT_M, 2))
+ PSBX, PSBY = PSX1 - 45.0, PSY1 - 10.0                              # scale bar (2 m)
+ L("y-meritko", [(PSBX, PSBY), (PSBX + 2 * M1 * DF_K, PSBY)], sw=2.0)
+ for _i in range(3):

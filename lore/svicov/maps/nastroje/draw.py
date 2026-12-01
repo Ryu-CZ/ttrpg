@@ -149,6 +149,9 @@ class Keys:
     def __call__(self):
         self.n += 1
         if self.n % 62 == 0: self.n += 1
+        if self.n >= 62 * 62:                  # past two digits: go on after 'zz' (sorts between 'b0zz' and 'b2')
+            m_ = self.n - 62 * 62
+            return self.p + digits[61] * 2 + digits[m_ // 62] + digits[m_ % 62]
         return self.p + digits[self.n // 62] + digits[self.n % 62]
 
 # ---------- contours clipped under masonry ----------

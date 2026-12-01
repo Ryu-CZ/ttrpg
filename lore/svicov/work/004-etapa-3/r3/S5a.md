@@ -1,21 +1,37 @@
-# S5a · pohled na průčelí Přijímny — ZASTAVENO (chybí zadání)
+# S5a · pohled na průčelí Přijímny
 
-1. 12. 2026, builder-a. Nic nekresleno ani necommitováno, patch není. S5b na S5a závisí.
+Hotovo 1. 12. 2026, builder-a (patch `patches/S5a.patch`, za S4). Dřívější zastavení vyřešil master rozhodnutím.
 
-## Nejasnosti (prohledány `*.md` projektu; náčrty `prijimna-rezy*.png` jsou jen řezy)
+## Předpoklady (rozhodnutí mastera 1. 12. 2026, ne kánon; `ASSUMPTIONS.md` builder neměnil)
 
-1. **Severní konec hlavní střechy.** `navrh-r2.md` 1.4 říká jen: „Severní plocha končí na nárožním opěráku krátkou valbou.“ Chybí začátek, sklon a konec hřebene. Valba se stejným sklonem 50° nevychází jako krátká: z v = 58–62 potřebuje do hřebene ≈3,9 m a skončí na v ≈ 91–95, kdežto jižní polovalba ukončuje hřeben už na v = 91,9. Hřeben by prakticky zmizel. Konec je v pohledu vidět, protože hřeben +13,8 vyčnívá nad obrys starého štítu knihovny (od v ≈ 34 k jihu).
-2. **Okap přístavku do nádvoří.** Určena je jen vysoká hrana u věže (≤ +5,5) a odtok od věže do nádvoří. Náčrt konce u věže má u štítu ≈ +4,0, ale to je řez u hradby, ne průčelí. Výška čelní zdi přístavku a to, zda je okap vodorovný, chybí.
+- Severní konec hlavní střechy: varianta C, valba ≈65° od okapu +9,1 na v = 58.
+- Okap přístavku do nádvoří vodorovný +4,0.
 
-## K rozhodnutí (návrhy buildera, ne kánon)
+## Změna (nový oddíl 7, rámeček `y-` pod rámečkem řezů, x 1247–1624, y 920–1210, měřítko 1,4×)
 
-| Bod | Varianty | Doporučení |
-|---|---|---|
-| Severní konec | A: hřeben běží beze změny za štít knihovny, valba v pohledu není · B: polovalba jako na jihu u v = 58 (štít do +11,0, 50°; hřeben v 77,6–91,9, tj. 1,7 m) · C: strmější valba, např. 65° od +9,1 na v = 58 (hřeben v ≈ 76–91,9) | C: odpovídá slovům „krátká valba“; sklon potvrdit |
-| Okap přístavku | vodorovný +3,4 · vodorovný +4,0 · šikmý od +4,0 u štítu k +5,5 u věže | vodorovný +4,0 |
+Pohled kolmo na průčelí (věž vlevo, knihovna vpravo): hlavní dům, polovalba, severní valba, přístavek s pultem, lávka, nárožní opěrák, jižní konec knihovny, věž ukončená zlomem na +17.
 
-## Už určeno (pro dokreslení po rozhodnutí)
+## Měření
 
-- Čelní zeď v 58–111,5, okap +9,1, hřeben +13,81; jižní štít +11,0, polovalba 50° od v = 111,5 k v = 91,9.
-- Pult přístavku nejvýš +5,5. Štít knihovny +8,6 / +14,6 a patro knihovny podle 4b/4c. Nárožní opěrák v 58–69,5, hlava +7,0. Věž a její okno jako v S4.
-- Směr pohledu z nádvoří: věž vlevo, knihovna vpravo.
+| | Vyšlo |
+|---|---|
+| Severní valba | pata na špičce přesahu v 56,85 (+8,80), horní bod v 76,29 (+13,81) |
+| Hřeben domu | v 76,3–91,9, délka 1,87 m |
+| Polovalba | od +11,0 na v 111,5 k v 91,9 |
+| Přístavek | v 111,5–179,8; okap +4,0, hrana pultu +5,5 od v 129,7 |
+| Obrys věže na straně domu | od v 122,2 |
+| Hřeben domu / knihovny (patro etapy 3) | +13,81 / +16,61 |
+
+Rámečku se nedotýká cizí prvek. Prvky: 3752 → 3990.
+
+## Pozor: rozpor v podkladech
+
+`navrh-r2.md` 5.1 srovnává hřeben se štítem knihovny **+14,6** (stav etapy 2). V etapě 3 podle řezů 4b/4c tento štít nad +8,6 není: stojí tam konec patra 0,7 m za lícem s hřebenem **+16,61**. Kresleno podle 4b/4c. Styk střech (okapnice, úžlabí, klín) tím stojí za ověření.
+
+## Zjednodušení buildera
+
+- Knihovna je jen plošný obrys jižního konce (v −3 až 62), bez věžičky a dalších částí před rovinou průčelí.
+- Pult stoupá od štítu k líci věže (v 129,7), dál drží +5,5; konec přístavku 0,6 j. za lícem dílny.
+- Střecha nad klínem, okno věže a dílna nekresleny. Okna, dveře a komín přidá S5b.
+
+Výřez: `kontrola/r3-S5a/pohled-prijimna.png`.
