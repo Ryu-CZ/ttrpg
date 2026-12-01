@@ -64,6 +64,8 @@ rsvg-convert /tmp/nahled-dark.svg -o ../svicov-plan-v1-jadro-nahled-dark.png
 RS=0.6 python3 render.py ../svicov-plan-v2-etapa1-2.excalidraw /tmp/nahled-dark.png --dark
 rsvg-convert /tmp/nahled-dark.svg -o ../svicov-plan-v2-etapa1-2-nahled-dark.png
 cp ../svicov-plan-v2-etapa1-2-nahled-dark.png ../navrhy/svicov-zastavba-etapa1-2-nahled-dark.png
+RS=0.6 python3 render.py ../svicov-plan-v3-etapa3.excalidraw /tmp/nahled-dark.png --dark
+rsvg-convert /tmp/nahled-dark.svg -o ../svicov-plan-v3-etapa3-nahled-dark.png
 ```
 
 Náhled je jen přibližný (jiné písmo, tečkovaná cesta vypadá plná). Skutečný vzhled ověří Excalidraw.
