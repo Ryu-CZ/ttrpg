@@ -15,8 +15,11 @@ Layers, in this order (all constants below):
      H0 on the edge already lies below the level (at most 0.105 step);
   6. inner road: one profile that never falls towards the castle and stays within ROAD_MAX of H0;
   7. drainage: priority flood on the grid, only raising, only where a hollow would trap water.
-H(p) = A(p) (layers 1-6, analytic) + bilinear correction of layer 7 (none on the road and in the channel)."""
+  8. fix 1d (sraz.py): rock bluff and spur under the tower, river drawn closer, new approach road.
+H(p) = A(p) (layers 1-6, analytic) + bilinear correction of layer 7 (none on the road and in the channel)
++ bilinear difference of layer 8."""
 import heapq, math
+import sraz
 
 # --- 1 natural crown (proposal, section "Nove pole kopce") ---
 SUMMIT, H_SUMMIT = (43.0, -52.0), 12.6
@@ -150,6 +153,7 @@ class Hill:
         self._road_profile()
         self.pads = [(c, r0, r1, S.H(c) if z is None else None) for _, c, r0, r1, z in PADS]
         self.corr = None
+        self.bluff = None
         self._edge = None
         # axis averaged along its length, for the rock face only
         pts = []
@@ -437,7 +441,10 @@ class Hill:
             self.corr.append((wx0, wy0, d, wnx, wny, W))
             up = [(W[j][i], wx0 + i * d, wy0 + j * d) for j in range(wny) for i in range(wnx) if W[j][i] > 1e-9]
             self.stats['fine'].append({'window': (wx0, wx1, wy0, wy1), 'raised': len(up), 'max': max(up) if up else (0.0, 0, 0)})
-        return [[A[j][i] + self.correction((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
+        G1 = [[A[j][i] + self.correction((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
+        # 8: fix 1d (sraz.py) rebuilds the ground under the tower on top of this field
+        self.bluff = sraz.Bluff(self.t, self.S, lambda p: self.A(p) + self.correction(p))
+        return self.bluff.solve(X0, Y0, D, G1)
     @staticmethod
     def _at(grid, p):
         """bilinear value of one correction grid, zero outside it"""
@@ -453,8 +460,8 @@ class Hill:
         c *= step(self.S.nearest(p)[0], CH_W, CH_W + CH_RAMP)       # nothing in the channel: bilinear cells reach in
         return c * (1 - self.road_weight(p)[0])                     # the road keeps its never falling profile
     def H(self, p):
-        assert self.corr is not None, 'call solve() first'
-        return self.A(p) + self.correction(p)
+        h = self.A(p) + self.correction(p)
+        return h + self._at(self.bluff.grid, p) if self.bluff and self.bluff.grid else h    # layer 8 after solve()
 
     # ---------- values read by the drawing ----------
     def data(self, ns_lines):

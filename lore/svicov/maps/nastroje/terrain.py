@@ -305,5 +305,7 @@ if par('river', 0): d['svicov_river'] = RIVER       # read (and removed) by etap
 if SOUTH:                                            # read (and removed) by etapa0.py
     d['svicov_south'] = SOUTH.data(); d['svicov_river'] = d['svicov_south']['axis']
 if HILL:                                             # read (and removed) by etapa0.py
+    print('hill: bluff %(inner)d nodes (%(free)d free), %(iterations)d iterations; road %(road_m).2f m, grade mean %(grade_mean).4f, design max %(grade_max).4f' % HILL.bluff.stats)
+    d['svicov_south'] = HILL.bluff.data(); d['svicov_river'] = d['svicov_south']['axis']
     d['svicov_hill'] = HILL.data({'knihovna': kopec.library_line(), 'vez': kopec.tower_line()})
 json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)
