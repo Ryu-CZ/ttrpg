@@ -1,0 +1,110 @@
+diff --git a/lore/svicov/maps/nastroje/etapa3.py b/lore/svicov/maps/nastroje/etapa3.py
+index 475c86d..4b269bb 100644
+--- a/lore/svicov/maps/nastroje/etapa3.py
++++ b/lore/svicov/maps/nastroje/etapa3.py
+@@ -367,13 +367,13 @@ R16_POLY = UV([(0.0, lf_west(0.0)), (LF_U0, lf_west(LF_U0)), (LF_U0, LF_V_Y), (0
+               ).difference(uoct(TUR_C, TUR_R))
+ for _pre, _cv in (("e3", lambda q_: q_), ("v-e3", lambda q_: (lambda a_: I(*a_))(_uv(q_)))):
+     for j_, part_ in enumerate(getattr(R16_POLY, 'geoms', [R16_POLY])):
+-        L(f"{_pre}-pult-obrys-{j_}", [_cv(c_) for c_ in part_.exterior.coords], sw=1.5, style="dashed", closed=True)
++        L(f"{_pre}-pult-obrys-{j_}", [_cv(c_) for c_ in part_.exterior.coords], sw=1.5, style="dotted", closed=True)
+ _r16_finish = FINISH_PLAN
+ def FINISH_PLAN():
+     """legend row of the lean-to outline, before the rows of the earlier sections"""
+     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
+     EXTRA_LEGEND.append(None); _r16_finish(); EXTRA_LEGEND.pop()
+-    L("leg-pult", [(x_, y_ + 3.5), (x_ + 22, y_ + 3.5)], sw=1.5, style="dashed")
++    L("leg-pult", [(x_, y_ + 3.5), (x_ + 22, y_ + 3.5)], sw=1.5, style="dotted")
+     EXTRA_TEXT.append(("leg-pult-t", x_ + 28, y_ - 1, "nižší pult nad sálem za štítem (etapa 3), obrys", 7, INK))
+ print("R1-6a: pruh u 0..", LF_U0, "| plocha m2", round(R16_POLY.area * UNIT_M ** 2, 2), "| casti",
+       len(getattr(R16_POLY, 'geoms', [R16_POLY])))
+@@ -535,7 +535,7 @@ for _nm, _v0, _v1, _end, _tp in (("z", -30.0, -21.0, -30.0, (LS_U - 3, -36.0)),
+     _chevron(f"e3-rez-A-{_nm}-hrot", P(LS_U - 10, _end), _north, 4.5, INK, 1.0, closed=True)
+     _ax, _ay = P(*_tp)
+     EXTRA_TEXT.append((f"e3-rez-A-{_nm}-t", _ax - 2.0, _ay - 4.0, "A", 6, INK))
+-EXTRA_TEXT = [(t_[0], 2.0, -130.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
++EXTRA_TEXT = [(t_[0], 4.0, -132.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
+ assert abs(lf_west(LS_U) - _uw) < 1e-9                              # the fitted west face is unchanged
+ print("rez A-A u", round(LS_U, 2), "| hradba v", round(_co, 2), round(_ci, 2), "| horni lice v", round(_uw, 2), round(_uy, 2),
+       "| koruna", round(LS_TIE0, 2), "okap", round(LS_EAVE, 2), "hreben", round(LS_RIDGE, 2), "| teren", round(LS_GW, 2))
+@@ -1014,7 +1014,6 @@ LW_MD = Polygon([_md(a_, b_ * LW_MDW / 2) for a_, b_ in ((TUR_r - 1, -1), (TUR_R
+ L("e3-szk-dvm-otvor", list(LW_MD.exterior.coords), sw=1.5, style="dashed", closed=True)
+ swing("e3-szk-dvm", _md(TW, -LW_MDW / 2), uvv(_dt), uvv(_dn), LW_MDW)   # opens into the passage, hinged on the support side
+ EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]
+-L("e3-szk-dvm-odkaz", [(10.0, -263.8), _md(TW - 1.5, 0.0)], sw=0.6)
+ EXTRA_TEXT.append(("e3-szk-dvm-t", 11.0, -267.5, "dveře z věžičky\ndo mezipatra +3,8", 3.5, INK))
+ # review 1, R1-2: the wing is closed towards the turret: light infills 0.5 m (LW_WT) across the two openings beside the
+ # end wall, from the mezzanine (+3.8) up to the roof; above the cut: dashed. They follow the two oblique sides of the
+@@ -1388,8 +1387,8 @@ TOP_TEXT = (*globals().get("TOP_TEXT", ()), "w-dvere-mez-t", "w-kota-mez-t")
+ L("w-kota-mez", [(_wmx - 21, _wmy), (_wmx, _wmy)], sw=0.6)
+ 
+ def _w_court_access():
+-    # P1 hides part of the doorway, but the platform and stairs are in front of P1.
+-    def door_edges(id_, pts_):
++    # Project the plan into the elevation; P1 hides part of the doorway, platform and stairs.
++    def edges(id_, pts_):
+         ln_ = LineString([Wv(*p_) for p_ in pts_])
+         for style_, g_ in (("solid", ln_.difference(_w_hide)), ("dashed", ln_.intersection(_w_hide))):
+             for j_, seg_ in enumerate(getattr(g_, "geoms", [g_])):
+@@ -1398,9 +1397,9 @@ def _w_court_access():
+ 
+     jambs_ = uoct(TUR_C, TUR_R).boundary.intersection(TUR_DOOR)
+     a_, b_ = sorted(lq_td(c_)[0] for c_ in (jambs_.coords[0], jambs_.coords[-1]))
+-    door_edges("w-dvere-dvur", [(a_, R2_SILL), (a_, R2_DOOR_COURT), (b_, R2_DOOR_COURT), (b_, R2_SILL), (a_, R2_SILL)])
++    edges("w-dvere-dvur", [(a_, R2_SILL), (a_, R2_DOOR_COURT), (b_, R2_DOOR_COURT), (b_, R2_SILL), (a_, R2_SILL)])
+     ts_ = [lq_td(c_)[0] for c_ in R2_PLAT.exterior.coords]
+-    _WL("w-dvur-podesta", [(min(ts_), R2_SILL), (max(ts_), R2_SILL)], sw=1.5)
++    edges("w-dvur-podesta", [(min(ts_), R2_SILL), (max(ts_), R2_SILL)])
+     noses_ = [sorted(lq_td(_r2sw(R2_PS + _m(R2_TRO) * j_, w_))[0] for w_ in (-R2_OW, R2_OW))
+               for j_ in range(R2_NO)]
+     for j_, (a_, b_) in enumerate(noses_):
+@@ -1408,8 +1407,7 @@ def _w_court_access():
+         pts_ = [(a_, bot_), (a_, top_), (b_, top_), (b_, bot_)]
+         if j_ + 1 < R2_NO:
+             pts_.insert(0, (noses_[j_ + 1][0], bot_))                # visible side of the tread between risers
+-        # Opaque riser faces cover the hatch and outline behind the foreground steps.
+-        _WL(f"w-dvur-stupen-{j_ + 1}", pts_, sw=1.5, closed=True, fill="#ffffff")
++        edges(f"w-dvur-stupen-{j_ + 1}", pts_)
+ 
+ _WL("w-nadvori", [(LQ_TS - _tw - 0.5, 0.0), (LQ_LEN + 1.6, 0.0)], sw=2.0)
+ for _i, (_h, _ty, _t) in enumerate((
+@@ -1439,7 +1437,7 @@ EXTRA_TEXT += [
+     ("w-pozn", WSX0 + 6, WSY1 - 24,
+      "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +1,8 až\n"
+      "+3,4; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
+-     "podloubí a podpora za oblouky, odvodnění. Dveře do mezipatra a skrytá část dveří do dvora čárkovaně.\n"
++     "podloubí a podpora za oblouky, odvodnění. Čárkovaně: dveře do mezipatra a skryté hrany za pilířem P1.\n"
+      "Dveře do dvora: práh +1,5, nadpraží +3,3; venku sedm stupňů a podesta.\n"
+      "Čelo u věžičky je od +3,8 po střechu uzavřené lehkými výplněmi 0,5 m; střecha kryje i výplň u podpory.", 3.2, INK),
+ ]
+@@ -2244,7 +2242,10 @@ EXTRA_TEXT += [
+     ("e3-r2-venku-t", 23.0, -254.0, "dveře do dvora +1,5,\nvenku 7 stupňů\na podesta", 3.2, INK),
+     ("e3-r2-uvnitr-t", -16.0, -325.0, "uvnitř 10 stupňů\nna podestu +3,8", 3.2, INK),
+ ]
+-L("e3-r2-venku-odkaz", [(22.0, -248.0), _r2sw(R2_PS - 2, R2_PW)], sw=0.6)
++_r2_door_face = uoct(TUR_C, TUR_R).boundary.intersection(LineString([_r2sw(0, 0), _r2sw(R2_PS, 0)]))
++_r2_mez_opening = LW_MD.difference(R2_PLAT).representative_point()
++L("e3-r2-venku-odkaz", [(22.0, -248.0), _r2_door_face.coords[0]], sw=0.6)
++L("e3-szk-dvm-odkaz", [(10.0, -263.8), _r2_mez_opening.coords[0]], sw=0.6)
+ L("e3-r2-uvnitr-odkaz", [(-13.0, -315.0), rt_pol(R2_E1 + R2_SWI * 2 / (R2_NI - 1), R2_WALK_R)], sw=0.6)
+ # the leaf of the courtyard door opens outwards over the platform
+ _r2sec = {l_[0]: l_[1] for l_ in EXTRA_LINES if l_[0].startswith("dv-vez-dvur")}
+@@ -2317,9 +2318,17 @@ _jbox("mezipatro-podlaha", J_BEAM, J_END, LQ_MB1, LQ_MFL, "#ffffff")
+ for _i, _s in enumerate((J_BEAM, J_BEAM + 0.7)):
+     _jbox(f"mezipatro-tram-{_i}", _s, _s + 0.2, LQ_MB0, LQ_MB1, "#e9d8bd")
+ 
+-# Show the minimum headroom by its dimension, without a detached fragment of the upper flight.
++# The upper flight enters the developed section one full turn above the landing.
+ _j_soffit = R2_H + R2_HEAD
+ _j_over_end = J_LAND + _j_walk_radius * math.radians(R2_STEP * math.ceil(R2_SWI / R2_STEP) - R2_SWI)
++_j_upper_tread = _j_walk_radius * math.radians(R2_STEP)
++_j_upper = _jflight(_j_over_end - 3 * _j_upper_tread, _j_soffit + R2_SOFFIT - 3 * R2_RISE, 5, _j_upper_tread, R2_RISE)[1:]
++_j_upper.append((_j_over_end + 2 * _j_upper_tread, _j_upper[-1][1]))
++# Small tread nosings keep the section continuous; the soffit stays on the projected tread intervals.
++_j_nosing = [_j_upper[0]] + [(s_ - 0.05, h_) for s_, h_ in _j_upper[1:-1]] + [_j_upper[-1]]
++_JL("horni-rameno", _j_nosing + [(s_, h_ - R2_SOFFIT) for s_, h_ in reversed(_j_upper)],
++    sw=1.0, closed=True, fill="#e9ecef")
++_jt("horni-rameno", _j_upper[0][0] - 1.1, _j_upper[-1][1] + 0.32, "horní rameno schodiště")
+ _j_dim = (J_LAND + _j_over_end) / 2
+ _JL("kota-vyska", [(_j_dim, R2_H), (_j_dim, _j_soffit)], sw=0.7)
+ for _i, _h in enumerate((R2_H, _j_soffit)):

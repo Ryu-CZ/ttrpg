@@ -1,0 +1,53 @@
+diff --git a/lore/svicov/maps/nastroje/jih.py b/lore/svicov/maps/nastroje/jih.py
+index aa0288d..dd52932 100644
+--- a/lore/svicov/maps/nastroje/jih.py
++++ b/lore/svicov/maps/nastroje/jih.py
+@@ -57,6 +57,18 @@ AV = add(B, U, DECK_LEN / 2)                           # village end of the deck
+ V = (U[1], -U[0])                                      # across the deck (east, downstream)
+ DECK = [add(AN, V, DECK_W / 2), add(AV, V, DECK_W / 2), add(AV, V, -DECK_W / 2), add(AN, V, -DECK_W / 2)]
+ 
++# 005: perpendicular to the western reach from (-83.1, 170) to (-79.1, 180).
++BRIDGE_005_CENTER = (-79.62, 178.70)
++BRIDGE_005_U = unit((0.0, 0.0), (-10.0, 4.0))           # from the castle towards Voskovice
++BRIDGE_005_W, BRIDGE_005_Z = 4.4 / UNIT_M, 1.25
++# The river crossing is 46 units from the castle end and 61 from the village end.
++BRIDGE_005_AN = add(BRIDGE_005_CENTER, BRIDGE_005_U, -46.0)
++BRIDGE_005_AV = add(BRIDGE_005_CENTER, BRIDGE_005_U, 61.0)
++BRIDGE_005_V = (BRIDGE_005_U[1], -BRIDGE_005_U[0])
++BRIDGE_005_DECK = [add(end, BRIDGE_005_V, side * BRIDGE_005_W / 2)
++                   for end, side in ((BRIDGE_005_AN, 1), (BRIDGE_005_AV, 1),
++                                     (BRIDGE_005_AV, -1), (BRIDGE_005_AN, -1))]
++
+ def southern_axis():
+     """control polyline J0..J8 with rounded corners; J4-J6 stays straight and B is inserted as a vertex"""
+     ctrl = CTRL_BEFORE + CTRL_AFTER
+@@ -83,6 +95,7 @@ class South:
+         self.west = old[:j + 1]
+         self.south = southern_axis()
+         self.axis = self.west + self.south[1:]         # drawn axis, north end .. J8
++        self._original_axis = self.axis
+         j8, j7 = self.south[-1], CTRL_AFTER[-2]
+         self.ext = self.axis + [add(j8, (j8[0] - j7[0], j8[1] - j7[1]), 3.0)]    # the valley goes on past J8
+         i0 = j
+@@ -248,10 +261,19 @@ class South:
+ 
+     def data(self):
+         """values read by etapa0.py"""
++        bridge = {"center": list(B), "u": list(U), "castle_end": list(AN), "village_end": list(AV),
++                  "deck": [list(q) for q in DECK], "deck_level": DECK_Z}
++        # sraz.new_south replaces the axis on the hill export copy. The original South
++        # still feeds the existing terrain corrections and the legacy export.
++        if self.axis is not self._original_axis:
++            _, station, _ = self.nearest(BRIDGE_005_CENTER)
++            bridge = {"center": list(BRIDGE_005_CENTER), "u": list(BRIDGE_005_U),
++                      "castle_end": list(BRIDGE_005_AN), "village_end": list(BRIDGE_005_AV),
++                      "deck": [list(q) for q in BRIDGE_005_DECK], "deck_level": BRIDGE_005_Z,
++                      "water_level": self.level(station)}
+         return {"axis": [list(q) for q in self.axis], "j0_index": len(self.west) - 1,
+                 "s_j0": 0.0, "s_b": self.sB, "s_j8": self.s_end,
+                 "level": {"j0": self.level(0), "b": self.level(self.sB), "j8": self.level(self.s_end)},
+-                "bridge": {"center": list(B), "u": list(U), "castle_end": list(AN), "village_end": list(AV),
+-                           "deck": [list(q) for q in DECK], "deck_level": DECK_Z},
++                "bridge": bridge,
+                 "road": [list(ROAD_G), list(AN), list(B), list(AV), list(ROAD_END)],
+                 "arrow": [list(q) for q in ARROW]}

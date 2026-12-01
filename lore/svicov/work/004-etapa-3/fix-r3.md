@@ -17,3 +17,13 @@ Výřez do `kontrola/r3-R3-1b/`.
 
 ## R3-2 — popisky (až po integraci R3-1, jeden builder)
 Nálezy 2, 3, 4, 6, 7 revize 3: odkaz u „zamykací dveře na ochoz +7“; rozdělit popisek věžičky na „dveře do dvora +1,5, venku 7 stupňů a podesta“ a „uvnitř 10 stupňů na podestu +3,8“; plný trojúhelník na schodech nahradit šipkou „nahoru“; posunout popisky „knihovna (etapa 2)“ a „brána“ z cesty; pracovní výrazy („u = 0“, „v = 90“, „v = 58“, „(4a)“, „v generátoru“, „rozhodnutí mastera“) nahradit srozumitelným textem nebo smazat. Nález 5 (legenda) jen pokud zbude čas.
+
+### R3-2 — doplněk (master)
+Základ `c730075` (R3-1 zapracováno), worktree b, patch `patches/R3-2.patch`, poznámka `r3/R3-2.md`, výřezy `kontrola/r3-R3-2/`. Navíc: v pohledu SZ křídla venkovní stupně stojí před pilířem P1, šrafa pilíře za nimi nesmí prosvítat; v řezu schodištěm věžičky smaž osamělou čárkovanou značku nad podchozí výškou. Max ~10 min; když nestihneš vše, udělej nálezy 2–4 a zbytek zapiš.
+
+## R3-3 — opravy po revizi 4 (builder-pi, worktree b, ≤10 min)
+Ve worktree b je nad `c730075` aplikovaný R3-2 (necommitovaný). Patch `patches/R3-3.patch` = jen změny R3-3 nad R3-2 (`git diff` proti stavu po R3-2, ulož si ho předem do stash/kopie), poznámka `r3/R3-3.md`, výřezy `kontrola/r3-R3-3/`.
+1. **Nález 1 revize 4 (blocking):** doplněk R3-2 byl chybný (chyba mastera). Schody a podesta jsou za pilířem P1. Vrať kresbu jako v R3-1i: šrafa P1 vpředu, skryté části stupňů a podesty čárkovaně.
+2. Nález 2: odkaz „dveře do dvora +1,5“ ať končí na dveřích (ne na rohu podesty); odkaz „dveře do mezipatra +3,8“ ať končí na otvoru +3,8 mimo dvorní podestu.
+3. Nález 5: v řezu schodištěm nakresli nad podestou prvek, který omezuje podchozí výšku 2,09 m (podhled nad podestou), a kótu k němu.
+4. Jen pokud zbude čas: nálezy 3, 4, 6.

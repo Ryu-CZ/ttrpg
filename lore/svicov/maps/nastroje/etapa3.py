@@ -216,13 +216,11 @@ L("e3-dum-kamna", list(DU_STOVE.exterior.coords), sw=1.5, closed=True)
 L("e3-dum-kamna-vnitrek", list(DU_STOVE.buffer(-1.5, join_style=2).exterior.coords), sw=0.8, closed=True)
 _du_finish = FINISH_PLAN
 def FINISH_PLAN():
-    """legend rows of the chimney mark and of the +7 outline, before the line rows of etapa0.py"""
+    """legend row of the chimney mark, before the line rows of etapa0.py"""
     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
-    EXTRA_LEGEND.extend([None, None]); _du_finish(); del EXTRA_LEGEND[-2:]
+    EXTRA_LEGEND.append(None); _du_finish(); EXTRA_LEGEND.pop()
     _du_chimney("leg-komin", [(x_ + 6, y_), (x_ + 16, y_), (x_ + 16, y_ + 7), (x_ + 6, y_ + 7)])
-    L("leg-dum7", [(x_, y_ + 15.5), (x_ + 22, y_ + 15.5)], sw=2.5, style="dashed")
-    EXTRA_TEXT.extend([("leg-komin-t", x_ + 28, y_ - 1, "komín (etapa 3)", 7, INK),
-                       ("leg-dum7-t", x_ + 28, y_ + 11, "Přijímna, úroveň +7 m: chodba, pavlač, lávka", 7, INK)])
+    EXTRA_TEXT.append(("leg-komin-t", x_ + 28, y_ - 1, "komín (etapa 3)", 7, INK))
 
 # level +7.0, above the cut (dashed): the timber gallery of phase 1 becomes an inner corridor along the curtain from the
 # stair head to the gable, then a removable footbridge to the tower door; a balcony over the 1st flight to the privy
@@ -369,13 +367,13 @@ R16_POLY = UV([(0.0, lf_west(0.0)), (LF_U0, lf_west(LF_U0)), (LF_U0, LF_V_Y), (0
               ).difference(uoct(TUR_C, TUR_R))
 for _pre, _cv in (("e3", lambda q_: q_), ("v-e3", lambda q_: (lambda a_: I(*a_))(_uv(q_)))):
     for j_, part_ in enumerate(getattr(R16_POLY, 'geoms', [R16_POLY])):
-        L(f"{_pre}-pult-obrys-{j_}", [_cv(c_) for c_ in part_.exterior.coords], sw=1.5, style="dashed", closed=True)
+        L(f"{_pre}-pult-obrys-{j_}", [_cv(c_) for c_ in part_.exterior.coords], sw=1.5, style="dotted", closed=True)
 _r16_finish = FINISH_PLAN
 def FINISH_PLAN():
     """legend row of the lean-to outline, before the rows of the earlier sections"""
     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
     EXTRA_LEGEND.append(None); _r16_finish(); EXTRA_LEGEND.pop()
-    L("leg-pult", [(x_, y_ + 3.5), (x_ + 22, y_ + 3.5)], sw=1.5, style="dashed")
+    L("leg-pult", [(x_, y_ + 3.5), (x_ + 22, y_ + 3.5)], sw=1.5, style="dotted")
     EXTRA_TEXT.append(("leg-pult-t", x_ + 28, y_ - 1, "nižší pult nad sálem za štítem (etapa 3), obrys", 7, INK))
 print("R1-6a: pruh u 0..", LF_U0, "| plocha m2", round(R16_POLY.area * UNIT_M ** 2, 2), "| casti",
       len(getattr(R16_POLY, 'geoms', [R16_POLY])))
@@ -521,7 +519,7 @@ EXTRA_TEXT += [
     ("r-pozn", LSX0 + 6, RY0 + 37,
      "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, světlá výška patra 3,0 m, sklon 50°, přesah 0,4 m;\n"
      "pilíře vyložené 0,5 m (dvůr) a 0,40–0,25 m (hradba). Tvar klenby, výška opěráku, líc gotického nadezdění,\n"
-     "dvorní okna a hloubka založení nejsou v generátoru určené. Odvodnění není zakreslené.", 3.2, INK),
+     "dvorní okna a hloubka založení zatím nejsou určené. Odvodnění není zakreslené.", 3.2, INK),
 ]
 LSBX, LSBY = LSX1 - 60.0, LSY1 - 9.0                               # scale bar of the section (5 m)
 L("r-meritko", [(LSBX, LSBY), (LSBX + 5 * M1, LSBY)], sw=2.0)
@@ -537,7 +535,7 @@ for _nm, _v0, _v1, _end, _tp in (("z", -30.0, -21.0, -30.0, (LS_U - 3, -36.0)), 
     _chevron(f"e3-rez-A-{_nm}-hrot", P(LS_U - 10, _end), _north, 4.5, INK, 1.0, closed=True)
     _ax, _ay = P(*_tp)
     EXTRA_TEXT.append((f"e3-rez-A-{_nm}-t", _ax - 2.0, _ay - 4.0, "A", 6, INK))
-EXTRA_TEXT = [(t_[0], 4.5, *t_[2:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]   # beside the mark
+EXTRA_TEXT = [(t_[0], 4.0, -132.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
 assert abs(lf_west(LS_U) - _uw) < 1e-9                              # the fitted west face is unchanged
 print("rez A-A u", round(LS_U, 2), "| hradba v", round(_co, 2), round(_ci, 2), "| horni lice v", round(_uw, 2), round(_uy, 2),
       "| koruna", round(LS_TIE0, 2), "okap", round(LS_EAVE, 2), "hreben", round(LS_RIDGE, 2), "| teren", round(LS_GW, 2))
@@ -589,7 +587,7 @@ for _id, _ty, _t, _to in (
          (45.0, lf_ridge(45.0))),
         ("odstup", 14.7, f"okap nadstavby → štít {(LF_U0 - CXT - EW_) * UNIT_M:.2f} m\n"
          f"těleso → štít {(LF_U0 - CXT - SW_) * UNIT_M:.2f} m".replace('.', ','), ((CXT + EW_ + LF_U0) / 2, VT_EAVE)),
-        ("stit", 13.2, f"severní štít patra, zeď 0,6 m:\n{LF_U0 * UNIT_M:.2f} m jižně od u = 0".replace('.', ','),
+        ("stit", 13.2, "severní štít patra, zeď 0,6 m",
          (LF_U0, 12.6)),
         ("okap", 11.7, f"okap {_kc(LS_EAVE)}", (NU1, LS_EAVE)),
         ("dvere", 10.2, f"dveře do patra {_kc(H_EAVE)}:\n0,9 × 2,05 m ve štítu, do +10,65", (LF_U0 + LF_GT, 9.7)),
@@ -849,12 +847,12 @@ _CL("c-koruna-skryta", [(LF_U0, LS_TIE0), (LF_U1, LS_TIE0)], sw=0.6, style="dash
 _xr = CSX0 + 316
 _ur = (CX0 - (_xr - 3.5)) / CK                                    # R1-7: north leaders stop 3.5 units short of the text
 for _id, _x, _h, _t, _lead in (
-        ("jih", CSX0 + 5, 14.6, "jižní konec patra 0,70 m\nza čelem štítu (4a)", [(135, 13.6), (LF_U1, 12.4)]),
+        ("jih", CSX0 + 5, 14.6, "jižní konec patra 0,70 m\nza čelem štítu", [(135, 13.6), (LF_U1, 12.4)]),
         ("jokno", CSX0 + 5, 6.4, "jižní štítové\nokno z boku,\npod patrem", [(143, 5.5), (UL + 4.5, 6.0)]),
         ("vrchol", Cv(-14, 0)[0], 18.3, f"{_kc(VT_TOP)} vrchol věžičky", [(-13, 18.0), (CXT, VT_TOP)]),
         ("dvere", _xr, 7.2, "dveře ve štítu\n0,9 × 2,05 m, +8,6\n(z boku, skryté)", [(_ur, 7.0), (LF_U0 + 2.5, 9.9)]),
         # rows ordered so that the three leaders do not cross
-        ("sever", _xr, 5.0, f"štít {LF_U0 * UNIT_M:.2f} m od u = 0;\nseverně od něj\nbez patra".replace('.', ','),
+        ("sever", _xr, 5.0, "severní štít patra;\ndál k věžičce\nbez patra",
          [(_ur, 4.8), (9, H_EAVE)]),
         ("podesta", _xr, 2.4, "podesta +8,45,\nstupně 0,15 m\nz +8,3 na +8,6\n(za zdí)",
          [(_ur, 2.2), ((CXT + SW_ + LF_U0) / 2, H_SUP0 + 0.4)])):
@@ -863,7 +861,7 @@ for _id, _x, _h, _t, _lead in (
 EXTRA_TEXT += [
     ("c-titul", CSX0 + 6, CSY0 + 4, "Knihovna, etapa 3 (návrh): pohled z nádvoří", 6, INK),
     ("c-podtitul", CSX0 + 6, CSY0 + 15,
-     "dvorní fasáda: vlevo jih, vpravo sever; čísla pod terénem jsou osy pilířů (4a)", 3.6, INK),
+     "dvorní fasáda: vlevo jih, vpravo sever; čísla pod terénem označují osy pilířů", 3.6, INK),
     ("c-pozn", CSX0 + 6, CSY1 - 25,
      "Předpoklady: pilíře široké 0,6 m; okna patra 0,7 m, parapet +9,5, hrot +11,1; dvorní okna sálu a jižní okno\n"
      "ve výškách oken v hradbě; opěráky +6,2 až +7,0 (i nárožní). Nekresleno: přízemní otvory, severozápadní hradba\n"
@@ -1002,9 +1000,10 @@ L("e3-szk-dv-otvor", [_nwq(LW_DS0, 0.0), _nwq(LW_DS1, 0.0), _nwq(LW_DS1, LW_SUP)
   style="dashed", closed=True, fill="#ffffff")                     # opening at +7, the support below stays solid
 swing("e3-szk-dv", _nwq(LW_DS0, LW_SUP), LW_NWD, LW_NWN, LW_DW)       # opens into the wing
 EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]        # above the cut
-EXTRA_TEXT.append(("e3-szk-dv-t", 15.0, -253.0, "zamykací dveře\nna ochoz +7", 3.5, INK))
+EXTRA_TEXT.append(("e3-szk-dv-t", 24.0, -276.0, "zamykací dveře\nna ochoz +7", 3.5, INK))
+L("e3-szk-dv-odkaz", [(23.0, -273.0), _nwq((LW_DS0 + LW_DS1) / 2, LW_SUP / 2)], sw=0.6)
 EXTRA_TEXT = [(t_[0], 37.5, -223.5, *t_[3:]) if t_[0] == "e2-vez-t" else t_ for t_ in EXTRA_TEXT]   # clear of buttresses
-EXTRA_TEXT.append(("e3-szk-t", 40.0, -281.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
+EXTRA_TEXT.append(("e3-szk-t", 40.0, -295.0, "SZ křídlo,\npodloubí\n(etapa 3)", 5, INK))
 # review 1, R1-1c: door from the turret shaft to the mezzanine (+3.8), on the shaft face towards the wing; the passage
 # into the wing runs under the upper end wall, about 1.1 m from that face. Above the cut: dashed, no masonry erased
 # (the courtyard door of the ground floor lies partly under it). (s, w): out of the shaft axis, along the face
@@ -1015,8 +1014,7 @@ LW_MD = Polygon([_md(a_, b_ * LW_MDW / 2) for a_, b_ in ((TUR_r - 1, -1), (TUR_R
 L("e3-szk-dvm-otvor", list(LW_MD.exterior.coords), sw=1.5, style="dashed", closed=True)
 swing("e3-szk-dvm", _md(TW, -LW_MDW / 2), uvv(_dt), uvv(_dn), LW_MDW)   # opens into the passage, hinged on the support side
 EXTRA_LINES[-2:] = [(*l_[:3], "dashed", *l_[4:]) for l_ in EXTRA_LINES[-2:]]
-L("e3-szk-dvm-odkaz", [(10.0, -260.3), _md(TW - 1.5, 0.0)], sw=0.6)
-EXTRA_TEXT.append(("e3-szk-dvm-t", 11.0, -264.0, "dveře z věžičky\ndo mezipatra +3,8", 3.5, INK))
+EXTRA_TEXT.append(("e3-szk-dvm-t", 11.0, -267.5, "dveře z věžičky\ndo mezipatra +3,8", 3.5, INK))
 # review 1, R1-2: the wing is closed towards the turret: light infills 0.5 m (LW_WT) across the two openings beside the
 # end wall, from the mezzanine (+3.8) up to the roof; above the cut: dashed. They follow the two oblique sides of the
 # clearance octagon and are mitred to the end wall. Support side: on the turret side of that line (the leaf of the door
@@ -1389,7 +1387,7 @@ TOP_TEXT = (*globals().get("TOP_TEXT", ()), "w-dvere-mez-t", "w-kota-mez-t")
 L("w-kota-mez", [(_wmx - 21, _wmy), (_wmx, _wmy)], sw=0.6)
 
 def _w_court_access():
-    # Project the plan into the elevation; P1 hides part of the doorway and the first treads.
+    # Project the plan into the elevation; P1 hides part of the doorway, platform and stairs.
     def edges(id_, pts_):
         ln_ = LineString([Wv(*p_) for p_ in pts_])
         for style_, g_ in (("solid", ln_.difference(_w_hide)), ("dashed", ln_.intersection(_w_hide))):
@@ -1439,7 +1437,7 @@ EXTRA_TEXT += [
     ("w-pozn", WSX0 + 6, WSY1 - 24,
      "Předpoklady: okna 0,7 m (jedno na pole): mezipatro +4,8 / 5,8 / 6,3, patro +8,0 / 9,0 / 9,5; oblouky lomené +1,8 až\n"
      "+3,4; opěráky +6,2 až +7,0, příložky +5,4 až +6,0. Nekresleno: knihovna (stojí před patou věžičky), věž, vnitřek\n"
-     "podloubí a podpora za oblouky, odvodnění. Dveře do mezipatra a části dvorního vstupu za opěrákem čárkovaně.\n"
+     "podloubí a podpora za oblouky, odvodnění. Čárkovaně: dveře do mezipatra a skryté hrany za pilířem P1.\n"
      "Dveře do dvora: práh +1,5, nadpraží +3,3; venku sedm stupňů a podesta.\n"
      "Čelo u věžičky je od +3,8 po střechu uzavřené lehkými výplněmi 0,5 m; střecha kryje i výplň u podpory.", 3.2, INK),
 ]
@@ -1540,7 +1538,7 @@ EXTRA_TEXT += [
     ("x-t-celni", *Zv(E_GABLE - 31, 6.0), "čelní zeď\n0,78 m", 3.2, INK),
     ("x-titul", ZSX0 + 6, ZSY0 + 4, "Přijímna, etapa 3 (návrh): příčný řez", 6, INK),
     ("x-podtitul", ZSX0 + 6, ZSY0 + 15,
-     "řez kolmo k průčelí u komína (v = 90), pohled k věži: vlevo nádvoří, vpravo nadezděná jihozápadní hradba", 3.2, INK),
+     "řez kolmo k průčelí u komína, pohled k věži: vlevo nádvoří, vpravo nadezděná jihozápadní hradba", 3.2, INK),
     ("x-pozn", ZSX0 + 6, ZGY + 24,
      "Chodba +7,0 široká 1,2 m, rámeček = podchozí výška 2,0 m: čárkovaně za řezem, tečkovaně u komína (o 0,6 m dál\n"
      "od hradby). Předpoklady (návrh, bez statického výpočtu): pozednice 0,18 m, trámy 0,4 m, nadezdění 0,9 m,\n"
@@ -1709,7 +1707,7 @@ EXTRA_TEXT += [
      "kolmo na průčelí: vlevo věž, vpravo knihovna (zjednodušeně: jižní štít spodní lodi, patro etapy 3 za ním)",
      3.2, INK),
     ("y-pozn", PSX0 + 6, PSY1 - 28,
-     "Předpoklady (návrh): severní valba ≈65° od okapu +9,1 u v = 58; okap přístavku vodorovný +4,0; pult stoupá\n"
+     "Předpoklady (návrh): severní valba ≈65° od okapu +9,1; okap přístavku vodorovný +4,0; pult stoupá\n"
      "k věži nejvýš na +5,5; dveře vysoké 2,05 m; osy oken; okno přístavku s parapetem +1,5. Okna: 0,5 × 0,9 m od\n"
      "+1,5; lomená 0,7 m na +4,8 / 5,8 / 6,3 a +7,7 / 8,2 / 8,6. Nekresleno: dílna, střecha nad klínem, okno věže.", 3.2, INK),
 ]
@@ -1759,12 +1757,14 @@ assert set(_NEUTRAL) <= {t_[0] for t_ in EXTRA_TEXT}
 EXTRA_TEXT = [(t_[0], t_[1], t_[2], _NEUTRAL.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
 
 def FINISH_PLAN():
-    """legend row of the dashed outline, between the style rows and the line rows of etapa0.py"""
+    """legend of the dashed upper outlines and the mezzanine detail"""
     x_, y_ = LEGEND_ANCHOR[0], LEGEND_ANCHOR[1] + 51 + 12 * len(EXTRA_LEGEND)
-    EXTRA_LEGEND.extend([None, None]); _finish_v2(); del EXTRA_LEGEND[-2:]
-    for id_, dy_, txt_ in (("leg-patro", 0, "patro knihovny (etapa 3), obrys"),
-                           ("leg-szk", 12, "SZ křídlo (etapa 3), patro +7 m, obrys")):
-        L(id_, [(x_, y_ + dy_ + 3.5), (x_ + 22, y_ + dy_ + 3.5)], sw=3.0, style="dashed")
+    EXTRA_LEGEND.extend([None] * 3); _finish_v2(); del EXTRA_LEGEND[-3:]
+    for id_, dy_, sw_, txt_ in (
+            ("leg-patro", 0, 3.0, "obrysy výše: patro knihovny, patro SZ křídla +7\n"
+                                  "a úroveň +7 v Přijímně (chodba, pavlač, lávka)"),
+            ("leg-mezipatro", 24, 1.0, "u věžičky: vnitřní schody, podesta a průchod do mezipatra +3,8")):
+        L(id_, [(x_, y_ + dy_ + 3.5), (x_ + 22, y_ + dy_ + 3.5)], sw=sw_, style="dashed")
         EXTRA_TEXT.append((id_ + "-t", x_ + 28, y_ + dy_ - 1, txt_, 7, INK))
 
 # ---------- section 8 (fix-r1, R1-1a/b): way from the wall walk through the stair turret to the library ----------
@@ -1867,8 +1867,8 @@ EXTRA_TEXT += [
     ("k-titul", KSX0 + 6, KSY0 + 4, "Věžička: z ochozu do knihovny (návrh)", 6, INK),
     ("k-a-titul", KSX0 + 6, KSY0 + 17, "A. řez osou nového otvoru: vlevo ochoz, vpravo vřeteno", 3.6, INK),
     ("k-pozn", KSX0 + 6, KSY1 - 24,
-     "Návrh bez statického výpočtu. Otvor v severní šikmé stěně dříku, osa kolmo na stěnu do středu vřetene\n"
-     "(rozhodnutí mastera, varianta A). Schody uvnitř dříku pod +7,0 se zde neřeší.", 3.2, INK),
+     "Návrh bez statického výpočtu. Otvor v severní šikmé stěně dříku, osa kolmo na stěnu do středu vřetene.\n"
+     "Schody uvnitř dříku pod +7,0 nejsou v tomto řezu zakreslené.", 3.2, INK),
 ]
 # B: plan at the floor of the superstructure (+8.0..8.3), turned as the main plan: cut, trimmers, walk profile
 KBK, KBR = 2.6, 27.0                                               # scale; radius of the drawn detail
@@ -2091,7 +2091,6 @@ R2_SOFFIT = 0.2                                                     # assumed th
 R2_WALK_R = 6.1                                                     # radius of the walking line (sketch units)
 R2_HEAD = math.ceil((360.0 - (R2_TH1 - R2_TH0)) / R2_STEP) * R2_RISE - R2_SOFFIT     # lowest point above the landing
 R2_SILL, R2_DOOR_COURT = 1.5, 3.3                                   # courtyard door below: threshold, lintel (R2-1d)
-R2_TXY, R2_LEAD = (-16.0, -325.0), (-13.0, -307.5)                  # plan label, start of its leader
 _r2a = math.degrees(math.asin(4.5 / TUR_r)), math.degrees(math.asin(LW_MDW / 2 / TUR_r))   # half angles of the doors
 assert R2_TH0 <= -_r2a[0] and R2_TH1 >= 135.0 + _r2a[1]             # both doorways lie wholly at the landing
 assert R2_HEAD >= 2.0 and math.radians(R2_STEP) * R2_WALK_R * UNIT_M >= 0.22
@@ -2130,8 +2129,6 @@ for _i, _w in enumerate((-LW_MDW / 2 - 0.5, 0.0, LW_MDW / 2 + 0.5)):     # offse
     R2_JOISTS.append((LineString([_r2nt(_n0 - R2_BEAR, _t), _r2nt(R2_TRN, _t)]), _n0))
     assert R2_JOISTS[-1][0].intersection(uoct(TUR_C, TUR_R)).length >= R2_BEAR - 0.05
     L(f"e3-r2-tram-{_i}", list(R2_JOISTS[-1][0].coords), sw=1.2, style="dashed")
-EXTRA_TEXT.append(("e3-r2-t", *R2_TXY, "podesta a podlaha +3,8\nnad sebou: dvůr +1,5 /\nmezipatro +3,8; venku\n7 stupňů a podesta", 3.2, INK))
-L("e3-r2-odkaz", [R2_LEAD, _r2nt(11.5, -8.5)], sw=0.6)
 # The lower route is drawn at scale in the separate R3-1b section.
 for _i, _u in enumerate((-TW, TW)):                                 # break marks at the foot of the upper sketch
     _x, _y = Nv(_u, NH0)
@@ -2202,7 +2199,7 @@ EXTRA_TEXT += [
     ("g-titul", GSX0 + 6, GSY0 + 4, "Jižní štít knihovny (návrh): svislý řez", 6, INK),
     ("g-podtitul", GSX0 + 6, GSY0 + 15, "řez vedle štítového okna, nad jeho hrotem: vlevo jih, vpravo patro", 3.6, INK),
     ("g-pozn", GSX0 + 6, GSY1 - 14,
-     "Rozhodnutí mastera, návrh bez statického výpočtu. Uložení a přesah stěny patra nejsou ověřené.", 3.2, INK),
+     "Návrh bez statického výpočtu. Uložení a přesah stěny patra nejsou ověřené.", 3.2, INK),
 ]
 print("R2-2: stit do", H_RIDGE, "| tl. spodni m", round((E_GABLE - UL) * UNIT_M, 3), "nad +8.6 m", round(SG_THIN * UNIT_M, 3),
       "| odstupek m", round(SG_LEDGE * UNIT_M, 3), "| presah steny patra m", round((LS_T - SG_LEDGE) * UNIT_M, 3),
@@ -2236,8 +2233,20 @@ L("e3-r2-venku-schody", list(R2_STEPS.exterior.coords), sw=1.5, closed=True)
 for _j in range(1, R2_NO - 1):
     _s = R2_PS + _m(R2_TRO) * _j
     L(f"e3-r2-venku-stupen-{_j}", [_r2sw(_s, -R2_OW), _r2sw(_s, R2_OW)], sw=1.0)
-_chevron("e3-r2-venku-sipka", _r2sw(R2_PS + 1.5, 0.0), (_r2sw(0, 0)[0] - _r2sw(1, 0)[0], _r2sw(0, 0)[1] - _r2sw(1, 0)[1]),
-         3.5, INK, 1.0, closed=True)
+_r2_tip = _r2sw(R2_PS + 1.5, 0.0)
+_r2_tail = _r2sw(R2_PS + 11.5, 0.0)
+L("e3-r2-venku-smer", [_r2_tail, _r2_tip], sw=1.0)
+_chevron("e3-r2-venku-sipka", _r2_tip, _unit(_r2_tail, _r2_tip), 3.5, INK, 1.0)
+EXTRA_TEXT += [
+    ("e3-r2-nahoru-t", 14.0, -233.0, "nahoru", 3.2, INK),
+    ("e3-r2-venku-t", 23.0, -254.0, "dveře do dvora +1,5,\nvenku 7 stupňů\na podesta", 3.2, INK),
+    ("e3-r2-uvnitr-t", -16.0, -325.0, "uvnitř 10 stupňů\nna podestu +3,8", 3.2, INK),
+]
+_r2_door_face = uoct(TUR_C, TUR_R).boundary.intersection(LineString([_r2sw(0, 0), _r2sw(R2_PS, 0)]))
+_r2_mez_opening = LW_MD.difference(R2_PLAT).representative_point()
+L("e3-r2-venku-odkaz", [(22.0, -248.0), _r2_door_face.coords[0]], sw=0.6)
+L("e3-szk-dvm-odkaz", [(10.0, -263.8), _r2_mez_opening.coords[0]], sw=0.6)
+L("e3-r2-uvnitr-odkaz", [(-13.0, -315.0), rt_pol(R2_E1 + R2_SWI * 2 / (R2_NI - 1), R2_WALK_R)], sw=0.6)
 # the leaf of the courtyard door opens outwards over the platform
 _r2sec = {l_[0]: l_[1] for l_ in EXTRA_LINES if l_[0].startswith("dv-vez-dvur")}
 R2_SWING = Polygon([_r2sec["dv-vez-dvur-kridlo"][0]] + _r2sec["dv-vez-dvur-oblouk"])
@@ -2309,13 +2318,17 @@ _jbox("mezipatro-podlaha", J_BEAM, J_END, LQ_MB1, LQ_MFL, "#ffffff")
 for _i, _s in enumerate((J_BEAM, J_BEAM + 0.7)):
     _jbox(f"mezipatro-tram-{_i}", _s, _s + 0.2, LQ_MB0, LQ_MB1, "#e9d8bd")
 
-# The first part of the overhead flight above the landing locates the minimum headroom.
+# The upper flight enters the developed section one full turn above the landing.
 _j_soffit = R2_H + R2_HEAD
 _j_over_end = J_LAND + _j_walk_radius * math.radians(R2_STEP * math.ceil(R2_SWI / R2_STEP) - R2_SWI)
-_j_over_next = _j_over_end + math.radians(R2_STEP) * _j_walk_radius
-for _id, _h in (("podhled", _j_soffit), ("stupne", _j_soffit + R2_SOFFIT)):
-    _JL(f"horni-{_id}", [(J_LAND, _h), (_j_over_end, _h), (_j_over_end, _h + R2_RISE),
-                         (_j_over_next, _h + R2_RISE)], sw=1.0, style="dashed")
+_j_upper_tread = _j_walk_radius * math.radians(R2_STEP)
+_j_upper = _jflight(_j_over_end - 3 * _j_upper_tread, _j_soffit + R2_SOFFIT - 3 * R2_RISE, 5, _j_upper_tread, R2_RISE)[1:]
+_j_upper.append((_j_over_end + 2 * _j_upper_tread, _j_upper[-1][1]))
+# Small tread nosings keep the section continuous; the soffit stays on the projected tread intervals.
+_j_nosing = [_j_upper[0]] + [(s_ - 0.05, h_) for s_, h_ in _j_upper[1:-1]] + [_j_upper[-1]]
+_JL("horni-rameno", _j_nosing + [(s_, h_ - R2_SOFFIT) for s_, h_ in reversed(_j_upper)],
+    sw=1.0, closed=True, fill="#e9ecef")
+_jt("horni-rameno", _j_upper[0][0] - 1.1, _j_upper[-1][1] + 0.32, "horní rameno schodiště")
 _j_dim = (J_LAND + _j_over_end) / 2
 _JL("kota-vyska", [(_j_dim, R2_H), (_j_dim, _j_soffit)], sw=0.7)
 for _i, _h in enumerate((R2_H, _j_soffit)):
@@ -2346,6 +2359,9 @@ EXTRA_TEXT += [
     ("j-titul", JSX0 + 6, JSY0 + 4, "Řez schodištěm věžičky", 6, INK),
     ("j-podtitul", JSX0 + 6, JSY0 + 15, "Rozvinutý řez po trase chůze z nádvoří do mezipatra", 3.6, INK),
 ]
+
+if SOUTH:
+    LABEL_MOVE["51chL4zBETYnYP7Ki8v8N"].update(x=169.75, y=26.56)
 
 PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
 print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
