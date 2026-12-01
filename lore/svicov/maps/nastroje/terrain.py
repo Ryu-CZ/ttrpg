@@ -5,6 +5,8 @@ import json, math, os, random, sys
 SRC, OUT = sys.argv[1], sys.argv[2]
 P = dict(a.split('=') for a in sys.argv[3:])
 def par(k, v): return float(P.get(k, v))
+if par('hill', 0) and not (par('south', 0) and par('river', 0)):
+    sys.exit('chyba: hill=1 vyžaduje současně south=1 a river=1')
 
 # --- key geometry (Excalidraw coords, read from the plan) ---
 PATH = [(146, 264), (195.5, 73.5), (240, -110), (210, -237), (97, -263), (43, -52)]
@@ -167,8 +169,20 @@ if par('south', 0):
     SOUTH = jih.South(globals())
     print('south: axis from J0 %.2f units, to bridge %.2f; level J0 %.4f B %.4f J8 %.4f' % (
         SOUTH.s_end, SOUTH.sB, SOUTH.level(0), SOUTH.level(SOUTH.sB), SOUTH.level(SOUTH.s_end)))
-HF = SOUTH.H if SOUTH else H
-grid = [[HF((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
+# optional (hill=1, user 30. 11. 2026): natural hill independent of the walls and a drained valley; the river,
+# bridge and roads of south=1 are computed above from the old field and stay as they are (kopec.py)
+HILL = None
+if par('hill', 0):
+    import kopec
+    HILL = kopec.Hill(globals(), SOUTH)
+HF = HILL.H if HILL else SOUTH.H if SOUTH else H
+grid = HILL.solve(X0, X1, Y0, Y1, D) if HILL else [[HF((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
+if HILL:
+    st = HILL.stats
+    print('hill: drainage correction raised %d of %d nodes, %d above 0.01 step, largest %.4f at (%g, %g)' % (
+        st['raised_nodes'], st['nodes'], st['over_0_01'], *st['max']))
+    for w in st['fine']:
+        print('hill: fine pass %s raised %d nodes, largest %.4f at (%g, %g)' % (w['window'], w['raised'], *w['max']))
 
 # clip: contours only within an ellipse covering the hachured area
 CX, CY, RX, RY = 110, -60, 330, 400
@@ -290,4 +304,6 @@ d['elements'] = new + d['elements']
 if par('river', 0): d['svicov_river'] = RIVER       # read (and removed) by etapa0.py
 if SOUTH:                                            # read (and removed) by etapa0.py
     d['svicov_south'] = SOUTH.data(); d['svicov_river'] = d['svicov_south']['axis']
+if HILL:                                             # read (and removed) by etapa0.py
+    d['svicov_hill'] = HILL.data({'knihovna': kopec.library_line(), 'vez': kopec.tower_line()})
 json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)

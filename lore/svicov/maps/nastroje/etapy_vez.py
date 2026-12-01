@@ -47,6 +47,10 @@ SEC = unary_union([srect(-RO, -1.0, -RI, H_EAV), srect(RI, -1.0, RO, H_EAV), VAU
 # curtain wall with the wall walk, seen beyond the section on the left
 CUR = unary_union([srect(-RO - 6.0, -1.0, -RO, H_F1)] +
                   [srect(-RO - 6.0 + 1.8 * k, H_F1, -RO - 6.0 + 1.8 * k + 0.9, H_F1 + 1.0) for k in range(3)])
+if HILL:    # section along the entrance axis TC + RD*x (metres); the curtain wall beyond shows above the soil
+    GT, GT_LINE = ground('vez')
+    CUR = CUR.intersection(Polygon([Sv(x, h) for x, h in GT_LINE(-RO - 6.0, -RO)] +
+                                   [Sv(-RO, H_F1 + 2.0), Sv(-RO - 6.0, H_F1 + 2.0)]))
 NEW_BODIES += [("rez-vez", SEC, 'empty'), ("rez-hradba", CUR, 'empty')]
 for k, hh in enumerate((H_F2, H_F3, H_F4)):                       # timber floors
     L(f"t-strop-{k}", [Sv(-RI, hh), Sv(RI, hh), Sv(RI, hh - 0.3), Sv(-RI, hh - 0.3)], sw=1.0, closed=True)
@@ -76,10 +80,21 @@ L("t-makovice-tyc", [Sv(0, H_APX), Sv(0, H_MAK)], sw=1.5)
 L("t-makovice", list(circle(Sv(0, H_MAK - 0.7), 0.45 * M1, 16).exterior.coords), sw=1.0, closed=True, fill="#ffffff")
 _kx = RI + 0.45; _kh = H_ZLOM + (ZX - _kx) / ZX * (H_APX - H_ZLOM)      # roof height at the chimney
 L("t-komin", [Sv(_kx - 0.45, H_EAV + 0.35), Sv(_kx + 0.45, H_EAV + 0.35), Sv(_kx + 0.45, _kh + 1.6), Sv(_kx - 0.45, _kh + 1.6)], sw=1.5, closed=True, fill="#ffffff")
-L("t-teren", [Sv(-RO - 7.0, 0), Sv(RO + 1.5, 0)], sw=1.5)
+if HILL:    # soil outside the masonry from the height field; the floor inside the tower stays at +-0
+    L("t-teren", [Sv(x, h) for x, h in GT_LINE(-RO - 7.0, -RO)], sw=1.5)
+    L("t-teren-v", [Sv(x, h) for x, h in GT_LINE(RO, RO + 1.5)], sw=1.5)
+    L("t-podlaha", [Sv(-RI, 0), Sv(RI, 0)], sw=1.5)
+else:
+    L("t-teren", [Sv(-RO - 7.0, 0), Sv(RO + 1.5, 0)], sw=1.5)
 for k in range(int((2 * RO + 8.5) / 0.75) + 1):
     x_ = -RO - 7.0 + 0.75 * k
-    L(f"t-teren-s{k}", [Sv(x_, 0), Sv(x_ - 0.35, -0.4)], sw=0.8)
+    h0_ = h1_ = 0.0
+    if HILL:
+        if x_ <= -RO or x_ - 0.35 >= RO:
+            h0_ = GT(x_); h1_ = min(h0_, GT(max(x_ - 0.35, -RO - 7.0)))
+        elif not (x_ - 0.35 >= -RI and x_ <= RI):
+            continue                                       # no soil strokes inside the masonry
+    L(f"t-teren-s{k}", [Sv(x_, h0_), Sv(x_ - 0.35, h1_ - 0.4)], sw=0.8)
 for k, (hh, t_) in enumerate(((0.0, "±0 nádvoří"), (H_F1, "+7 vstup"), (H_F2, "+11"), (H_F3, "+15"),
                               (H_F4, "+19"), (H_EAV, "+22,5 koruna zdiva"), (H_OKAP, "+25,6 okap"), (H_APX, "+33 vrchol"))):
     L(f"t-kota-{k}", [Sv(RO + 2.6, hh), Sv(RO + 3.6, hh)], sw=1.0)

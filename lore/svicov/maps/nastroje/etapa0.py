@@ -11,10 +11,22 @@ Decisions of the user (30. 11. 2026) that belong to phase 0 and were applied bac
 Drawing fixes: gate passages square to the walls (main gate 2.5 m for a cart, inner gate 2 m), one smooth
 path from the main gate to the summit instead of the straight sketch segments.
 Proposal of the drawing, not canon: exact positions and sizes of well, passages and path."""
-import os
+import bisect, os
 
 RIVER = d.pop('svicov_river', None)                  # stream course traced by terrain.py (river=1)
 SOUTH = d.pop('svicov_south', None)                  # terrain.py south=1: river round the south, bridge (jih.py)
+HILL = d.pop('svicov_hill', None)                    # terrain.py hill=1: natural hill and terraces (kopec.py)
+def ground(name):
+    """Terrain along an inset line, sampled from the final height field: metres above the courtyard datum
+    Z_REF (field value at the well). Returns g(u) and line(a, b) = [(u, h)] between a and b."""
+    rows = HILL['profiles'][name]
+    us = [r[0] for r in rows]; hs = [r[3] - HILL['z_ref'] for r in rows]
+    def g(u):
+        assert us[0] - 1e-9 <= u <= us[-1] + 1e-9, (name, u)
+        i = min(max(bisect.bisect_right(us, u) - 1, 0), len(us) - 2)
+        return hs[i] + (u - us[i]) / (us[i + 1] - us[i]) * (hs[i + 1] - hs[i])
+    def line(a, b): return [(a, g(a))] + [(u, h) for u, h in zip(us, hs) if a < u < b] + [(b, g(b))]
+    return g, line
 LEGEND_ANCHOR = (-200, 565) if SOUTH else (-200, 262)
 TEXT_FIT = bool(SOUTH)                               # multi-line labels fully visible in Excalidraw
 CONTOUR_KEYS = 'a0'                                  # gorge contours exceed the 123 keys of prefix 'a'
@@ -111,6 +123,8 @@ ROAD = [(195.4, 74.8), GM, _along(GM, GDIR, 14), (209.0, 20.0), (219.0, -20.0), 
         _along(G1, G1N, 16), _along(G1, G1N, 6), G1, _along(G1, G1N, -6),
         _along(G2, G2N, 6), G2, _along(G2, G2N, -6), _along(G2, G2N, -16),
         (140.0, -254.0), (108.0, -246.0), (80.0, -215.0), (55.0, -168.0), (46.0, -112.0), (42.0, -62.0)]
+if HILL:    # kopec.py shaped the road profile along these control points; they must match the drawn path
+    assert len(ROAD) == len(HILL['road_ctl']) and all(math.dist(a, b) < 1e-6 for a, b in zip(ROAD, HILL['road_ctl']))
 ROAD_PTS = _chaikin(ROAD)
 L("e-cesta", ROAD_PTS, sw=4.0, style="dotted", color="#2f9e44")
 

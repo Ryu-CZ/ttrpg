@@ -246,6 +246,10 @@ for x0, x1 in ((E_GABLE + 2, U1),):
         merl.append(Polygon([Ev(m, H_WALL), Ev(m + 0.9 * M1, H_WALL), Ev(m + 0.9 * M1, H_WALL + 1.0), Ev(m, H_WALL + 1.0)]))
         m += 1.8 * M1
 ROM_E = unary_union([ROM_E] + merl).difference(WINS_E)
+if HILL:    # the wall is visible down to the terrain at its outer face (same field and datum as the plan)
+    GE, GE_LINE = ground('knihovna')
+    ROM_E = Polygon([Ev(u, h) for u, h in GE_LINE(U0, U1)] + [Ev(U1, H_WALL), Ev(U0, H_WALL)])
+    ROM_E = unary_union([ROM_E] + merl).difference(WINS_E)
 GOT_E = Polygon([Ev(TUR_C[0], H_WALL), Ev(E_GABLE, H_WALL), Ev(E_GABLE, H_EAVE), Ev(TUR_C[0], H_EAVE)])
 NEW_BODIES += [("pohled-hradba", ROM_E, 'empty'), ("pohled-nadezdeni", GOT_E.difference(WINS_E), 'solid')]
 for k, c in enumerate(WIN_U):                           # outline + mullion of each lancet window
@@ -282,10 +286,15 @@ L("p-vez-makovice-tyc", [Ev(CXT, H_TOP), Ev(CXT, H_TOP + 1.0)], sw=1.5)
 L("p-vez-makovice", list(circle(Ev(CXT, H_TOP + 0.55), 0.3 * M1, 16).exterior.coords), sw=1.0, closed=True, fill="#ffffff")
 H_TOP += 1.4                                                 # label above the finial
 # terrain at the foot of the wall
-L("p-teren", [Ev(U0 - 6, H_FOOT - 0.4), Ev(U0, H_FOOT), Ev(U1, H_FOOT), Ev(U1 + 6, H_FOOT - 0.6)], sw=1.5)
+if HILL:
+    L("p-teren", [Ev(u, h) for u, h in GE_LINE(U0 - 6, U1 + 6)], sw=1.5)
+else:
+    L("p-teren", [Ev(U0 - 6, H_FOOT - 0.4), Ev(U0, H_FOOT), Ev(U1, H_FOOT), Ev(U1 + 6, H_FOOT - 0.6)], sw=1.5)
 for k in range(int((U1 - U0) / 6) + 1):
     x_ = U0 + 6 * k
-    L(f"p-teren-s{k}", [Ev(x_, H_FOOT), Ev(x_ - 3, H_FOOT - 0.45)], sw=0.8)
+    h_ = GE(x_) if HILL else H_FOOT
+    if HILL and GE(x_ - 3) < h_ - 0.45: continue                # too steep here: the stroke would end in the air
+    L(f"p-teren-s{k}", [Ev(x_, h_), Ev(x_ - 3, h_ - 0.45)], sw=0.8)
 # height marks on the left
 for k, (hh, t_) in enumerate(((0.0, "±0 nádvoří"), (3.8, "+3,8 podlaha sálu"), (H_WALL, "+7 koruna hradby"), (H_EAVE, "+8,6 římsa"))):
     L(f"p-kota-{k}", [Ev(U0 - 12, hh), Ev(U0 - 2, hh)], sw=1.0)
