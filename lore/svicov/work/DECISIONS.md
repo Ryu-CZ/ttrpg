@@ -87,3 +87,12 @@ Uživatel zadal etapu 3 náčrtem a vizí `maps/svicov-plan-etapa3-vize.excalidr
 - **SZ křídlo: varianta 2a-A** – nižší klenuté podloubí do +3,4, mezipatro +3,8, patro +7,0, vnější opěráky jako knihovna.
 - **Topení Přijímny:** v etapě 3 kamna; v další etapě, až se sem rozšíří knihovna, se odstraní.
 - Důsledek pro kánon: hlavní ubytování od etapy 3 je Přijímna (LORE.md dosud uvádí kuchyni jako budoucí hlavní ubikace) – upravit LORE.
+
+## 005 — most pod věží na JZ (uživatel, 1. 12. 2026)
+
+- Náčrt `005-most-pod-vezi/uzivatel-nacrt-most-pod-vezi.png`. Plošina pod srázem věže zůstává a nese cestu. Nahrazuje variantu A z `003-prirozeny-kopec/most.md` (most na JV a příchod po východním rameni).
+- Most přes řeku jihozápadně pod věží, v místě kde řeka teče nejblíž pod srázem. Cesta od něj vede na východ po plošině pod věží a pak stoupá k severovýchodu k bráně.
+- Důvod uživatele: útočníci jsou po celé cestě pod palbou z věže a hradby; méně místa pro obléhací stroje před první branou.
+- Místo starého mostu na JV: most odstraněn, svah upraven na sráz (bílé vrstevnice v náčrtu). Stará cesta od mostu k bráně zaniká.
+- **Platí od etapy 1** (cesta vedla pod věží vždy). Mění se v1, v2 i v3; otisky v README se aktualizují.
+- Poznámka mastera: příchozí od mostu má hrad po levici (krytý štítem), opak pravidla Vitruvia 1.5.2. Uživatel rozhoduje podle palby a prostoru u brány; nechává se.
