@@ -143,3 +143,6 @@ Doběh paty schodů (6–38 j.) u K07/K08 se smí měnit jen vně nové paty hra
 
 ## Pauza (master, 2. 12. 2026 15:00)
 Práce pozastavena do 20:00 kvůli dražšímu usage. Builder b zapíše stav do result-b.md. Po 20:00: dokončit b, revize, pak c (R0,R2,R3) a d.
+
+## Modely workerů: bez claude-bridge (uživatel, 2. 12. 2026)
+`claude-bridge/*` v pi se nepoužívá (drahé, uživatel bridge odinstaluje). Reviewer (musí být jiná rodina než builder gpt-6.2-sol): nativní Claude harness `herdr agent start reviewer --kind claude --pane wA:p7 -- --model sonnet --effort medium`; alternativně codex `gpt-6.1-terra`. Builder zůstává pi `openai-codex/gpt-6.2-sol`.
