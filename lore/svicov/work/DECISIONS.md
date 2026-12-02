@@ -155,3 +155,6 @@ Jedna další iterace horní +10 K05/K06; přijetí kritéria 7 s výjimkami, po
 
 ## 007 — brief b přijat (master, 2. 12. 2026)
 Terén u paty přijat po revizích b-1 a b-2 (0 nálezů v kole 2). Výjimky: G1/K13, kritérium 7 (R ≥ 3,0 m, izolované). Pracovní výstupy v `work/007-hradby-teren/build/`; odevzdané plány v `maps/` zatím beze změny (přepíše brief d). Následuje brief c (R0, R2, R3).
+
+## 007 — brief c přijat (master, 2. 12. 2026)
+Římsy v řezech a pohledech přijaty po revizi c-1 (3 drobné nálezy, bez změn výkresů). Mrtvý pás u paty po úpravě 0,36–0,63 m (před 0). Následuje brief d (regenerace v1–v3).

@@ -59,3 +59,9 @@ done
 "$py" -B "$b/zkontroluj-c.py"
 sha256sum -c <(tail -n +3 "$b/otisky-c.txt")
 ```
+
+## Poznámky mastera po revizi c-1 (2. 12. 2026)
+- Nález 1: mrtvý pás A–A 0,63 m (tabulka) vs. ≈ 0,51 m hrubý přepočet reviewera – rozdíl vysvětlen sklonem terénu a krycím kamenem +0,08 m; řád a pořadí sedí.
+- Nález 2: „před = 0,00 m" platí jen pro svislý líc pod okem; neznamená, že dnes nic není skryté.
+- Nález 3: tloušťka paty pod lávkou se dokládá v řezech A–A a B–B (rozhodnutí `answer-c.md`).
+- Žádná úprava výkresů; kolo 2 vynecháno (bez změn v obsahu, jen zápis).
