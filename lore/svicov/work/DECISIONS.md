@@ -152,3 +152,6 @@ G1/K13: předhradí a práh G1 se nemění; zlom svahu u paty se tam nevynucuje 
 
 ## 007 — odpověď na returned-b3 (master, 2. 12. 2026)
 Jedna další iterace horní +10 K05/K06; přijetí kritéria 7 s výjimkami, pokud R ≥ 3,0 m a nejsou souvislé; jinak zapsat a hotovo. `build/answer-b3.md`.
+
+## 007 — brief b přijat (master, 2. 12. 2026)
+Terén u paty přijat po revizích b-1 a b-2 (0 nálezů v kole 2). Výjimky: G1/K13, kritérium 7 (R ≥ 3,0 m, izolované). Pracovní výstupy v `work/007-hradby-teren/build/`; odevzdané plány v `maps/` zatím beze změny (přepíše brief d). Následuje brief c (R0, R2, R3).
