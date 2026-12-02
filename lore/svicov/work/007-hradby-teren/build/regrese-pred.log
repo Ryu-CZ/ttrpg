@@ -1,0 +1,16 @@
+path profile: [0.04, 0.94, 2.22, 3.11, 4.0, 5.16, 6.01, 6.81, 8.04, 8.91, 9.31, 9.95, 11.16, 11.1, 11.15, 11.19, 11.21, 11.55, 11.9, 12.25, 12.6]
+downhill steps on path: []
+levels -4 .. 12 lines 50
+path profile: [0.04, 0.89, 2.16, 2.98, 3.9, 4.93, 5.73, 6.49, 7.67, 8.51, 8.88, 9.48, 11.11, 11.1, 11.15, 11.19, 11.21, 11.55, 11.9, 12.25, 12.6]
+downhill steps on path: []
+levels -4 .. 12 lines 49
+contours 62 walls 230 rock 35 rest 9 total 362
+stream x range -294.9 -15.899999999999999
+south: axis from J0 577.36 units, to bridge 254.48; level J0 -7.0000 B -7.2545 J8 -7.5774
+path profile: [0.0, 0.72, 1.78, 2.83, 3.9, 4.93, 5.73, 6.49, 7.67, 8.51, 8.88, 9.48, 11.11, 11.1, 11.15, 11.19, 11.21, 11.55, 11.9, 12.25, 12.6]
+downhill steps on path: []
+levels -7 .. 12 lines 58
+contours 99 walls 268 rock 35 rest 4 total 445
+62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748  ../../work/007-hradby-teren/build/base-pred.excalidraw
+3557275474b2f2bb4b582c2aeed65d288c7fddbb082af8567a07947a95f3c868  ../../work/007-hradby-teren/build/default-pred.excalidraw
+3fe38bcd3720e2870284e018ba052d22286bc83939c1102d0a7baba29c90d606  ../../work/007-hradby-teren/build/old-pred.excalidraw

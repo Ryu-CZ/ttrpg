@@ -130,3 +130,7 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 - **Krby a komíny v předhradí:** K-B, strážce bydlí nad průjezdem brány, krb v komíně ve východním pilíři brány; sklad mezi strážcem a čítárnou; čítárna má komín na požární příčné zdi (dva průduchy).
 - Koruna a ochoz východní hradby (+7,0) zůstávají předpokladem etapy 4 (ASSUMPTIONS), dokud se nezměří.
 - Pořadí: nejdřív 007 (úprava hradeb a terénu, mění v1–v3), potom kreslení v4 (K0–K9). Pravopis „Rychta“ zatím čeká na potvrzení.
+
+## 007 — odpověď na returned-a (master, 2. 12. 2026)
+- Vůle cesty u G1 se měří od okraje pásu cesty (≥ 0,50 m); zesílení hradby se u ostění G1 zužuje náběhem, tloušťka patky 1,8–2,0 m platí jinde. Detail v `work/007-hradby-teren/build/answer-a.md`.
+- Regrese pro 007 proti zaznamenanému HEAD; historické hashe OLD (v1/v2 s `ETAPY`) neplatí od popisků z 2. 12. 2026 a staršího posunu popisku stájí; README to uvede.
