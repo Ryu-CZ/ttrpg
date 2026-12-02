@@ -179,3 +179,6 @@ Codex (pi gpt-6.2-sol) narazil na usage limit. Buildery c1, c2 a další jedou d
 
 ## 006 brief c, revize 1 (2026-12-02)
 c1+c2 sloučeny do v4 (commit), review-c-1: 8 nálezů (2 blocking). Rozhodnutí k nálezu 4 (plochy): odchylky od tabulky navrh § 3 jsou přípustné, builder je v `result` zdůvodní (ložnice 10–11 lůžek vyhovuje kánonu „obvykle 7, nejvýš 12“); strážce 10 m² ponechat, pokud dva lidé + krb; jinak zvětšit. Nálezy 1,5,6,7 → c1; 2,3,4,8 → c2.
+
+## 006 brief c přijat (2026-12-02)
+review-c-3: 0 nálezů (kola 1–3: 8 → 2 → 0). v4 sha256 cd86d7de…, v1–v3 beze změny. Reviewer: Claude (builder Claude – dočasná výjimka). Dál brief d.
