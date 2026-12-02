@@ -300,9 +300,80 @@ def _curtain_foot():
     raw = unary_union(extras).difference(CURTAIN_CROWN)
     return raw.difference(unary_union([contact, road_band, outer_band, gate] + ([garden] if garden is not None else [])))
 
+# Old hill drawings without the elevation sample tile still reproduce from their terrain files.
+CURTAIN_VIEWS = bool(HILL and 'curtain_ground' in HILL)
+CURTAIN_COVER_DROP = 0.08  # m; high edge of each coping is at the dimensioned level
+_CURTAIN_ADDED = None
+
+def _curtain_addition():
+    global _CURTAIN_ADDED
+    if _CURTAIN_ADDED is None:
+        _CURTAIN_ADDED = _curtain_foot()
+    return _CURTAIN_ADDED
+
+def curtain_height(p):
+    """Metres from Z_REF, interpolated from the final terrain field at plan point p."""
+    x0, y0, d, rows = HILL['curtain_ground']
+    x, y = (p[0] - x0) / d, (p[1] - y0) / d
+    i, j = int(x), int(y)
+    assert 0 <= x < len(rows[0])-1 and 0 <= y < len(rows)-1, p
+    r, s = x-i, y-j
+    return (1-s)*((1-r)*rows[j][i] + r*rows[j][i+1]) + s*((1-r)*rows[j+1][i] + r*rows[j+1][i+1])
+
+def curtain_face(xy, outside, inside, added_only=False):
+    """Extreme coordinate along a unit-length axis, using the same addition as the main plan."""
+    a, b = xy(outside), xy(inside)
+    ray = LineString([a, b])
+    solids = _curtain_addition()
+    hit = ray.intersection(solids)
+    if not added_only:
+        hit = hit.union(ray.intersection(CURTAIN_CROWN))
+    if hit.is_empty:
+        return None
+    d_ = hit.distance(Point(a))
+    return outside + math.copysign(d_, inside - outside)
+
+def curtain_section(view, xy, co, ci, bottom, top, upper, clip=None):
+    """Return cut body and toe; section axes are in sketch units, heights in metres."""
+    sign = math.copysign(1, co-ci)
+    foot = curtain_face(xy, co + sign*25, ci, added_only=True)
+    assert foot is not None, (co, ci, xy(co))
+    mid = (co + foot)/2
+    founded = min(bottom, curtain_height(xy(foot)) - 0.2)
+    profile = [(ci, bottom), (co, bottom), (co, founded), (foot, founded),
+               (foot, 2.5-CURTAIN_COVER_DROP), (mid, 2.5),
+               (mid, upper-CURTAIN_COVER_DROP), (co, upper), (co, top), (ci, top)]
+    body = Polygon([view(*p) for p in profile])
+    if clip is not None:
+        body = body.intersection(Polygon([view(x, h) for x, h in
+                                         [(co+sign*25, clip), (ci, clip), (ci, top), (co+sign*25, top)]]))
+    return body, foot
+
+def curtain_ground_line(xy, a, b):
+    """Sample a transverse ground line up to and including the toe."""
+    n = max(1, math.ceil(abs(b-a)))
+    return [(x, curtain_height(xy(x))) for x in (a+(b-a)*i/n for i in range(n+1))]
+
+def curtain_dimensions(prefix, view, co, ci, foot, upper, hdim=None):
+    """Dimensions at the high edge of the coping; the low edge slopes outward."""
+    sign = math.copysign(1, co-ci)
+    for k, (h, face) in enumerate(((upper, co), (2.5, (co+foot)/2))):
+        if hdim is None and k: break                     # cropped cut shows only the upper setback
+        a, b = face + sign*5, face + sign*9
+        L(f"{prefix}-rimsa-kota-{k}", [view(face, h), view(a, h), view(b, h)], sw=0.65)
+        tx, ty = view(b, h)
+        EXTRA_TEXT.append((f"{prefix}-rimsa-popis-{k}", tx-8 if sign < 0 else tx+1, ty-5,
+                           f"+{h:.1f}".replace('.', ','), 3.2, INK))
+    if hdim is not None:
+        L(f"{prefix}-pata-kota", [view(foot, hdim), view(ci, hdim)], sw=0.8)
+        for k, x in enumerate((foot, ci)):
+            L(f"{prefix}-pata-kota-{k}", [view(x, hdim-0.18), view(x, hdim+0.18)], sw=0.8)
+        tx, ty = view((foot+ci)/2, hdim)
+        EXTRA_TEXT.append((f"{prefix}-pata-popis", tx-5, ty+2, f"{abs(foot-ci)*UNIT_M:.2f} m".replace('.', ','), 3.2, INK))
+
 def _draw_curtain_foot():
     global MAIN, ALLW
-    added = _curtain_foot()
+    added = _curtain_addition()
     # Snap the zero-width join created by successive intersections, without buffering the inside face.
     from shapely.ops import linemerge, snap
     crown_face = CURTAIN_CROWN.boundary.intersection(added.buffer(0.001)).intersection(MAIN.boundary.buffer(0.001))

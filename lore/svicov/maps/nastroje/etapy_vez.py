@@ -65,8 +65,30 @@ if HILL:    # section along the entrance axis TC + RD*x (metres); the curtain wa
     print('rez veze: teren u lice %.2f m, nejniz do 2 m %.2f | prikos %.0f st, od %+.2f po %.2f m (vyska %.2f, predstup %.2f) | '
           'zaklad %.2f m, %.2f pod terenem u lice' % (GT(RO), G_MIN, TAL_DEG, TAL_TOP, TAL_FOOT, TAL_TOP - TAL_FOOT,
                                                   XFOOT - RO, FND, GT(RO) - FND))
-    CUR = CUR.intersection(Polygon([Sv(x, h) for x, h in GT_LINE(-RO - 6.0, -RO)] +
-                                   [Sv(-RO, H_F1 + 2.0), Sv(-RO - 6.0, H_F1 + 2.0)]))
+    if CURTAIN_VIEWS:
+        def _projected_toe_height(x):
+            xy = lambda v: _along(_along(TC, RD, x/UNIT_M), TD, v)
+            v = curtain_face(xy, 50, -10, added_only=True)
+            assert v is not None, x
+            return curtain_height(xy(v))
+        GTC = _projected_toe_height
+        def _projected_toe_line(a, b):
+            n = math.ceil((b-a)/0.12)
+            return [(x, GTC(x)) for x in (a+(b-a)*i/n for i in range(n+1))]
+        _bottom = _projected_toe_line(-RO - 6.0, -RO)
+        def GTC_LINE(a, b):
+            assert b == -RO
+            return _projected_toe_line(a, -RO-6.0)[:-1] + _bottom
+        _merlons = CUR.intersection(srect(-RO-6.0, H_F1, -RO, H_F1+1.1))
+        CUR = Polygon([Sv(x, h) for x, h in _bottom] + [Sv(-RO, H_F1), Sv(-RO-6, H_F1)]).union(_merlons)
+        for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
+            for j, h in enumerate((2.5, 5.0)):
+                L(f"t-rimsa-{j}-{k}", [Sv(x, h+edge) for x in (-RO-6, -RO)], sw=0.8)
+        EXTRA_TEXT.append(("t-rimsa-popis", *Sv(-RO - 6, 1.65), "římsy +2,5 a +5,0", 3.2, INK))
+    else:
+        GTC, GTC_LINE = GT, GT_LINE
+        CUR = CUR.intersection(Polygon([Sv(x, h) for x, h in GT_LINE(-RO - 6.0, -RO)] +
+                                       [Sv(-RO, H_F1 + 2.0), Sv(-RO - 6.0, H_F1 + 2.0)]))
 NEW_BODIES += [("rez-vez", SEC, 'empty'), ("rez-hradba", CUR, 'empty')]
 for k, hh in enumerate((H_F2, H_F3, H_F4)):                       # timber floors
     L(f"t-strop-{k}", [Sv(-RI, hh), Sv(RI, hh), Sv(RI, hh - 0.3), Sv(-RI, hh - 0.3)], sw=1.0, closed=True)
@@ -97,7 +119,7 @@ L("t-makovice", list(circle(Sv(0, H_MAK - 0.7), 0.45 * M1, 16).exterior.coords),
 _kx = RI + 0.45; _kh = H_ZLOM + (ZX - _kx) / ZX * (H_APX - H_ZLOM)      # roof height at the chimney
 L("t-komin", [Sv(_kx - 0.45, H_EAV + 0.35), Sv(_kx + 0.45, H_EAV + 0.35), Sv(_kx + 0.45, _kh + 1.6), Sv(_kx - 0.45, _kh + 1.6)], sw=1.5, closed=True, fill="#ffffff")
 if HILL:    # soil outside the masonry from the height field; the floor inside the tower stays at +-0
-    L("t-teren", [Sv(x, h) for x, h in GT_LINE(-RO - 7.0, -RO)], sw=1.5)
+    L("t-teren", [Sv(x, h) for x, h in GTC_LINE(-RO - 7.0, -RO)], sw=1.5)
     L("t-teren-v", [Sv(x, h) for x, h in GT_LINE(XFOOT, XR)], sw=1.5)
     L("t-podlaha", [Sv(-RI, 0), Sv(RI, 0)], sw=1.5)
     L("t-zaklad-odkaz", [Sv(RO + 2.55, -1.3), Sv(RO + (TAL_TOP + 0.6) / _tk, -0.6)], sw=0.8)
@@ -109,7 +131,8 @@ for k in range(int((XR + RO + 7.0) / 0.75) + 1):
     h0_ = h1_ = 0.0
     if HILL:
         if x_ <= -RO or x_ - 0.35 >= XFOOT:
-            h0_ = GT(x_); h1_ = min(h0_, GT(max(x_ - 0.35, -RO - 7.0)))
+            g_ = GTC if x_ <= -RO else GT
+            h0_ = g_(x_); h1_ = min(h0_, g_(max(x_ - 0.35, -RO - 7.0)))
         elif not (x_ - 0.35 >= -RI and x_ <= RI):
             continue                                       # no soil strokes inside the masonry
     L(f"t-teren-s{k}", [Sv(x_, h0_), Sv(x_ - 0.35, h1_ - 0.4)], sw=0.8)

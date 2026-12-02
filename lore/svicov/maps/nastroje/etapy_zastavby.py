@@ -246,7 +246,36 @@ for x0, x1 in ((E_GABLE + 2, U1),):
         merl.append(Polygon([Ev(m, H_WALL), Ev(m + 0.9 * M1, H_WALL), Ev(m + 0.9 * M1, H_WALL + 1.0), Ev(m, H_WALL + 1.0)]))
         m += 1.8 * M1
 ROM_E = unary_union([ROM_E] + merl).difference(WINS_E)
-if HILL:    # the wall is visible down to the terrain at its outer face (same field and datum as the plan)
+if CURTAIN_VIEWS:
+    def _lib_toe(u):
+        v = curtain_face(lambda v: P(u, v), -35, 10)
+        assert v is not None, u
+        return v
+    def GE(u):
+        if U0 <= u <= U1:
+            v = _lib_toe(u)
+        else:
+            end, step = (U0, 1) if u < U0 else (U1, -1)
+            w = _lib_toe(end)
+            v = w + (u-end) * (_lib_toe(end+step)-w)/step
+        return curtain_height(P(u, v))
+    def _lib_line(a, b):
+        n = math.ceil(b-a)
+        return [(u, GE(u)) for u in (a+(b-a)*i/n for i in range(n+1))]
+    _lib_ground = _lib_line(U0, U1)
+    def GE_LINE(a, b):
+        assert a <= U0 < U1 <= b
+        return _lib_line(a, U0)[:-1] + _lib_ground + _lib_line(U1, b)[1:]
+    ROM_E = unary_union([Polygon([Ev(u, h) for u, h in _lib_ground] +
+                                 [Ev(U1, H_WALL), Ev(U0, H_WALL)])] + merl).difference(WINS_E)
+    for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
+        L(f"p-rimsa-spodni-{k}", [Ev(u, 2.5+edge) for u in (U0, U1)], sw=0.8)
+        L(f"p-rimsa-horni-{k}", [Ev(u, h+edge) for u, h in
+                                [(U0, 5), (TUR_C[0], 5), (TUR_C[0], 4.5),
+                                 (E_GABLE, 4.5), (E_GABLE, 5), (U1, 5)]], sw=0.8)
+    EXTRA_TEXT.append(("p-rimsa-popis", *Ev(U0 - 4, H_FOOT - 2.35),
+                       "Římsy: +2,5 a +5,0; pod okny +4,5 m", 3.2, INK))
+elif HILL:    # the wall is visible down to the terrain at its outer face (same field and datum as the plan)
     GE, GE_LINE = ground('knihovna')
     ROM_E = Polygon([Ev(u, h) for u, h in GE_LINE(U0, U1)] + [Ev(U1, H_WALL), Ev(U0, H_WALL)])
     ROM_E = ROM_E.intersection(Polygon([Ev(U0, H_FOOT), Ev(U1, H_FOOT), Ev(U1, H_WALL), Ev(U0, H_WALL)]))  # no masonry below the original foot

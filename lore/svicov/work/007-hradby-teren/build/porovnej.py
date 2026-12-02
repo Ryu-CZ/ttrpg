@@ -15,17 +15,28 @@ def elements(path):
     return result
 
 
-def allowed(key):
-    return key.startswith(("vrst-", "leg-", "m-meritko", "zdivo-koruna-")) or bool(
-        re.fullmatch(r"zdivo-lic-\d+-\d+", key)
-    )
+def allowed(key, views=False):
+    if key.startswith(("vrst-", "leg-", "m-meritko", "zdivo-koruna-")) or re.fullmatch(r"zdivo-lic-\d+-\d+", key):
+        return True
+    if not views:
+        return False
+    return key in {
+        "r-t-hradba", "r-t-teren", "r-zaklad-zapad", "r-teren-zapad",
+        "q-teren-vne", "q-pozn", "q-zaklad-hradba", "x-teren-vne", "x-pozn", "x-zaklad-h",
+        "x-t-hradba", "x-odkaz-hradba", "p-teren", "t-teren", "p-sever-t", "p-jih-t",
+    } or bool(re.fullmatch(
+        r"(pohled|rez(4b|5b|6|16)?)-hradba-lic-\d+-\d+|[pqrtux]-rimsa-[a-z0-9-]+|"
+        r"[qrx]-pata-(kota(-[01])?|popis)|[pt]-teren-s\d+|r-teren-z-s[0-4]", key
+    ))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pred", type=Path)
     parser.add_argument("po", type=Path)
+    parser.add_argument("--vyrezy-c", action="store_true", help="povol dotčené prvky hradby a terénu ve výřezech 007c")
     args = parser.parse_args()
+    permit = lambda key: allowed(key, args.vyrezy_c)
     before, after = elements(args.pred), elements(args.po)
     n = unexpected = 0
     for key in sorted(before.keys() | after.keys()):
@@ -35,12 +46,12 @@ def main():
         if a is not None and b is not None and not fields:
             continue
         n += 1
-        ok = allowed(key)
+        ok = permit(key)
         unexpected += not ok
         status = "přidáno" if a is None else "odebráno" if b is None else ", ".join(fields)
         print(f"{'OK' if ok else 'MIMO ROZSAH'} {key}: {status}")
     # Výsledné indexy se mohou přečíslovat, ale chráněné prvky nesmějí změnit vzájemné pořadí.
-    common = {k for k in before.keys() & after.keys() if not allowed(k)}
+    common = {k for k in before.keys() & after.keys() if not permit(k)}
     if [k for k in before if k in common] != [k for k in after if k in common]:
         print("MIMO ROZSAH: pořadí chráněných prvků")
         unexpected += 1

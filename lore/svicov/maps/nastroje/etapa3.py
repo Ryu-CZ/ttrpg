@@ -418,8 +418,10 @@ _va = (_ci + 53) / 2
 _vault = Rp([(_va - (53 - _ci) / 2 * math.cos(math.pi * k_ / _n), 1.8 + 1.6 * math.sin(math.pi * k_ / _n))
              for k_ in range(_n + 1)] + [(53, LS_FL1), (_ci, LS_FL1)])
 _vmid = (LS_IY + 53) / 2                                           # leader point of the widened crown
+_ra_wall, _ra_toe = (curtain_section(Rv, lambda v: P(LS_U, v), _co, _ci, H_FOOT, H_WALL, 4.5)
+                     if CURTAIN_VIEWS else (Rr(_co, H_FOOT, _ci, H_WALL), _co))
 NEW_BODIES += [
-    ("rez4b-hradba", Rr(_co, H_FOOT, _ci, H_WALL), 'empty'),
+    ("rez4b-hradba", _ra_wall, 'empty'),
     ("rez4b-nadezdeni", Rr(_uw, H_WALL, _ci, H_EAVE).difference(_pkw), 'solid'),   # outer face assumed
     ("rez4b-zed-dvur", Rr(53, LS_FOUND, 62, H_EAVE).difference(_pky), 'solid'),
     ("rez4b-operak", Rp([(62, LS_FOUND), (70, LS_FOUND), (70, 6.2), (62, H_WALL)]), 'solid'),   # height assumed
@@ -475,12 +477,19 @@ L("r-vez-makovice", list(circle(Rv(LF_DV, VT_TOP + 0.55), 0.3 * M1, 16).exterior
 # floor, ground and foundations
 _RL("r-podlaha-prizemi", [(_ci + _m(0.9), 0.0), (53, 0.0)])
 LS_GW = GE(LS_U) if HILL else H_FOOT                               # terrain at the outer face of the curtain
-_RL("r-teren-zapad", [(_co - 20, LS_GW), (_co, LS_GW)])
+if CURTAIN_VIEWS:
+    _ra_line = curtain_ground_line(lambda v: P(LS_U, v), _ra_toe - 6.5, _ra_toe)
+    LS_GW = _ra_line[-1][1]
+    _RL("r-teren-zapad", _ra_line, sw=1.5)
+    curtain_dimensions("r", Rv, _co, _ci, _ra_toe, 4.5, -3.25)
+else:
+    _RL("r-teren-zapad", [(_co - 20, LS_GW), (_co, LS_GW)])
 _RL("r-teren-dvur", [(70 + _m(0.6), 0.0), (94, 0.0)])
 for _i in range(5):
     for _nm, _v, _h in (("z", _co - 17 + 4 * _i, LS_GW), ("d", 79 + 3.5 * _i, 0.0)):
-        _RL(f"r-teren-{_nm}-s{_i}", [(_v, _h), (_v - 3, _h - 0.4)], sw=0.8)
-_RL("r-zaklad-zapad", [(_co - 2, H_FOOT - 0.25), (_ci + _m(0.9) + 2, H_FOOT - 0.25)], sw=1.0, style="dashed")
+        if not (CURTAIN_VIEWS and _nm == "z"):
+            _RL(f"r-teren-{_nm}-s{_i}", [(_v, _h), (_v - 3, _h - 0.4)], sw=0.8)
+_RL("r-zaklad-zapad", [(_co - (0 if CURTAIN_VIEWS else 2), H_FOOT - 0.25), (_ci + _m(0.9) + 2, H_FOOT - 0.25)], sw=1.0, style="dashed")
 _RL("r-zaklad-dvur", [(51, LS_FOUND - 0.25), (70 + _m(0.6) + 2, LS_FOUND - 0.25)], sw=1.0, style="dashed")
 # height marks
 def _kc(x_): return f"{x_:+.1f}".replace('.', ',').replace('-', '−')
@@ -507,7 +516,7 @@ for _id, _v, _h, _t, _lead in (
         ("sal", 13, 6.0, "sál (etapa 2)\nokna za řezem čárkovaně", None),
         ("prizemi", 18, 1.4, "přízemí, klenutý pas\n(tvar předpoklad)", None),
         ("priloz-z", 8, -1.4, "← zesílení 0,9 m (etapa 3)", None),
-        ("hradba", -33, 2.5, "hradba", None),
+        ("hradba", -53 if CURTAIN_VIEWS else -33, 1.65 if CURTAIN_VIEWS else 2.5, "hradba", None),
         ("nadvori", 80, 1.1, "nádvoří", None),
         ("teren", _co - 37, LS_GW - 0.55, f"terén u líce {_kc(LS_GW)}", None)):
     EXTRA_TEXT.append((f"r-t-{_id}", *Rv(_v, _h), _t, 3.2, INK))
@@ -645,8 +654,13 @@ def _r16_win(c_, v0_, v1_):
 _r16_ww = unary_union([_r16_win(c_, _r16o - 1, _r16i + 1) for c_ in WIN_U])
 _r16_wy = unary_union([_r16_win(c_, 52, 63) for c_ in CENT])
 _r16_slot = _Up([(52, r16_gut(52) - 0.04), (63, r16_gut(63) - 0.04), (63, r16_gut(63) + 0.12), (52, r16_gut(52) + 0.12)])
+if CURTAIN_VIEWS:
+    _r16_wall, _r16_toe = curtain_section(Uv, lambda v: P(R16_US, v), _r16o, _r16i, H_FOOT, H_WALL, 4.5, clip=UH0)
+    curtain_dimensions("u", Uv, _r16o, _r16i, _r16_toe, 4.5)
+else:
+    _r16_wall = _Up([(_r16o, UH0), (_r16i, UH0), (_r16i, H_WALL), (_r16o, H_WALL)])
 NEW_BODIES += [
-    ("rez16-hradba", _Up([(_r16o, UH0), (_r16i, UH0), (_r16i, H_WALL), (_r16o, H_WALL)]).difference(_r16_ww), 'empty'),
+    ("rez16-hradba", _r16_wall.difference(_r16_ww), 'empty'),
     ("rez16-nadezdeni", _Up([(_r16w, H_WALL), (_r16i, H_WALL), (_r16i, r16_gut(_r16i)), (_r16w, r16_gut(_r16w))]
                             ).difference(_r16_ww), 'solid'),
     ("rez16-zed-dvur", _Up([(53, UH0), (62, UH0), (62, H_EAVE), (53, H_EAVE)]
@@ -1134,8 +1148,15 @@ _qpk = unary_union([Qr(LQ_BN0, LQ_B0, LW_SUP, LQ_B1), Qr(LQ_NYI, LQ_B0, LQ_BN1, 
                     Qr(LQ_BN0, LQ_CR, LW_SUP, LQ_TIE1),
                     Qr(LQ_BN0, LQ_MB0, LW_SUP, LQ_MB1), Qr(LQ_NYI, LQ_MB0, LQ_BN1, LQ_MB1)])
 _qback = Qp([(LQ_CI, LQ_FL), (LQ_BW, LQ_FL), (LQ_BW, lq_hn(LQ_BW)), (LQ_CI, lq_hn(LQ_CI))])
+if CURTAIN_VIEWS:
+    _qb_xy = lambda n: _nwq(LQ_S, n)
+    _qb_wall, _qb_toe = curtain_section(Qv, _qb_xy, LQ_CO, LQ_CI, H_FOOT, H_WALL, 5.0)
+    _QL("q-teren-vne", curtain_ground_line(_qb_xy, _qb_toe - 17, _qb_toe), sw=1.5)
+    curtain_dimensions("q", Qv, LQ_CO, LQ_CI, _qb_toe, 5.0, -3.25)
+else:
+    _qb_wall = Qr(LQ_CO, H_FOOT, LQ_CI, H_WALL)
 NEW_BODIES += [
-    ("rez5b-hradba", Qr(LQ_CO, H_FOOT, LQ_CI, H_WALL), 'empty'),
+    ("rez5b-hradba", _qb_wall, 'empty'),
     ("rez5b-podpora", Qr(LQ_CI, LQ_FOUND, LW_SUP, LQ_FL).difference(_qpk), 'cross'),
     ("rez5b-zadni-zed", _qback.difference(_qpk), 'cross'),
     ("rez5b-zed-dvur", Qr(LQ_NYI, LQ_APX, LQ_NY, LQ_CR).difference(unary_union(
@@ -1229,8 +1250,9 @@ EXTRA_TEXT += [
      3.2, INK),
     ("q-pozn", QSX0 + 6, QGY + 70,
      "Předpoklady (bez statického výpočtu): horní zeď 0,6 m, zadní zeď 0,5 m, světlá výška patra 3,0 m, pultová\n"
-     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky a klenba +1,8 až +3,4. Založení a terén vně\n"
-     "SZ hradby nejsou určené. Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
+     "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky a klenba +1,8 až +3,4. "
+     + ("Založení neověřeno.\nTerén vně: profil modelu. " if CURTAIN_VIEWS else "Založení a terén vně\nSZ hradby nejsou určené. ")
+     + "Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
 ]
 QSBX, QSBY = QSX1 - 60.0, QSY1 - 14.0                              # scale bar (2 m)
 L("q-meritko", [(QSBX, QSBY), (QSBX + 2 * M1 * QK, QSBY)], sw=2.0)
@@ -1478,8 +1500,16 @@ def Zv(u_, h_): return (ZX0 + (u_ - E_GABLE) * DZ_K, ZGY - h_ * M1 * DZ_K)
 def Zr(u0_, h0_, u1_, h1_): return Polygon([Zv(u0_, h0_), Zv(u1_, h0_), Zv(u1_, h1_), Zv(u0_, h1_)])
 FOOTPRINT = FOOTPRINT.union(rect(ZSX0, ZSY0, ZSX1, ZSY1))
 L("x-ramec", [(ZSX0, ZSY0), (ZSX1, ZSY0), (ZSX1, ZSY1), (ZSX0, ZSY1)], sw=1.0, closed=True)
+if CURTAIN_VIEWS:
+    _zx_xy = lambda u: P(u, DZ_V)
+    _zx_wall, _zx_toe = curtain_section(Zv, _zx_xy, DZ_UO, DZ_UI, H_FOOT, H_WALL, 5.0)
+    _Zground = curtain_ground_line(_zx_xy, _zx_toe, _zx_toe + 14)
+    L("x-teren-vne", [Zv(*h) for h in _Zground], sw=1.5)
+    curtain_dimensions("x", Zv, DZ_UO, DZ_UI, _zx_toe, 5.0, -1.65)
+else:
+    _zx_wall = Zr(DZ_UI, H_FOOT, DZ_UO, H_WALL)
 NEW_BODIES += [
-    ("rez6-hradba", Zr(DZ_UI, H_FOOT, DZ_UO, H_WALL), 'empty'),
+    ("rez6-hradba", _zx_wall, 'empty'),
     ("rez6-nadezdeni", Zr(DZ_UI, H_WALL, DZ_UN, DZ_EAVE), 'cross'),
     ("rez6-celni-zed", Zr(E_GABLE, DZ_FOUND, DU_FR1, DZ_EAVE), 'cross'),
 ]
@@ -1509,7 +1539,7 @@ _ZL("x-teren-dvur", [(E_GABLE - 34, 0.0), (E_GABLE, 0.0)])
 for _i in range(8):
     _ZL(f"x-teren-s{_i}", [(E_GABLE - 31 + 4 * _i, 0.0), (E_GABLE - 33.5 + 4 * _i, -0.4)], sw=0.8)
 _ZL("x-zaklad-d", [(E_GABLE - 2, DZ_FOUND - 0.25), (DU_FR1 + 2, DZ_FOUND - 0.25)], sw=1.0, style="dashed")
-_ZL("x-zaklad-h", [(DZ_UI - 2, H_FOOT - 0.25), (DZ_UO + 2, H_FOOT - 0.25)], sw=1.0, style="dashed")
+_ZL("x-zaklad-h", [(DZ_UI - 2, H_FOOT - 0.25), (DZ_UO + (0 if CURTAIN_VIEWS else 2), H_FOOT - 0.25)], sw=1.0, style="dashed")
 # height marks (left)
 for _i, (_h, _t) in enumerate(((0.0, "±0 nádvoří"), (3.8, "+3,8 podlaha"), (H_WALL, "+7,0 podlaha / koruna hradby"),
                                (DZ_EAVE, f"{_kc(DZ_EAVE)} okap (koruna zdí)"), (DZ_RIDGE, f"{_kc(DZ_RIDGE)} hřeben"),
@@ -1524,7 +1554,7 @@ for _id, _x, _h, _t, _to in (
         ("krov", _zxr, 12.6, "sedlová střecha 50°,\npřesah 0,4 m;\nkrov neřešen", (DZ_UN - 6, dz_roof(DZ_UN - 6))),
         ("chodba", _zxr, 10.7, "chodba +7,0", (DZ_COR[1] - 2, 8.6)),
         ("nadezdeni", _zxr, 9.2, "nadezdění hradby\n+7,0 až +9,1\n(tl. 0,9 m)", (DZ_UN - 2, 8.3)),
-        ("hradba", _zxr, 5.2, "hradba", (DZ_UO - 2, 5.0)),
+        ("hradba", _zxr, 6.15 if CURTAIN_VIEWS else 5.2, "hradba", (DZ_UO - 2, 6.0 if CURTAIN_VIEWS else 5.0)),
         ("kamna", _zxr, 2.6, "kachlová kamna\n≈1,9 m", (_du_su - 2, 1.5))):
     EXTRA_TEXT.append((f"x-t-{_id}", _x, Zv(E_GABLE, _h)[1], _t, 3.2, INK))
     _y = Zv(E_GABLE, _h)[1] + 2.0
@@ -1541,7 +1571,8 @@ EXTRA_TEXT += [
     ("x-pozn", ZSX0 + 6, ZGY + 24,
      "Chodba +7,0 široká 1,2 m, rámeček = podchozí výška 2,0 m: čárkovaně za řezem, tečkovaně u komína (o 0,6 m dál\n"
      "od hradby). Předpoklady (bez statického výpočtu): pozednice 0,18 m, trámy 0,4 m, nadezdění 0,9 m,\n"
-     "hloubka založení. Terén vně hradby, okna a krov nejsou zakresleny.", 3.2, INK),
+     + ("hloubka založení. Terén vně: profil modelu. Okna a krov nejsou zakresleny."
+        if CURTAIN_VIEWS else "hloubka založení. Terén vně hradby, okna a krov nejsou zakresleny."), 3.2, INK),
 ]
 ZSBX, ZSBY = ZSX1 - 45.0, ZSY1 - 12.0                              # scale bar (2 m)
 L("x-meritko", [(ZSBX, ZSBY), (ZSBX + 2 * M1 * DZ_K, ZSBY)], sw=2.0)

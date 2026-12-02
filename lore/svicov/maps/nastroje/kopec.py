@@ -561,7 +561,16 @@ class Hill:
         """ns_lines: {name: [(station, x, y), ...]} -> heights of the final field relative to the building datum"""
         z_ref = self.S.H(WELL_C)
         return {"z_ref": z_ref, "road_ctl": [list(q) for q in ROAD_CTL],
-                "profiles": {k: [[st, x, y, self.H((x, y))] for st, x, y in v] for k, v in ns_lines.items()}}
+                "profiles": {k: [[st, x, y, self.H((x, y))] for st, x, y in v] for k, v in ns_lines.items()},
+                "curtain_ground": self.curtain_ground(z_ref)}
+
+    def curtain_ground(self, z_ref):
+        """Local tile for sampling the actual wall faces in the drawing (sketch units).
+        Draw.py's phase geometry supplies the section axes, not a second copy in the terrain."""
+        x0, y0, d = -131, -320, 0.5
+        rows = [[round(self.H((x0 + d*i, y0 + d*j)) - z_ref, 3) for i in range(321)]
+                for j in range(645)]
+        return [x0, y0, d, rows]
 
 # ---------- lines of the two construction views in v2 (same geometry as etapy_*.py, asserted there) ----------
 LIB_O = (-27.0, -241.0)                            # etapy_zastavby.O
