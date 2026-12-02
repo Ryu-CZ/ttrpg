@@ -29,3 +29,6 @@ E4_MODULES=jadro ETAPY=etapa4.py ~/.venvs/svicov/bin/python -B draw.py \
   ../../work/007-hradby-teren/build/teren-c.excalidraw \
   ../../work/006-etapa-4/build/b1/v4-jadro.excalidraw
 ```
+
+## Poznámky mastera po revizi b-1 (2. 12. 2026)
+- Schody z kuchyně mají sklon 60° (nášlap 0,1155 m, 20 × 0,20 m): jsou to strmé půdní schody, přesně jak chtěl uživatel („jako půdní schody“, 006-A18). Přijato, není to hlavní schodiště; hlavní cesta ubytovaných do jizby = tyto schody nebo S1 věžička.

@@ -42,3 +42,6 @@ Popisky bez překryvů, světlý a tmavý náhled v4 (`render.py` a `rsvg-conver
 5. Světlý i tmavý náhled existují; seznam překryvů textu a čar je prázdný, nebo každý zbývající překryv je zapsaný s místem.
 6. Seznam všech popisků v4 je v `result-e.md`; žádný neprozrazuje tajemství pro DM.
 7. `result-e.md` obsahuje souhrnný oddíl „Nové předpoklady“ ze všech briefů a–e pro designera.
+
+## Doplněk mastera (2. 12. 2026, po revizi b-1)
+V K9 odstraň z plánu všechny pracovní značky „(předpoklad)“ v popiscích (věžička, schody do jizby, schody strážce, krb, …). Předpoklady zůstávají v `build/result-*.md` a `ASSUMPTIONS.md`.
