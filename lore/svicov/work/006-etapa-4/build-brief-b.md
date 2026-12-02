@@ -42,3 +42,6 @@ Nová západní zeď stájí 0,78 m od jižního konce stávající západní zd
 6. Obě schodiště se vejdou do zapsané délky a šířky a jejich výstup nekoliduje se zdmi ani komíny.
 7. Nic nového neleží za vnějším lícem vnější zdi předhradí.
 8. Plocha stájí po K2a je asi 45 m² ± 5 m² a plocha přízemí čítárny asi 30 m² ± 5 m². Změřeno a zapsáno.
+
+## Doplněk mastera (2. 12. 2026, po revizi a-1)
+Na začátku vyhlaď malý schod/zub na východním konci severní podpory (`e4-vjezd-severni-podpora`) u zdi G2: stavební smysl zachovat (podpora končí u G2), geometrie bez artefaktu; zapiš do `result-b.md`. Přijímna se ve všech popiscích v4 píše **Rychta**.

@@ -75,3 +75,9 @@ ETAPY=etapa4.py ~/.venvs/svicov/bin/python -B draw.py ../../work/007-hradby-tere
 8. **Ano:** měřicí skript a příkaz výše.
 
 Bez commitu.
+
+## Poznámky mastera po revizi a-1 (2. 12. 2026)
+- Nález 1: tři vrstevnice (`vrst-10-29-6/7/8`) mají ve v4 méně bodů a dvě přibyly (`vrst-10-29-8`, `vrst-11-30-9`): ořez a rozdělení kvůli větší legendě, ne změna terénu. Přijato; při dalších krocích nezasahovat.
+- Nález 2: vrstevnice prochází středním pilířem vjezdu: v půdorysu běžné, přijato.
+- Nález 3: zub u G2 na severní podpoře (`e4-vjezd-severni-podpora`) vyhladit v briefu b (zadat builderovi).
+Brief a přijat masterem po revizi a-1 (0 blocking; kolo 2 vynecháno, zápis bez změny výkresů, nález 3 se řeší v b).
