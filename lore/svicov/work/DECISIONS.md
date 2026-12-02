@@ -164,3 +164,6 @@ Regenerované v1–v3 (zesílená pata ven, upravený terén, ustupující řím
 
 ## Jméno vstupního domu: Rychta (uživatel, 2. 12. 2026)
 Oficiální název je **Rychta** (dříve pracovně Přijímna). Hotovo: `LORE.md`. Starší záznamy v `DECISIONS.md`, `work/004-etapa-3/` a `ASSUMPTIONS.md` zůstávají s pracovním jménem (historie). Zbývá: popisky v `etapa3.py` a regenerace v3 (po přijetí briefu a etapy 4, aby se nerozbila regrese „otisk v3 při zahájení“), v4 už pod názvem Rychta. Poznámka v `ASSUMPTIONS.md`: Přijímna = Rychta.
+
+## Rychta ve v3 přijata (master, 2. 12. 2026)
+Přejmenování Přijímna → Rychta ve v3 (jen texty a šířky 3 rámečků) přijato po revizi (0 nálezů). Nové hashe v README a `work/006-etapa-4/build/result-rychta.md`; v4 beze změny. Brief a etapy 4 přijat po revizi a-1.
