@@ -173,3 +173,6 @@ Schody strážce k bráně 16–17 stupňů (ne 19): měřený terén 007 má p�
 
 ## 006 — brief b přijat (master, 2. 12. 2026)
 b1 (věžička S1, schody z kuchyně 60°, svod) a b2 (předhradí, schody čítárny 17×0,20 a strážce 16×0,20, komíny, krb) sloučeny do `maps/svicov-plan-v4-etapa4.excalidraw`, přijato po revizích b-1 a b-2 (0 blokujících). Popisky „(předpoklad)“ odstranit v K9. Následuje brief c (K3a–c jádro, K4 předhradí), rozdělený na c1 a c2.
+
+## Buildery na Claude Code (uživatel navrhl, 2. 12. 2026 22:30)
+Codex (pi gpt-6.2-sol) narazil na usage limit. Buildery c1, c2 a další jedou dočasně v nativním Claude Code (`--kind claude --model sonnet`). Reviewer musí být jiná rodina než builder: Codex terra má stejný limit, proto dočasně reviewer = Claude `opus` (jiný model, čerstvý kontext) a výjimku zapsat do revizí. Až se Codex obnoví, vrátit builder = pi gpt-6.2-sol, reviewer = Claude.
