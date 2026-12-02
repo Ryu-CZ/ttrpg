@@ -1,0 +1,4 @@
+d2 (builder-d2), 2. 12. 2026. Jednotky náčrtu (j.), 1 j. = 0,12 m = 4 px.
+Stávající výřezy končí na y ≈ 1990 j. (c2) a x ≈ 2010 j. (c1, nahoře y −48…292). Master: d1 vpravo od všech (x > 2010), d2 pod ním od y = 2100 j.
+Zvolený rámec výřezu T1 (půdorys +7 vlevo, řez vpravo): x 2060…2620, y 2100…2460.
+Posun plánu do půdorysu: x' = x + P0X, y' = y + P0Y (viz modul); sever nahoře, bez otočení.

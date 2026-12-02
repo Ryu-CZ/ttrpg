@@ -185,3 +185,6 @@ review-c-3: 0 nálezů (kola 1–3: 8 → 2 → 0). v4 sha256 cd86d7de…, v1–
 
 ## 006 brief d1 vrácen → d1a/d1b (2026-12-02)
 d1 vrácen (kritérium 3, chybějící vstupy, velikost). Rozhodnutí: ochoz K5 světlá šířka ≥ 0,7 m (koruna 0,865 m u K12; cimbuří 0,3 m předpoklad; při méně zapsat a navrhnout, nezastavovat); roviny řezů volí builder a měří z geometrie. Rozděleno na d1a (K5, modul rezy_c) a d1b (K6, modul rezy_d); d2 (T1) běží.
+
+## Věžička S1 odpadá, jen vnitřní schodiště (2026-12-02, uživatel)
+Uživatel: uvnitř nemusí být věžičky, stačí vnitřní schodiště v budovách; věž má smysl jen na hradbě (T1 zůstává). Dosavadní volba S1 (006-A13) se ruší. Kuchyňské schody do jizby zůstávají (006-A18). Je třeba navrhnout vnitřní přístup do knih +3,8 (nad skladem/vjezdem) odděleně od ubytování (požární oddělení K3, knihy ne u ohně), případně dvorní vstup do zděného schodiště v rohu skladu. Svod ze v3 se vrátí/přesune podle návrhu. Postup: designer → brief f (úprava modulů jadro + jadro_patro) → builder → revize. Referenční výzkum věžiček (research-vezicka.md) se už nepoužije pro S1.
