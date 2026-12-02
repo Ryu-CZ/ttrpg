@@ -101,3 +101,15 @@ Uživatel zadal etapu 3 náčrtem a vizí `maps/svicov-plan-etapa3-vize.excalidr
 ## LORE — studna (uživatel, 1. 12. 2026)
 
 - Veřejně se ví, že Ramon studnu prohloubil, protože výkopové práce někdo viděl. Tajné (DM) je, že v ní našel jeskyni. Nahrazuje „o výkopu nikdo nevěděl“. Upraveno `LORE.md` (oddíl DM ONLY) a `ARCHITECTURE.md` (zmínka o jeskyni přesunuta jen do DM poznámek).
+
+## 006 — etapa 4 (uživatel, 2. 12. 2026)
+
+Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Reference přesahu: `006-etapa-4/uzivatel-reference-presah-hrazdeni.png`.
+- Řád písařů už nějakou dobu funguje, hromadí knihy a počet členů se stabilizuje.
+- **Spojité 2. patro** nad kuchyní, skladem, vnitřní bránou (vjezd/průjezd zůstává otevřený) a severovýchodním trojúhelníkem. **Také nad vnější bránou a stájemi** na JV. Potvrzeno: „vjezd“ = vnitřní brána na severu, „brána“ = vnější brána se stájemi.
+- Budovy mají **renesanční nádech**. Částečně přesahují do vnitřních prostor hradu, **nikdy přes hradbu**: ochozu hradby a výhledu na případné nepřátele pod vnější stranou zdi nesmí být bráněno.
+- **Využití 2. patra:** nad kuchyní ubytovny; nad skladem a nad vnitřní bránou knihy; trojúhelník u hradby knihy a hlídač; nad vnější bránou a stájemi sklad a ubytování strážce brány, na JV konci čítárna pro návštěvníky s právem čtení.
+- **Veškeré ubytování se přesouvá do kuchyně a nad ni.** Přijímna přechází na knihy (potvrzeno). Zbytek je pro knihy. **Knihy nejsou u ohně.**
+- **Čítárna:** knihy se do ní nosí jen dočasně. Do obou pater se přidají **krby** (výklad mastera: obě podlaží, kde se bydlí nebo čte; přesné umístění krbů určí návrh a vrátí se k potvrzení).
+- **Přesah je malý, v anglickém stylu** (vložené trámy mírně vystupují ven, případně trojúhelníková konzola/vzpěra o zeď trámy drží). Reference: hrázděný dům s převisem nad ulicí, ale **u nás jen jedno patro**.
+- Důsledek pro kánon: LORE.md uvádí Přijímnu jako hlavní ubytování; po schválení návrhu upravit.
