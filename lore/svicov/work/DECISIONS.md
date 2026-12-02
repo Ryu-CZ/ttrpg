@@ -134,3 +134,6 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 ## 007 — odpověď na returned-a (master, 2. 12. 2026)
 - Vůle cesty u G1 se měří od okraje pásu cesty (≥ 0,50 m); zesílení hradby se u ostění G1 zužuje náběhem, tloušťka patky 1,8–2,0 m platí jinde. Detail v `work/007-hradby-teren/build/answer-a.md`.
 - Regrese pro 007 proti zaznamenanému HEAD; historické hashe OLD (v1/v2 s `ETAPY`) neplatí od popisků z 2. 12. 2026 a staršího posunu popisku stájí; README to uvede.
+
+## 007 — brief a přijat (master, 2. 12. 2026)
+Zesílení hradby ven v pracovních v1–v3 (`work/007-hradby-teren/build/v?-a.excalidraw`) přijato po revizích a-1 a a-2. Odevzdané plány v `maps/` zatím beze změny; přepíšou se v briefu d. Následuje brief b (terén).

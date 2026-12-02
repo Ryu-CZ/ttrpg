@@ -77,3 +77,6 @@ Pracovní generátor přidává patu vně skutečného líce jednotlivých ramen
 - Náběh K13 ponechán. Terénní nález zůstává pro brief b.
 
 **Kontrola a1:** vnitřní prstenec **0,000 j.**, G1 **2,00 m**, vůle k pásu cesty **0,501 m** ve všech třech verzích; `porovnej.py` hlásí **61 změněných ID, 0 mimo rozsah** v každé verzi. Všech šest [regresních otisků](regrese-a1.log) je shodných s výchozí sadou. [Geometrická kontrola](a1-kontrola.log), měření [v1](v1-a1-mereni.log), [v2](v2-a1-mereni.log), [v3](v3-a1-mereni.log), diff [v1](v1-a1-diff.log), [v2](v2-a1-diff.log), [v3](v3-a1-diff.log). V Excalidraw načteno **493 prvků** v1, oba PNG jsou výřezy z nativního zobrazení. Otisky všech devíti odevzdaných plánů a náhledů zůstaly shodné.
+
+## Poznámka mastera po revizi a-2 (2. 12. 2026)
+- Měřítko (`m-meritko*`, 15 prvků) je posunuté o 48 px dolů kvůli řádku legendy `leg-koruna`; nic nepřekrývá. Přijato. Brief a přijat masterem po revizi a-2 (0 nálezů kromě tohoto zápisu).
