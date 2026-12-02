@@ -113,3 +113,7 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 - **Čítárna:** knihy se do ní nosí jen dočasně. Do obou pater čítárny a ubytování strážce vnější brány se přidají **krby** (potvrzeno uživatelem 2. 12. 2026; přesné umístění krbů a komínů určí návrh). Ubytovny nad kuchyní mají teplo z kuchyňského komína.
 - **Přesah je malý, v anglickém stylu** (vložené trámy mírně vystupují ven, případně trojúhelníková konzola/vzpěra o zeď trámy drží). Reference: hrázděný dům s převisem nad ulicí, ale **u nás jen jedno patro**.
 - Důsledek pro kánon: LORE.md uvádí Přijímnu jako hlavní ubytování; po schválení návrhu upravit.
+
+## Jméno Přijímny a vrstevnice (uživatel, 2. 12. 2026)
+- Uživatel navrhl jméno **Rychta** (psal „richta“) pro dosavadní Přijímnu: Svícov technicky rychtáře neměl, ale bydlel zde správce, pokud nějaký byl. Master doporučuje moderní pravopis **Rychta** (skloňování: v Rychtě, z Rychty). Pravopis k potvrzení; do potvrzení se jméno v kánonu ani v plánech nemění, návrh 006 ho používá jako „Rychta (Přijímna)“.
+- **Vrstevnice** jsou finální: legenda v plánech zůstává „vrstevnice (stejný výškový krok, silnější každá pátá)“.
