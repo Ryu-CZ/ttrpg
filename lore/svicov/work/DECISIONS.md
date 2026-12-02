@@ -146,3 +146,6 @@ Práce pozastavena do 20:00 kvůli dražšímu usage. Builder b zapíše stav do
 
 ## Modely workerů: bez claude-bridge (uživatel, 2. 12. 2026)
 `claude-bridge/*` v pi se nepoužívá (drahé, uživatel bridge odinstaluje). Reviewer (musí být jiná rodina než builder gpt-6.2-sol): nativní Claude harness `herdr agent start reviewer --kind claude --pane wA:p7 -- --model sonnet --effort medium`; alternativně codex `gpt-6.1-terra`. Builder zůstává pi `openai-codex/gpt-6.2-sol`.
+
+## 007 — odpověď na returned-b2 (master, 2. 12. 2026)
+G1/K13: předhradí a práh G1 se nemění; zlom svahu u paty se tam nevynucuje (výjimka; příjezd k bráně má být rovný). Detail `build/answer-b2.md`.
