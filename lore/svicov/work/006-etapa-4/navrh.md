@@ -1,6 +1,6 @@
 # 006 — etapa 4: návrh (designér, 2. 12. 2026)
 
-**Návrh, ne kánon.** Jméno *Rychta* pro dosavadní Přijímnu je pracovní, pravopis a přejmenování v kánonu a plánech čekají na potvrzení uživatele (DECISIONS.md, konec). Vychází z rozhodnutí uživatele v `work/DECISIONS.md`, oddíl 006 (včetně upřesnění krbů z 2. 12. 2026), a z náčrtu `uzivatel-nacrt-etapa-4.png`. Předpoklady jsou v `work/ASSUMPTIONS.md` jako 006-A1 až 006-A18. Otevřené otázky pro uživatele jsou v oddílu 10, nejvýš tři.
+**Návrh, ne kánon.** Jméno *Rychta* pro dosavadní Přijímnu je pracovní, pravopis a přejmenování v kánonu a plánech čekají na potvrzení uživatele (DECISIONS.md, konec). Vychází z rozhodnutí uživatele v `work/DECISIONS.md`, oddíl 006 (včetně upřesnění krbů z 2. 12. 2026), a z náčrtu `uzivatel-nacrt-etapa-4.png`. Předpoklady jsou v `work/ASSUMPTIONS.md` jako 006-A1 až 006-A19. Uživatel 2. 12. 2026 zvolil doporučené varianty S1, T1 a K-B (DECISIONS.md, oddíl „006 — volby u návrhu etapy 4“), shrnutí je v oddílu 10. Kreslení v4 začne až po úkolu 007 (zesílení hradeb ven a úprava terénu mění v1–v3), oddíl 11.
 
 Souřadnice: jednotky náčrtu (1 j. = 0,12 m), sever nahoře. Výšky v metrech od nádvoří ±0 u studny (Z_REF), jeden krok vrstevnic ≈ 1 m (001-A1, 003-A2). Rozměry jsem změřil z generátoru v3 (`etapa3.py` spuštěný do scratchpadu) a terén z vrstevnic `work/004-etapa-3/teren/teren.excalidraw`, interpolací mezi sousedními vrstevnicemi (přesnost asi ±0,3 m).
 
@@ -52,10 +52,10 @@ Jedno souvislé patro nad kuchyní, skladem, vjezdem a trojúhelníkem, **podlah
 | Kde je převis | dvorní líc kuchyně, skladu a vjezdu, rovnoběžně s líci přízemí | výklad náčrtu, viz níže |
 | Kde převis není | hradba, SV zeď, zeď G1 a vnější zdi předhradí: **nic nepřesahuje přes hradbu** | DECISIONS |
 | Zadní stěna patra | zděná 0,5 m. Stojí na vlastní vyzdívce kuchyně u hradby; u skladu a vjezdu na nové vnitřní podpoře 0,5 m vedle hradby, jako SZ křídlo. Nad +7 pokračuje jako zadní zeď střechy | jako SZ křídlo (LW_SUP, LQ zadní zeď) |
-| **Ochoz** | **zůstává na koruně hradby +7,0**, bez střechy, 1,0–1,1 m, cimbuří +8,0. Patro ani střecha na něj nesahají. Výhled přes cimbuří na vnější patu zdi je volný | 006-A15 (jako v3 u SZ křídla) |
+| **Ochoz** | **zůstává na koruně hradby +7,0**, bez střechy, 1,0–1,1 m, cimbuří +8,0. Patro ani střecha na něj nesahají. Výhled přes cimbuří na vnější patu zdi je volný | 006-A15 (jako v3 u SZ křídla); výšku a šířku koruny změří nejdřív krok K1a ve v3 po úkolu 007 |
 | Střecha | pultová 30°, padá do dvora, přesah 0,4 m přes převis; okap asi +6,8; horní hrana u vnitřního líce zadní zdi asi +11,1 nad kuchyní a asi +11,2 nad skladem (změřeno, `mereni.md`; na vnějším líci zadní zdi o 0,3 m výš). Šindel jako ve v2/v3 | 006-A5; sklon jako SZ křídlo |
 | Voda | střecha → žlab na okapu → svody do dvora. Vyústění z v3 (102; −173,5) se přesune k věžičce, pokud vznikne (oddíl 7). Ochoz se odvodňuje jako dosud chrliči ven | — |
-| Výška hradby proti patru | koruna +7,0 leží 0,2 m pod korunou stěn patra (+6,8 → vazný trám +7,05). Střecha začíná na zadní zdi uvnitř a nad ochozem stoupá asi o 4,1–4,5 m. Zvenku je vidět nad cimbuřím asi 3,1–3,5 m | výpočet |
+| Výška hradby proti patru | (platí, pokud K1a potvrdí korunu +7,0) koruna +7,0 leží 0,2 m pod korunou stěn patra (+6,8 → vazný trám +7,05). Střecha začíná na zadní zdi uvnitř a nad ochozem stoupá asi o 4,1–4,5 m. Zvenku je vidět nad cimbuřím asi 3,1–3,5 m | výpočet |
 
 **Výklad náčrtu (designér rozhodl, k informaci):** v náčrtu jsou na západě dvě červené čáry. Vnitřní sleduje líce přízemí, vnější je jedna přímka od severní hradby k dílně. Kdyby čelo patra leželo na vnější přímce, převis by u rohu K3_NW měřil asi 1,75 m a u ohybu kuchyně asi 1,2 m. To už není „malý přesah s mírně vystupujícími trámy“, ale arkýř na sloupech. Proto beru vnější čáru jako značku převisu a čelo patra vedu rovnoběžně s líci přízemí ve stálé vzdálenosti 0,45 m. Lom mezi kuchyní a skladem se na čele patra opakuje.
 
@@ -77,10 +77,10 @@ Jedno souvislé patro nad kuchyní, skladem, vjezdem a trojúhelníkem, **podlah
 | nad kuchyní | asi 86 m² (72,6 dole + převis a tenčí stěny − komín) | jizba u komína asi 10 m², vnitřní schody do kuchyně asi 3 m², chodba asi 10 m², ložnice asi 63 m² → 12 lůžek × 5 m² (004-A2) = 60 m²; kánon: obvykle 7, nejvýš 12 lidí |
 | nad skladem | asi 45 m² | knihy |
 | nad vjezdem | asi 56 m² | knihy |
-| trojúhelník +3,8 | asi 30 m² | knihy (T1: strážnice nad nimi) |
+| trojúhelník +3,8 | asi 30 m² | knihy (strážnice T1 nad nimi na +7) |
 | Rychta (dosud Přijímna) | 96,5 m² na podlaží | knihy, bez ohně |
 | čítárna | asi 30 + 30 m² | čtení, knihy jen dočasně |
-| strážce + sklad (předhradí) | asi 45 + 20 m² | podle otázky 3 |
+| strážce nad branou + sklad nad stájemi (předhradí, K-B) | asi 20 + 45 m² | byt strážce s krbem; sklad mezi strážcem a čítárnou |
 
 ## 4. Vnitřní brána (vjezd a trojúhelník)
 
@@ -97,7 +97,7 @@ Jedno souvislé patro nad kuchyní, skladem, vjezdem a trojúhelníkem, **podlah
 | Odstup od SZ křídla | čelo patra vjezdu (s převisem) zůstane asi 2,0 m od východního cípu SZ křídla. Spojení obou křídel nenavrhuji |
 | Střecha vjezdu | pokračuje pultem kuchyně a skladu (padá na západ). Severní konec je zděný štít na podpoře 0,5 m vedle hradby. Ochoz na koruně (1,0–1,1 m) vede podél něj mezi cimbuřím a štítem. Štít kryje římsa se spádem do dvora, takže voda nejde na ochoz |
 
-**Trojúhelník (místnost brány):** patro +3,8 navazuje bez schodu přes zeď G2 (dveře) na knihy nad vjezdem. Je to knihovní místnost asi 30 m². Ochoz tu běží po třech korunách (severní hradba, SV zeď, zeď G1) a uvnitř tohoto kruhu nejde postavit pultovou střechu, aniž by voda tekla na ochoz nebo střecha stoupla nad +15. Proto **doporučuji malou strážní věž (T1):** zdi trojúhelníku se zvednou v kameni nad korunu do asi +10 (006-A16). Strážnice hlídače je na úrovni ochozu +7,0 a ochoz jí prochází dveřmi ze severu a z jihu, jak to bývá u věží na obvodu hradeb. Má okna na příchod k G1 z předhradí a do vjezdu. Střecha je stanová s hřebenem asi +13 (006-A16), takže přečnívá sousední pult (+11,2). Okap nepřesahuje vnější líc. Vodu odvádějí chrliče, které jako jediné vyčnívají (jako ve v3). Na třech krátkých úsecích tím zanikne cimbuří +8. Obranu a výhled tam přebírají okna a střílny strážnice v každé stěně a ochoz prochází volnými dveřmi. Knihy zůstávají o patro níž (+3,8). Alternativa T2 je v otázce 2.
+**Trojúhelník (místnost brány):** patro +3,8 navazuje bez schodu přes zeď G2 (dveře) na knihy nad vjezdem. Je to knihovní místnost asi 30 m². Ochoz tu běží po třech korunách (severní hradba, SV zeď, zeď G1) a uvnitř tohoto kruhu nejde postavit pultovou střechu, aniž by voda tekla na ochoz nebo střecha stoupla nad +15. Proto vznikne **malá strážní věž (T1, zvolena uživatelem):** zdi trojúhelníku se zvednou v kameni nad korunu do asi +10 (006-A16). Strážnice hlídače je na úrovni ochozu +7,0 a ochoz jí prochází dveřmi ze severu a z jihu, jak to bývá u věží na obvodu hradeb. Má okna na příchod k G1 z předhradí a do vjezdu. Střecha je stanová s hřebenem asi +13 (006-A16), takže přečnívá sousední pult (+11,2). Okap nepřesahuje vnější líc. Vodu odvádějí chrliče, které jako jediné vyčnívají (jako ve v3). Na třech krátkých úsecích tím zanikne cimbuří +8. Obranu a výhled tam přebírají okna a střílny strážnice v každé stěně a ochoz prochází volnými dveřmi. Knihy zůstávají o patro níž (+3,8). Podmínka uživatele: výhled a průchodnost ochozu musí zůstat. Ověří je řez K7 (oddíl 11).
 
 **Spojení obou bloků ve 2. patře:** jedno patro +3,8 bez schodů: ubytování → (dveře v požární zdi) → knihy nad skladem → knihy nad vjezdem → (dveře ve zdi G2) → knihy v trojúhelníku → (schody 3,2 m) → strážnice +7 a ochoz.
 
@@ -118,7 +118,7 @@ Podle upřesnění uživatele má **čítárna dvě podlaží**: přízemí je d
 - **Výhled:** předhradí nemá ve v1–v3 ochoz a nenavrhuji ho (006-A10). Výhled na patu vnější zdi zajišťují okna a střílnová okénka patra ve východní zdi. Proti dnešku je výhled lepší, protože dnes je za zdí jen střecha stájí.
 - **Střechy:** pultové 30°, padají do předhradí, horní hrana na východní zdi bez přesahu ven. Čítárna je o 0,8 m výš než blok strážce. Požární zeď mezi nimi přečnívá střechy.
 - **Čítárna:** vstup z předhradí mezerou v SZ rohu, rozšířenou na dveře. Návštěvník projde jen hlavní branou a předhradím, do jádra se nedostane. Uvnitř vedou dřevěné schody podél západní zdi od vstupu k jihu (rozdíl 3,4 m, 17 stupňů po 0,20 m, asi 4,3 m dlouhé, šířka 0,9 m; 006-A18). Mezi čítárnou a strážcem nejsou dveře, takže návštěvník nemá cestu k bráně zevnitř.
-- **Strážce a sklad:** vlastní dřevěné schody v jižním dílu stájí u nové západní zdi, se samostatnými dveřmi z předhradí. Výška schodů je asi 3,5–3,9 m, tedy asi 19 stupňů po 0,20 m (006-A18). Strážce je tak u průjezdu za několik vteřin a do stáje nemusí. Rozdělení strážce a skladu závisí na volbě komínů (otázka 3).
+- **Strážce a sklad:** vlastní dřevěné schody v jižním dílu stájí u nové západní zdi, se samostatnými dveřmi z předhradí. Výška schodů je asi 3,5–3,9 m, tedy asi 19 stupňů po 0,20 m (006-A18). Strážce je tak u průjezdu za několik vteřin a do stáje nemusí. **Rozdělení (K-B, zvoleno):** strážce bydlí nad průjezdem brány a krb má v komíně ve východním pilíři brány (006-A19). Sklad leží nad stájemi mezi strážcem a čítárnou, takže strážce s čítárnou nesousedí a vidí na příchod k bráně.
 
 ## 6. Oheň a knihy
 
@@ -127,7 +127,7 @@ Podle upřesnění uživatele má **čítárna dvě podlaží**: přízemí je d
 | Kuchyňský krb + athanor | jižní zeď kuchyně (beze změny) | společný; prochází patrem v jižní místnosti ubytování a ústí asi 1 m nad horní hranou střechy, asi +12,1 (006-A11) | za požární zdí K3, asi 13 m |
 | Teplo ubytování | **bez vlastního ohně** (uživatel): ubytování ohřívá komínové těleso a strop nad kuchyní. Jižní místnost u komína je denní jizba (asi 10 m²), ložnice leží severněji | — | žádné |
 | Čítárna přízemí a patro | krb na požární příčné zdi, ústí na sever do čítárny | jeden komín se dvěma průduchy v příčné zdi | knihy se přinášejí dočasně a leží na stolech u oken v severní polovině, **≥ 3 m od ohniště** (006-A12) |
-| Strážce | podle otázky 3: krb v pilíři brány, nebo na příčné zdi | — | žádné |
+| Strážce | krb nad průjezdem brány (K-B) | vlastní komín ve východním pilíři brány (006-A19) | žádné; od čítárny ho dělí sklad |
 | Rychta | **kamna se odstraní** a s nimi celý samostatný komín u hradby (004-A8 ho navrhl jako odstranitelný bez zásahu do hradby). Rychta je bez ohně a slouží knihám | — | — |
 
 Knihy nikde nesousedí s ohněm. Mezi ubytováním a knihami je zděná požární zeď K3. Čítárna má oheň v jižní a knihy v severní polovině. V knihovních místnostech jádra (sklad, vjezd, trojúhelník) oheň není. Svícovské svíce mají chladný plamen a jsou jediné světlo mezi knihami (kánon).
@@ -135,10 +135,10 @@ Knihy nikde nesousedí s ohněm. Mezi ubytováním a knihami je zděná požárn
 ## 7. Komunikace
 
 - **Ubytovaní:** z jizby u komína **vnitřními schody přímo do kuchyně** (asi 3 m² v kuchyni u požární zdi, 006-A18), takže k jídlu a k ohni nechodí přes nádvoří. Do nádvoří vedou kuchyňské dveře nebo věžička S1.
-- **Knihovníci:** do knih +3,8 schody (otázka 1), nebo z ubytování dveřmi v požární zdi. Dál bez schodů přes sklad, vjezd a trojúhelník. Do strážnice a na ochoz +7 vedou vnitřní dřevěné schody v trojúhelníku (3,2 m). Ochoz vede od trojúhelníku po severní hradbě k SZ křídlu a na jih podél východní hradby za patrem až k dílně, kde končí slepě. Kolem věže nevede (ARCHITECTURE), takže je to řetěz, ne okruh. Věžička S1 končí na +3,8.
+- **Knihovníci:** do knih +3,8 věžičkou S1, nebo z ubytování dveřmi v požární zdi. Dál bez schodů přes sklad, vjezd a trojúhelník. Do strážnice a na ochoz +7 vedou vnitřní dřevěné schody v trojúhelníku (3,2 m). Ochoz vede od trojúhelníku po severní hradbě k SZ křídlu a na jih podél východní hradby za patrem až k dílně, kde končí slepě. Kolem věže nevede (ARCHITECTURE), takže je to řetěz, ne okruh. Věžička S1 končí na +3,8.
 - **Návštěvníci:** hlavní brána → kontrola u strážce → předhradí → čítárna. Branou G1 neprocházejí. Knihy jim nosí členové řádu.
 - **Strážce:** vlastní schody u brány. Na ochoz jádra nemá přístup (předhradí ochoz nemá).
-- **Doporučené schodiště (S1):** renesanční **schodišťová věžička** ve vnitřním rohu K3_NW, kde se láme dvorní líc kuchyně a skladu. Má točité (vřetenové) schody, vnější poloměr asi 1,25 m, zeď 0,4 m, vnitřní průměr asi 1,7 m (006-A13), a vede z nádvoří do +3,8. Do ubytování a do knih má samostatné dveře, každé na jedné straně požární zdi. Věžička je zděná a obě dveře jsou plné, okované, aby oheň z ubytování neprošel přes schodiště ke knihám. Profil workshopu ji doporučuje: „stair turret in the corner of two wings“. Ve dvoře zabere asi 5 m². Od kliky rumpálu zůstane 1,67 m volno a od obruby studny 1,42 m (změřeno; s poloměrem 1,6 m by to bylo jen 1,33 a 0,89 m, proto je věžička menší). Vyústění svodu z v3 se přesune vedle ní.
+- **Schodiště S1 (zvoleno uživatelem):** renesanční **schodišťová věžička** ve vnitřním rohu K3_NW, kde se láme dvorní líc kuchyně a skladu. Má točité (vřetenové) schody, vnější poloměr asi 1,25 m, zeď 0,4 m, vnitřní průměr asi 1,7 m (006-A13), a vede z nádvoří do +3,8. Do ubytování a do knih má samostatné dveře, každé na jedné straně požární zdi. Věžička je zděná a obě dveře jsou plné, okované, aby oheň z ubytování neprošel přes schodiště ke knihám. Profil workshopu ji doporučuje: „stair turret in the corner of two wings“. Ve dvoře zabere asi 5 m². Od kliky rumpálu zůstane 1,67 m volno a od obruby studny 1,42 m (změřeno; s poloměrem 1,6 m by to bylo jen 1,33 a 0,89 m, proto je věžička menší). Vyústění svodu z v3 se přesune vedle ní.
 
 ## 8. Renesanční nádech (bez nových osob, čísel a dějin)
 
@@ -165,47 +165,58 @@ Knihy nikde nesousedí s ohněm. Mezi ubytováním a knihami je zděná požárn
 
 Výška komína +1 m nad střechou **nenalezena** v historickém pramenu (`research.md` 8), zůstává předpoklad 006-A11. Rozteč polí 2,4 m nebyla ověřena (`research.md` 2), zůstává 006-A4. Zakřivené konzoly pod převisem jsou doložené.
 
-## 10. Otevřené otázky pro uživatele (max. 3)
+## 10. Volby uživatele (rozhodnuto 2. 12. 2026)
 
-1. **Schodiště do 2. patra jádra.**
-   - **S1 (doporučeno): renesanční věžička** v koutě kuchyně a skladu, k tomu malé vnitřní schody z kuchyně do jizby ubytování (asi 3 m² v kuchyni), aby ubytovaní nechodili k jídlu přes nádvoří. Samostatné dveře do ubytování a do knih, nic nezabírá uvnitř a do nádvoří přidá renesanční akcent. Zabere asi 5 m² dvora; ke studni zůstane 1,4 m.
-   - **S2:** dvoje vnitřní dřevěné schody, jedny v kuchyni u požární zdi (asi 5 m²) a jedny ve skladu (asi 5 m²). Nádvoří zůstane volné, ale kuchyně i sklad se zmenší.
-2. **Trojúhelník u hradby.**
-   - **T1 (doporučeno): malá strážní věž** do asi +10 se strážnicí na úrovni ochozu +7. Ochoz jí prochází, knihy jsou pod ní na +3,8. Na SV rohu přibude nová věžovitá silueta. **T1 zvedá hradbu nad cimbuří** na třech úsecích, obranu přebírají střílny strážnice.
-   - **T2:** bez věže. Strop patra +3,8 je zároveň plošinou ochozu +7 (prkna na olověném plechu, spád k chrličům). Ochoz se v rohu rozšíří, ale nad místností bude plochá střecha s rizikem zatékání. Knihy by se pak z trojúhelníku přesunuly jinam a zůstal by v něm jen hlídač. **To je odchylka od rozhodnutí 006** (trojúhelník: knihy a hlídač).
-3. **Krby a komíny v předhradí** (čítárna má v obou variantách komín na požární příčné zdi se dvěma průduchy).
-   - **K-B (doporučeno):** strážce bydlí **nad průjezdem brány** a krb má v komíně ve východním pilíři brány. Sklad leží mezi strážcem a čítárnou. Strážce vidí na příchod a sklad odděluje strážce od čítárny. Vyžaduje dva komíny.
-   - **K-A:** jeden komín na příčné zdi se třemi průduchy (dva pro čítárnu, jeden pro strážce zády k nim, jako kuchyně a athanor). Strážce bydlí u příčné zdi a sklad je nad branou. Je to levnější, ale strážce je asi 7–9 m od průjezdu (odhad z plánu) a sousedí s čítárnou.
+Uživatel přijal všechna tři doporučení („použiju tvoje doporučení“, DECISIONS.md). Alternativy S2, T2 a K-A se nekreslí.
+
+1. **Schodiště S1:** renesanční schodišťová věžička v koutě kuchyně a skladu (006-A13) a malé vnitřní schody z kuchyně do jizby ubytování (006-A18). Oddíl 7.
+2. **Trojúhelník T1:** malá strážní věž do asi +10 se strážnicí na úrovni ochozu +7, knihy pod ní na +3,8 (006-A16). Hradba se na třech úsecích zvedne nad cimbuří. Výhled a průchodnost ochozu musí zůstat; ověří je řez K7. Oddíl 4.
+3. **Komíny K-B:** strážce bydlí nad průjezdem brány a krb má v komíně ve východním pilíři brány. Sklad leží mezi strážcem a čítárnou. Čítárna má komín na požární příčné zdi se dvěma průduchy (006-A12, 006-A19). Oddíly 5 a 6.
+
+Pravopis jména Rychta dál čeká na potvrzení uživatele. Otevřené zůstávají i tyto body, ale uživateli je jako otázky nepředkládám: koruna a ochoz severní a východní hradby (006-A15, nejdřív je změří K1a), voda a prevét pro strážce a čítárnu, statika knihovních podlah a východní zdi předhradí.
 
 ## 11. Co se nakreslí (verze v4, kroky ≤ 10 min)
 
-Nový `maps/nastroje/etapa4.py` (spouští `etapa3.py`) → `maps/svicov-plan-v4-etapa4.excalidraw`. V1–v3 se nemění (regrese: jejich otisky v README). Patra a řezy jdou do samostatných výřezů, ne čárkovaně přes plán (profil). Nové zdivo etapy 4 dostane vlastní výplň a položku v legendě. Hrázdění má vlastní značku: dvojitá tenká čára se šikmými vzpěrami, zapsaná do legendy.
+**Pořadí úkolů:** nejdřív se dokončí úkol 007 (`work/007-hradby-teren`): hradby zesílí ven, terén se upraví a v1–v3 se tím zpětně změní, včetně otisků v README. Kreslení v4 začne až potom. Vnitřní líce hradeb a vnitřní budovy se podle rozhodnutí 007 nemění, takže míry z oddílů 1–7 platí dál. Vnější líc a pata zdi se ale posunou ven a kontrola „nic za vnějším lícem hradby“ se měří proti v3 po úkolu 007.
 
-Nové zdivo etapy 4 má vlastní výplň, odlišnou od etap 0–3 (builder zvolí šrafu, např. křížovou). Výřezy pater mají měřítko plánu, neotočené, sever nahoře.
+Nový `maps/nastroje/etapa4.py` (spouští `etapa3.py`) → `maps/svicov-plan-v4-etapa4.excalidraw`. V1–v3 se kreslením v4 nemění. **Regrese:** na začátku každého briefu builder vygeneruje v1–v3 příkazy z `maps/nastroje/README.md` platnými v tu chvíli, ověří shodu s odevzdanými soubory v `maps/` a jejich sha256 zapíše jako **otisk v1–v3 v době zahájení** (`work/006-etapa-4/build/otisky-<brief>.txt`). Po každém kroku musí v1–v3 dát stejný otisk. Pevné hashe z 2. 12. 2026 se nepoužívají, protože je úkol 007 změní.
 
-**Závislosti:** K1c, K2b, K3c, K4 a K7 čekají na odpovědi na otázky 1–3. Jestli se má kreslit dřív, builder kreslí doporučenou variantu (S1, T1, K-B) a v popisku ji označí „varianta k potvrzení“.
+Patra a řezy jdou do samostatných výřezů, ne čárkovaně přes plán (profil). Výřezy mají měřítko plánu, neotočené, sever nahoře. Nové zdivo etapy 4 dostane vlastní výplň, odlišnou od etap 0–3 (builder zvolí šrafu, např. křížovou), a položku v legendě. Hrázdění má vlastní značku: dvojitá tenká čára se šikmými vzpěrami, zapsaná do legendy.
+
+Kreslí se zvolené varianty S1, T1 a K-B, bez popisku „k potvrzení“.
 
 | Krok | Obsah | Kontrola |
 |---|---|---|
-| K0 | kostra `etapa4.py`, titul v4, legenda etapy 4 (výplň, značka hrázdění) | v1–v3 se stejným otiskem |
-| K1a | vjezd: dvorní a střední pilíř, přizdívka osamělé zdi, podpora u severní hradby | cesta ≥ 0,5 m od pilířů |
-| K1b | podpora 0,5 m u hradby ve skladu | plocha skladu 37,6 m² |
-| K1c | věžička S1 a vnitřní schody kuchyně (otázka 1), přesunuté vyústění | od obruby studny ≥ 1,4 m |
+| K0 | kostra `etapa4.py`, titul v4, legenda etapy 4 (výplň, značka hrázdění) | v1–v3 se stejným otiskem jako v době zahájení |
+| K1a | **měření, nic se nekreslí:** koruna a ochoz severní a východní hradby, SV zdi a zdi G1 ve v3 po 007 (výška, šířka, vnitřní a vnější líc); míry vjezdu a skladu z oddílu 1 | proti 006-A15 a oddílu 1; odchylka nad 0,2 m → stop a zpráva |
+| K1b | vjezd: dvorní a střední pilíř, přizdívka osamělé zdi, podpora u severní hradby | cesta ≥ 0,5 m od pilířů |
+| K1c | podpora 0,5 m u hradby ve skladu | plocha skladu 37,6 m² (± 2 m²) |
+| K1d | věžička S1, vnitřní schody z kuchyně, přesunuté vyústění svodu | od obruby studny ≥ 1,4 m, od kliky rumpálu ≥ 1,6 m |
 | K2a | předhradí: nová západní zeď s dveřmi, příčná zeď přes celou šířku | průjezd brány a cesta volné |
-| K2b | komíny (otázka 3), schody čítárny a strážce | — |
-| K3a | výřez 2. patra +3,8: obrys s převisem 0,45 | nic za vnějším lícem hradby |
+| K2b | komíny K-B (východní pilíř brány; příčná zeď se dvěma průduchy), schody čítárny a strážce | schody se vejdou; nic nezužuje průjezd |
+| K3a | výřez 2. patra +3,8: obrys s převisem 0,45 | nic za vnějším lícem hradby (v3 po 007) |
 | K3b | hrázděné a zděné stěny, požární zeď, komín kuchyně | — |
-| K3c | místnosti, dveře, plochy v m², ochoz na koruně (T1 podle otázky 2) | plochy proti tabulce v oddílu 3 |
-| K4 | výřez pater předhradí −3,6 / −2,8 (otázka 3) | podhled převisu nad cestou ≥ 2,2 m |
-| K5 | řez C–C kuchyní (hradba, ochoz +7, zadní zeď, pult 30°, převis se vzpěrou) | okap nesahá na ochoz; výšky z oddílu 3 |
+| K3c | místnosti, dveře, plochy v m², ochoz na koruně, obrys T1 | plochy proti tabulce v oddílu 3 |
+| K4 | výřez pater předhradí −3,6 / −2,8 (strážce nad branou, sklad, čítárna) | podhled převisu nad cestou ≥ 2,2 m |
+| K5 | řez C–C kuchyní (hradba, ochoz z K1a, zadní zeď, pult 30°, převis se vzpěrou) | okap nesahá na ochoz; výšky z oddílu 3 |
 | K6 | řez D–D vjezdem sever–jih (průvlak, pilíř, cesta) | světlá výška pod průvlakem ≥ 4,0 m |
-| K7 | věž T1 nebo plošina T2 (otázka 2): půdorys +7 a řez | ochoz průchozí |
+| K7 | věž T1: půdorys +7 a řez | ochoz průchozí; výhled na vnější patu zdi ne horší než přes cimbuří |
 | K8a | pohled z nádvoří: obrys a rytmus polí východního křídla | — |
 | K8b | pohled z nádvoří: okna, vzpěry, věžička | — |
 | K8c | pohled z předhradí: blok brány a čítárny se štíty (výšky štítů se zapíší jako předpoklad) | — |
-| K9 | popisky, otisky, světlý a tmavý náhled, README | otisky v1–v3 beze změny |
+| K9 | popisky, otisky, světlý a tmavý náhled, README | otisky v1–v3 jako v době zahájení |
 
-Pořadí: K0, K1a, K1b, K3a, K3b a K5 nezávisí na otázkách a ověřují hlavní myšlenku (patro, převis, ochoz). Potom K6, K2a a po odpovědích K1c, K2b, K3c, K4 a K7. Nakonec pohledy. Builder: pi `openai-codex/gpt-6.2-sol`, thinking medium. Reviewer: jiná rodina, než má builder.
+**Briefy pro buildera** (pořadí a → e, každý začne až po převzetí předchozího masterem):
+
+| Brief | Kroky |
+|---|---|
+| `build-brief-a.md` | K0, K1a, K1b, K1c |
+| `build-brief-b.md` | K1d, K2a, K2b |
+| `build-brief-c.md` | K3a, K3b, K3c, K4 |
+| `build-brief-d.md` | K5, K6, K7 |
+| `build-brief-e.md` | K8a, K8b, K8c, K9 |
+
+Builder: pi `openai-codex/gpt-6.2-sol`, thinking medium. Reviewer: jiná rodina, než má builder.
 
 ## 12. Pomocníci použití pro tento návrh
 
@@ -214,3 +225,5 @@ Spuštěni s povolením uživatele z 2. 12. 2026, každý na jeden úkol a potom
 - **Researcher**: codex `gpt-6.1-terra` s webem v panelu wA:p7 (`research-brief.md` → `research.md`). Ověřil precedenty v oddíle 9, protože návrh potřeboval zdroje k číslům a vzorům. Výsledek: 8 témat ověřeno aspoň částečně, 0 vyvráceno, 1 nenalezeno (výška komína).
 - **Builder**: pi `openai-codex/gpt-6.2-sol` v panelu wA:pA (`mereni-brief.md` → `mereni.md`, skripty v `mereni/`). Nezávisle změřil v generátoru v3, nic v `maps/` nezměnil. Výsledek: šířka vjezdu a plocha skladu sedí; opravil jsem podle něj osu cesty, horní hranu střechy (+11,1/+11,2 místo +10,7/+11,3) a velikost věžičky S1 (původní poloměr 1,6 m byl 0,89 m od obruby studny).
 - **Reviewer**: pi `claude-bridge/claude-sonnet-5-5`, tedy jiná rodina než builder (`review-brief.md` → `review.md`). Verdikt: přijmout po opravách (1 blokující, 10 opravit, 8 drobností). Zapracoval jsem všechny nálezy: ochoz východní hradby jako předpoklad, řetěz místo okruhu, T1 a cimbuří, podhledy v předhradí, schody z kuchyně, vodu a prevéty, plochy, kratší kroky kreslení a opravená čísla.
+
+Pro zapracování voleb a build-briefy (2. 12. 2026) jsem pomocníky nespouštěl.
