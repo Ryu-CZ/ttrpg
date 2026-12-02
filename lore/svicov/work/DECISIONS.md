@@ -149,3 +149,6 @@ Práce pozastavena do 20:00 kvůli dražšímu usage. Builder b zapíše stav do
 
 ## 007 — odpověď na returned-b2 (master, 2. 12. 2026)
 G1/K13: předhradí a práh G1 se nemění; zlom svahu u paty se tam nevynucuje (výjimka; příjezd k bráně má být rovný). Detail `build/answer-b2.md`.
+
+## 007 — odpověď na returned-b3 (master, 2. 12. 2026)
+Jedna další iterace horní +10 K05/K06; přijetí kritéria 7 s výjimkami, pokud R ≥ 3,0 m a nejsou souvislé; jinak zapsat a hotovo. `build/answer-b3.md`.
