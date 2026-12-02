@@ -47,3 +47,6 @@ Pracovní terén a v1 do `build/`. `mer.py` přizpůsob tak, aby měřil od nov�
 6. Cesta (`downhill steps on path` prázdné jako dřív), most, koryto, hladina a G1 beze změny. Výpis `terrain.py` před a po je v `build/`.
 7. Nikde nevznikl nový ostrý roh vrstevnic (R < 5 m) do 4 m od paty, který nebyl už před úpravou. Seznam je v `result-b.md`.
 8. `porovnej.py` na pracovní v1 hlásí změny jen u hradby jádra, vrstevnic a legendy. Staré režimy (bez `hill=1`) mají stejné hashe.
+
+## Doplněk mastera po revizi 007a (2. 12. 2026)
+- Pata u západního srázu K07/K08 leží asi 0,26 m od tučné vrstevnice zlomu; po úpravě terénu musí zlom zůstat **u paty**. U jižního ostění G1 se při ořezu ztratila původní tučná vrstevnice (je celá uvnitř paty): zkontroluj, že po úpravě vrstevnice u G1 dává smysl (zlom svahu u paty, ne zmizelý).
