@@ -60,6 +60,7 @@ Pracovní generátor přidává patu vně skutečného líce jednotlivých ramen
 | K10 | 0,473 / 6,143 | 3,880 / 2,849 | Napojení věže / roh u ENTR |
 | K11 | 0,470 / 1,411 | 2,317 / 0,940 | Styk ENTR a výběh ze styku |
 | K13 | 3,471 | 0,871 | Náběh G1, limit pásu cesty |
+| Rohy hradby (vzorky z revize 1) | — | 2,07–2,08 | Přijatá výjimka: zalomení odsazení paty |
 
 [Nativní kontrola v Excalidraw](v1-native.png): import všech 498 prvků, prohlédnutý [severozápad](v1-native-SZ.png), [G1/RET](v1-native-G1.png) a [napojení věže](v1-native-vez.png). [Měření v1](v1-a-mereni.log), [v2](v2-a-mereni.log), [v3](v3-a-mereni.log); skript [zkontroluj-a.py](zkontroluj-a.py) bere soubor etapy a pracovní terén vedle něj. Reprodukce plánu z `maps/nastroje`: `ETAPY=etapa0.py ~/.venvs/svicov/bin/python -B draw.py ../../work/007-hradby-teren/build/teren.excalidraw ../../work/007-hradby-teren/build/v1-a.excalidraw`. Pro v2/v3 zaměnit soubor etapy za `etapy_vez.py` / `etapa3.py` a změnit jméno výstupu.
 
@@ -67,3 +68,12 @@ Pracovní generátor přidává patu vně skutečného líce jednotlivých ramen
 
 - Přibližně 45° náběhy u volných konců G1, případně oříznuté podle bezpečné vzdálenosti od pásu. Tloušťka ≥1,80 m dosažena 0,98 m (K01) a 0,95 m (K13) od ústí; návrat na ≥1,89 m po **1,21 m** a **1,08 m**. Rezerva 1 mm v odstupu eliminuje numerickou chybu při polygonové aproximaci pásu.
 - Pro kontrolu vnější cesty se bere plná konstrukční pološířka 1,32 m (`sraz.ROAD_HALF`); zúžení u hlavní brány by vůli jen zvětšilo. Žádná nová čísla nepatří do kánonu.
+
+## Opravy po revizi 1
+
+- **SV roh:** pata je ukončena u RET; průnik s RET i plocha za jeho východním lícem **0 m²**, délka kontaktu **1,120 m**. Korunová čára nepřechází za líc. [Detail v Excalidraw](a1-SV.png).
+- **Legenda:** znak a text koruny ve sloupci **x −800 / −688 px**, rozteč položek **48 px**, měřítko je na následujícím řádku. Ověřeno ve v1–v3. [Detail v Excalidraw](a1-legenda.png).
+- **Úlomky:** prstenec po obkroužení výběžku RET ani degenerovaný otvor u věže se už nekreslí; zůstal skutečný vnitřní prstenec, po přečíslování používá u v1 ID `zdivo-lic-2-1`. Z ENTR odpadla jen vlásečnice spáry (0,0135 m², max. šířka 0,018 m; pod tloušťkou kreslené čáry). Původní viditelná tělesa včetně ENTR, RET a vnitřku věže se neměnila.
+- Náběh K13 ponechán. Terénní nález zůstává pro brief b.
+
+**Kontrola a1:** vnitřní prstenec **0,000 j.**, G1 **2,00 m**, vůle k pásu cesty **0,501 m** ve všech třech verzích; `porovnej.py` hlásí **61 změněných ID, 0 mimo rozsah** v každé verzi. Všech šest [regresních otisků](regrese-a1.log) je shodných s výchozí sadou. [Geometrická kontrola](a1-kontrola.log), měření [v1](v1-a1-mereni.log), [v2](v2-a1-mereni.log), [v3](v3-a1-mereni.log), diff [v1](v1-a1-diff.log), [v2](v2-a1-diff.log), [v3](v3-a1-diff.log). V Excalidraw načteno **493 prvků** v1, oba PNG jsou výřezy z nativního zobrazení. Otisky všech devíti odevzdaných plánů a náhledů zůstaly shodné.
