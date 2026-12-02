@@ -71,3 +71,22 @@ Známá omezení: zůstávají výjimky b a překryvy z D2. PNG používají jin
 6. **Splněno:** obě varianty PNG pro každou verzi, otisky, výřezy i seznam překryvů v D2.
 7. **Splněno:** čtyři kopie bajtově identické.
 8. **Splněno:** [git status](status-d-po.txt) jen v povolených cestách; předem přítomný nesledovaný `maps/svicov-plan-etapa3-vize.excalidraw` ponechán.
+
+## Opravy po revizi d-1
+
+- [Záloha](pred-odevzdane-d1/) obsahuje všech 9 odevzdaných map a náhledů a 4 kopie přímo z commitu `9001791`.
+- **Zahrada:** posun z x = 160 na 168 j. Ve vymezeném pásu se text v náhledu při původní velikosti 5,5 j. nevešel bez průniku; při 4,9 j. je mezi hradbou a skalní hranou celý. Ověřeno ve všech třech verzích v SVG i v Excalidraw, viz [výřezy](kontrola-d1/).
+- **Prevét (v3):** posun z x = −116,4 na −113,2 j., značka A beze změny. Popisek je čitelný, i když některé vrstevnice text stále kříží a konec druhého řádku těsně míjí líc nebo se ho podle písma dotýká. Viz [výřez v3](kontrola-d1/v3-K07-K08.png) a [Excalidraw](kontrola-d1/v3-native-prevet.png).
+- **Terénní poznámka:** zkrácená na tři řádky s výjimkou u G1 a odkazem na 007; měření a pracovní vysvětlení zůstaly v podkladech. Nové hodnoty popisků platí jen s `hill=1`; `draw.py` pro zahradu čte volitelnou hodnotu z `etapa0.py` a jinak zachovává původní výchozí hodnotu.
+- **Rozsah:** `porovnej.py --popisky-d1` proti záloze: [v1](v1-d1-diff.log) 2, [v2](v2-d1-diff.log) 2 a [v3](v3-d1-diff.log) 3 změněné prvky, vždy **0 mimo rozsah**. Přísná kontrola JSON potvrdila stejné indexy, pořadí, ostatní prvky a nastavení. Kopie v1 a všechny tři kopie v2 jsou bajtově shodné. Kánon a geometrie nedotčeny.
+- **Regrese:** [`overeni.sh`](overeni-d1.log) skončil s kódem **0**; původní v1 bez `ETAPY` má nadále `62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748`. Dva čerstvé běhy terénu reprodukovaly odevzdanou v1/v2 a [v3](opakovani-v3-d1.log) bajtově. Opakovaná konverze všech šesti PNG se také shoduje. Bez commitu.
+
+### Aktuální SHA-256
+
+Stejné otisky uvádí [README generátoru](../../../maps/nastroje/README.md).
+
+| Verze v `maps/` | Excalidraw SHA-256 | Světlý PNG SHA-256 | Tmavý PNG SHA-256 |
+|---|---|---|---|
+| `svicov-plan-v1-jadro` | `612072f14a60812fdde5289e868e8a18527fd2006cb64086b9b8644a4f479ab5` | `68c8587d04aa0350b627da263cbd354c5fac6239232584dbab6864a4796ae07b` | `7c0b5d22ecf3942d6aa25860c4c01e3109e3748587f7e28a10710a6e9bc42c40` |
+| `svicov-plan-v2-etapa1-2` | `dfb2eb70dfb0f8af23e76226ff7f9d23c71a03692edf6ded45acab65efe2e701` | `a773222d99e6cc7e08c76740ce7fc51af4b9bcd15e10e24a91b0e635abd89ef9` | `154ac212ef60fb8479a68f46c651bd58825722c42abdc630394f61b92927cccd` |
+| `svicov-plan-v3-etapa3` | `e39304c6f6f4713fe37dd977f002600e6c6af9d62d66bdf20c03fbdb66f82cac` | `bd787daaaf35d5043a2cf91db7b03696a2c0437c891e4bd79a6d399d89994c3b` | `dd90c51884f826c89c504fd9104e088ecd3a04f69c5153cc206599f1aa97ca3c` |

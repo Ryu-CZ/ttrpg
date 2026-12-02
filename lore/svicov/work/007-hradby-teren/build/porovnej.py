@@ -35,8 +35,10 @@ def main():
     parser.add_argument("pred", type=Path)
     parser.add_argument("po", type=Path)
     parser.add_argument("--vyrezy-c", action="store_true", help="povol dotčené prvky hradby a terénu ve výřezech 007c")
+    parser.add_argument("--popisky-d1", action="store_true", help="povol pouze tři upravené textové prvky 007d-1")
     args = parser.parse_args()
-    permit = lambda key: allowed(key, args.vyrezy_c)
+    popisky_d1 = {"popis-zahrada", "e1-prevet-t", "leg-teren-007"}
+    permit = lambda key: key in popisky_d1 if args.popisky_d1 else allowed(key, args.vyrezy_c)
     before, after = elements(args.pred), elements(args.po)
     n = unexpected = 0
     for key in sorted(before.keys() | after.keys()):

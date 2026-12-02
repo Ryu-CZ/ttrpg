@@ -8,12 +8,17 @@ Verze 1–3 vznikly z jednoho generátoru. Každá verze spouští soubor své e
 
 | Soubor | Stav | sha256 |
 |---|---|---|
-| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. [Úkol 007](../../work/007-hradby-teren/build-brief-d.md) doplnil vnější zesílení paty a místně upravil přilehlý terén. `ETAPY=etapa0.py` | `19466fd7099c4a254900751d089a8b9748255a8b82773137fd71a7bb8760a0c6` |
-| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `6dc3ee4da6d1e83a4dff82c6ce8e7c7edb4c657d5a52e3bf5fe4d4d6a8e1bcb1` |
+| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. [Úkol 007](../../work/007-hradby-teren/build-brief-d.md) doplnil vnější zesílení paty a místně upravil přilehlý terén. `ETAPY=etapa0.py` | `612072f14a60812fdde5289e868e8a18527fd2006cb64086b9b8644a4f479ab5` |
+| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `dfb2eb70dfb0f8af23e76226ff7f9d23c71a03692edf6ded45acab65efe2e701` |
+| `../svicov-plan-v3-etapa3.excalidraw` + `-nahled.png` | v3: pracovní návrh etapy 3. `ETAPY=etapa3.py` | `e39304c6f6f4713fe37dd977f002600e6c6af9d62d66bdf20c03fbdb66f82cac` |
 
 Původní podoba v1 a v2 je v git tazích `svicov-plan-v1` a `svicov-plan-v2`. Bývalá samostatná v3 (v2 s výřezem věže) je v tagu `svicov-plan-v3`; uživatel ji 30. 11. 2026 sloučil do v2. Původní v1 vyrobí i dnešní `draw.py` bez `ETAPY` s terénem `t=0.6 gdrop=1.0` (sha256 `62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748`).
 
-Světlé náhledy: v1 `bd17ded650aff9c560faf1624419ec0245d25a0b325cca5a81b1cb9cfb4c8535`, v2 `3b1d5ec8d3b8e60a053372cd9eadf35504f003d6ee6353177736effc4b7bb246`. Všechny otisky náhledů jsou ve [výsledku 007d](../../work/007-hradby-teren/build/result-d.md).
+| Verze | SHA-256 světlého PNG | SHA-256 tmavého PNG |
+|---|---|---|
+| v1 | `68c8587d04aa0350b627da263cbd354c5fac6239232584dbab6864a4796ae07b` | `7c0b5d22ecf3942d6aa25860c4c01e3109e3748587f7e28a10710a6e9bc42c40` |
+| v2 | `a773222d99e6cc7e08c76740ce7fc51af4b9bcd15e10e24a91b0e635abd89ef9` | `154ac212ef60fb8479a68f46c651bd58825722c42abdc630394f61b92927cccd` |
+| v3 | `bd787daaaf35d5043a2cf91db7b03696a2c0437c891e4bd79a6d399d89994c3b` | `dd90c51884f826c89c504fd9104e088ecd3a04f69c5153cc206599f1aa97ca3c` |
 
 Historické hashe režimů OLD níže už po změnách titulků a popisků neplatí; regrese 007 se měří proti výchozím otiskům v `work/007-hradby-teren/build/`. Hash původní v1 bez `ETAPY` zůstává shodný.
 
@@ -23,7 +28,7 @@ Stav v1 a v2 před přírodním kopcem (úkol 001) je v commitu `59a84bf`. Histo
 
 Stav v1 a v2 před jižní řekou (potok odtéká na západ) je v commitu `207ae83`. Historické otisky pro režim bez `south=1`: v1 `5fa2cb8d463c62f68bcc9c0a0f839f1636c56763a2bc5fe6fe1d4370bcc6b5dc`, v2 `cbf448f3ccbc8948d0381ec2379ad9c999994d05a66a907902ad6a0e591b728a`.
 
-Klíčové verze se nepřepisují. Výjimka (uživatel 30. 11. 2026): doladěná věc, která patří do dřívější etapy, se smí zpětně doplnit i do dřívějších verzí. Kontrolní sha256 v tabulce se pak aktualizuje. Dnešní `../svicov-plan-v3-etapa3.excalidraw` je pracovní návrh etapy 3, nikoli historický tag v3; otisk je ve [výsledku 007d](../../work/007-hradby-teren/build/result-d.md).
+Klíčové verze se nepřepisují. Výjimka (uživatel 30. 11. 2026): doladěná věc, která patří do dřívější etapy, se smí zpětně doplnit i do dřívějších verzí. Kontrolní sha256 v tabulce se pak aktualizuje. Dnešní `../svicov-plan-v3-etapa3.excalidraw` není historický tag v3.
 
 ## Spuštění
 

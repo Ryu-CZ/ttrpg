@@ -318,8 +318,9 @@ for e in els:
 # ---------- labels and legend ----------
 kl = Keys('a2')
 _vx, _vy, _vt = globals().get("VRCHOL", (50, -78, "▲ vrchol"))
+_gx, _gy, _gfs = globals().get("GARDEN_LABEL", (160, -122, 5.5))
 labels = [text_el("vrst-vrchol", _vx, _vy, _vt, 9, kl(), "vrstevnice-teren", "#9c6644"),
-          text_el("popis-zahrada", 160, -122, "zahrada", 5.5, kl())]
+          text_el("popis-zahrada", _gx, _gy, "zahrada", _gfs, kl())]
 LX, LY = globals().get('LEGEND_ANCHOR', (-200, 262))     # phase files may move the legend
 lg = "legenda"
 labels.append(text_el("leg-titul", LX, LY - 28, globals().get("PLAN_TITLE", "Svícov – návrh půdorysu (bez měřítka)"), 9, kl(), lg))

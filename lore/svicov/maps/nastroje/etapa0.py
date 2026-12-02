@@ -205,6 +205,7 @@ EXTRA_TEXT.append(("sever-t", _st[0] - 3.2, _st[1] - 5, "S", 10, INK))
 # 007: retain the crown geometry while the later phases compute their upper floors and sections.
 # The footing belongs to the final main plan only.
 if HILL:
+    GARDEN_LABEL = (168, -122, 4.9)                   # full-size text does not fit between the footing and the cliff
     CURTAIN_CROWN = MAIN
     CURTAIN_FOOT_M = 1.9
     # Consecutive outside-face knuckles from the K1 survey (sketch units).
@@ -425,9 +426,6 @@ def FINISH_PLAN():
                        ("m-meritko-t10", SBX + 10 * M1 - 3, SBY + 4, "10 m", 5, INK)])
     if HILL:
         EXTRA_TEXT.append(("leg-teren-007", x0, SBY + 19,
-            "Terén u paty (007): odkop a navážka ≈ −1,3 až +1,5 m (pracovní vysvětlení, ne kánon).\n"
-            "G1/K13: příjezd zůstává rovný; vrstevnice +10 končí u jižního ostění.\n"
-            "Výjimky: krátké doběhy (x; y v j. náčrtu → R v m), nejvýš 0,72 m souvisle.\n"
-            "+9: (181,58; −309,83) → 3,49; (183,39; −307,43) → 4,97.\n"
-            "+5: (−73,26; −236,31) → 4,52; (−72,31; −239,16) → 4,71.\n"
-            "+4: (−75,16; −238,49) → 4,63; +3: (−77,62; −238,89) → 4,84.", 6, INK))
+            "Pata hradby je zesílena směrem ven; terén u paty byl upraven.\n"
+            "Výjimka u G1: příjezd k bráně zůstává rovný.\n"
+            "Podrobnosti a měření: 007.", 6, INK))

@@ -1,0 +1,41 @@
+## režimy bez hill=1 proti referenčním hashům
+OK    bez ETAPY (t=0.6 gdrop=1.0) 62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748
+OK    v1 bez south 182c17011158b31664fa7d6755b9500d9b2491b465c0f728c9643b5f28d42fbf
+OK    v2 bez south 939a23c73e80e3879dc6145c8c9b661322a9e2d4f730655fedac47f481e5dfea
+OK    v1 south bez hill (001) 3fe38bcd3720e2870284e018ba052d22286bc83939c1102d0a7baba29c90d606
+OK    v2 south bez hill (001) 663aa3f4098c00a3afc5773d4be0fad1fffe7a2969599fa391c55c3b756bfc7e
+## hill=1: dvě nezávislá generování proti sobě a proti odevzdaným souborům
+OK    v1 běh 2 = běh 1 612072f14a60812fdde5289e868e8a18527fd2006cb64086b9b8644a4f479ab5
+OK    v2 běh 2 = běh 1 dfb2eb70dfb0f8af23e76226ff7f9d23c71a03692edf6ded45acab65efe2e701
+OK    odevzdaná v1 612072f14a60812fdde5289e868e8a18527fd2006cb64086b9b8644a4f479ab5
+OK    odevzdaná v2 dfb2eb70dfb0f8af23e76226ff7f9d23c71a03692edf6ded45acab65efe2e701
+OK    náhled v1-jadro běh 2 = běh 1 68c8587d04aa0350b627da263cbd354c5fac6239232584dbab6864a4796ae07b
+OK    odevzdaný náhled v1-jadro 68c8587d04aa0350b627da263cbd354c5fac6239232584dbab6864a4796ae07b
+OK    náhled v2-etapa1-2 běh 2 = běh 1 a773222d99e6cc7e08c76740ce7fc51af4b9bcd15e10e24a91b0e635abd89ef9
+OK    odevzdaný náhled v2-etapa1-2 a773222d99e6cc7e08c76740ce7fc51af4b9bcd15e10e24a91b0e635abd89ef9
+OK    kopie v1 612072f14a60812fdde5289e868e8a18527fd2006cb64086b9b8644a4f479ab5
+OK    kopie v2 dfb2eb70dfb0f8af23e76226ff7f9d23c71a03692edf6ded45acab65efe2e701
+OK    kopie náhledu v2 a773222d99e6cc7e08c76740ce7fc51af4b9bcd15e10e24a91b0e635abd89ef9
+## hill=1 bez south=1 / river=1 musí skončit chybou
+OK    't=0.6 gdrop=1.0 hill=1' -> chyba: hill=1 vyžaduje současně south=1 a river=1
+OK    't=0.6 gdrop=1.0 west=3 river=1 lmin=-7 kfar=0.2 kbank=0.4 hill=1' -> chyba: hill=1 vyžaduje současně south=1 a river=1
+OK    't=0.6 gdrop=1.0 south=1 hill=1' -> chyba: hill=1 vyžaduje současně south=1 a river=1
+## výpis generátoru
+stream x range -294.9 -15.899999999999999
+south: axis from J0 577.36 units, to bridge 254.48; level J0 -7.0000 B -7.2545 J8 -7.5774
+hill: drainage correction raised 854 of 159211 nodes, 347 above 0.01 step, largest 0.5036 at (176, -190)
+hill: fine pass (130.0, 244.0, 30.0, 96.0) raised 11120 nodes, largest 0.2309 at (175.5, 65.75)
+hill: fine pass (130.0, 195.0, -215.0, -48.0) raised 4213 nodes, largest 0.3097 at (177.75, -195.75)
+hill: fine pass (135.0, 192.0, -250.0, -222.0) raised 7510 nodes, largest 0.0069 at (149, -236.75)
+hill: fine pass (105.0, 130.0, -70.0, -42.0) raised 3136 nodes, largest 0.0006 at (114.75, -56.75)
+hill: fine pass (52.0, 74.0, -52.0, -24.0) raised 2436 nodes, largest 0.0005 at (60.75, -41.5)
+hill: fine pass (0.0, 18.0, -242.0, -222.0) raised 1421 nodes, largest 0.0004 at (7.5, -230.75)
+hill: fine pass (248.0, 296.0, -102.0, -80.0) raised 2 nodes, largest 0.0014 at (285, -92.5)
+hill: fine pass (250.0, 278.0, 78.0, 102.0) raised 83 nodes, largest 0.0058 at (255.5, 95.25)
+hill: fine pass (324.0, 346.0, -112.0, -92.0) raised 4 nodes, largest 0.0000 at (335.75, -100.75)
+hill: fine pass (-230.0, -218.0, -402.0, -384.0) raised 868 nodes, largest 0.0002 at (-226.5, -393)
+hill: fine pass (-230.0, -218.0, -274.0, -256.0) raised 358 nodes, largest 0.0005 at (-230, -265)
+path profile: [-5.26, -2.68, 2.14, 3.31, 3.89, 4.88, 5.7, 6.49, 7.62, 8.46, 8.83, 9.43, 11.07, 11.12, 11.14, 11.22, 11.24, 11.55, 11.9, 12.25, 12.6]
+downhill steps on path: []
+levels -7 .. 12 lines 45
+hill: bluff 33214 nodes (31267 free), 413 iterations; road 32.88 m, grade mean 0.0794, design max 0.1800

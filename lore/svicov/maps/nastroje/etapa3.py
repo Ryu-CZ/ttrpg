@@ -256,7 +256,7 @@ for id_, g_ in (("e3-dum-chodba", DU_CORR), ("e3-dum-pavlac", DU_BALC), ("e3-dum
 EXTRA_LEGEND = [(i_, s_, "etapa 1: dřevo (prevét, rumpál)") if i_ == "drevo" else (i_, s_, t_)
                 for i_, s_, t_ in EXTRA_LEGEND]
 EXTRA_TEXT = [t_ for t_ in EXTRA_TEXT if t_[0] != "e0-vstup-t"]       # "from the timber gallery": no longer true
-EXTRA_TEXT = [(t_[0], -116.4, -97.1, "prevét\n(etapa 1)", *t_[4:]) if t_[0] == "e1-prevet-t" else t_ for t_ in EXTRA_TEXT]
+EXTRA_TEXT = [(t_[0], -113.2 if HILL else -116.4, -97.1, "prevét\n(etapa 1)", *t_[4:]) if t_[0] == "e1-prevet-t" else t_ for t_ in EXTRA_TEXT]
 EXTRA_TEXT += [
     ("e3-prijimna-t", -53.1, -70.4, "Přijímna\n(etapa 3)", 4.5, INK),       # in the main house (HR-4)
     ("e3-pristavek-t", 8.7, -48.0, "přístavek,\nsklad", 4, INK),
