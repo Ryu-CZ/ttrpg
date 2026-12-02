@@ -140,3 +140,6 @@ Zesílení hradby ven v pracovních v1–v3 (`work/007-hradby-teren/build/v?-a.e
 
 ## 007 — odpověď na returned-b (master, 2. 12. 2026)
 Doběh paty schodů (6–38 j.) u K07/K08 se smí měnit jen vně nové paty hradby; plná plocha paty schodů (6 j.) a vnitřek hradby zůstávají. Detail v `work/007-hradby-teren/build/answer-b.md`.
+
+## Pauza (master, 2. 12. 2026 15:00)
+Práce pozastavena do 20:00 kvůli dražšímu usage. Builder b zapíše stav do result-b.md. Po 20:00: dokončit b, revize, pak c (R0,R2,R3) a d.
