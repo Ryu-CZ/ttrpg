@@ -182,3 +182,6 @@ c1+c2 sloučeny do v4 (commit), review-c-1: 8 nálezů (2 blocking). Rozhodnutí
 
 ## 006 brief c přijat (2026-12-02)
 review-c-3: 0 nálezů (kola 1–3: 8 → 2 → 0). v4 sha256 cd86d7de…, v1–v3 beze změny. Reviewer: Claude (builder Claude – dočasná výjimka). Dál brief d.
+
+## 006 brief d1 vrácen → d1a/d1b (2026-12-02)
+d1 vrácen (kritérium 3, chybějící vstupy, velikost). Rozhodnutí: ochoz K5 světlá šířka ≥ 0,7 m (koruna 0,865 m u K12; cimbuří 0,3 m předpoklad; při méně zapsat a navrhnout, nezastavovat); roviny řezů volí builder a měří z geometrie. Rozděleno na d1a (K5, modul rezy_c) a d1b (K6, modul rezy_d); d2 (T1) běží.
