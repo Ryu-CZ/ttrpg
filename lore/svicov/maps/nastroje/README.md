@@ -15,11 +15,13 @@ Původní podoba v1 a v2 je v git tazích `svicov-plan-v1` a `svicov-plan-v2`. B
 
 Náhledy: v1 `7a807f0f4d8d2757187abd70e387fc82316882a8c18105c1f1e0c9f95d0a37bd`, v2 `4a09d325c58b9aaa29692351d4bdb72c150fb82ad1b8618fb54c61e14f33dfce`.
 
+Historické hashe režimů OLD níže už po změnách titulků a popisků neplatí; regrese 007 se měří proti výchozím otiskům v `work/007-hradby-teren/build/`. Hash původní v1 bez `ETAPY` zůstává shodný.
+
 Stav před skalním srázem pod věží a přeložením mostu (úkol 003, oprava 1d) je v commitu `d9f8527`: v1 `181db253…b662`, v2 `a8a3e949…884a`.
 
-Stav v1 a v2 před přírodním kopcem (úkol 001) je v commitu `59a84bf`. Dnešní skripty ho bez `hill=1` vyrobí bajtově stejný: v1 `b7ddb75434a8594d812f95781f16ac019639c1514e60cc7f2ac61de2a12c052b`, v2 `1da82cedc0ee6ad7e4c67bc5fa10173f9bd7f44ff10c8a35b118fa679972e643`.
+Stav v1 a v2 před přírodním kopcem (úkol 001) je v commitu `59a84bf`. Historické otisky pro režim `south=1` bez `hill=1`: v1 `b7ddb75434a8594d812f95781f16ac019639c1514e60cc7f2ac61de2a12c052b`, v2 `1da82cedc0ee6ad7e4c67bc5fa10173f9bd7f44ff10c8a35b118fa679972e643`.
 
-Stav v1 a v2 před jižní řekou (potok odtéká na západ) je v commitu `207ae83`. Dnešní skripty ho bez `south=1` vyrobí bajtově stejný: v1 `5fa2cb8d463c62f68bcc9c0a0f839f1636c56763a2bc5fe6fe1d4370bcc6b5dc`, v2 `cbf448f3ccbc8948d0381ec2379ad9c999994d05a66a907902ad6a0e591b728a`.
+Stav v1 a v2 před jižní řekou (potok odtéká na západ) je v commitu `207ae83`. Historické otisky pro režim bez `south=1`: v1 `5fa2cb8d463c62f68bcc9c0a0f839f1636c56763a2bc5fe6fe1d4370bcc6b5dc`, v2 `cbf448f3ccbc8948d0381ec2379ad9c999994d05a66a907902ad6a0e591b728a`.
 
 Klíčové verze se nepřepisují. Výjimka (uživatel 30. 11. 2026): doladěná věc, která patří do dřívější etapy, se smí zpětně doplnit i do dřívějších verzí. Kontrolní sha256 v tabulce se pak aktualizuje. Další stav se uloží jako nový soubor `svicov-plan-v3-….excalidraw`.
 

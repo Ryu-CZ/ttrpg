@@ -20,13 +20,15 @@ PARAMS = "t=0.6 gdrop=1.0 west=3 river=1 lmin=-7 kfar=0.2 kbank=0.4 south=1 hill
 V1 = "90a252d8e4452c99e68cc7e7bfd7ffd74d31b02805d9451e5d7666b511db0125"
 
 
-def terrain():
+def terrain(old=True):
     path = TOOLS / "terrain.py"
     source, end, _ = path.read_text().partition("# --- path profile check ---")
     assert end
     env = {"__file__": str(path)}
     saved = sys.argv
     sys.argv = [str(path), str(ROOT / "maps/svicov-tom-plan.excalidraw"), "/dev/null", *PARAMS.split()]
+    if old:
+        sys.argv.append("hradby_old=1")
     sys.dont_write_bytecode = True
     try:
         # Zastavit před generováním výstupu, zachovat celý výpočet včetně korekcí a gridu.
@@ -37,13 +39,16 @@ def terrain():
     return env
 
 
+def wall_rings(path, sha256):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != sha256:
+        raise ValueError(f"Nesouhlasí SHA-256: {path}")
+    return {e["id"]: LineString([((e["x"] + x) / 4, (e["y"] + y) / 4) for x, y in e["points"]])
+            for e in json.loads(data)["elements"] if e["id"].startswith("zdivo") and "-lic-" in e["id"]}
+
+
 def walls():
-    data = (ROOT / "maps/svicov-plan-v1-jadro.excalidraw").read_bytes()
-    assert hashlib.sha256(data).hexdigest() == V1
-    rings = {}
-    for e in json.loads(data)["elements"]:
-        if e["id"].startswith("zdivo") and "-lic-" in e["id"]:
-            rings[e["id"]] = LineString([((e["x"] + x) / 4, (e["y"] + y) / 4) for x, y in e["points"]])
+    rings = wall_rings(ROOT / "maps/svicov-plan-v1-jadro.excalidraw", V1)
     # Zjednodušení o 1 jednotku odstraní kreslířskou nepravidelnost při určení
     # makroúseků, ale stanice se promítají zpět na skutečný líc.
     core = rings["zdivo-lic-2-0"]
@@ -85,7 +90,15 @@ def points(g):
     return [p for part in getattr(g, "geoms", ()) for p in points(part)]
 
 
-def profiles(spec, solids, h):
+def outside_foot(p, n, rim):
+    if rim is None:
+        return p
+    ray = LineString([plus(p, n, -0.02), plus(p, n, 15)])
+    hits = points(rim.intersection(ray))
+    return max(hits, key=Point(ray.coords[0]).distance).coords[0] if hits else p
+
+
+def profiles(spec, solids, h, rim=None):
     name, ring, a, b = spec
     t = unit(a, b)
     n = (-t[1], t[0])
@@ -108,6 +121,8 @@ def profiles(spec, solids, h):
         hits = points(ring.intersection(LineString([plus(p, n, -3), plus(p, n, 3)])))
         assert hits, (name, p)
         foot = min(hits, key=Point(p).distance).coords[0]
+        if name.startswith("K"):
+            foot = outside_foot(foot, n, rim)
         origin = Point(foot)
         probe = Point(plus(foot, n, 0.02))
         if any(pg.contains(probe) for pg in solids):
@@ -131,6 +146,8 @@ def profiles(spec, solids, h):
             local.append("P" if slope < 0.15 else "S" if slope > 0.5 else "M")
         change = next(((j * STEP, v) for j, v in enumerate(local[1:], 1)
                        if v != local[j-1] and v != "M" and local[j:j+4] == [v] * 4), None)
+        if rim is not None and local and local[0] == "S":
+            change = (0.0, "S")
         flat = (next((j * STEP for j, v in enumerate(local) if v != "P"),
                      (len(local) - 1) * STEP) if local else 0)
         rows.append((st, *foot, occ, *[z[d * 4] for d in OFFSETS], *grades,
@@ -173,26 +190,7 @@ def report(data, as_csv):
                                  str(sum(math.isfinite(r[3]) for r in rows))]) + " |")
 
 
-def regression(env, folder):
-    import os
-    import subprocess
-    from tempfile import TemporaryDirectory
-
-    source = (TOOLS / "terrain.py").read_text()
-    marker = "# --- path profile check ---"
-    with TemporaryDirectory(dir=folder) as temp:
-        t, p = (Path(temp) / name for name in ("teren.excalidraw", "v1.excalidraw"))
-        env["OUT"] = str(t)
-        with redirect_stdout(io.StringIO()):
-            exec(marker + source.split(marker, 1)[1], env)
-        subprocess.run([sys.executable, "-B", str(TOOLS / "draw.py"), str(t), str(p)],
-                       env={**os.environ, "ETAPY": str(TOOLS / "etapa0.py"), "SCALE": "4"},
-                       check=True, stdout=sys.stderr)
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == V1
-        print(f"Regrese v1: {V1}", file=sys.stderr)
-
-
-def corners(data, env):
+def corners(data, env, rim=None):
     """Srovnání s rohem: izolinie protne vnější bisektor a odchází souběžně s oběma líci."""
     lines = [(z, LineString(line)) for z in range(-7, 13) for line in env["contour"](z)
              if len(line) > 2]
@@ -218,7 +216,8 @@ def corners(data, env):
         if angle(u, v) < 10:
             continue
         n = unit((0, 0), (-u[1]-v[1], u[0]+v[0]))
-        ray = LineString([b, plus(b, n, 10 / SCALE)])
+        base = outside_foot(b, n, rim) if name.startswith("K") else b
+        ray = LineString([base, plus(base, n, 10 / SCALE)])
         for z, line in lines:
             for p in points(line.intersection(ray)):
                 st = line.project(p)
@@ -238,33 +237,49 @@ def corners(data, env):
                 ex, ey = tri[2][0]-m[0], tri[2][1]-m[1]
                 area2 = abs(dx*ey - dy*ex)
                 radius = xy*xz*yz / (2*area2) * SCALE if area2 > 1e-10 else math.inf
-                offset = p.distance(Point(b)) * SCALE
+                offset = p.distance(Point(base)) * SCALE
                 expected = offset * sum(x*y for x,y in zip(n, (-u[1], u[0])))
                 left_types = {r[-2][1] for r in left if length-r[0] <= 4 and r[-2] and abs(r[-2][0]-expected) <= 2}
                 right_types = {r[-2][1] for r in right if r[0] <= 4 and r[-2] and abs(r[-2][0]-expected) <= 2}
                 print(f"{name}/{other},{b[0]:.2f},{b[1]:.2f},{z},{offset:.2f},{radius:.2f},{err:.1f},{''.join(sorted(left_types & right_types))}")
 
 
+def measure(env, folder=None, plan=None, sha256=None, selected_name=None, as_csv=False):
+    specs, solids = walls()
+    rim = None
+    if plan is not None:
+        rings = wall_rings(plan, sha256)
+        rim = rings["zdivo-lic-2-0"]
+        solids = [g for g in solids if not g.equals(Polygon(specs[0][1]))] + [Polygon(rim).buffer(0)]
+    data = [(s, *profiles(s, solids, env["HF"], rim)) for s in specs
+            if selected_name is None or s[0] == selected_name]
+    if not data:
+        raise ValueError(f"Neznámý úsek: {selected_name}")
+    report(data, as_csv)
+    if folder is not None:
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, run in (("tabulka.md", lambda: report(data, False)),
+                          ("stanice.csv", lambda: report(data, True)),
+                          ("rohy.csv", lambda: corners(data, env, rim))):
+            with (folder / name).open("w") as f, redirect_stdout(f):
+                run()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--usek")
     parser.add_argument("--csv", action="store_true")
-    parser.add_argument("--vse", action="store_true", help="tabulka, CSV, rohy a regrese v adresáři měření")
+    parser.add_argument("--vse", action="store_true", help="tabulka, CSV a rohy v adresáři měření")
+    parser.add_argument("--vystup", type=Path, help="adresář pro tabulku, stanice a rohy")
+    parser.add_argument("--plan", type=Path, help="pracovní plán s novou patou a terénem 007; vyžaduje --sha256")
+    parser.add_argument("--sha256")
     args = parser.parse_args()
-    folder = Path(__file__).resolve().parent
-    specs, solids = walls()
-    selected = [s for s in specs if not args.usek or s[0] == args.usek]
-    if not selected or (args.vse and args.usek):
-        parser.error("neplatná kombinace nebo úsek")
-    env = terrain()
-    data = [(s, *profiles(s, solids, env["HF"])) for s in selected]
-    report(data, args.csv)
-    if args.vse:
-        with (folder / "stanice.csv").open("w") as f, redirect_stdout(f):
-            report(data, True)
-        with (folder / "rohy.csv").open("w") as f, redirect_stdout(f):
-            corners(data, env)
-        regression(env, folder)
+    if bool(args.plan) != bool(args.sha256):
+        parser.error("--plan a --sha256 se používají společně")
+    folder = args.vystup or (Path(__file__).resolve().parent if args.vse else None)
+    if folder and args.usek:
+        parser.error("celý výstup nelze kombinovat s --usek")
+    measure(terrain(old=args.plan is None), folder, args.plan, args.sha256, args.usek, args.csv)
 
 
 if __name__ == "__main__":

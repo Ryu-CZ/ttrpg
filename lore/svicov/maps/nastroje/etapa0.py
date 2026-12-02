@@ -202,6 +202,122 @@ L("sever-kruh", list(circle(NA_C, 9, 32).exterior.coords), sw=1.0, closed=True)
 _st = _rot((_nx, _ny - NA_R - 12))
 EXTRA_TEXT.append(("sever-t", _st[0] - 3.2, _st[1] - 5, "S", 10, INK))
 
+# 007: retain the crown geometry while the later phases compute their upper floors and sections.
+# The footing belongs to the final main plan only.
+if HILL:
+    CURTAIN_CROWN = MAIN
+    CURTAIN_FOOT_M = 1.9
+    # Consecutive outside-face knuckles from the K1 survey (sketch units).
+    _CURTAIN_RUNS = (
+        ((223.54, -226.82), (241.63, -241.10)),
+        ((242.13, -244.72), (199.39, -293.82), (41.91, -316.93), (-34.11, -246.07),
+         (-102.30, -130.59), (-80.42, -47.30), (-12.05, -5.78)),
+        ((86.69, 60.24), (140.23, 47.10), (140.29, -62.64), (182.92, -194.86),
+         (208.94, -215.25)),
+    )
+
+def _curtain_foot():
+    """Survey the actual thickness, offset only the exterior, and leave the crown unchanged."""
+    from statistics import median
+    from kopec import ROAD_BAND
+    from sraz import ROAD_HALF
+
+    core = max(CURTAIN_CROWN.geoms, key=lambda g: g.area)
+    face_ = list(core.exterior.coords)[:-1]
+    near = lambda a: min(range(len(face_)), key=lambda j: math.dist(face_[j], a))
+    road = LineString(ROAD_PTS)
+    road_band = road.buffer(ROAD_BAND[0] + 0.501 * M1, quad_segs=32)
+    outer_band = LineString(SOUTH['road']).buffer(ROAD_HALF + 0.501 * M1, quad_segs=32)
+    # Beyond the north end of RET its sketched alignment still terminates the footing.
+    # A mere polygon subtraction leaves a lobe on the far side of the retaining wall.
+    ret_head = min(RET.geoms, key=lambda g: g.bounds[1])
+    ret_tip = min(list(ret_head.exterior.coords), key=lambda p: p[0])
+    ret_dir = _unit((240, -246), (271, -98))
+    ret_east = (ret_dir[1], -ret_dir[0])
+    ret_a, ret_b = [_along(ret_tip, ret_dir, s) for s in (-100, 200)]
+    ret_stop = Polygon([ret_a, ret_b, _along(ret_b, ret_east, 100), _along(ret_a, ret_east, 100)])
+    # Stop on the visible ENTR joint rather than filling the hairline between its
+    # perturbed west face and the old curtain.
+    entr_ring = list(ENTR.exterior.coords)[:-1]
+    ex, ey = min(entr_ring, key=lambda p: p[1])
+    seam = sorted((p for p in entr_ring if p[0] < ex + 0.5 and p[1] < ey + 12), key=lambda p: p[1])
+    entr_stop = Polygon(seam + [(ex - 1, seam[-1][1]), (ex - 1, ey)])
+    # Only new masonry is clipped at adjoining bodies; their faces are never re-cut.
+    contact = unary_union([GATEB, STAB, ENTR, entr_stop, RET, ret_stop, ellipse(TC, TR_O, TR_O), DECK_POLY])
+    extras = []
+    for run_id, run_ in enumerate(_CURTAIN_RUNS):
+        ends = [near(p) for p in run_]
+        strips = []
+        for j, k in zip(ends, ends[1:]):
+            assert j < k, (j, k)
+            chain = face_[j:k + 1]
+            u = _unit(chain[0], chain[-1])
+            n = (-u[1], u[0])
+
+            def thickness(p):
+                ray = LineString([_along(p, n, 0.01), _along(p, n, -15)])
+                hit = core.intersection(ray)
+                return next((g.length for g in getattr(hit, 'geoms', (hit,))
+                             if g.geom_type == 'LineString' and g.distance(Point(p)) < 0.02), 15)
+
+            measured = [thickness(p) for p in chain]
+            centre = median(measured)
+            # At a corner the normal can hit the neighbouring wall rather than the opposing face.
+            # Continue the thickness of this run through that joint.
+            offsets = [CURTAIN_FOOT_M * M1 - (w if abs(w - centre) <= 1.5 else centre) for w in measured]
+            # Bevel the two free ends at G1 at 45° back into the old face.
+            if (run_id == 0 and j == ends[0]) or (run_id == 2 and k == ends[-1]):
+                jamb = chain[0 if run_id == 0 else -1]
+                offsets = [min(w, abs(sum((a-b)*d for a,b,d in zip(p, jamb, u))))
+                           for p, w in zip(chain, offsets)]
+            new = [_along(p, n, w) for p, w in zip(chain, offsets)]
+            strips.append((chain, new, u))
+        for (old_a, new_a, u), (old_b, new_b, v) in zip(strips, strips[1:]):
+            a, b = new_a[-1], new_b[0]
+            cross = u[0]*v[1] - u[1]*v[0]
+            if abs(cross) > 1e-6:
+                m = _along(a, u, ((b[0]-a[0])*v[1] - (b[1]-a[1])*v[0]) / cross)
+                extras.append(Polygon([old_a[-1], a, m, b]).buffer(0))
+        for old, new, _ in strips:
+            extras.append(Polygon(old + new[::-1]).buffer(0))
+        # The two strips meeting the round tower continue to its face, not across the tower.
+        if run_id in (1, 2):
+            last = run_id == 1
+            old, new, u = strips[-1 if last else 0]
+            end = -1 if last else 0
+            a, b = old[end], new[end]
+            span = (CURTAIN_FOOT_M * M1) * (1 if last else -1)
+            extras.append(Polygon([a, b, _along(b, u, span), _along(a, u, span)]))
+    garden = None
+    if 'GARDEN_DOOR' in globals():
+        # Lengthen the existing cut along its axis, without moving or widening either jamb.
+        edge = list(GARDEN_DOOR.exterior.coords)[:4]
+        garden = Polygon([edge[0], edge[1], _along(edge[2], GN, CURTAIN_FOOT_M * M1),
+                          _along(edge[3], GN, CURTAIN_FOOT_M * M1)])
+    gate = Polygon([_along(p, G1N, CURTAIN_FOOT_M * M1) if
+                    sum((a-b)*c for a,b,c in zip(p, G1, G1N)) > 0 else p
+                    for p in list(_c1.exterior.coords)[:-1]])
+    raw = unary_union(extras).difference(CURTAIN_CROWN)
+    return raw.difference(unary_union([contact, road_band, outer_band, gate] + ([garden] if garden is not None else [])))
+
+def _draw_curtain_foot():
+    global MAIN, ALLW
+    added = _curtain_foot()
+    # Snap the zero-width join created by successive intersections, without buffering the inside face.
+    from shapely.ops import linemerge, snap
+    crown_face = CURTAIN_CROWN.boundary.intersection(added.buffer(0.001)).intersection(MAIN.boundary.buffer(0.001))
+    parts = [g for g in getattr(crown_face, 'geoms', (crown_face,)) if g.geom_type == 'LineString']
+    crown_face = linemerge(parts)
+    for k, line in enumerate(getattr(crown_face, 'geoms', (crown_face,))):
+        if line.geom_type == 'LineString' and line.length > 0.3:
+            L(f"zdivo-koruna-{k}", list(line.coords), sw=0.8, style="dashed")
+    # GEOS can split a shared edge when overlay introduces rounded intersection coordinates.
+    merged = MAIN.union(snap(added, MAIN, 1e-8))
+    # The tower join can enclose an edge-on overlay sliver; keep all real holes.
+    MAIN = unary_union([Polygon(g.exterior, [h for h in g.interiors if Polygon(h).area > 0.02])
+                        for g in getattr(merged, 'geoms', (merged,))])
+    ALLW = ALLW.union(added)
+
 VRCHOL = (4, -78, "vrchol ▲")         # label left of the summit, clear of the kitchen and the path
 PLAN_TITLE = "Svícov – půdorys v1: původní tvrz (1 jednotka náčrtu = 0,12 m)"
 
@@ -211,6 +327,9 @@ def FINISH_PLAN():
     rows = [("horni", "otvor ve vyšším podlaží (vstup do věže)")]
     if SOUTH: rows += [("reka", "dravá řeka — schematická osa, šířka nezobrazena"), ("most", "most"), ("tok", "směr toku řeky")]
     elif RIVER: rows.append(("potok", "dravý potok (bystřina, vyhloubila západní sráz)"))
+    if HILL:
+        _draw_curtain_foot()
+        rows.append(("koruna", "líc koruny hradby (nad římsami)"))
     x0, ya = LEGEND_ANCHOR
     y0 = ya + 51 + 12 * len(EXTRA_LEGEND)
     for j, (lid, txt) in enumerate(rows):
@@ -222,6 +341,8 @@ def FINISH_PLAN():
         elif lid == "tok":
             L("leg-tok-osa", [(x0, yy + 3.5), (x0 + 16, yy + 3.5)], sw=2.0, color=WATER)
             _chevron("leg-tok-hrot", (x0 + 22, yy + 3.5), (1.0, 0.0), 7, WATER, 1.0, closed=True)
+        elif lid == "koruna":
+            L("leg-koruna", [(x0, yy + 3.5), (x0 + 22, yy + 3.5)], sw=0.8, style="dashed")
         else:
             L(f"leg-{lid}", [(x0, yy + 3.5), (x0 + 22, yy + 3.5)], sw=3.0, color=WATER)
         EXTRA_TEXT.append((f"leg-{lid}-t", x0 + 28, yy - 1, txt, 7, INK))

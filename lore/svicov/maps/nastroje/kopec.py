@@ -81,6 +81,27 @@ ROAD_BAND = (8.3, 21.0)                            # about 1 m full, fade to 2.5
 ROAD_SMOOTH, ROAD_PASSES = 6.0, 6                    # moving average of +-6 units, repeated
 ROAD_MAX = 0.14                                    # the profile stays this close to H0 (brief: at most 0.15)
 PAD_BAILEY = 6.0                                   # a flat threshold pad dies out this far from the outer bailey
+# --- 007: narrow outside-foot masks before drainage ---
+# K1 stationing stays on the surveyed curtain axes; these offsets were measured
+# on the accepted 1.9 m footing (1 sketch unit = 0.12 m).
+FOOT_NW = (((199.39, -293.82), (41.91, -316.93), 7.1),
+           ((41.91, -316.93), (-34.11, -246.07), 6.7))
+FOOT_W = (-108.086, -131.395)                       # K07/K08, footing on the outside bisector
+WEST_NORMAL = (-0.990458, -0.137813)
+
+def frame(p, origin, u):
+    x, y = p[0] - origin[0], p[1] - origin[1]
+    return (x * u[0] + y * u[1], y * u[0] - x * u[1])
+
+def wall_axis(a, b):
+    length = math.dist(a, b)
+    return (b[0] - a[0]) / length, (b[1] - a[1]) / length
+
+NW_AXIS = [wall_axis(a, b) for a, b, _ in FOOT_NW]
+WEST_TANGENT = (WEST_NORMAL[1], -WEST_NORMAL[0])
+W_AXIS = (wall_axis((-34.11, -246.07), (-102.30, -130.59)),
+          wall_axis((-102.30, -130.59), (-80.42, -47.30)))
+
 # --- 7 drainage ---
 EPS = 0.00012                                      # 0.1 % in steps per unit
 FILL_CAP = 0.145                                   # outer bailey off the road: the fill stays this close to H0
@@ -165,6 +186,7 @@ class Hill:
         self.corr = None
         self.bluff = None
         self._edge = None
+        self.foot_enabled = not t['par']('hradby_old', 0)
         # axis averaged along its length, for the rock face only
         pts = []
         m = int(ROCK_SMOOTH / 2.0)
@@ -382,12 +404,81 @@ class Hill:
         w = (1 - step(off, *ROAD_BAND)) * step(a, 0.0, 12.0)   # fade towards the threshold at G
         if a > self.road.s[-1] - 1.0: w *= 1 - step(beyond, 0.0, 9.0)   # the summit stays as it is
         return w, a
-    def A(self, p):
-        """layers 1-6"""
+    def pre_foot(self, p):
+        """layers 1–6, before the local wall-foot adjustment."""
         h = self.pre_road(p)
         w, a = self.road_weight(p)
         if w > 0: h += (self.road_height(a) - h) * w
         return h
+
+    def foot_weights(self, p):
+        # Tight bounding boxes keep the unaffected field on the old code path.
+        x, y = p
+        if -190 < x < 245 and -435 < y < -163:
+            s, d1 = frame(p, FOOT_NW[0][0], NW_AXIS[0])
+            t, d2 = frame(p, FOOT_NW[1][0], NW_AXIS[1])
+            d1 -= FOOT_NW[0][2]
+            d2 -= FOOT_NW[1][2]
+            d = smax(d1, d2, 24.0)
+            w = step(s, 1, 84) * (1 - step(t, 78, 159))
+            w *= step(d, 6.1, 7.7) * (1 - step(d, 50, 84))
+            w *= 1 - step(y, -225, -163)
+            if w > 0:
+                return w, d, 0.0, 0.0, 0.0
+        if -185 < x < -65 and -216 < y < -49:
+            v, d = frame(p, FOOT_W, WEST_TANGENT)
+            # Test both sides of the footing, not the plane through the apex:
+            # the wall falls away from the bisector as one moves along either flank.
+            outside = max(frame(p, FOOT_W, u)[1] for u in W_AXIS)
+            w = step(outside, 0.65, 1.8) * (1 - step(d, 19, 33))
+            w *= 1 - step(abs(v), 28, 62)
+            if w > 0:
+                return 0.0, 0.0, w, v, d
+        return 0.0, 0.0, 0.0, 0.0, 0.0
+
+    def A(self, p):
+        """Analytic field including local footing work, before priority flood."""
+        h = self.pre_foot(p)
+        if not self.foot_enabled:
+            return h
+        wn, dn, ww, vw, dw = self.foot_weights(p)
+        if not (wn or ww):
+            return h
+        water = step(self.S.nearest(p)[0], CH_W + CH_RAMP, CH_W + 2 * CH_RAMP)
+        if not water:
+            return h
+        if any(math.dist(p, c) < (r0 if ww and i == 0 else r1)
+               for i, (c, r0, r1, _) in enumerate(self.pads)):
+            return h
+        if wn:
+            # Envelope of a continuous sloping cut, blended back into the hill.
+            # Apply a shallow grade correction directly instead of switching
+            # between two surfaces with different tangential gradients.
+            cut = -1.50 * math.expm1(-max(dn - 1.5, 0.0) / 10.0) * (1 - step(dn, 24, 83))
+            # The +10 surface is a separate, fixed shoulder. Limit the cut
+            # continuously on both sides: it and its first derivative go to
+            # zero at +10, and the cut cannot cross that level from above.
+            gap = abs(h - 10.0)
+            limit = gap * gap / (gap + 0.08)
+            return h - limit * math.tanh(cut * wn * water / limit) if limit else h
+        # Solve the inverse displacement per height. Tapering against the
+        # resulting level keeps adjacent contours in order at the band edges.
+        shift = 3.0 * vw * vw / (vw * vw + 81.0) * ww * water
+        if not shift or h >= 10 or h <= -2:
+            return h
+        lo = h
+        hi = self.pre_foot((p[0] - WEST_NORMAL[0] * shift, p[1] - WEST_NORMAL[1] * shift))
+        if hi <= lo:
+            return h
+        for _ in range(10):
+            z = (lo + hi) / 2
+            d = shift * step(z, -2, 0.8) * (1 - step(z, 7.0, 10.0))
+            q = (p[0] - WEST_NORMAL[0] * d, p[1] - WEST_NORMAL[1] * d)
+            if self.pre_foot(q) > z:
+                lo = z
+            else:
+                hi = z
+        return (lo + hi) / 2
 
     # ---------- 7: drainage ----------
     @staticmethod

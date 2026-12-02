@@ -1,0 +1,78 @@
+stream x range -294.9 -15.899999999999999
+south: axis from J0 577.36 units, to bridge 254.48; level J0 -7.0000 B -7.2545 J8 -7.5774
+hill: drainage correction raised 854 of 159211 nodes, 347 above 0.01 step, largest 0.5036 at (176, -190)
+hill: fine pass (130.0, 244.0, 30.0, 96.0) raised 11120 nodes, largest 0.2309 at (175.5, 65.75)
+hill: fine pass (130.0, 195.0, -215.0, -48.0) raised 4213 nodes, largest 0.3097 at (177.75, -195.75)
+hill: fine pass (135.0, 192.0, -250.0, -222.0) raised 7510 nodes, largest 0.0069 at (149, -236.75)
+hill: fine pass (105.0, 130.0, -70.0, -42.0) raised 3136 nodes, largest 0.0006 at (114.75, -56.75)
+hill: fine pass (52.0, 74.0, -52.0, -24.0) raised 2436 nodes, largest 0.0005 at (60.75, -41.5)
+hill: fine pass (0.0, 18.0, -242.0, -222.0) raised 1421 nodes, largest 0.0004 at (7.5, -230.75)
+hill: fine pass (248.0, 296.0, -102.0, -80.0) raised 2 nodes, largest 0.0014 at (285, -92.5)
+hill: fine pass (250.0, 278.0, 78.0, 102.0) raised 83 nodes, largest 0.0058 at (255.5, 95.25)
+hill: fine pass (324.0, 346.0, -112.0, -92.0) raised 4 nodes, largest 0.0000 at (335.75, -100.75)
+hill: fine pass (-230.0, -218.0, -402.0, -384.0) raised 868 nodes, largest 0.0002 at (-226.5, -393)
+hill: fine pass (-230.0, -218.0, -274.0, -256.0) raised 358 nodes, largest 0.0005 at (-230, -265)
+path profile: [-5.26, -2.68, 2.14, 3.31, 3.89, 4.88, 5.7, 6.49, 7.62, 8.46, 8.83, 9.43, 11.07, 11.12, 11.14, 11.22, 11.24, 11.55, 11.9, 12.25, 12.6]
+downhill steps on path: []
+levels -7 .. 12 lines 45
+hill: bluff 33214 nodes (31267 free), 413 iterations; road 32.88 m, grade mean 0.0794, design max 0.1800
+contours 107 walls 274 rock 68 rest 4 total 493
+kuchyne vnitrek m2 49.3 | dilna vnitrek m2 81.9 | sal m2 90.7 | sal 14.3 x 6.4 m
+rez veze: teren u lice -0.73 m, nejniz do 2 m -4.31 | prikos 75 st, od +1.00 po -1.92 m (vyska 2.92, predstup 0.78) | zaklad -4.90 m, 4.17 pod terenem u lice
+vez vnitrek m2 56.7 | dilna vnitrek m2 81.9 | schody na ochoz 7.0 m
+contours 107 walls 690 rock 68 rest 4 total 971
+kuchyne vnitrek m2 49.3 | dilna vnitrek m2 81.9 | sal m2 90.7 | sal 14.3 x 6.4 m
+rez veze: teren u lice -0.73 m, nejniz do 2 m -4.31 | prikos 75 st, od +1.00 po -1.92 m (vyska 2.92, predstup 0.78) | zaklad -4.90 m, 4.17 pod terenem u lice
+vez vnitrek m2 56.7 | dilna vnitrek m2 81.9 | schody na ochoz 7.0 m
+R1-6a: pruh u 0.. 21.4 | plocha m2 14.53 | casti 1
+rez A-A u 101.09 | hradba v -12.82 -2.27 | horni lice v -9.35 56.17 | koruna 11.6 okap 11.37 hreben 16.53 | teren -1.64
+oprava 4b: stit u 21.4 = 2.57 m | hreben max 16.607 | vez 17.7 | nadstavba steny do 15.1
+R1-6b: rez u 16.4 | pult u -6.06 .. 56.17 sklon 3.83 | zlab sklon 1.4 | zlab pod lavkou 8.249 8.227 | chrlic nad hrotem oken 0.15
+4c: okna patra u [42.88, 66.9, 89.69, 112.49] | osy [30.25, 55.5, 78.29, 101.09]
+R1-6c: pult v pohledu 8.65 .. 8.877 | chrlic u 18.4 | hrot sipky v 72.3
+5a: obrys [(85.7, -301.6), (85.5, -301.6), (83.0, -301.9), (80.5, -302.3), (78.0, -302.6), (75.4, -302.9), (72.9, -303.3), (70.4, -303.8), (67.9, -304.1), (66.2, -304.5), (50.6, -306.8), (50.3, -306.8), (47.8, -307.1), (45.3, -307.4), (43.5, -305.6), (41.6, -303.9), (39.7, -302.2), (37.9, -300.5), (36.0, -298.8), (35.3, -298.2), (31.6, -294.7), (30.4, -293.6), (28.5, -291.9), (26.7, -290.1), (24.9, -288.3), (23.0, -286.6), (21.1, -284.9), (19.2, -283.2), (18.3, -282.4), (6.4, -271.3), (6.2, -271.0), (4.3, -269.3), (2.5, -267.5), (0.7, -265.7), (-1.2, -264.0), (-3.1, -262.3), (-5.0, -260.6), (-5.6, -260.1), (-8.4, -257.5), (2.4, -251.7), (7.7, -234.0), (4.3, -227.6), (6.3, -226.5), (8.5, -225.0), (10.8, -223.7), (13.0, -222.3), (15.1, -220.9), (15.4, -220.7), (17.5, -219.6), (19.6, -218.4), (19.6, -218.3), (22.5, -216.5), (103.0, -299.0), (100.6, -299.2), (98.1, -299.6), (95.6, -300.0), (93.0, -300.4), (90.5, -300.8), (88.5, -301.2)] | pilire 5 roztec m 3.05
+R2-3: vypln a mimo strechu m2 0.0 | pridano m2 0.91 | od telesa nadstavby m 0.217 | strecha nad lemem max 13.782 | okap nadstavby 15.1
+5b: rez s m 6.851 | hradba 1.113 | dvur n m 5.894 | okap 10.019 | horni hrana rez 13.653 max 13.782 | dvere s m 3.164 4.064 t [1.45, 2.349]
+6: rez v 90.0 | hradba u 188.68 198.26 | nadezdeni vnejsi u 196.18 | sirka patra m 5.915 | okap 9.1 spicka 8.803 hreben 13.806 | komin nad krytinou m 3.265 3.98 | chodba u [177.93, 187.93] u komina [172.93, 182.93] | podchozi +7 min m 3.21 | nadezdivka 2.1
+6: konec u veze | stit 106.5 111.5 | lavka m 2.181 | valba od v 91.88 | valba v urovni parapetu od okna m 3.187 | stit pod parapetem m 1.2 | pult pod lavkou m 1.5
+7: okna a dvere | osy v 74.5 97.29 130.0 | hrot +7 oken 8.6 spicka okapu 8.803 | komin nad hrebenem m 0.594 | od operaku m 0.25
+7: pohled | severni valba v 56.85 76.29 | hreben v 76.29 91.88 delka m 1.87 | pristavek v 111.5 179.81 | vez obrys od v 122.22 | hreben domu 13.806 knihovny 16.607
+R1-1b-1: nadprazi kridlo 9.05 | stit 10.649999999999999 | vystup z vezicky 10.5 | rezervy: vazny tram kridla 0.95 okap horni zdi 0.723 | podchod od podesty +8,45 pod vystupem 2.05 pod stitem 2.2
+R1-1a-3: stupne 7 po 0.1857 | naslap m 0.241 | polomer vystupni cary m 0.726 | sirka m 1.068 | risery th [-130.0, -111.0, -92.0, -73.0, -54.0, -35.0, -16.0] | delka po vystup m 4.38 | podlaha nad stupni (musi byt 0 m2) 0.0
+R1-1a-2: schody th -130.0 -16.0 vstup od -155.9 | vyrez nad ochozem m2 0.708 | vyriznuto celkem m2 3.231 | zbyva m2 11.032 | dily [(11.032, 3.803)] | tram/vymeny v profilu m2 0.0 0.0 | ulozeni 2 | tram na ose t [(-16.65, 1.6)] | vyrez u -18.36 -7.15
+R1-1a-1: otvor w m 0.9 h 7.0 9.05 | osteni m 0.239 | stena na ose m 0.403 | koruna na ose t 13.86 21.75 | plocha otvoru v zdi m2 0.39 | pohled s u [-12.45, -7.15] | nadstavba t [-15.65, 17.07] tram t [-16.65, 18.07]
+R1-1b-2: delka v pudorysu m 11.06 | trasa 0.9 ve zdivu driku m2 0.0 | osa od zdiva driku min m 0.45 | osa od vnejsi hrany koruny min m 0.49 | pod tramem/podlahou (pred poslednim stupnem) m2 0.0 | ochoz sirka min m: usek 1 1.083 usek k zatacce 0.93 | pohled s u od -27.41 do 35.4 | vyska nad podlahou: kridlo 2.0500000000000007 vstup 2.05 vystup nad podestou 2.05 stit 2.2
+R2-1: podesta uhly -26.0 156.0 | sirka m 1.068 | oblouk r 6.1 m 2.33 | nad podestou m 2.086 | stupen 0.2286 naslap 0.236 | podlaha m2 3.03 | pruvlak m 4.91 | tramy m [1.35, 1.35, 1.35]
+R2-2: stit do 14.6 | tl. spodni m 1.08 nad +8.6 m 0.7 | odstupek m 0.38 | presah steny patra m 0.22 | prunik stit x patro 0.0 | pohled c u 127.05 132.8834075421006 | hreben patra 16.607
+R2-1d: uvnitr 10 po 0.23 naslap 0.253 | venku 7 po 0.214 delka m 1.56 | podesta m2 2.28
+e3 kuchyne vnitrek m2 72.6 | sklad vnitrek m2 43.5 | dilna bez zdi m2 77.6 | dum m2 107.4 bez celni zdi 96.6
+contours 108 walls 4537 rock 68 rest 4 total 5128
+Měřený plán SHA-256: 757e120618a87417f113210bcf02c2870f23a267b3769e8bfec1521ee99bc2bd
+| Úsek | A → B [j] | Délka [m] | n | z₀ [krok] | z₂ [krok] | z₅ [krok] | z₁₀ [krok] | s₀–₂ [m/m] | s₂–₅ [m/m] | s₅–₁₀ [m/m] | Pata P/M/S/? (n) | První zlom [m] (n) | Plošina >3 m (n; šířka [m]) | Průnik zdiva (n) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| K01 | (223.5; -226.8) → (241.6; -241.1) | 2.77 | 3 | 9.49 až 9.76 | 8.51 až 9.27 | 4.98 až 8.11 | 0.93 až 2.66 | -0.62 až -0.25 | -1.18 až -0.39 | -1.09 až -0.81 | 0/1/0/2 | — | — | 3 |
+| K02 | (241.6; -241.1) → (240.1; -243.0) | 0.29 | 1 | 9.82 | 6.12 | -0.37 | -0.15 | -1.85 | -2.16 | 0.04 | 0/0/0/1 | — | — | 1 |
+| K03 | (240.1; -243.0) → (242.1; -244.7) | 0.32 | 1 | 10.37 | 7.71 | 3.65 | 0.56 | -1.33 | -1.36 | -0.62 | 0/0/1/0 | S: 0.00 (1) | — | 0 |
+| K04 | (242.1; -244.7) → (199.4; -293.8) | 7.81 | 8 | 6.41 až 10.78 | 2.97 až 5.87 | -0.79 až -0.27 | -1.04 až -0.25 | -2.63 až -1.50 | -2.13 až -1.22 | -0.15 až 0.07 | 0/0/7/1 | S: 0.00 (7) | — | 1 |
+| K05 | (199.4; -293.8) → (41.9; -316.9) | 19.10 | 20 | 8.10 až 10.93 | 6.27 až 10.14 | 2.94 až 10.00 | -1.85 až 4.08 | -0.91 až -0.32 | -1.12 až -0.05 | -1.20 až -0.96 | 0/2/18/0 | S: 0.00 až 1.25 (20) | — | 0 |
+| K06 | (41.9; -316.9) → (-34.1; -246.1) | 12.47 | 13 | 10.93 až 11.04 | 10.10 až 10.16 | 1.16 až 10.08 | -7.05 až -1.25 | -0.45 až -0.40 | -2.98 až -0.02 | -3.19 až -1.26 | 0/0/13/0 | S: 0.00 (13) | — | 0 |
+| K07 | (-34.1; -246.1) → (-102.3; -130.6) | 16.09 | 17 | 8.25 až 10.93 | 1.93 až 8.89 | -7.10 až -1.37 | -2.95 až 0.55 | -3.37 až -1.02 | -3.76 až -2.94 | -0.32 až 1.52 | 1/3/13/0 | S: 0.00 až 1.00 (17) | — | 0 |
+| K08 | (-102.3; -130.6) → (-80.4; -47.3) | 10.33 | 11 | 9.06 až 10.94 | 1.61 až 7.19 | -7.03 až -3.18 | -1.61 až 0.46 | -3.84 až -1.88 | -3.69 až -2.82 | 0.31 až 1.46 | 0/0/11/0 | S: 0.00 (11) | — | 0 |
+| K09 | (-80.4; -47.3) → (-12.1; -5.8) | 9.60 | 10 | 10.83 až 11.98 | 8.38 až 11.68 | 0.22 až 10.16 | -7.10 až 6.57 | -1.23 až -0.15 | -2.73 až -0.51 | -1.63 až -0.64 | 1/1/8/0 | S: 0.00 až 3.50 (10) | — | 0 |
+| V | (-12.1; -5.8) → (86.7; 60.2) | 25.54 | 26 | 10.98 až 12.04 | 7.10 až 11.99 | 2.34 až 11.82 | -6.17 až 11.18 | -1.95 až -0.02 | -1.68 až -0.06 | -2.51 až 0.25 | 0/2/22/2 | P: 6.50 (1); S: 0.00 až 0.75 (23) | — | 2 |
+| K10 | (86.7; 60.2) → (140.2; 47.1) | 6.62 | 7 | 7.57 až 10.66 | 6.87 až 7.67 | 5.11 až 5.29 | 3.12 až 3.18 | -1.52 až -0.35 | -0.85 až -0.59 | -0.42 až -0.39 | 0/0/7/0 | S: 0.00 (7) | — | 0 |
+| K11 | (140.2; 47.1) → (140.3; -62.6) | 13.17 | 14 | 7.15 až 11.59 | 4.19 až 6.80 | 3.98 až 6.05 | 4.52 až 6.39 | -2.52 až -1.08 | -0.25 až 0.16 | 0.02 až 0.11 | 0/0/12/2 | S: 0.00 (12) | — | 2 |
+| K12 | (140.3; -62.6) → (182.9; -194.9) | 16.67 | 17 | 10.26 až 11.60 | 6.69 až 11.55 | 5.98 až 8.85 | 5.36 až 7.61 | -2.45 až -0.02 | -1.53 až 0.06 | -0.70 až 0.03 | 11/1/5/0 | S: 0.00 až 2.50 (17) | — | 4 |
+| K13 | (182.9; -194.9) → (208.9; -215.2) | 3.97 | 4 | 9.16 až 9.79 | 8.70 až 9.22 | 8.57 až 8.85 | 7.68 až 8.09 | -0.33 až -0.12 | -0.12 až -0.04 | -0.23 až -0.10 | 2/1/1/0 | P: 2.00 (1); S: 0.00 (1) | 2; 7.50 až 8.75 | 1 |
+| R01 | (240.1; -247.0) → (239.8; -248.7) | 0.21 | 1 | 10.69 | 5.38 | -0.30 | 0.27 | -2.66 | -1.89 | 0.11 | 0/0/1/0 | S: 0.00 (1) | — | 0 |
+| R02 | (241.3; -241.6) → (240.8; -243.6) | 0.25 | 1 | 10.38 | 5.36 | -0.26 | 0.30 | -2.51 | -1.87 | 0.11 | 0/0/1/0 | S: 0.00 (1) | — | 0 |
+| R03 | (271.0; -100.1) → (241.4; -240.9) | 17.27 | 18 | 6.93 až 9.88 | 3.70 až 5.27 | -0.20 až 1.22 | 0.36 až 1.52 | -2.31 až -1.45 | -1.82 až -0.93 | 0.06 až 0.11 | 0/0/18/0 | S: 0.00 (18) | — | 0 |
+| R04 | (261.5; -77.9) → (271.0; -100.1) | 2.90 | 3 | 6.51 až 6.97 | 5.37 až 6.68 | 6.42 až 6.58 | 0.55 až 0.81 | -0.80 až 0.09 | -0.08 až 0.35 | -1.18 až -1.12 | 0/1/2/0 | S: 0.00 (2) | — | 2 |
+Práh: pata schodu -83.34 -117.83 11.688781358
+Práh: jizni dvere knihovny -55.76 -102.16 11.891787155
+Práh: dvere vezicky 1.98 -237.89 11.382567263
+Práh: dvere vezicka - knihovna -28.42 -223.59 11.410911266
+Práh: dvere dilny 123.0 -58.0 12.087161944
+Práh: dvere pristresku 68.29 -38.16 12.416402660
+Práh: vnitrni brana G1 213.24 -223.24 10.822965400
+Práh: vnitrni brana G2 182.52 -243.29 11.122078497

@@ -1,0 +1,63 @@
+Mřížka 331×481, rozsah Δ [-1.300472, 1.472435] kroků; >0,01 kroku 5777, mimo masku 0.000000000
+BAILEY: 0.000000000 kroku
+GARDEN: 0.000000000 kroku
+CORE: 0.000000000 kroku
+YARD: 0.000000000 kroku
+PADS pata schodu: R 6 j., max |Δ| 0.000000000
+PADS jizni dvere knihovny: R 32 j., max |Δ| 0.000000000
+PADS dvere vezicky: R 28 j., max |Δ| 0.000000000
+PADS dvere vezicka - knihovna: R 18 j., max |Δ| 0.000000000
+PADS dvere dilny: R 26 j., max |Δ| 0.000000000
+PADS dvere pristresku: R 24 j., max |Δ| 0.000000000
+PADS vnitrni brana G1: R 45 j., max |Δ| 0.000000000
+PADS vnitrni brana G2: R 45 j., max |Δ| 0.000000000
+Most, řeka, hladina, cesta, prahy: metadata / kontrolní profily beze změny
+Původní měření bajtově shodné.
+K05 před n 9, S 4.75–5.5 m (9 stanic), plošina max. 4.0 m, >3 m 9
+K05 po n 9, S 0.0–0.0 m (9 stanic), plošina max. 0.0 m, >3 m 0
+K06 před n 11, S 3.5–6.25 m (11 stanic), plošina max. 5.5 m, >3 m 11
+K06 po n 11, S 0.0–0.0 m (11 stanic), plošina max. 0.0 m, >3 m 0
+K05/K06 5 R 20.34 m, d 9.82 m R 21.56 m, d 8.95 m
+K05/K06 6 — R 26.34 m, d 8.24 m
+K05/K06 7 — R 40.26 m, d 7.34 m
+K05/K06 8 — R 32.32 m, d 6.13 m
+K05/K06 9 — —
+K05/K06 10 — —
+K06/K07 5 R 75.57 m, d 4.26 m R 29.18 m, d 3.34 m
+K06/K07 6 R 53.24 m, d 3.95 m R 26.27 m, d 3.03 m
+K06/K07 7 R 43.87 m, d 3.63 m R 21.43 m, d 2.73 m
+K06/K07 8 R 35.55 m, d 3.31 m R 17.39 m, d 2.45 m
+K06/K07 9 R 31.89 m, d 3.00 m R 27.59 m, d 2.25 m
+K06/K07 10 R 25.92 m, d 2.66 m R 23.96 m, d 1.95 m
+K06/K07 11 R 29.81 m, d 0.20 m —
+K07/K08 1 R 2.13 m, d 2.60 m R 12.56 m, d 1.90 m
+K07/K08 2 R 1.97 m, d 2.30 m R 8.31 m, d 1.60 m
+K07/K08 3 R 1.87 m, d 2.01 m R 6.70 m, d 1.31 m
+K07/K08 4 R 1.88 m, d 1.72 m R 7.12 m, d 1.02 m
+K07/K08 5 R 1.88 m, d 1.45 m R 7.37 m, d 0.75 m
+K07/K08 6 R 1.83 m, d 1.21 m R 6.66 m, d 0.51 m
+K07/K08 7 R 1.90 m, d 0.97 m R 6.98 m, d 0.27 m
+K08/K09 9 R 4.51 m, d 2.28 m R 4.51 m, d 1.53 m
+K08/K09 10 R 3.30 m, d 1.97 m R 3.30 m, d 1.23 m
+K03/K04 10 R 0.62 m, d 0.11 m R 0.62 m, d 0.11 m
+R04/R03 6 R 2.03 m, d 0.56 m R 2.03 m, d 0.56 m
+Ostrý roh původní K01/K02 10 d 0.07 R 0.52
+Ostrý roh původní K02/K03 9 d 0.81 R 4.99
+Ostrý roh původní K02/K03 10 d 0.33 R 0.48
+Ostrý roh původní K03/K04 9 d 0.56 R 3.89
+Ostrý roh původní K03/K04 10 d 0.11 R 0.62
+Ostrý roh původní K07/K08 -6 d 3.77 R 3.81
+Ostrý roh původní K07/K08 -5 d 3.57 R 3.81
+Ostrý roh původní K07/K08 -4 d 3.35 R 3.42
+Ostrý roh původní K07/K08 -3 d 3.08 R 2.90
+Ostrý roh původní K07/K08 -2 d 2.8 R 2.50
+Ostrý roh původní K07/K08 -1 d 2.5 R 3.19
+Ostrý roh původní K07/K08 8 d 0.03 R 3.69
+Ostrý roh původní K08/K09 9 d 1.53 R 4.51
+Ostrý roh původní K08/K09 10 d 1.23 R 3.30
+Ostrý roh původní K09/V 11 d 1.78 R 4.23
+Ostrý roh původní V/K10 11 d 0.7 R 1.98
+Ostrý roh původní K10/K11 5 d 0.56 R 1.27
+Ostrý roh původní K12/K13 9 d 0.5 R 0.57
+Ostrý roh původní R04/R03 4 d 2.34 R 0.75
+Ostrý roh původní R04/R03 6 d 0.56 R 2.03
