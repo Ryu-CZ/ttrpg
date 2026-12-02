@@ -94,3 +94,9 @@ P1–P4 hotové k převzetí; kritérium 7 splněno s měřenými výjimkami pod
 
 - Výpočetní počátek terénní úpravy je odvozen ze zaměřené paty, 7,1 j. ven na K05 a 6,7 j. na K06; stanice měření se promítají na skutečnou nepravidelnou patu. Staničení je stejné jako K1, včetně krajních vzorků 10,982 / 18,622 m a 0,480 m (v briefu zaokrouhlené na desetiny).
 - Západní vodorovná deformace má limit 3 j. (0,36 m); na bisektoru a mimo vnější masku je nulová. Výsledek se přejímá podle změřených R, nikoli podle parametru deformace. Sklon v patě se klasifikuje v prvním metrovém okně (pokud už je S, uvádí se 0,00 m).
+
+## Poznámky mastera po revizi b-1 (2. 12. 2026)
+- **Nález 1 a 2:** nový bod +9 (181,58; −309,83 j.), R 20,5 → 3,49 m, a pět dalších izolovaných vzorků R 3,49–4,97 m jsou přijaté výjimky podle `answer-b3.md` (R ≥ 3,0 m, max. souvislý úsek 0,72 m < 3 m). Zakončení masky K05 lze doladit později, nic z toho neblokuje.
+- **Nález 3 (důsledek pro svět):** úprava terénu u paty se pohybuje od −1,30 do +1,47 kroku (≈ −1,3 až +1,5 m): odkop a navážka u paty při stavbě zesílené hradby. Provedla ji stavební huť hradby při výstavbě paty (zemní práce patří k stavbě, výkopový materiál se použil na navážku sousedních úseků). Je to pracovní vysvětlení, ne kánon.
+- **Nález 4:** výjimka G1/K13 (vrstevnice +10 končí u jižního ostění) se zmíní v README generátoru a v legendě/poznámce plánu v briefu d.
+- **Nález 5:** vedlejší rohy beze změny, důvody v P3.

@@ -45,3 +45,6 @@ Světlé a tmavé náhledy v1, v2 a v3 (`render.py`, `rsvg-convert` podle README
 6. Světlé i tmavé náhledy existují a jsou aktuální (sha256 PNG v `result-d.md`). Seznam překryvů textu a čar z výřezů je v `result-d.md`.
 7. Kopie v `navrhy/` a `svicov-tom-plan-teren.excalidraw` jsou bajtově shodné se zdroji.
 8. Mimo `maps/`, `work/007-hradby-teren/` a `work/003-prirozeny-kopec/overeni/` (jen pokud bylo nutné) se nic nezměnilo (`git status`).
+
+## Doplněk mastera (2. 12. 2026, po revizi b-1)
+V README (`maps/nastroje/README.md`) a v poznámce k terénu zmiň: (a) výjimku G1/K13 (příjezd k bráně zůstává rovný, vrstevnice +10 končí u jižního ostění), (b) že úprava terénu u paty znamená odkop/navážku v rozsahu ≈ −1,3 až +1,5 m (pracovní vysvětlení, ne kánon), (c) seznam výjimek z `build/result-b.md` (kritérium 7).
