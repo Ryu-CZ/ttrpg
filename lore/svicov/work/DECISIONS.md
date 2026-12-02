@@ -117,3 +117,9 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 ## Jméno Přijímny a vrstevnice (uživatel, 2. 12. 2026)
 - Uživatel navrhl jméno **Rychta** (psal „richta“) pro dosavadní Přijímnu: Svícov technicky rychtáře neměl, ale bydlel zde správce, pokud nějaký byl. Master doporučuje moderní pravopis **Rychta** (skloňování: v Rychtě, z Rychty). Pravopis k potvrzení; do potvrzení se jméno v kánonu ani v plánech nemění, návrh 006 ho používá jako „Rychta (Přijímna)“.
 - **Vrstevnice** jsou finální: legenda v plánech zůstává „vrstevnice (stejný výškový krok, silnější každá pátá)“.
+
+## 007 — hradby a vrstevnice (uživatel, 2. 12. 2026)
+- Souhlas s návrhem mastera: tenká hradba na korunách, **zesílení směrem ven** (vnitřní líc a plán vnitřních budov se nemění). Cílová tloušťka je návrh (asi 1,8–2,0 m na patě podle precedentu: Rabí asi 2 m, Praha 1,8–2,4 m), upřesní designer.
+- **Terén se upravuje, hradby se nepřesouvají.** Zlom svahu má ležet u paty hradby, ne odsazen od ní (jinak má útočník rovnou plošinu u zdi). Vrstevnice nemají ostře kopírovat lomy hradby; mají být přirozeně zaoblené.
+- Zasahuje etapu 0, tedy i v1–v3 (zpětné doplnění, výjimka z 30. 11. 2026); hashe v README se aktualizují.
+- Bašty/rondely a příkop na mírných stranách: **neřešit teď**, patří k rozhodnutím etapy 4 (otevřené).
