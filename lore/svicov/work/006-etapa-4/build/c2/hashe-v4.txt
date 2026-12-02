@@ -1,0 +1,6 @@
+spolu s c1 (jadro,predhradi,jadro_patro,predhradi_patro), dva běhy:
+a24168d120a51c06c876c8a7e0ad5b38b3f59c9d9e1846786c98fae1d91a0263  s1.excalidraw
+a24168d120a51c06c876c8a7e0ad5b38b3f59c9d9e1846786c98fae1d91a0263  s2.excalidraw
+samotné c2 (jadro,predhradi,predhradi_patro), dva běhy:
+a4d918dfb36d048a250184e32190c18477b740ed26c920b5082f1e107bab32ab  v4-c2.excalidraw
+a4d918dfb36d048a250184e32190c18477b740ed26c920b5082f1e107bab32ab druhý běh (shodný)

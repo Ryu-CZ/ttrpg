@@ -1,0 +1,5 @@
+c1 (builder-c1), 2. 12. 2026. Souřadnice v jednotkách náčrtu (j.), 1 j. = 0,12 m; tisk v px = j. × 4.
+Stávající výřezy v v4: třetí sloupec x 1247–1624 j. (k-ramec y −48…382, x-ramec x 396…906 / y 396…906, y-ramec y 920…1210), pohled6 vyčnívá do x ≈ 1720, y ≈ 1019–1335.
+Zvolený rámec výřezu 2. patra: x 1740…2010, y −48…292 (vpravo od posledního sloupce, nahoře zarovnáno s k-ramec).
+Posun plánu do výřezu: x' = x + 1690, y' = y + 304.
+Druhý builder (c2) má dostat místo POD posledním výřezem (x 1247–1624, y > 1335); do x ≥ 1740 nezasahuje.
