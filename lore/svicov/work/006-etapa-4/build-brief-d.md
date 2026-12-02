@@ -39,3 +39,6 @@ Půdorys +7 (strážnice, dveře ochozu ze severu a z jihu, schody 3,2 m z +3,8,
 6. K7: ochoz prochází strážnicí dveřmi o světlé šířce ≥ 0,8 m a výšce ≥ 2,0 m na obou stranách; průchod nikde neblokují schody ani nábytek.
 7. K7: **výhled:** z výšky oka +7 + 1,6 m otvorem každé stěny strážnice změř vodorovnou vzdálenost od vnější paty zdi k nejbližšímu viditelnému bodu terénu (po úkolu 007). Porovnej s cimbuřím v3 na sousedním úseku stejnou metodou. Strážnice nesmí být horší o víc než 0,5 m; jinak zastav a zapiš návrh (širší nebo níže položená střílna) do `build/returned-d.md`.
 8. Všechny kóty v řezech souhlasí s výřezy z briefu c (±0,05 m).
+
+## Doplněk mastera (2. 12. 2026, po revizi b-2)
+V řezu D–D / u stájí uveď kótu podlahy stáje u dveří pod schody strážce a světlou výšku pod ramenem (≥ 2,40 m, schodnice 0,15 m); porovnej s b2 (2,724 m) a rozdíl vysvětli.

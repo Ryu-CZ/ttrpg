@@ -28,3 +28,8 @@ Výstup: `maps/nastroje/etapa4_predhradi.py`. Pracovní [v4 jen s předhradím](
 - [SHA-256](b2/hashe-v4.txt): dvakrát shodný běh jen s předhradím, dvakrát shodný běh s oběma moduly. [Excalidraw import](b2/native-b2.log) a [detail předhradí v Excalidraw](b2/native-detail-b2.png); české popisky a blízké napojení viz také [detail K2b](b2/detail-K2b.png).
 - Z kořene: `~/.venvs/svicov/bin/python -B work/006-etapa-4/build/b2/overeni.py`, regrese `bash work/006-etapa-4/build/regrese-a.sh`.
 - Generování z `maps/nastroje/`: `ETAPY=etapa4.py E4_MODULES=predhradi ~/.venvs/svicov/bin/python -B draw.py ../../work/007-hradby-teren/build/teren-c.excalidraw ../../work/006-etapa-4/build/b2/v4-b2.excalidraw`. Pro kontrolu obou modulů `E4_MODULES=jadro,predhradi` a jiný výstup v témže adresáři.
+
+## Poznámky mastera po revizi b-1/b-2 (2. 12. 2026)
+- Světlá výška stáje pod ramenem: builder 2,724 m, reviewer z vrstevnic ≥ ~2,4 m (rozdíl v odhadu podlahy ±0,3 m). Přijato, v K6 (řez D–D) a K2 detailu zapsat použitou kótu podlahy stáje a tloušťku schodnice (0,15 m).
+- Střední pilíř vjezdu 0,44 m od okraje cesty: pilíř je ze v3 a z briefu a (míra 0,69 m u x ≈ 150 byla schválena v návrhu); není to nová chyba.
+- Zub u G2: zbývá schod ≈ 0,1 m na styku podpory s pilířem; přijato jako vyhlazené.

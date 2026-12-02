@@ -170,3 +170,6 @@ Přejmenování Přijímna → Rychta ve v3 (jen texty a šířky 3 rámečků) 
 
 ## 006 b2: schody strážce (master, 2. 12. 2026)
 Schody strážce k bráně 16–17 stupňů (ne 19): měřený terén 007 má přednost před odhadem 006-A18. `work/006-etapa-4/build/answer-b2.md`. Designer opraví 006-A18 v ASSUMPTIONS.md při dalším úkolu.
+
+## 006 — brief b přijat (master, 2. 12. 2026)
+b1 (věžička S1, schody z kuchyně 60°, svod) a b2 (předhradí, schody čítárny 17×0,20 a strážce 16×0,20, komíny, krb) sloučeny do `maps/svicov-plan-v4-etapa4.excalidraw`, přijato po revizích b-1 a b-2 (0 blokujících). Popisky „(předpoklad)“ odstranit v K9. Následuje brief c (K3a–c jádro, K4 předhradí), rozdělený na c1 a c2.
