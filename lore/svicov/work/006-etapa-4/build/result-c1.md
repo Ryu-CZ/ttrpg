@@ -19,8 +19,8 @@ Změněné soubory: `maps/nastroje/etapa4_jadro_patro.py` (nový), `work/006-eta
 | ložnice | 54,7 | zbytek |
 | chodba u K3 (včetně otvoru schodů 2,0) | 17,1 | rameno schodů b1 + 0,3 m |
 | jizba u komína | 13,4 | hloubka 2,0 m |
-| knihy nad skladem | 46,7 | polygon |
-| knihy nad vjezdem (včetně pásu osamělé zdi) | 50,4 | polygon |
+| knihy nad skladem | 46,9 | polygon |
+| knihy nad vjezdem (včetně pásu osamělé zdi) | 54,4 | polygon |
 | knihy v trojúhelníku | 28,1 (25,6 bez schodů do T1) | navrh.md odhad ≈ 30 |
 
 Výšky: podlaha +3,8 m od ±0 dvora; schody trojúhelník → +7,0: výška 3,2 m, 15 stupňů po 0,2133 m, 14 nášlapů po 0,20 m, délka 2,8 m, šířka 0,9 m; dvorní stěna 0,2 m, zadní 0,5 m, převis 0,45 m (006-A3/A4, navrh.md § 3).
@@ -32,13 +32,22 @@ Výšky: podlaha +3,8 m od ±0 dvora; schody trojúhelník → +7,0: výška 3,2
 4. Obrys T1 = vnitřní líce trojúhelníku (strážnice leží nad trojúhelníkem); samostatně nekreslen.
 5. Schody trojúhelníku vedou podél východního líce G2L (rect x 182–189,5; y −233,1…−209,8).
 6. Osamělá zeď v patře není příčka; sklad/vjezd se dělí podél ní, její pás patří vjezdu.
-7. Ochoz: koruna hradby ořezaná na y ≤ −50, končí slepě u dílny.
+7. Ochoz: koruna hradby je ve výřezu ořezaná oknem (x ≥ 70, y ≤ −50). Oba řezy jsou čárkované a popsané („pokračuje k SZ křídlu“, „pokračuje k dílně, mimo výřez“); konec není slepý, jen mimo výřez (oprava původního tvrzení).
+8. Komín v patře 0,96 × 0,62 m (dva průduchy: krb a athanor); přízemní komín se nemění.
+9. Jižní dveře T1 (0,9 m) jsou ve zdi mezi SV zdí a G1 (9 j. od východního rohu); křídlo do trojúhelníku, ochoz za nimi pokračuje k G1.
+
+## Opravy po revizi c-1 (nálezy 1, 4, 5, 6, 7; DECISIONS.md konec)
+- **1 (blocking):** hrázděná dvorní stěna s převisem 0,45 m a vzpěrami nyní pokračuje nad vjezdem až k severní hradbě (dřív byl segment nulové délky, protože paprsek začínal na západním konci osamělé zdi). Vjezd z 50,4 na 54,4 m² (tabulka 56), sklad 46,9 m². Místnost už není otevřená do nádvoří.
+- **4 (plochy):** odchylky od tabulky navrh § 3 jsou ve v4 přípustné (rozhodnutí), zde důvody: ložnice 54,7 m² místo 63 (tabulka počítala 10 m² chodby a jizbu 10 m²; chodba 17 m² je delší, protože hlavice schodů z kuchyně je u K3 a rameno 7,5 j. + 0,3 m; jizba 13 m²). Při 5 m² na lůžko (004-A2) tu je 10 lůžek, při 4,5 m² 12; kánon „obvykle 7, nejvýš 12“ vyhovuje (10 lůžek = běžná plná obsazenost). Ubytování celkem 85,8 m² = tabulka (86). Vjezd 54,4 vs. 56 (−3 %, osamělá zeď a zeď G2). Sklad 46,9 vs. 45 (+4 %, pás převisu). Trojúhelník 28,1 m² (25,6 bez schodů) vs. 30.
+- **5 (popisky):** „chodba 17 m²“ přesunuta vedle schodů; „knihy v trojúhelníku“ odsunuta od zdi G2; „převis 0,45 m“ uvnitř rámu; „věžička S1“ stojí u věžičky; „ochoz na koruně hradby“ těsně nad korunu.
+- **6 (T1, ochoz):** přidány jižní dveře T1; oba konce ochozu označeny (viz předpoklad 7 a 9).
+- **7 (komín):** 0,72 × 0,54 m → 0,96 × 0,62 m.
 
 ## Kontroly
 - v1–v3 otisky + Rychta (`regrese-a.sh`): OK, v4 přízemí v `maps/` beze změny.
-- SHA-256 (`c1/hashe-c1.txt`): dva běhy `jadro,predhradi,jadro_patro` shodné, dva běhy se všemi moduly shodné; žádné chyby, žádné duplicitní id, indexy seřazené; oproti základu jen přidáno 445 prvků, nic odebráno.
-- Excalidraw import: `c1/native-c1.log` = 5873 prvků (všechny).
-- Nic za vnějším lícem hradby: 0 z 861 vrcholů; nové zdivo ani podlaha se nepřekrývá se starým zdivem (0,0 m²).
+- SHA-256 (`c1/hashe-c1.txt`): `jadro,predhradi,jadro_patro` 8120fd64…, se všemi moduly 5e4af2d8… (po opravách; dva běhy každého shodné); žádné chyby, žádné duplicitní id, indexy seřazené; oproti základu jen přidáno 445 prvků, nic odebráno.
+- Excalidraw import: `c1/native-c1.log` = 6384 prvků (všechny, celé v4 se všemi moduly).
+- Nic za vnějším lícem hradby: 0 z 865 vrcholů; nové zdivo ani podlaha se nepřekrývá se starým zdivem (0,0 m²).
 
 ## Známé problémy
 - Podlaha patra (+3,8) leží v půdoryse nad průchody G1 (1,8 m²) a G2 (3,1 m²), nové zdivo zdí uzávěrů 3,1 m²: je to nad průjezdem, ne v něm; je třeba ověřit světlou výšku průchodů ≥ 3,8 m minus strop. Rozhodnutí na masterovi.

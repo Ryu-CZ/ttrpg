@@ -28,10 +28,10 @@ Převis sklad J je vodorovně 0,047 m od pásu cesty 2,5 m, ale nad ním je ≥ 
 
 ## Ověření
 1. Regrese v1–v3: všechny soubory OK (regrese-konec.log, 0 neshod).
-2. sha256 shodné ve dvou během, samotné c2 (a4d918df…) i společně s c1 (a24168d1…); duplicitní id žádné.
+2. sha256 shodné ve dvou během, samotné c2 (f22f4e44…) i společně s c1 (95c9b805…); duplicitní id žádné.
 3. Rozměry a zdroje výše, předpoklady níže.
 4. Nic mimo vnější líc západní zdi ani v G1/G2 (overeni.log: převis jen západně od líce).
-5. Import do skutečného Excalidraw: 5895 prvků, výřez zblízka v native-c2.png.
+5. Import do skutečného Excalidraw: 5931 prvků, výřez zblízka v native-c2.png.
 
 ## Známé problémy
 - Úsek čítárny severně od s = −0,7 m (u vstupu) je hrázděný v rovině líce bez převisu, aby nad cestou zůstalo ≥ 2,2 m (jinak 1,95 m).
@@ -46,3 +46,15 @@ Převis sklad J je vodorovně 0,047 m od pásu cesty 2,5 m, ale nad ním je ≥ 
 5. Okna: čítárna ve východní zdi (3 + 2 střílnová okénka skladu), byt strážce 2 jih + 1 západ; šířky nejmenší rozumné.
 6. Dveře strážce na osu schodů (16 stupňů); jediný vstup do bytu po schodech ze zadní strany průjezdu.
 7. Příčky patra neznázorněny; sklad a čítárna jedna místnost každá; otvory schodů nad schodišti b2.
+
+## Opravy po revizi review-c-1 (nálezy 2, 3, 4, 8)
+- **2 (dveře strážce):** v patře doplněno dveřní křídlo s popiskem „dveře strážce (u konce schodů)“ v existujícím otvoru severní stěny bytu; otvor schodů jsem neposouval (geometrie b2). Zbývá odstup 0,7 m podesty mezi otvorem schodů a dveřmi.
+- **3 (ořez):** okno výřezu rozšířeno na jih a východ; jižní zeď stájí/skladu i východní zeď jdou do rohu jako v hlavním plánu (stáje 50,94 m², sklad 55,5 m² beze změny).
+- **8 (cesta):** v patře čára cesty končí před bytem strážce a popisek zní „cesta (pod patrem vede dál k bráně)“.
+- **4 (plochy proti navrh § 3, rozhodnutí v DECISIONS.md na konci):**
+  | Prostor | navrh § 3 | nakresleno | důvod |
+  |---|---|---|---|
+  | čítárna patro | asi 30 | 30,8 m² čistá | shoduje se |
+  | byt strážce | asi 20 | 18,6 m² hrubá, **10,0 m² světlá** | 20 m² odpovídá půdorysu brány s tlustými zdmi; světlost po odečtení zdí 0,5 m a komína. Dva lidé: dvě lůžka 2 × 1,8 m² + krb + stůl se vejdou, ponecháno podle rozhodnutí |
+  | sklad nad stájemi | asi 45 | 55,5 m² čistá | 45 m² byly stáje pod ním (50,9 m²); patro jde celé do zdí od požární zdi k pilíři brány, proto je větší než tabulka a rovná se přízemí bez otvoru schodů |
+- Plán v4 s c2: 5931 prvků, duplicitní id 0; regrese v1–v3 0 neshod; import do Excalidraw ověřen.

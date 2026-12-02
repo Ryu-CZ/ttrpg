@@ -95,7 +95,9 @@ def _p2build():
     p_start = (117.2, -231.5)
     ray = LineString([p_start, _along(p_start, SU, 120)])
     hit = ray.intersection(MAIN)
-    dl_n = min((pt for g in getattr(hit, "geoms", (hit,)) for pt in g.coords), key=lambda c: math.dist(c, p_start))
+    # paprsek začíná na západním konci osamělé zdi (ta je ve MAIN): bere se první dopad za ní, tj. líc hradby
+    dl_n = min((pt for g in getattr(hit, "geoms", (hit,)) for pt in g.coords if math.dist(pt, p_start) > 5.0),
+               key=lambda c: math.dist(c, p_start))
     FRONT = [(78.0, -58.0), (78.0, -62.0), (78.4, -68.7), (79.6, -75.3), (80.6, -79.3), (81.7, -83.0),
              (102.7, -147.5), K3_NW, p_start, dl_n]
     fline = LineString(FRONT)
@@ -182,9 +184,9 @@ def _p2draw():
     # ---- nové zdivo etapy 4 v patře ---------------------------------------------------------
     new_masonry = unary_union([ch["back_k"], ch["s_wall"], ch["n_wall"], ch["back_s"], ch["back_v"],
                                ch["gw1"].difference(MAIN), ch["gw2"].difference(MAIN)])
-    # kuchyňský komín prochází jižní zdí patra (stejný průduch jako v přízemí, v3)
+    # kuchyňský komín v jižní zdi patra: 0,96 × 0,62 m pro dva průduchy (krb a athanor), oprava nálezu 7
     e4_masonry("e4-p2-zdivo", _p2g(new_masonry))
-    L("e4-p2-komin", [_p2p(p) for p in [(103, -63.5), (109, -63.5), (109, -59.0), (103, -59.0)]],
+    L("e4-p2-komin", [_p2p(p) for p in [(102, -64.0), (110, -64.0), (110, -58.8), (102, -58.8)]],
       closed=True, fill="#1e1e1e")
 
     # ---- dvorní hrázděná stěna s převisem: dvojitá čára a šikmé vzpěry --------------------------
@@ -304,6 +306,17 @@ def _p2draw():
     cn = _along((199.5, -281.5), dn, 9.0)
     swing("e4-p2-dv-t1-sever", _along(cn, dn, -P2_DOOR / 2), dn, (dn[1], -dn[0]), P2_DOOR, conv=_p2p)
 
+    dj = _unit((231.1, -242.0), (217.6, -231.2))
+    cj = _along((231.1, -242.0), dj, 9.0)
+    nj = (-dj[1], dj[0])
+    if (tri.centroid.x - cj[0]) * nj[0] + (tri.centroid.y - cj[1]) * nj[1] < 0:
+        nj = (-nj[0], -nj[1])                          # křídlo do místnosti
+    swing("e4-p2-dv-t1-jih", _along(cj, dj, -P2_DOOR / 2), dj, nj, P2_DOOR, conv=_p2p)
+    print("p2 koruna celá", [round(v, 1) for v in CURTAIN_CROWN.bounds])
+    # označení konců ochozu v rámu výřezu (nález 6): řez čárkovaně + popisek
+    _p2l("e4-p2-ochoz-konec-sz", [(70.0, -312.7), (70.0, -303.8)], sw=1.6, style="dashed")
+    _p2l("e4-p2-ochoz-konec-j", [(132.2, -50.0), (140.1, -50.0)], sw=1.6, style="dashed")
+
     # ---- popisky ---------------------------------------------------------------------------
     f0 = lambda v: f"{v:.0f}".replace('.', ',')
     rp = lambda g: (lambda p: (p.x, p.y))(g.representative_point())
@@ -315,18 +328,21 @@ def _p2draw():
                             ("tri", tri, f"knihy v\ntrojúhelníku\n{f0(areas['tri'])} m²", 3.2)):
         x, y = rp(g)
         if id_ == "chodba":
-            x, y = 140.0, -160.0
+            hb = hole.bounds
+            x, y = hb[2] + 3 + 12, (hb[1] + hb[3]) / 2 + 4         # vpravo od schodů, ne přes ně
         if id_ == "tri":
-            x, y = 205.0, -264.0
+            x, y = 208.0, -257.0
         _p2t(f"e4-p2-t-{id_}", x - 12, y - 4, txt, fs)
     _p2t("e4-p2-t-komin", 90, -52.5, "komín kuchyně", 3.2)
     _p2t("e4-p2-t-t1", 196, -243, "nad ním T1:\nstrážnice +7,0", 3.0)
     _p2t("e4-p2-t-vschody", 190.5, -226, "schody\n+3,8→+7", 2.6)
     _p2t("e4-p2-t-g2", 150, -249, "zeď G2 s dveřmi", 3.2)
     _p2t("e4-p2-t-k3", 118, -178, "požární zeď K3", 3.2)
-    _p2t("e4-p2-t-s1", 58, -160, "věžička S1", 3.2)
-    _p2t("e4-p2-t-ochoz", 100, -331, "ochoz na koruně hradby +7,0", 3.6)
-    _p2t("e4-p2-t-previs", 30, -118, "převis 0,45 m", 3.2)
+    _p2t("e4-p2-t-s1", E4_S1_C[0] - 10, E4_S1_C[1] - E4_S1_R - 6, "věžička S1", 3.2)
+    _p2t("e4-p2-t-ochoz", 76, -326, "ochoz na koruně hradby +7,0", 3.6)
+    _p2t("e4-p2-t-ochoz-sz", 72, -299, "ochoz pokračuje\nk SZ křídlu", 2.8)
+    _p2t("e4-p2-t-ochoz-j", 90, -45, "ochoz pokračuje k dílně\n(mimo výřez)", 2.8)
+    _p2t("e4-p2-t-previs", 54, -118, "převis 0,45 m", 3.2)
     _p2t("e4-p2-t-title", 56, -347, "2. patro +3,8 nad jádrem (výřez, sever nahoře)", 5)
     tx, ty = 205.0, -150.0
     _p2l("e4-p2-leg-zem", [(tx, ty), (tx + 20, ty)], sw=0.6, style="dashed", color=P2_GREY)

@@ -6,7 +6,7 @@ from shapely import affinity
 # Posun z modelu do výřezu: levý plán (přízemí) a pravý plán (patra).
 E4C_DY = 1840.0
 E4C_DX = {"a": 310.0, "b": 460.0}
-E4C_WIN = box_ = Polygon([(160, -86), (310, -86), (310, 80), (160, 80)])
+E4C_WIN = box_ = Polygon([(160, -86), (330, -86), (330, 170), (160, 170)])
 E4C_T = 0.35        # tloušťka stropu (podlaha − podhled), předpoklad; podhled strážce −3,95 podle návrhu §5
 E4C_JET = 0.45      # převis (006-A3)
 E4C_TIMB = 0.20     # hrázděná stěna (006-A3)
@@ -172,9 +172,10 @@ def FINISH_PLAN():
     NEW_BODIES.append(("e4c-b-zdivo", e4c_sh(e4c_old_up, "b"), 'h45'))
     e4_masonry("e4c-b-nove", e4c_sh(E4C_FIRE_UP, "b"))
     e4_masonry("e4c-b-strazce-zdivo", e4c_sh(E4C_GUARD_MASONRY, "b"))
+    road = ((195.4, 74.8), (198.15, 57.9), (202.7, 44.7), (209.0, 20.0), (219.0, -20.0))
     for k in ("a", "b"):
-        L(f"e4c-{k}-cesta", [(x + dx[k], y + dy) for x, y in
-                            ((195.4, 74.8), (198.15, 57.9), (202.7, 44.7), (209.0, 20.0), (219.0, -20.0))],
+        # v patře čára cesty končí před bytem strážce (cesta vede pod ním)
+        L(f"e4c-{k}-cesta", [(x + dx[k], y + dy) for x, y in (road if k == "a" else road[2:])],
           sw=1.2, style="dotted")
 
     # ---------- levý plán: přízemí ----------
@@ -233,7 +234,10 @@ def FINISH_PLAN():
     e4c_text("b-otvor-s", k, 246, 24, "otvor schodů", 2.4)
     e4c_text("b-krb", k, 271, -22, "krb", 2.8)
     e4c_text("b-okna", k, 296, -48, "okna", 2.4)
-    e4c_text("b-cesta-t", k, 193, -4, "cesta", 3)
+    e4c_text("b-cesta-t", k, 186, -4, "cesta\n(pod patrem\nvede dál k bráně)", 2.6)
+    # dveře strážce: otvor v severní stěně bytu na ose schodů (stejný řez jako v E4C_GUARD_MASONRY), křídlo do bytu
+    e4b_door("e4c-b-dv-str", lambda a, b: gd(5.1 + b, a), .41, 1.27, 1)
+    e4c_text("b-dv-str", k, 232, 49, "dveře strážce\n(u konce schodů)", 2.4)
 
     notes = ["Poznámky k patrům",
              "Výšky v m od nádvoří ±0. Strop 0,35 m: podhled čítárny −3,15,",
