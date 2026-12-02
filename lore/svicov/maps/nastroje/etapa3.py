@@ -356,7 +356,7 @@ L("v-e3-stit-odkaz", [I(36, 26.5), I(LF_U0 + LF_GT, 26.5)], sw=0.6)
 EXTRA_TEXT = [(t_[0], 2.0, -126.0, *t_[3:]) if t_[0] == "e2-knihovna-t" else t_ for t_ in EXTRA_TEXT]
 # review 1, R1-8: the turret label points to the view that shows its present form, the older inset is dated
 _R18 = {"e2-vez-t": "schodišťová věžička\nviz pohled z nádvoří\nSZ křídlo, etapa 3",
-        "v-titul": "Knihovna, stav etapy 2 (návrh): sál v patře a pohled zvenčí"}
+        "v-titul": "Knihovna, stav etapy 2: sál v patře a pohled zvenčí"}
 assert set(_R18) <= {t_[0] for t_ in EXTRA_TEXT}
 EXTRA_TEXT = [(t_[0], t_[1], t_[2], _R18.get(t_[0], t_[3]), *t_[4:]) for t_ in EXTRA_TEXT]
 
@@ -502,7 +502,7 @@ for _id, _v, _h, _t, _lead in (
         ("zaklad", 92, -1.2, "založení: hloubka a šířka neověřeny", [(90, -1.4), (70 + _m(0.6) + 3, LS_FOUND - 0.25)]),
         ("pata-z", -90, 15.3, "stupňovaná pata pilíře na koruně\nhradby +7,0: rozšíření 0,42 m",
          [(-30, 14.2), (_co + 0.8, 7.45)]),
-        ("koruna", 7, 7.75, "koruna rozšířená dovnitř\no 0,22 m (návrh)", [(45, 7.45), (_vmid + 0.3, 8.07)]),
+        ("koruna", 7, 7.75, "koruna rozšířená dovnitř\no 0,22 m", [(45, 7.45), (_vmid + 0.3, 8.07)]),
         ("tram", 8, 10.7, "nové patro,\nsvětlá výška 3,0 m\nstropní trám 8,2–8,5", None),
         ("sal", 13, 6.0, "sál (etapa 2)\nokna za řezem čárkovaně", None),
         ("prizemi", 18, 1.4, "přízemí, klenutý pas\n(tvar předpoklad)", None),
@@ -513,11 +513,11 @@ for _id, _v, _h, _t, _lead in (
     EXTRA_TEXT.append((f"r-t-{_id}", *Rv(_v, _h), _t, 3.2, INK))
     if _lead: _RL(f"r-odkaz-{_id}", _lead, sw=0.6)
 EXTRA_TEXT += [
-    ("r-titul", LSX0 + 6, LSY0 + 4, "Knihovna, etapa 3 (návrh): příčný řez", 6, INK),
+    ("r-titul", LSX0 + 6, LSY0 + 4, "Knihovna, etapa 3: příčný řez", 6, INK),
     ("r-podtitul", LSX0 + 6, LSY0 + 15,
      "řez A–A v ose 4. pilíře (12,13 m od severozápadního rohu), pohled k severu: vlevo hradba, vpravo nádvoří", 3.6, INK),
     ("r-pozn", LSX0 + 6, RY0 + 37,
-     "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, světlá výška patra 3,0 m, sklon 50°, přesah 0,4 m;\n"
+     "Předpoklady (bez statického výpočtu): horní zeď 0,6 m, světlá výška patra 3,0 m, sklon 50°, přesah 0,4 m;\n"
      "pilíře vyložené 0,5 m (dvůr) a 0,40–0,25 m (hradba). Tvar klenby, výška opěráku, líc gotického nadezdění,\n"
      "dvorní okna a hloubka založení zatím nejsou určené. Odvodnění není zakreslené.", 3.2, INK),
 ]
@@ -596,7 +596,7 @@ for _id, _ty, _t, _to in (
     L(f"s-odkaz-{_id}", [(_x - 2, Nv(0, _ty)[1]), Nv(*_to)], sw=0.6)
     EXTRA_TEXT.append((f"s-t-{_id}", _x, Nv(0, _ty)[1] - 2.0, _t, 3.2, INK))
 EXTRA_TEXT += [
-    ("s-titul", NSX0 + 6, NSY0 + 4, "Severní konec patra a věžička (návrh): podélný náčrt", 6, INK),
+    ("s-titul", NSX0 + 6, NSY0 + 4, "Severní konec patra a věžička: podélný náčrt", 6, INK),
     ("s-podtitul", NSX0 + 6, NSY0 + 15, "pohled od hradby zvenčí: vlevo sever, vpravo jih; patro pokračuje doprava", 3.6, INK),
     ("s-pozn", NSX0 + 6, NSY1 - 17,
      "Náčrt bez statického výpočtu. Podepření štítu a podesty ani zastřešení pruhu sálu severně od štítu\n"
@@ -696,12 +696,12 @@ EXTRA_TEXT += [
     ("u-t-hradba", *Uv(_r16o - 15, 5.6), "hradba", 3.2, INK),
     ("u-t-sal", *Uv(18, 5.6), "sál (etapa 2)", 3.2, INK),
     ("u-t-nadvori", *Uv(68, 4.4), "nádvoří", 3.2, INK),
-    ("u-titul", USX0 + 6, USY0 + 4, "Knihovna, etapa 3 (návrh): řez za severním štítem", 6, INK),
+    ("u-titul", USX0 + 6, USY0 + 4, "Knihovna, etapa 3: řez za severním štítem", 6, INK),
     ("u-podtitul", USX0 + 6, USY0 + 15,
      f"napříč pruhem sálu pod lávkou, {R16_US * UNIT_M:.1f} m od severozápadního rohu, pohled k severu: vlevo hradba, "
      .replace('.', ',') + "vpravo nádvoří", 3.6, INK),
     ("u-pozn", USX0 + 6, USY1 - 30,
-     "Předpoklady (návrh, bez statického výpočtu): plech na nízkém sklonu (pult " + f"{R16_PITCH:.1f}°, žlab "
+     "Předpoklady (bez statického výpočtu): plech na nízkém sklonu (pult " + f"{R16_PITCH:.1f}°, žlab "
      f"{R16_GPITCH:.1f}°);\n".replace('.', ',') +
      "podepření pultu nad hradbou, uložení žlabu, chrlič a okraj koruny dvorní zdi pod okapem neřešeny.\n"
      "Dveře ve štítu a výstup z věžičky nejsou v tomto řezu.", 3.2, INK),
@@ -859,7 +859,7 @@ for _id, _x, _h, _t, _lead in (
     EXTRA_TEXT.append((f"c-t-{_id}", _x, Cv(0, _h)[1], _t, 3.2, INK))
     if _lead: _CL(f"c-odkaz-{_id}", _lead, sw=0.6)
 EXTRA_TEXT += [
-    ("c-titul", CSX0 + 6, CSY0 + 4, "Knihovna, etapa 3 (návrh): pohled z nádvoří", 6, INK),
+    ("c-titul", CSX0 + 6, CSY0 + 4, "Knihovna, etapa 3: pohled z nádvoří", 6, INK),
     ("c-podtitul", CSX0 + 6, CSY0 + 15,
      "dvorní fasáda: vlevo jih, vpravo sever; čísla pod terénem označují osy pilířů", 3.6, INK),
     ("c-pozn", CSX0 + 6, CSY1 - 25,
@@ -1216,19 +1216,19 @@ for _id, _y, _t, _n, _h in (
         ("ochoz", 9.45, f"ochoz {(LQ_CI - LQ_CO) * UNIT_M:.2f} m\nbez střechy".replace('.', ','),
          (LQ_CO + LQ_CI) / 2, H_WALL + 1.35),
         ("cimburi", 8.6, "cimbuří do +8,0\n(tloušťka neurčená)", LQ_CO, H_WALL + 0.8),
-        ("zadni", 5.8, "zadní zeď 0,5 m\nna vnitřní podpoře\n0,5 m (návrh)", LQ_CI + 1.0, 5.3),
+        ("zadni", 5.8, "zadní zeď 0,5 m\nna vnitřní podpoře\n0,5 m", LQ_CI + 1.0, 5.3),
         ("hradba", 0.9, "hradba", None, None)):
     _x = QSX0 + 62
     EXTRA_TEXT.append((f"q-t-{_id}", _x, Qv(0, _y)[1], _t, 3.2, INK))
     if _n is not None:
         L(f"q-odkaz-{_id}", [(_x + len(max(_t.split('\n'), key=len)) * 3.2 * 0.55 + 2, Qv(0, _y)[1] + 3), Qv(_n, _h)], sw=0.6)
 EXTRA_TEXT += [
-    ("q-titul", QSX0 + 6, QSY0 + 4, "SZ křídlo, etapa 3 (návrh): příčný řez", 6, INK),
+    ("q-titul", QSX0 + 6, QSY0 + 4, "SZ křídlo, etapa 3: příčný řez", 6, INK),
     ("q-podtitul", QSX0 + 6, QSY0 + 15,
      "řez B–B kolmo na SZ hradbu v ose pole mezi 2. a 3. pilířem, pohled k severovýchodu: vlevo hradba, vpravo nádvoří",
      3.2, INK),
     ("q-pozn", QSX0 + 6, QGY + 70,
-     "Předpoklady (návrh, bez statického výpočtu): horní zeď 0,6 m, zadní zeď 0,5 m, světlá výška patra 3,0 m, pultová\n"
+     "Předpoklady (bez statického výpočtu): horní zeď 0,6 m, zadní zeď 0,5 m, světlá výška patra 3,0 m, pultová\n"
      "střecha 30°, přesah 0,4 m, trámy, sloupek s vaznicí, oblouky a klenba +1,8 až +3,4. Založení a terén vně\n"
      "SZ hradby nejsou určené. Dveře na ochoz leží před řezem u věžičky (půdorys, pohled). Odvodnění není zakreslené.", 3.2, INK),
 ]
@@ -1429,7 +1429,7 @@ for _id, _t0, _h, _t, _lead in (
     EXTRA_TEXT.append((f"w-t-{_id}", *Wv(_t0, _h), _t, 3.2, INK))
     _WL(f"w-odkaz-{_id}", _lead, sw=0.6)
 EXTRA_TEXT += [
-    ("w-titul", WSX0 + 6, WSY0 + 4, "SZ křídlo, etapa 3 (návrh): pohled z nádvoří", 6, INK),
+    ("w-titul", WSX0 + 6, WSY0 + 4, "SZ křídlo, etapa 3: pohled z nádvoří", 6, INK),
     ("w-podtitul", WSX0 + 6, WSY0 + 15,
      "kolmo na řadu pilířů: vlevo věžička (jihozápad), vpravo severovýchodní konec křídla; P1–P5 osy pilířů z půdorysu",
      3.2, INK),
@@ -1535,12 +1535,12 @@ for _id, _u, _h, _t in (("jizba", DU_FR1 + 3, 1.9, "jizba"), ("p1", DU_FR1 + 3, 
 EXTRA_TEXT += [
     ("x-t-nadvori", *Zv(E_GABLE - 30, 1.1), "nádvoří", 3.2, INK),
     ("x-t-celni", *Zv(E_GABLE - 31, 6.0), "čelní zeď\n0,78 m", 3.2, INK),
-    ("x-titul", ZSX0 + 6, ZSY0 + 4, "Přijímna, etapa 3 (návrh): příčný řez", 6, INK),
+    ("x-titul", ZSX0 + 6, ZSY0 + 4, "Přijímna, etapa 3: příčný řez", 6, INK),
     ("x-podtitul", ZSX0 + 6, ZSY0 + 15,
      "řez kolmo k průčelí u komína, pohled k věži: vlevo nádvoří, vpravo nadezděná jihozápadní hradba", 3.2, INK),
     ("x-pozn", ZSX0 + 6, ZGY + 24,
      "Chodba +7,0 široká 1,2 m, rámeček = podchozí výška 2,0 m: čárkovaně za řezem, tečkovaně u komína (o 0,6 m dál\n"
-     "od hradby). Předpoklady (návrh, bez statického výpočtu): pozednice 0,18 m, trámy 0,4 m, nadezdění 0,9 m,\n"
+     "od hradby). Předpoklady (bez statického výpočtu): pozednice 0,18 m, trámy 0,4 m, nadezdění 0,9 m,\n"
      "hloubka založení. Terén vně hradby, okna a krov nejsou zakresleny.", 3.2, INK),
 ]
 ZSBX, ZSBY = ZSX1 - 45.0, ZSY1 - 12.0                              # scale bar (2 m)
@@ -1701,12 +1701,12 @@ for _id, _v, _h, _t, _lead in (
     if _lead: _FL(f"y-odkaz-{_id}", _lead, sw=0.6)
 TOP_TEXT = (*globals().get('TOP_TEXT', ()), "y-t-knihovna")       # above the filled silhouette of the library
 EXTRA_TEXT += [
-    ("y-titul", PSX0 + 6, PSY0 + 4, "Přijímna, etapa 3 (návrh): pohled z nádvoří", 6, INK),
+    ("y-titul", PSX0 + 6, PSY0 + 4, "Přijímna, etapa 3: pohled z nádvoří", 6, INK),
     ("y-podtitul", PSX0 + 6, PSY0 + 15,
      "kolmo na průčelí: vlevo věž, vpravo knihovna (zjednodušeně: jižní štít spodní lodi, patro etapy 3 za ním)",
      3.2, INK),
     ("y-pozn", PSX0 + 6, PSY1 - 28,
-     "Předpoklady (návrh): severní valba ≈65° od okapu +9,1; okap přístavku vodorovný +4,0; pult stoupá\n"
+     "Předpoklady: severní valba ≈65° od okapu +9,1; okap přístavku vodorovný +4,0; pult stoupá\n"
      "k věži nejvýš na +5,5; dveře vysoké 2,05 m; osy oken; okno přístavku s parapetem +1,5. Okna: 0,5 × 0,9 m od\n"
      "+1,5; lomená 0,7 m na +4,8 / 5,8 / 6,3 a +7,7 / 8,2 / 8,6. Nekresleno: dílna, střecha nad klínem, okno věže.", 3.2, INK),
 ]
@@ -1863,10 +1863,10 @@ for _id, _t, _h, _s in (("ochoz", 21.5, 7.45, "ochoz"), ("vreteno", -2.5, 7.55, 
     EXTRA_TEXT.append((f"k-a-t-{_id}", *Kv(_t, _h), _s, 3.0, INK))
 _KL("k-a-odkaz-otvor", [(11.5, 9.55), (TW - 1.0, RT_H1)], sw=0.6)
 EXTRA_TEXT += [
-    ("k-titul", KSX0 + 6, KSY0 + 4, "Věžička: z ochozu do knihovny (návrh)", 6, INK),
+    ("k-titul", KSX0 + 6, KSY0 + 4, "Věžička: z ochozu do knihovny", 6, INK),
     ("k-a-titul", KSX0 + 6, KSY0 + 17, "A. řez osou nového otvoru: vlevo ochoz, vpravo vřeteno", 3.6, INK),
     ("k-pozn", KSX0 + 6, KSY1 - 24,
-     "Návrh bez statického výpočtu. Otvor v severní šikmé stěně dříku, osa kolmo na stěnu do středu vřetene.\n"
+     "Bez statického výpočtu. Otvor v severní šikmé stěně dříku, osa kolmo na stěnu do středu vřetene.\n"
      "Schody uvnitř dříku pod +7,0 nejsou v tomto řezu zakreslené.", 3.2, INK),
 ]
 # B: plan at the floor of the superstructure (+8.0..8.3), turned as the main plan: cut, trimmers, walk profile
@@ -2195,10 +2195,10 @@ for _id, _h, _t, _to in (
     EXTRA_TEXT.append((f"g-t-{_id}", _gx, _y - 2.0, _t, 3.2, INK))
     L(f"g-odkaz-{_id}", [(_gx - 3, _y), Gv(*_to)], sw=0.6)
 EXTRA_TEXT += [
-    ("g-titul", GSX0 + 6, GSY0 + 4, "Jižní štít knihovny (návrh): svislý řez", 6, INK),
+    ("g-titul", GSX0 + 6, GSY0 + 4, "Jižní štít knihovny: svislý řez", 6, INK),
     ("g-podtitul", GSX0 + 6, GSY0 + 15, "řez vedle štítového okna, nad jeho hrotem: vlevo jih, vpravo patro", 3.6, INK),
     ("g-pozn", GSX0 + 6, GSY1 - 14,
-     "Návrh bez statického výpočtu. Uložení a přesah stěny patra nejsou ověřené.", 3.2, INK),
+     "Bez statického výpočtu. Uložení a přesah stěny patra nejsou ověřené.", 3.2, INK),
 ]
 print("R2-2: stit do", H_RIDGE, "| tl. spodni m", round((E_GABLE - UL) * UNIT_M, 3), "nad +8.6 m", round(SG_THIN * UNIT_M, 3),
       "| odstupek m", round(SG_LEDGE * UNIT_M, 3), "| presah steny patra m", round((LS_T - SG_LEDGE) * UNIT_M, 3),
@@ -2360,7 +2360,7 @@ EXTRA_TEXT += [
 if SOUTH and "water_level" not in SOUTH['bridge']:
     LABEL_MOVE["51chL4zBETYnYP7Ki8v8N"].update(x=169.75, y=26.56)
 
-PLAN_TITLE = "Svícov – návrh půdorysu v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
+PLAN_TITLE = "Svícov – půdorys v3: etapa 3 (1 jednotka náčrtu = 0,12 m)"
 print("e3 kuchyne vnitrek m2", round(KIT3_IN.area * UNIT_M ** 2, 1), "| sklad vnitrek m2", round(SK_IN.area * UNIT_M ** 2, 1),
       "| dilna bez zdi m2", round(WS_IN.difference(WS_WALL).area * UNIT_M ** 2, 1),
       "| dum m2", round(DU_FOOT.area * UNIT_M ** 2, 1), "bez celni zdi", round(DU_FOOT.difference(DU_FRONT).area * UNIT_M ** 2, 1))

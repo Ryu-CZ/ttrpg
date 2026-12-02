@@ -203,7 +203,7 @@ _st = _rot((_nx, _ny - NA_R - 12))
 EXTRA_TEXT.append(("sever-t", _st[0] - 3.2, _st[1] - 5, "S", 10, INK))
 
 VRCHOL = (4, -78, "vrchol ▲")         # label left of the summit, clear of the kitchen and the path
-PLAN_TITLE = "Svícov – návrh půdorysu v1: původní tvrz (1 jednotka náčrtu = 0,12 m)"
+PLAN_TITLE = "Svícov – půdorys v1: původní tvrz (1 jednotka náčrtu = 0,12 m)"
 
 def FINISH_PLAN():
     """called by draw.py after the phase files: legend rows of line symbols and the scale bar,

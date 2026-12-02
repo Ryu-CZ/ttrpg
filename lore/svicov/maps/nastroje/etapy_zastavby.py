@@ -302,7 +302,7 @@ for k, (hh, t_) in enumerate(((0.0, "±0 nádvoří"), (3.8, "+3,8 podlaha sálu
     EXTRA_TEXT.append((f"p-kota-t{k}", *Ev(U0 - 13 - len(t_) * 3.2 * 0.55, hh + 0.5), t_, 3.2, INK))
 
 EXTRA_TEXT += [
-    ("v-titul", FX0 + 6, FY0 + 4, "Knihovna, etapa 2 (návrh): sál v patře a pohled zvenčí", 6, INK),
+    ("v-titul", FX0 + 6, FY0 + 4, "Knihovna, etapa 2: sál v patře a pohled zvenčí", 6, INK),
     ("v-plan-t", FX0 + 6, FY0 + 16, "půdorys sálu, natočený o 28° (strany jako v plánu)", 3.6, INK),
     ("v-hradba-t", *I(70, -40), "hradba", 4, INK),
     ("v-nadvori-t", *I(70, 72), "nádvoří", 4, INK),
@@ -320,7 +320,7 @@ EXTRA_LEGEND = [("etapa1", 'h0', "etapa 1: kuchyně (zděná)"),
                 ("drevo", 'timber', "etapa 1: dřevo (Igorův přístřešek, schody a ochoz k věži, prevét, rumpál)"),
                 ("etapa2", 'solid', "etapa 2: gotická knihovna")]
 
-PLAN_TITLE = "Svícov – návrh půdorysu v2: etapy 1–2 (1 jednotka náčrtu = 0,12 m)"
+PLAN_TITLE = "Svícov – půdorys v2: etapy 1–2 (1 jednotka náčrtu = 0,12 m)"
 print("kuchyne vnitrek m2", round(KIT_IN.area * UNIT_M ** 2, 1), "| dilna vnitrek m2", round(WS_IN.area * UNIT_M ** 2, 1),
       "| sal m2", round((UL - 5) * 53 * UNIT_M ** 2, 1), "| sal", round((UL - 5) * UNIT_M, 1), "x", round(53 * UNIT_M, 1), "m")
 

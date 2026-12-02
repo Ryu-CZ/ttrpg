@@ -101,7 +101,7 @@ if HILL:    # soil outside the masonry from the height field; the floor inside t
     L("t-teren-v", [Sv(x, h) for x, h in GT_LINE(XFOOT, XR)], sw=1.5)
     L("t-podlaha", [Sv(-RI, 0), Sv(RI, 0)], sw=1.5)
     L("t-zaklad-odkaz", [Sv(RO + 2.55, -1.3), Sv(RO + (TAL_TOP + 0.6) / _tk, -0.6)], sw=0.8)
-    EXTRA_TEXT.append(("t-zaklad-t", *Sv(RO + 2.65, -0.8), "založeno na skále,\npříkos (návrh)", 3.2, INK))
+    EXTRA_TEXT.append(("t-zaklad-t", *Sv(RO + 2.65, -0.8), "založeno na skále,\npříkos", 3.2, INK))
 else:
     L("t-teren", [Sv(-RO - 7.0, 0), Sv(RO + 1.5, 0)], sw=1.5)
 for k in range(int((XR + RO + 7.0) / 0.75) + 1):
@@ -119,7 +119,7 @@ for k, (hh, t_) in enumerate(((0.0, "±0 nádvoří"), (H_F1, "+7 vstup"), (H_F2
     EXTRA_TEXT.append((f"t-kota-t{k}", *Sv(RO + 3.9, hh + 0.55), t_, 3.2, INK))
 _tl = -RI + 0.4
 EXTRA_TEXT += [
-    ("t-titul", TX0 + 5, TY0 + 4, "Věž, varianta B (návrh): řez a vstupní podlaží", 6, INK),
+    ("t-titul", TX0 + 5, TY0 + 4, "Věž: řez a vstupní podlaží", 6, INK),
     ("t-rez-t", TX0 + 5, TY0 + 15, "řez osou vstupu (výšky a využití pater odhadem)", 3.6, INK),
     ("t-p0-t", *Sv(_tl, 3.1), "přízemí bez vstupu:\nsklad, jen otvorem\nv klenbě", 3.2, INK),
     ("t-p1-t", *Sv(_tl, H_F1 + 3.4), "vstupní podlaží", 3.2, INK),
@@ -166,7 +166,7 @@ for k in range(6):
     L(f"t-meritko-{k}", [(SBX3 + M1 * k, SBY3 - 2.5), (SBX3 + M1 * k, SBY3 + 2.5)], sw=1.0)
 EXTRA_TEXT.append(("t-meritko-t", SBX3 + 5 * M1 + 3, SBY3 - 2.5, "5 m", 3.5, INK))
 
-PLAN_TITLE = "Svícov – návrh půdorysu v2: etapy 1–2 a věž (1 jednotka náčrtu = 0,12 m)"
+PLAN_TITLE = "Svícov – půdorys v2: etapy 1–2 a věž (1 jednotka náčrtu = 0,12 m)"
 print("vez vnitrek m2", round(math.pi * (RI ** 2), 1), "| dilna vnitrek m2", round(WS_IN.area * UNIT_M ** 2, 1),
       "| schody na ochoz", round((ST1 - ST0) * UNIT_M, 1), "m")
 if os.environ.get('SVICOV_DEBUG'):
