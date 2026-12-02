@@ -48,7 +48,9 @@ def wall_rings(path, sha256):
 
 
 def walls():
-    rings = wall_rings(ROOT / "maps/svicov-plan-v1-jadro.excalidraw", V1)
+    # Staničení K1 zůstává ukotvené k v1 před zesílením, i po vydání nové mapy.
+    original = ROOT / "work/007-hradby-teren/build/pred-odevzdane/maps/svicov-plan-v1-jadro.excalidraw"
+    rings = wall_rings(original, V1)
     # Zjednodušení o 1 jednotku odstraní kreslířskou nepravidelnost při určení
     # makroúseků, ale stanice se promítají zpět na skutečný líc.
     core = rings["zdivo-lic-2-0"]

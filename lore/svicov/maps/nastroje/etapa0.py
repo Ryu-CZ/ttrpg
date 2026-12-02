@@ -423,3 +423,11 @@ def FINISH_PLAN():
         L(f"m-meritko-{k}", [(SBX + k * M1, SBY - (3 if k % 5 == 0 else 1.5)), (SBX + k * M1, SBY + (3 if k % 5 == 0 else 1.5))], sw=1.5)
     EXTRA_TEXT.extend([("m-meritko-t0", SBX - 1.5, SBY + 4, "0", 5, INK), ("m-meritko-t5", SBX + 5 * M1 - 2, SBY + 4, "5", 5, INK),
                        ("m-meritko-t10", SBX + 10 * M1 - 3, SBY + 4, "10 m", 5, INK)])
+    if HILL:
+        EXTRA_TEXT.append(("leg-teren-007", x0, SBY + 19,
+            "Terén u paty (007): odkop a navážka ≈ −1,3 až +1,5 m (pracovní vysvětlení, ne kánon).\n"
+            "G1/K13: příjezd zůstává rovný; vrstevnice +10 končí u jižního ostění.\n"
+            "Výjimky: krátké doběhy (x; y v j. náčrtu → R v m), nejvýš 0,72 m souvisle.\n"
+            "+9: (181,58; −309,83) → 3,49; (183,39; −307,43) → 4,97.\n"
+            "+5: (−73,26; −236,31) → 4,52; (−72,31; −239,16) → 4,71.\n"
+            "+4: (−75,16; −238,49) → 4,63; +3: (−77,62; −238,89) → 4,84.", 6, INK))

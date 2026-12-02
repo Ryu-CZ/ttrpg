@@ -4,16 +4,16 @@ Skripty převádějí ruční náčrt `../svicov-tom-plan.excalidraw` na čistop
 
 ## Klíčové verze
 
-Klíčové verze 1–2 vznikly z jednoho generátoru. Každá verze spouští soubor své etapy a ten nejdřív soubor etapy předchozí. Věci, které patří do dřívější etapy, jsou proto i v dřívějších verzích (zpětné doplnění, uživatel 30. 11. 2026).
+Verze 1–3 vznikly z jednoho generátoru. Každá verze spouští soubor své etapy a ten nejdřív soubor etapy předchozí. Věci, které patří do dřívější etapy, jsou proto i v dřívějších verzích (zpětné doplnění, uživatel 30. 11. 2026).
 
 | Soubor | Stav | sha256 |
 |---|---|---|
-| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. `ETAPY=etapa0.py` | `90a252d8e4452c99e68cc7e7bfd7ffd74d31b02805d9451e5d7666b511db0125` |
-| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `7368bca55b6d1f149826f41ef538c8eae4fd23382d7d73f12bafd6dbddfdb336` |
+| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. [Úkol 007](../../work/007-hradby-teren/build-brief-d.md) doplnil vnější zesílení paty a místně upravil přilehlý terén. `ETAPY=etapa0.py` | `19466fd7099c4a254900751d089a8b9748255a8b82773137fd71a7bb8760a0c6` |
+| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `6dc3ee4da6d1e83a4dff82c6ce8e7c7edb4c657d5a52e3bf5fe4d4d6a8e1bcb1` |
 
 Původní podoba v1 a v2 je v git tazích `svicov-plan-v1` a `svicov-plan-v2`. Bývalá samostatná v3 (v2 s výřezem věže) je v tagu `svicov-plan-v3`; uživatel ji 30. 11. 2026 sloučil do v2. Původní v1 vyrobí i dnešní `draw.py` bez `ETAPY` s terénem `t=0.6 gdrop=1.0` (sha256 `62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748`).
 
-Náhledy: v1 `7a807f0f4d8d2757187abd70e387fc82316882a8c18105c1f1e0c9f95d0a37bd`, v2 `4a09d325c58b9aaa29692351d4bdb72c150fb82ad1b8618fb54c61e14f33dfce`.
+Světlé náhledy: v1 `bd17ded650aff9c560faf1624419ec0245d25a0b325cca5a81b1cb9cfb4c8535`, v2 `3b1d5ec8d3b8e60a053372cd9eadf35504f003d6ee6353177736effc4b7bb246`. Všechny otisky náhledů jsou ve [výsledku 007d](../../work/007-hradby-teren/build/result-d.md).
 
 Historické hashe režimů OLD níže už po změnách titulků a popisků neplatí; regrese 007 se měří proti výchozím otiskům v `work/007-hradby-teren/build/`. Hash původní v1 bez `ETAPY` zůstává shodný.
 
@@ -23,7 +23,7 @@ Stav v1 a v2 před přírodním kopcem (úkol 001) je v commitu `59a84bf`. Histo
 
 Stav v1 a v2 před jižní řekou (potok odtéká na západ) je v commitu `207ae83`. Historické otisky pro režim bez `south=1`: v1 `5fa2cb8d463c62f68bcc9c0a0f839f1636c56763a2bc5fe6fe1d4370bcc6b5dc`, v2 `cbf448f3ccbc8948d0381ec2379ad9c999994d05a66a907902ad6a0e591b728a`.
 
-Klíčové verze se nepřepisují. Výjimka (uživatel 30. 11. 2026): doladěná věc, která patří do dřívější etapy, se smí zpětně doplnit i do dřívějších verzí. Kontrolní sha256 v tabulce se pak aktualizuje. Další stav se uloží jako nový soubor `svicov-plan-v3-….excalidraw`.
+Klíčové verze se nepřepisují. Výjimka (uživatel 30. 11. 2026): doladěná věc, která patří do dřívější etapy, se smí zpětně doplnit i do dřívějších verzí. Kontrolní sha256 v tabulce se pak aktualizuje. Dnešní `../svicov-plan-v3-etapa3.excalidraw` je pracovní návrh etapy 3, nikoli historický tag v3; otisk je ve [výsledku 007d](../../work/007-hradby-teren/build/result-d.md).
 
 ## Spuštění
 
@@ -33,7 +33,7 @@ Klíčové verze se nepřepisují. Výjimka (uživatel 30. 11. 2026): doladěná
 python3 -m venv ~/.venvs/svicov && ~/.venvs/svicov/bin/pip install shapely
 ```
 
-Terén klíčových verzí (asi 4 minuty). Do výstupu uloží osu řeky (`svicov_river`), most a vnější cestu (`svicov_south`) a zemní profily výřezů (`svicov_hill`):
+Terén klíčových verzí (v úkolu 007 asi 6–7 minut). Do výstupu uloží osu řeky (`svicov_river`), most a vnější cestu (`svicov_south`) a zemní profily výřezů (`svicov_hill`):
 
 ```bash
 cd maps/nastroje
@@ -45,9 +45,10 @@ Klíčové verze (soubor etap se spustí uvnitř `draw.py`):
 ```bash
 ETAPY=etapa0.py ~/.venvs/svicov/bin/python draw.py /tmp/svicov-teren.excalidraw ../svicov-plan-v1-jadro.excalidraw
 ETAPY=etapy_vez.py ~/.venvs/svicov/bin/python draw.py /tmp/svicov-teren.excalidraw ../svicov-plan-v2-etapa1-2.excalidraw
+ETAPY=etapa3.py ~/.venvs/svicov/bin/python draw.py /tmp/svicov-teren.excalidraw ../svicov-plan-v3-etapa3.excalidraw
 ```
 
-`../svicov-tom-plan-teren.excalidraw` je kopie v1, `../navrhy/svicov-zastavba-etapa1-2.excalidraw` kopie v2, `../navrhy/svicov-zastavba-etapa1-2-nahled.png` kopie náhledu v2 (po generování je zkopíruj přes `cp`). Kontrola cesty: se `SVICOV_DEBUG=1` vypíše v2, zda cesta nekříží zdivo, a její vzdálenost od studny.
+`../svicov-tom-plan-teren.excalidraw` je kopie v1, `../navrhy/svicov-zastavba-etapa1-2.excalidraw` kopie v2, `../navrhy/svicov-zastavba-etapa1-2-nahled.png` a `-nahled-dark.png` kopie příslušných náhledů v2 (po generování je zkopíruj přes `cp`). Kontrola cesty: se `SVICOV_DEBUG=1` vypíše v2, zda cesta nekříží zdivo, a její vzdálenost od studny.
 
 Náhled bez Excalidraw (zapíše SVG vedle zadaného PNG):
 
@@ -56,6 +57,9 @@ RS=0.6 python3 render.py ../svicov-plan-v1-jadro.excalidraw /tmp/nahled.png
 rsvg-convert /tmp/nahled.svg -o ../svicov-plan-v1-jadro-nahled.png
 RS=0.6 python3 render.py ../svicov-plan-v2-etapa1-2.excalidraw /tmp/nahled.png
 rsvg-convert /tmp/nahled.svg -o ../svicov-plan-v2-etapa1-2-nahled.png
+cp ../svicov-plan-v2-etapa1-2-nahled.png ../navrhy/svicov-zastavba-etapa1-2-nahled.png
+RS=0.6 python3 render.py ../svicov-plan-v3-etapa3.excalidraw /tmp/nahled.png
+rsvg-convert /tmp/nahled.svg -o ../svicov-plan-v3-etapa3-nahled.png
 ```
 
 Tmavý náhled (volba `--dark`; barvy se převádějí stejně jako v tmavém režimu Excalidraw, včetně pozadí z `viewBackgroundColor`; PNG ze SVG dělá opět `rsvg-convert`). Ukládá se do samostatných souborů `*-dark.png`, světlé náhledy zůstávají:
@@ -72,7 +76,7 @@ rsvg-convert /tmp/nahled-dark.svg -o ../svicov-plan-v3-etapa3-nahled-dark.png
 
 Náhled je jen přibližný (jiné písmo, tečkovaná cesta vypadá plná). Skutečný vzhled ověří Excalidraw.
 
-Kontrola regrese a reprodukovatelnosti (staré režimy proti referenčním hashům, nové v1/v2 dvakrát a proti odevzdaným souborům, asi 5 minut):
+Kontrola regrese a reprodukovatelnosti (staré režimy proti referenčním hashům, nové v1/v2 dvakrát a proti odevzdaným souborům, v úkolu 007 asi 7 minut):
 
 ```bash
 work/003-prirozeny-kopec/overeni/overeni.sh      # z kořene projektu
@@ -110,9 +114,23 @@ Vrstvy v pořadí výpočtu:
 | Provozní plochy (H0) | dvůr u studny, předhradí, zahrada, vnější cesta, prahy | `YARD_*`, `BAILEY_FADE`, `PADS` |
 | Protější terasa | klesá po proudu i od řeky, drobné zvlnění | `M_*`, `CROSS_*`, `WAVE_*` |
 | Vnitřní cesta | nikdy neklesá k hradu, od H0 nejvýše 0,14 | `ROAD_*` |
+| Terén u paty (007) | místní odkop u K05/K06 a vodorovné zaoblení vrstevnic K07/K08, bez změny koryta ani provozních ploch | `hradby_old=1` vypne pouze tuto vrstvu |
 | Prohlubně | priority-flood jen zvedá terén; v pásu cesty se neuplatní | `EPS`, `REFINE` |
 
-Výřezy v2 kreslí zemní čáru z téhož pole: knihovní pohled podél vnějšího líce západní hradby, řez věží podél osy vstupu. Obě odečítají `Z_REF` (výška u studny, 11,9044). Stavební tvary a kóty se nemění.
+V `etapa0.py` se s `svicov_hill` vykreslí širší vnější pata jádra a čárkovaný líc původní koruny. Vnitřní líc hradby zůstává stejný. Výřezy v2/v3 berou zemní čáru u skutečné paty z výškového pole `svicov_hill` a odečítají `Z_REF` (výška u studny, 11,9044). Hradba v dotčených řezech a vnějších pohledech ustupuje na římsách +2,5 a +5,0 m; pod okny knihovny je horní římsa +4,5 m.
+
+**Terén u paty (007).** Rozdíl ≈ −1,3 až +1,5 m odpovídá odkopu a navážce při stavbě paty (pracovní vysvětlení, ne kánon). Výjimka G1/K13: příjezd k bráně zůstává rovný; předhradí a práh se nemění, u jižního ostění zůstává krátká plošina a končí zde vrstevnice +10 (viditelný úsek ve výřezu 4,923 → 1,2 m).
+
+Přijaté krátké doběhy v kritériu 7: šest vzorků do 4 m od paty, nejdelší souvislý úsek 0,72 m. R před je nejbližší výchozí vzorek téže hladiny. Důvody, proč zůstaly beze změny vedlejší rohy, jsou v [briefu b](../../work/007-hradby-teren/build/result-b.md#p3--rohy).
+
+| Hladina | x [j.] | y [j.] | R před [m] | R po [m] |
+|---:|---:|---:|---:|---:|
+| +9 | 181,58 | −309,83 | ≈20,52 | 3,49 |
+| +9 | 183,39 | −307,43 | ≈21,19 | 4,97 |
+| +5 | −73,26 | −236,31 | ≈5,04 | 4,52 |
+| +5 | −72,31 | −239,16 | ≈5,30 | 4,71 |
+| +4 | −75,16 | −238,49 | ≈5,21 | 4,63 |
+| +3 | −77,62 | −238,89 | ≈5,44 | 4,84 |
 
 Odtok se zkontroloval jen vizuálně na náhledech (rozhodnutí uživatele 30. 11. 2026). Změřené hodnoty a odchylky od zadání jsou v `work/003-prirozeny-kopec/result.md`.
 
@@ -122,11 +140,11 @@ Odtok se zkontroloval jen vizuálně na náhledech (rozhodnutí uživatele 30. 1
 |---|---|
 | `terrain.py` | Výškový model a vrstevnice. Vrchol na konci cesty u věže, hřbet pod cestou, rovné předhradí s opěrnou zdí, zahrada na skalním výstupku. Výšky jsou bez jednotek, 1 = 1 vrstevnice. Volitelně `west=` (strmější západní svah, na plánech 3) a `river=1` (dravý potok v rokli: trasa se hledá podél paty západního svahu, `rlev` hladina, `kbank` strmost břehů, `kfar` protější svah, `rmea` zákruty). S `south=1` upraví jih přes `jih.py`, s `hill=1` přepočítá kopec přes `kopec.py`. Bez těchto voleb je výstup bajtově stejný jako dřív. |
 | `jih.py` | Jen s `south=1`: společná geometrie jižní řeky, mostu, vnější cesty a šipky, úprava terénu podél nich a v úzkém západním korytě. `terrain.py` ji spočítá a uloží do souboru terénu, `etapa0.py` kreslí z uložených hodnot. |
-| `kopec.py` | Jen s `hill=1`: přírodní kopec, údolí, terasa, profil vnitřní cesty a zemní profily výřezů. |
+| `kopec.py` | Jen s `hill=1`: přírodní kopec, údolí, terasa, profil vnitřní cesty, lokální terén u paty před odvodněním a výšková dlaždice pro řezy. |
 | `walls.py` | Knihovna geometrie zdí (osa, tloušťka, napojení v rozích). `draw.py` z ní načítá funkce. Samostatné spuštění vyrobí starší styl s plnými zdmi. |
 | `draw.py` | Čistopis: tělesa zdiva, průchody bran podle cesty, šrafy, skalní hrana, ořez vrstevnic pod zdmi, legenda, zvětšení 4× (`SCALE=4`). Háčky pro soubory etap: `ETAPY`, `DROP_EXTRA`, `LABEL_MOVE` (posun popisků z náčrtu), `CONTOUR_KEYS`, `FINISH_PLAN`, `VRCHOL`, `PLAN_TITLE`, `TOP_TEXT` (popisky kreslené nad čarami). |
 | `render.py` | Hrubý náhled do SVG. |
-| `etapa0.py` | Etapa 0 (v1). Věž varianty B (průměr 14,5 m, zdi 3 m, stejný střed) s prodloužením hradeb, vyvýšený vstup z ochozu (tečkovaně). Studna z ruiny (`WELL_C`). Kolmé průchody bran: vnitřní 2 m (`_gate`), hlavní 2,5 m (nový `GATEB`); `draw.py` je řeže šikmo podle cesty. Zaoblená cesta od hlavní brány k vrcholu (`ROAD`, Chaikinovo zaoblení; čáry cesty z náčrtu vynechá přes `DROP_EXTRA`). Dravá řeka (`RIVER`, vyjme z terénu `svicov_river`); s `svicov_south` navíc most, vnější cesta, směr toku, šipka „Voskovice“ a posunutá legenda (`LEGEND_ANCHOR`). Bez něj kreslí původní dravý potok. S `svicov_hill` zkontroluje, že se body `ROAD` shodují s `kopec.ROAD_CTL`, a připraví zemní profily (`ground`). Severka vlevo nahoře (`NORTH_DEG`: otočení po směru hodin, `NA_C`: poloha). Pomocné funkce (`L`, `rect`, `circle`, `UNIT_M`) pro další etapy. `FINISH_PLAN()` nakonec umístí čárové řádky legendy a měřítko pod řádky `EXTRA_LEGEND`. |
+| `etapa0.py` | Etapa 0 (v1). Věž varianty B (průměr 14,5 m, zdi 3 m, stejný střed) s prodloužením hradeb, vyvýšený vstup z ochozu (tečkovaně). Studna z ruiny (`WELL_C`). Kolmé průchody bran: vnitřní 2 m (`_gate`), hlavní 2,5 m (nový `GATEB`); `draw.py` je řeže šikmo podle cesty. Zaoblená cesta od hlavní brány k vrcholu (`ROAD`, Chaikinovo zaoblení; čáry cesty z náčrtu vynechá přes `DROP_EXTRA`). Dravá řeka (`RIVER`, vyjme z terénu `svicov_river`); s `svicov_south` navíc most, vnější cesta, směr toku, šipka „Voskovice“ a posunutá legenda (`LEGEND_ANCHOR`). Bez něj kreslí původní dravý potok. S `svicov_hill` zkontroluje, že se body `ROAD` shodují s `kopec.ROAD_CTL`, a připraví zemní profily (`ground`). Při dokončení vykreslí vnější patu, čárkovanou korunu a poznámku k terénu 007. Severka vlevo nahoře (`NORTH_DEG`: otočení po směru hodin, `NA_C`: poloha). Pomocné funkce (`L`, `rect`, `circle`, `UNIT_M`) pro další etapy. `FINISH_PLAN()` nakonec umístí čárové řádky legendy a měřítko pod řádky `EXTRA_LEGEND`. |
 | `etapy_zastavby.py` | Etapy 1–2 (v2), spustí nejdřív `etapa0.py`. Etapa 1: kuchyně a Igorův přístřešek, dřevěné schody podél západní hradby a dřevěný ochoz od schodů ke dveřím věže (`GALLERY`, +7 m), rumpál studny, prevét na západní hradbě (`PREVET`). Etapa 2: gotická knihovna u západní hradby se schodišťovou věžičkou (dřevěná nadstavba). Hlavní plán ukazuje přízemí. Výřez vpravo dole ukazuje patro knihovny (natočené o 28° tak, aby knihovna stála svisle, strany jsou jako v plánu) a pohled zvenčí na hradbu s knihovnou. Výšky v pohledu jsou odhad (`H_*`). |
 | `etapy_vez.py` | Klíčová verze v2, spustí nejdřív `etapy_zastavby.py` (ta sama klíčovou verzí není). Výřez vpravo nahoře: řez věží (dřevěná nadstavba s ochozem, šindelová stanová střecha) a vstupní podlaží (+7 m) s ochozem, dřevěná schodiště podél vnitřní strany zdi (`FLIGHTS`: výšky a úhly ramen od dveří). Výšky podlaží jsou v `H_*`. |
 | `etapa3.py` | Pracovní v3 (úkol 004, zatím ne klíčová verze), spustí nejdřív `etapy_vez.py`. Oproti v2: kuchyně prodloužená k severu, sklad k osamělé zdi u vnitřní brány, kamenné čelo Igorovy dílny, Přijímna u západní hradby a půdorys patra knihovny (obrys, osy pilířů, zesílení) a jeho příčný řez A–A v samostatném rámečku pod výřezem knihovny. Patro končí severním štítem před zvýšenou věžičkou; pod řezem je podélný náčrt severního konce a pod ním pohled z nádvoří na dvorní fasádu s patrem. SZ křídlo: obrys patra +7 m od věžičky k SZ cípu hradby, vnitřní podpora u hradby, otevřené podloubí s pilíři a dveře v zadní zdi na ochoz (+7 m); vpravo od okének knihovny příčný řez B–B a pohled z nádvoří. Příkaz a měření jsou ve `work/004-etapa-3/result.md`. |

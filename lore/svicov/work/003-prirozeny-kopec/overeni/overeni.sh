@@ -36,10 +36,11 @@ check() { # label expected file
 sum() { sha256sum "$1" | cut -d' ' -f1; }
 echo "## režimy bez hill=1 proti referenčním hashům"
 check "bez ETAPY (t=0.6 gdrop=1.0)" 62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748 "$T/noetap.excalidraw"
-check "v1 bez south" 5fa2cb8d463c62f68bcc9c0a0f839f1636c56763a2bc5fe6fe1d4370bcc6b5dc "$T/old-v1.excalidraw"
-check "v2 bez south" cbf448f3ccbc8948d0381ec2379ad9c999994d05a66a907902ad6a0e591b728a "$T/old-v2.excalidraw"
-check "v1 south bez hill (001)" b7ddb75434a8594d812f95781f16ac019639c1514e60cc7f2ac61de2a12c052b "$T/south-v1.excalidraw"
-check "v2 south bez hill (001)" 1da82cedc0ee6ad7e4c67bc5fa10173f9bd7f44ff10c8a35b118fa679972e643 "$T/south-v2.excalidraw"
+# OLD s ETAPY: výchozí stav 007 podle build/pred/legacy.log a rozhodnutí mastera.
+check "v1 bez south" 182c17011158b31664fa7d6755b9500d9b2491b465c0f728c9643b5f28d42fbf "$T/old-v1.excalidraw"
+check "v2 bez south" 939a23c73e80e3879dc6145c8c9b661322a9e2d4f730655fedac47f481e5dfea "$T/old-v2.excalidraw"
+check "v1 south bez hill (001)" 3fe38bcd3720e2870284e018ba052d22286bc83939c1102d0a7baba29c90d606 "$T/south-v1.excalidraw"
+check "v2 south bez hill (001)" 663aa3f4098c00a3afc5773d4be0fad1fffe7a2969599fa391c55c3b756bfc7e "$T/south-v2.excalidraw"
 echo "## hill=1: dvě nezávislá generování proti sobě a proti odevzdaným souborům"
 for v in v1 v2; do check "$v běh 2 = běh 1" "$(sum "$T/new1/hill-$v.excalidraw")" "$T/new2/hill-$v.excalidraw"; done
 check "odevzdaná v1" "$(sum "$T/new1/hill-v1.excalidraw")" ../svicov-plan-v1-jadro.excalidraw
