@@ -30354,7 +30354,7 @@
   },
   {
    "id": "e4-p2-t-vjezd",
-   "x": 7319.99,
+   "x": 7316.25,
    "y": 152.64,
    "width": 108.68,
    "height": 38.0,
@@ -30380,13 +30380,13 @@
    "strokeStyle": "solid",
    "roughness": 0,
    "roundness": null,
-   "text": "knihy (vjezd)\n54 m²",
+   "text": "knihy (vjezd)\n56 m²",
    "fontSize": 15.2,
    "fontFamily": 5,
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
-   "originalText": "knihy (vjezd)\n54 m²",
+   "originalText": "knihy (vjezd)\n56 m²",
    "lineHeight": 1.25,
    "autoResize": true
   },
@@ -31836,9 +31836,9 @@
   },
   {
    "id": "e4c-b-dv-str",
-   "x": 2768.0,
-   "y": 7556.0,
-   "width": 84.48,
+   "x": 2760.0,
+   "y": 7576.0,
+   "width": 36.96,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -31862,13 +31862,13 @@
    "strokeStyle": "solid",
    "roughness": 0,
    "roundness": null,
-   "text": "dveře strážce\n(u konce schodů)",
+   "text": "dveře\nstrážce",
    "fontSize": 9.6,
    "fontFamily": 5,
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
-   "originalText": "dveře strážce\n(u konce schodů)",
+   "originalText": "dveře\nstrážce",
    "lineHeight": 1.25,
    "autoResize": true
   },
@@ -324070,10 +324070,10 @@
   },
   {
    "id": "e4-p2-hrazda-v-8",
-   "x": 7213.88,
-   "y": 288.6,
-   "width": 24.28,
-   "height": 258.4,
+   "x": 7213.8,
+   "y": 289.52,
+   "width": 8.4,
+   "height": 261.44,
    "angle": 0,
    "frameId": null,
    "index": "b0zzPj",
@@ -324104,8 +324104,8 @@
      0.0
     ],
     [
-     24.28,
-     -258.4
+     8.4,
+     -261.44
     ]
    ],
    "startBinding": null,
@@ -324116,10 +324116,10 @@
   },
   {
    "id": "e4-p2-hrazda-n-8",
-   "x": 7220.52,
-   "y": 289.24,
-   "width": 24.28,
-   "height": 258.44,
+   "x": 7220.48,
+   "y": 289.72,
+   "width": 8.4,
+   "height": 261.44,
    "angle": 0,
    "frameId": null,
    "index": "b0zzPk",
@@ -324150,8 +324150,8 @@
      0.0
     ],
     [
-     24.28,
-     -258.44
+     8.4,
+     -261.44
     ]
    ],
    "startBinding": null,
@@ -324162,10 +324162,10 @@
   },
   {
    "id": "e4-p2-vzpera-8-0",
-   "x": 7220.52,
-   "y": 289.24,
-   "width": 1.44,
-   "height": 86.76,
+   "x": 7220.48,
+   "y": 289.72,
+   "width": 3.88,
+   "height": 87.36,
    "angle": 0,
    "frameId": null,
    "index": "b0zzPl",
@@ -324196,8 +324196,8 @@
      0.0
     ],
     [
-     1.44,
-     -86.76
+     -3.88,
+     -87.36
     ]
    ],
    "startBinding": null,
@@ -324208,10 +324208,10 @@
   },
   {
    "id": "e4-p2-vzpera-8-1",
-   "x": 7228.6,
-   "y": 203.08,
-   "width": 1.44,
-   "height": 86.76,
+   "x": 7223.28,
+   "y": 202.6,
+   "width": 3.88,
+   "height": 87.4,
    "angle": 0,
    "frameId": null,
    "index": "b0zzPm",
@@ -324242,8 +324242,8 @@
      0.0
     ],
     [
-     1.44,
-     -86.76
+     -3.88,
+     -87.4
     ]
    ],
    "startBinding": null,
@@ -324254,10 +324254,10 @@
   },
   {
    "id": "e4-p2-vzpera-8-2",
-   "x": 7236.68,
-   "y": 116.96,
-   "width": 1.48,
-   "height": 86.76,
+   "x": 7226.08,
+   "y": 115.44,
+   "width": 3.88,
+   "height": 87.36,
    "angle": 0,
    "frameId": null,
    "index": "b0zzPn",
@@ -324288,8 +324288,8 @@
      0.0
     ],
     [
-     1.48,
-     -86.76
+     -3.88,
+     -87.36
     ]
    ],
    "startBinding": null,

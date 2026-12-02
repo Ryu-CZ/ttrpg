@@ -28,7 +28,7 @@ Převis sklad J je vodorovně 0,047 m od pásu cesty 2,5 m, ale nad ním je ≥ 
 
 ## Ověření
 1. Regrese v1–v3: všechny soubory OK (regrese-konec.log, 0 neshod).
-2. sha256 shodné ve dvou během, samotné c2 (f22f4e44…) i společně s c1 (95c9b805…); duplicitní id žádné.
+2. sha256 shodné ve dvou během, samotné c2 (14dd9663…) i společně s c1 (cd86d7de…); duplicitní id žádné.
 3. Rozměry a zdroje výše, předpoklady níže.
 4. Nic mimo vnější líc západní zdi ani v G1/G2 (overeni.log: převis jen západně od líce).
 5. Import do skutečného Excalidraw: 5931 prvků, výřez zblízka v native-c2.png.
@@ -58,3 +58,6 @@ Převis sklad J je vodorovně 0,047 m od pásu cesty 2,5 m, ale nad ním je ≥ 
   | byt strážce | asi 20 | 18,6 m² hrubá, **10,0 m² světlá** | 20 m² odpovídá půdorysu brány s tlustými zdmi; světlost po odečtení zdí 0,5 m a komína. Dva lidé: dvě lůžka 2 × 1,8 m² + krb + stůl se vejdou, ponecháno podle rozhodnutí |
   | sklad nad stájemi | asi 45 | 55,5 m² čistá | 45 m² byly stáje pod ním (50,9 m²); patro jde celé do zdí od požární zdi k pilíři brány, proto je větší než tabulka a rovná se přízemí bez otvoru schodů |
 - Plán v4 s c2: 5931 prvků, duplicitní id 0; regrese v1–v3 0 neshod; import do Excalidraw ověřen.
+
+## Oprava po revizi review-c-2 (nález 2)
+Popisek dveří strážce zkrácen na „dveře strážce“ (dva řádky) a posunut o 2 j. od oblouku dveří; jeho bounding box (x 2760–2797 px) už nezasahuje do popisku „sklad −3,6 56 m²“ (x od 2840 px). Obsah plánu jinak beze změny; regrese v1–v3 0 neshod, duplicitní id 0, sha256 samotného c2 shodné ve dvou během, společně s c1 shodné ve třech (c1 modul byl během mého prvního běhu upraven jiným builderem).

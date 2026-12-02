@@ -93,7 +93,12 @@ def _p2build():
 
     # ---- dvorní čelo patra: čára líců přízemí a pás převisu --------------------------------
     p_start = (117.2, -231.5)
-    ray = LineString([p_start, _along(p_start, SU, 120)])
+    # čelo nad vjezdem: líc přízemí vede lícem dvorního pilíře (hrázdění je o 0,45 m před ním), oprava nálezu c-2/1
+    pil = unary_union(E4_PIERS)
+    print('p2 pilíře', [tuple(round(v, 1) for v in g.bounds) for g in getattr(pil, "geoms", (pil,))])
+    pw = min(g.bounds[0] for g in getattr(pil, "geoms", (pil,)))
+    SUV = _unit(p_start, (pw, -272.0))
+    ray = LineString([p_start, _along(p_start, SUV, 120)])
     hit = ray.intersection(MAIN)
     # paprsek začíná na západním konci osamělé zdi (ta je ve MAIN): bere se první dopad za ní, tj. líc hradby
     dl_n = min((pt for g in getattr(hit, "geoms", (hit,)) for pt in g.coords if math.dist(pt, p_start) > 5.0),

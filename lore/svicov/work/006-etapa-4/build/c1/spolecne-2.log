@@ -24,13 +24,14 @@ R2-2: stit do 14.6 | tl. spodni m 1.08 nad +8.6 m 0.7 | odstupek m 0.38 | presah
 R2-1d: uvnitr 10 po 0.23 naslap 0.253 | venku 7 po 0.214 delka m 1.56 | podesta m2 2.28
 e3 kuchyne vnitrek m2 72.6 | sklad vnitrek m2 43.5 | dilna bez zdi m2 77.6 | dum m2 107.4 bez celni zdi 96.6
 p2 kruhy 953 222 False
+p2 pilíře [(118.5, -274.7, 123.5, -269.7), (147.5, -271.4, 152.5, -266.4)]
 p2 lone 171.4 [23, 24]
-p2 vj0 56.6 [30, 20, 12, 23]
+p2 vj0 58.4 [32, 20, 12, 23]
 p2 tri 28.1 [45, 18, 20, 20]
 p2 s1 run ub 21 38 58 0.35
 p2 s1 run kn 35 325 359 0.35
 p2 koruna celá [-102.3, -316.9, 242.1, 97.1]
-p2 kontrola vnějšího líce: vrcholů za hradbou 0 z 865 []
+p2 kontrola vnějšího líce: vrcholů za hradbou 0 z 868 []
 p2 kontrola: zdivo x starší zdivo m2 0.0 | podlaha x MAIN m2 0.0 | podlaha nad G1 m2 1.82 | podlaha nad G2 m2 3.06 | zdivo v G1/G2 m2 3.14
-p2 plochy m2: {'chodba': 17.05, 'jizba': 13.38, 'loznice': 54.66, 'otvor': 1.97, 'ubytovani': 85.79, 'tri': 28.13, 'tri_bez_schodu': 25.61, 'sklad': 46.92, 'vjezd': 54.39} S1 [('ub', 0.7, 48), ('kn', 0.7, 342)]
+p2 plochy m2: {'chodba': 17.05, 'jizba': 13.38, 'loznice': 54.66, 'otvor': 1.97, 'ubytovani': 85.79, 'tri': 28.13, 'tri_bez_schodu': 25.61, 'sklad': 46.92, 'vjezd': 56.28} S1 [('ub', 0.7, 48), ('kn', 0.7, 342)]
 contours 109 walls 5708 rock 68 rest 3 total 6384

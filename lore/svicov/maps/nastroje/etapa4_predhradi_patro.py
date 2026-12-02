@@ -237,7 +237,7 @@ def FINISH_PLAN():
     e4c_text("b-cesta-t", k, 186, -4, "cesta\n(pod patrem\nvede dál k bráně)", 2.6)
     # dveře strážce: otvor v severní stěně bytu na ose schodů (stejný řez jako v E4C_GUARD_MASONRY), křídlo do bytu
     e4b_door("e4c-b-dv-str", lambda a, b: gd(5.1 + b, a), .41, 1.27, 1)
-    e4c_text("b-dv-str", k, 232, 49, "dveře strážce\n(u konce schodů)", 2.4)
+    e4c_text("b-dv-str", k, 230, 54, "dveře\nstrážce", 2.4)
 
     notes = ["Poznámky k patrům",
              "Výšky v m od nádvoří ±0. Strop 0,35 m: podhled čítárny −3,15,",

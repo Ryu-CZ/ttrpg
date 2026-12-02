@@ -20,7 +20,7 @@ Změněné soubory: `maps/nastroje/etapa4_jadro_patro.py` (nový), `work/006-eta
 | chodba u K3 (včetně otvoru schodů 2,0) | 17,1 | rameno schodů b1 + 0,3 m |
 | jizba u komína | 13,4 | hloubka 2,0 m |
 | knihy nad skladem | 46,9 | polygon |
-| knihy nad vjezdem (včetně pásu osamělé zdi) | 54,4 | polygon |
+| knihy nad vjezdem (včetně pásu osamělé zdi) | 56,3 | polygon |
 | knihy v trojúhelníku | 28,1 (25,6 bez schodů do T1) | navrh.md odhad ≈ 30 |
 
 Výšky: podlaha +3,8 m od ±0 dvora; schody trojúhelník → +7,0: výška 3,2 m, 15 stupňů po 0,2133 m, 14 nášlapů po 0,20 m, délka 2,8 m, šířka 0,9 m; dvorní stěna 0,2 m, zadní 0,5 m, převis 0,45 m (006-A3/A4, navrh.md § 3).
@@ -43,11 +43,15 @@ Výšky: podlaha +3,8 m od ±0 dvora; schody trojúhelník → +7,0: výška 3,2
 - **6 (T1, ochoz):** přidány jižní dveře T1; oba konce ochozu označeny (viz předpoklad 7 a 9).
 - **7 (komín):** 0,72 × 0,54 m → 0,96 × 0,62 m.
 
+## Oprava po revizi c-2 (nález 1: převis nad vjezdem)
+- Líc přízemí pro čelo nad vjezdem teď vede západním lícem dvorních pilířů (x 118,5 j. při y = −272), ne východněji; paprsek k severní hradbě jde z (117,2; −231,5) tímto směrem. Hrázdění (`e4-p2-hrazda-v-8`) leží na y = −272 na x ≈ 114,8 j., tedy 3,7 j. = 0,45 m před pilířem (dřív 0,15 m). Vjezd 54,4 → 56,3 m² (tabulka 56). Ostatní místnosti beze změny.
+- Nic za vnějším lícem hradby (0 z 868 vrcholů), zdivo × starší zdivo 0,0 m², zdivo v G1/G2 a podlaha nad G1/G2 beze změny (3,14 / 1,82 / 3,06 m²).
+
 ## Kontroly
 - v1–v3 otisky + Rychta (`regrese-a.sh`): OK, v4 přízemí v `maps/` beze změny.
-- SHA-256 (`c1/hashe-c1.txt`): `jadro,predhradi,jadro_patro` 8120fd64…, se všemi moduly 5e4af2d8… (po opravách; dva běhy každého shodné); žádné chyby, žádné duplicitní id, indexy seřazené; oproti základu jen přidáno 445 prvků, nic odebráno.
+- SHA-256 (`c1/hashe-c1.txt`): `jadro,predhradi,jadro_patro` 4eab5cd8…, se všemi moduly cd86d7de… (po opravách; dva běhy každého shodné); žádné chyby, žádné duplicitní id, indexy seřazené; oproti základu jen přidáno 445 prvků, nic odebráno.
 - Excalidraw import: `c1/native-c1.log` = 6384 prvků (všechny, celé v4 se všemi moduly).
-- Nic za vnějším lícem hradby: 0 z 865 vrcholů; nové zdivo ani podlaha se nepřekrývá se starým zdivem (0,0 m²).
+- Nic za vnějším lícem hradby: 0 z 868 vrcholů; nové zdivo ani podlaha se nepřekrývá se starým zdivem (0,0 m²).
 
 ## Známé problémy
 - Podlaha patra (+3,8) leží v půdoryse nad průchody G1 (1,8 m²) a G2 (3,1 m²), nové zdivo zdí uzávěrů 3,1 m²: je to nad průjezdem, ne v něm; je třeba ověřit světlou výšku průchodů ≥ 3,8 m minus strop. Rozhodnutí na masterovi.
