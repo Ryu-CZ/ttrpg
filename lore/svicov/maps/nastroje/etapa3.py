@@ -4,7 +4,7 @@ Executed by draw.py when ETAPY points here.
 Task 004. Section 1: the kitchen grows to the north (the old north gable comes down, one room, new gable),
 a store against the garden wall reaches to the lone wall by the inner gate.
 Section 2: the timber front of Igor's workshop becomes a stone wall with a courtyard door and one high window.
-Section 3: the entry house ("Přijímna", working name) over the whole face between the library and the workshop: front
+Section 3: the entry house (Rychta, formerly working name Přijímna) over the whole face between the library and the workshop: front
 wall, gable and annex, stair in the wedge, cross wall with stove and chimney, the +7 level (dashed), labels.
 Section 4a: upper floor of the library, plan only (dashed outline, pier axes, thickening footprints).
 Section 4b: cross-section A-A of the upper floor in its own frame, section mark in the main plan.
@@ -133,7 +133,7 @@ _chevron("e3-odtok-dilna-hrot", WS_OUTLET, _wfall, 7, WATER, 1.0, closed=True)
 
 EXTRA_TEXT = [(t_[0], t_[1], t_[2], "Igorova dílna\n(etapa 3)", *t_[4:]) if t_[0] == "e1-dilna-t" else t_ for t_ in EXTRA_TEXT]
 
-# ---------- section 3: entry house "Přijímna" ----------
+# ---------- section 3: entry house Rychta ----------
 # House over the whole face between the library and the workshop (variant V2, lower; navrh-r2.md 1 and 5). (u, v) as
 # in etapy_zastavby.py. Bounded by the plane of the library's south gable (u = E_GABLE), the curtain, the tower and
 # the courtyard face of the workshop; the only new outer wall is the front to the courtyard.
@@ -258,7 +258,7 @@ EXTRA_LEGEND = [(i_, s_, "etapa 1: dřevo (prevét, rumpál)") if i_ == "drevo" 
 EXTRA_TEXT = [t_ for t_ in EXTRA_TEXT if t_[0] != "e0-vstup-t"]       # "from the timber gallery": no longer true
 EXTRA_TEXT = [(t_[0], -113.2 if HILL else -116.4, -97.1, "prevét\n(etapa 1)", *t_[4:]) if t_[0] == "e1-prevet-t" else t_ for t_ in EXTRA_TEXT]
 EXTRA_TEXT += [
-    ("e3-prijimna-t", -53.1, -70.4, "Přijímna\n(etapa 3)", 4.5, INK),       # in the main house (HR-4)
+    ("e3-prijimna-t", -53.1, -70.4, "Rychta\n(etapa 3)", 4.5, INK),       # in the main house (HR-4)
     ("e3-pristavek-t", 8.7, -48.0, "přístavek,\nsklad", 4, INK),
     ("e3-sin-t", -40.7, -76.5, "síň", 4, INK),
     ("e3-jizba-t", -19.2, -63.7, "jizba", 4, INK),
@@ -276,7 +276,7 @@ L("e3-dvere-sal-odkaz", [(-69.8, -112.3), P(E_GABLE, 26.5)], sw=0.8)   # former 
 
 NEW_BODIES += [("etapa3-prijimna", DU_BODY, 'cross')]
 FOOTPRINT = FOOTPRINT.union(DU_FOOT)
-EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna, Přijímna)") if i_ == "etapa3"
+EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna, Rychta)") if i_ == "etapa3"
                 else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
 
 # ---------- section 4a: upper floor of the library, plan only ----------
@@ -323,7 +323,7 @@ LF_PAD_W = [urect(u_ - 2.5, _curtain_v(u_)[1] - 3, u_ + 2.5, _curtain_v(u_)[1] +
 NEW_BODIES += [("etapa3-priloz-dvur", unary_union(LF_PAD_Y), 'cross'),
                ("etapa3-priloz-zapad", unary_union(LF_PAD_W), 'cross')]
 FOOTPRINT = FOOTPRINT.union(unary_union(LF_PAD_Y + LF_PAD_W))
-EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna, Přijímna, zesílení knihovny)")
+EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (prodloužení kuchyně, sklad, dílna, Rychta, zesílení knihovny)")
                 if i_ == "etapa3" else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
 # the same outline and axes in the main plan and in the inset with the hall
 for _pre, _cv in (("e3", lambda q_: q_), ("v-e3", lambda q_: (lambda a_: I(*a_))(_uv(q_)))):
@@ -993,7 +993,7 @@ LW_BUTT = unary_union(_lw_but + _lw_end).difference(_lw_old)
 NEW_BODIES += [("etapa3-szk-podpora", LW_SUPP, 'cross'),
                ("etapa3-szk-pilire", unary_union(LW_PIERS + [LW_BUTT]), 'cross')]
 FOOTPRINT = FOOTPRINT.union(unary_union([LW_SUPP, LW_BUTT] + LW_PIERS))
-EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (kuchyně, sklad, dílna, Přijímna, zesílení knihovny, SZ křídlo)")
+EXTRA_LEGEND = [(i_, s_, "etapa 3: nové zdivo (kuchyně, sklad, dílna, Rychta, zesílení knihovny, SZ křídlo)")
                 if i_ == "etapa3" else (i_, s_, t_) for i_, s_, t_ in EXTRA_LEGEND]
 # upper floor: outline and end wall on the diagonal face towards the turret
 L("e3-szk-obrys", list(LW_OUT.exterior.coords), sw=3.0, style="dashed", closed=True)
@@ -1565,7 +1565,7 @@ for _id, _u, _h, _t in (("jizba", DU_FR1 + 3, 1.9, "jizba"), ("p1", DU_FR1 + 3, 
 EXTRA_TEXT += [
     ("x-t-nadvori", *Zv(E_GABLE - 30, 1.1), "nádvoří", 3.2, INK),
     ("x-t-celni", *Zv(E_GABLE - 31, 6.0), "čelní zeď\n0,78 m", 3.2, INK),
-    ("x-titul", ZSX0 + 6, ZSY0 + 4, "Přijímna, etapa 3: příčný řez", 6, INK),
+    ("x-titul", ZSX0 + 6, ZSY0 + 4, "Rychta, etapa 3: příčný řez", 6, INK),
     ("x-podtitul", ZSX0 + 6, ZSY0 + 15,
      "řez kolmo k průčelí u komína, pohled k věži: vlevo nádvoří, vpravo nadezděná jihozápadní hradba", 3.2, INK),
     ("x-pozn", ZSX0 + 6, ZGY + 24,
@@ -1732,7 +1732,7 @@ for _id, _v, _h, _t, _lead in (
     if _lead: _FL(f"y-odkaz-{_id}", _lead, sw=0.6)
 TOP_TEXT = (*globals().get('TOP_TEXT', ()), "y-t-knihovna")       # above the filled silhouette of the library
 EXTRA_TEXT += [
-    ("y-titul", PSX0 + 6, PSY0 + 4, "Přijímna, etapa 3: pohled z nádvoří", 6, INK),
+    ("y-titul", PSX0 + 6, PSY0 + 4, "Rychta, etapa 3: pohled z nádvoří", 6, INK),
     ("y-podtitul", PSX0 + 6, PSY0 + 15,
      "kolmo na průčelí: vlevo věž, vpravo knihovna (zjednodušeně: jižní štít spodní lodi, patro etapy 3 za ním)",
      3.2, INK),
@@ -1792,7 +1792,7 @@ def FINISH_PLAN():
     EXTRA_LEGEND.extend([None] * 3); _finish_v2(); del EXTRA_LEGEND[-3:]
     for id_, dy_, sw_, txt_ in (
             ("leg-patro", 0, 3.0, "obrysy výše: patro knihovny, patro SZ křídla +7\n"
-                                  "a úroveň +7 v Přijímně (chodba, pavlač, lávka)"),
+                                  "a úroveň +7 v Rychtě (chodba, pavlač, lávka)"),
             ("leg-mezipatro", 24, 1.0, "u věžičky: vnitřní schody, podesta a průchod do mezipatra +3,8")):
         L(id_, [(x_, y_ + dy_ + 3.5), (x_ + 22, y_ + dy_ + 3.5)], sw=sw_, style="dashed")
         EXTRA_TEXT.append((id_ + "-t", x_ + 28, y_ + dy_ - 1, txt_, 7, INK))

@@ -92,20 +92,12 @@ FOOTPRINT = FOOTPRINT.union(unary_union([geom for _, geom in E4_GROUND]))
 _e4_finish = FINISH_PLAN
 
 
-def e4_rychta(text):
-    # Název potvrzený uživatelem; v3 zatím drží svůj otisk.
-    return text.replace("Přijímna", "Rychta").replace("Přijímně", "Rychtě")
-
-
 def FINISH_PLAN():
     x, y = LEGEND_ANCHOR
     y += 51 + 12 * len(EXTRA_LEGEND)
     EXTRA_LEGEND.extend([None, None])
     _e4_finish()
     del EXTRA_LEGEND[-2:]
-    EXTRA_LEGEND[:] = [(key, style, e4_rychta(text)) for key, style, text in EXTRA_LEGEND]
-    EXTRA_TEXT[:] = [(key, tx, ty, e4_rychta(text), size, color)
-                     for key, tx, ty, text, size, color in EXTRA_TEXT]
 
     e4_masonry("leg-e4-zdivo", rect(x, y, x + 22, y + 7))
     EXTRA_TEXT.append(("leg-e4-zdivo-t", x + 28, y - 1, "zdivo etapy 4", 7, INK))

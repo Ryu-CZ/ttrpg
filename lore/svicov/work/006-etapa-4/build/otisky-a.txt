@@ -9,3 +9,8 @@ e39304c6f6f4713fe37dd977f002600e6c6af9d62d66bdf20c03fbdb66f82cac  maps/svicov-pl
 a773222d99e6cc7e08c76740ce7fc51af4b9bcd15e10e24a91b0e635abd89ef9  maps/svicov-plan-v2-etapa1-2-nahled.png
 dd90c51884f826c89c504fd9104e088ecd3a04f69c5153cc206599f1aa97ca3c  maps/svicov-plan-v3-etapa3-nahled-dark.png
 bd787daaaf35d5043a2cf91db7b03696a2c0437c891e4bd79a6d399d89994c3b  maps/svicov-plan-v3-etapa3-nahled.png
+
+Po přejmenování Rychta (2. 12. 2026); původní otisky výše zůstávají historické.
+148c11a0cc16c988584f5cad85b930e907f2ecaafdf1aa38d6543bd221a4b015  maps/svicov-plan-v3-etapa3.excalidraw
+a51b4679f17ab250885dac8f6957cf9c486722a992d7d4bef6a4b178839c824b  maps/svicov-plan-v3-etapa3-nahled.png
+f69b2de16eac44987179d4ed1f43d34a265991eb0853c728f2e3cc1f11b7c1d4  maps/svicov-plan-v3-etapa3-nahled-dark.png

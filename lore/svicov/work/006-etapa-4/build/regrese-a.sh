@@ -21,4 +21,6 @@ trap 'rm -rf "$d"' EXIT
     done
   done
 )
-(cd "$d"; awk 'NF==2 {sub(/^maps\//,"",$2);print $1 "  " $2}' "$build/otisky-a.txt" | sha256sum --strict -c)
+# Dodatek může nahradit starší otisk stejného souboru.
+(cd "$d"; awk 'NF==2 && $2 ~ /^maps\// {sub(/^maps\//,"",$2); h[$2]=$1}
+  END {for (f in h) print h[f] "  " f}' "$build/otisky-a.txt" | sha256sum --strict -c)
