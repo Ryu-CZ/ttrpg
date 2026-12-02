@@ -188,3 +188,6 @@ d1 vrácen (kritérium 3, chybějící vstupy, velikost). Rozhodnutí: ochoz K5 
 
 ## Věžička S1 odpadá, jen vnitřní schodiště (2026-12-02, uživatel)
 Uživatel: uvnitř nemusí být věžičky, stačí vnitřní schodiště v budovách; věž má smysl jen na hradbě (T1 zůstává). Dosavadní volba S1 (006-A13) se ruší. Kuchyňské schody do jizby zůstávají (006-A18). Je třeba navrhnout vnitřní přístup do knih +3,8 (nad skladem/vjezdem) odděleně od ubytování (požární oddělení K3, knihy ne u ohně), případně dvorní vstup do zděného schodiště v rohu skladu. Svod ze v3 se vrátí/přesune podle návrhu. Postup: designer → brief f (úprava modulů jadro + jadro_patro) → builder → revize. Referenční výzkum věžiček (research-vezicka.md) se už nepoužije pro S1.
+
+## Pauza práce do obnovení Codex limitu (2026-12-02 23:05, uživatel)
+Všichni agenti pozastaveni (designer, builder-d1a, d1b, d2 přerušeni Escape; researcher zastaven). Codex sol limit: obnova 3. 12. 2026 1:10. Časovač 1:17 obnoví práci a provede evaluaci a rozdělení práce i na ChatGPT modely v pi (pokyn uživatele). Rozpracované: brief d1a/d1b/d2 (moduly rezy_c, rezy_d, t1), brief f (vnitřní schody místo S1) u designera.
