@@ -167,3 +167,6 @@ Oficiální název je **Rychta** (dříve pracovně Přijímna). Hotovo: `LORE.m
 
 ## Rychta ve v3 přijata (master, 2. 12. 2026)
 Přejmenování Přijímna → Rychta ve v3 (jen texty a šířky 3 rámečků) přijato po revizi (0 nálezů). Nové hashe v README a `work/006-etapa-4/build/result-rychta.md`; v4 beze změny. Brief a etapy 4 přijat po revizi a-1.
+
+## 006 b2: schody strážce (master, 2. 12. 2026)
+Schody strážce k bráně 16–17 stupňů (ne 19): měřený terén 007 má přednost před odhadem 006-A18. `work/006-etapa-4/build/answer-b2.md`. Designer opraví 006-A18 v ASSUMPTIONS.md při dalším úkolu.
