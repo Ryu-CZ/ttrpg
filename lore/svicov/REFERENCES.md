@@ -44,3 +44,5 @@ Zkoumat zejména původní centrální část kolem dnes označovaného 7. nádv
 - SRD 5.2.1: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf – novější statistiky liche. Starší Forgotten Realms obsahují dobré archliche a baelnorny (Monsters of Faerûn, 2001).
 - Zeměplocha, Überwald a tvůrčí překlad Jana Kantůrka: https://discworld.cz/zemeplossky-slovnik/ a https://discworld.cz/zivotopis/jan-kanturek2/. Inspirace v přirozené české práci s významem a zvukem.
 - Kronika Královraha Patricka Rothfusse – univerzitní Archiv a motto Vorfelen Rhinata Morie („Touha po vědění utváří člověka“). Druhé motto řádu je vědomá pocta.
+
+Zdrojové fotografie Sovince (`reference/sovinec/foto/`) jsou jen lokální reference a jsou v `.gitignore`: jsou cizí, licence není ověřena a repozitář je veřejný. Zdroj a licenci doplnit, pokud se mají někdy zveřejnit.
