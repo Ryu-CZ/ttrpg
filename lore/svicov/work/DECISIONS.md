@@ -137,3 +137,6 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 
 ## 007 — brief a přijat (master, 2. 12. 2026)
 Zesílení hradby ven v pracovních v1–v3 (`work/007-hradby-teren/build/v?-a.excalidraw`) přijato po revizích a-1 a a-2. Odevzdané plány v `maps/` zatím beze změny; přepíšou se v briefu d. Následuje brief b (terén).
+
+## 007 — odpověď na returned-b (master, 2. 12. 2026)
+Doběh paty schodů (6–38 j.) u K07/K08 se smí měnit jen vně nové paty hradby; plná plocha paty schodů (6 j.) a vnitřek hradby zůstávají. Detail v `work/007-hradby-teren/build/answer-b.md`.
