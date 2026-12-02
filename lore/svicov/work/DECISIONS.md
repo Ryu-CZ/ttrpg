@@ -161,3 +161,6 @@ Terén u paty přijat po revizích b-1 a b-2 (0 nálezů v kole 2). Výjimky: G1
 
 ## 007 — brief d přijat, úkol 007 uzavřen (master, 2. 12. 2026)
 Regenerované v1–v3 (zesílená pata ven, upravený terén, ustupující římsy) přijaty po revizích d-1 a d-2 (kosmetické minory: popisek „zahrada“ písmo 19,6 a dotyk paty, „prevét“ dotyk vrstevnice). Nové hashe v README generátoru a v `build/result-d.md`. Výjimky: G1/K13, kritérium 7 (b). Následuje etapa 4 (`work/006-etapa-4/build-brief-a..e.md`).
+
+## Jméno vstupního domu: Rychta (uživatel, 2. 12. 2026)
+Oficiální název je **Rychta** (dříve pracovně Přijímna). Hotovo: `LORE.md`. Starší záznamy v `DECISIONS.md`, `work/004-etapa-3/` a `ASSUMPTIONS.md` zůstávají s pracovním jménem (historie). Zbývá: popisky v `etapa3.py` a regenerace v3 (po přijetí briefu a etapy 4, aby se nerozbila regrese „otisk v3 při zahájení“), v4 už pod názvem Rychta. Poznámka v `ASSUMPTIONS.md`: Přijímna = Rychta.

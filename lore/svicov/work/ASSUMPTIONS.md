@@ -30,7 +30,7 @@ Technické doporučení master přijímá podle zadání; nejde o nové měřen�
 | 003-A5 | pracovní, přijato pro návrh | Nízký JV povrch u stájí zůstane pracovní nivou0,6–1,5 kroku nad místní hladinou. | Žádné stavby/pole ani tvrzení o povodňové bezpečnosti; musí odvádět vodu a nevytvářet kapsu. |
 | 003-A6 | pracovní, přijato pro návrh | Řeka je jediný výslovně modelovaný recipient celého listu, vnější suché sníženiny pod hladinou jsou chyba modelu. | Prověřit celý obor včetně lmin/ořezu, odstranit bezodtoké kapsy bez falešných výtoků přes okraje; případný přítok se nevymýšlí. |
 
-## 004 — návrh R2: Přijímna a SZ křídlo (1. 12. 2026)
+## 004 — návrh R2: Přijímna (od 2. 12. 2026 Rychta) a SZ křídlo (1. 12. 2026)
 
 Podrobnosti jsou v `004-etapa-3/navrh-r2.md`. Nejde o kánon, čeká se na volbu uživatele.
 
