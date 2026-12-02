@@ -13,7 +13,7 @@ Navrhni etapu 4 podle rozhodnutí uživatele v DECISIONS.md. Je to **návrh**, n
 3. **Konstrukce 2. patra:** hrázděné horní patro na kamenném přízemí s malým převisem do nádvoří (konzoly/vzpěry, vložené trámy); orientační hloubka převisu, tloušťky, rozpětí, výšky; střecha a odvod vody; **nic nepřesahuje přes hradbu**, ochoz a výhled zůstávají volné. Ověř, jak vysoko je hradba a koruna oproti okapu a patru.
 4. **Vnitřní brána:** patro nad průjezdem, který zůstává otevřený. Jak je přemostěn (průvlaky, klenba), světlá výška průjezdu, spojení obou bloků ve 2. patře.
 5. **Vnější brána a stáje:** sklad a ubytování strážce brány, čítárna na JV konci. Čítárna s dočasně přinesenými knihami a krbem.
-6. **Oheň a knihy:** kde jsou komíny a krby (obě podlaží ubytování a čítárna), kde jsou knihy, a ověř, že knihy nejsou u ohně. Co se děje s dosavadním kamny v Přijímně.
+6. **Oheň a knihy:** kde jsou komíny a krby (obě patra čítárny a ubytování strážce vnější brány; ubytovny nad kuchyní z kuchyňského komína; potvrzeno uživatelem), kde jsou knihy, a ověř, že knihy nejsou u ohně. Co se děje s dosavadním kamny v Přijímně.
 7. **Komunikace:** schodiště do 2. patra všech částí, spojitý průchod nad vnitřní bránou, kudy chodí ubytovaní, knihovníci a návštěvníci. Návštěvníci čítárny nesmějí procházet hradem do knihovny.
 8. **Renesanční nádech:** čím se projeví (štíty, okna, rámy, podloubí) **bez** vymýšlení pojmenovaných osob, čísel a dějin navíc. Hrázdění je pokyn uživatele, anglický vzor.
 9. **Precedent:** reálné příklady (hrázděný převis, patra nad branami, čítárny/knihovny v hradech). Specifická historická tvrzení označ jako ověřená jen když máš zdroj, jinak „kandidát k ověření“. Pokud potřebuješ výzkum s citacemi, napiš `research-brief.md` pro researchera.

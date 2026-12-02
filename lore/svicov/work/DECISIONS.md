@@ -110,6 +110,6 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 - Budovy mají **renesanční nádech**. Částečně přesahují do vnitřních prostor hradu, **nikdy přes hradbu**: ochozu hradby a výhledu na případné nepřátele pod vnější stranou zdi nesmí být bráněno.
 - **Využití 2. patra:** nad kuchyní ubytovny; nad skladem a nad vnitřní bránou knihy; trojúhelník u hradby knihy a hlídač; nad vnější bránou a stájemi sklad a ubytování strážce brány, na JV konci čítárna pro návštěvníky s právem čtení.
 - **Veškeré ubytování se přesouvá do kuchyně a nad ni.** Přijímna přechází na knihy (potvrzeno). Zbytek je pro knihy. **Knihy nejsou u ohně.**
-- **Čítárna:** knihy se do ní nosí jen dočasně. Do obou pater se přidají **krby** (výklad mastera: obě podlaží, kde se bydlí nebo čte; přesné umístění krbů určí návrh a vrátí se k potvrzení).
+- **Čítárna:** knihy se do ní nosí jen dočasně. Do obou pater čítárny a ubytování strážce vnější brány se přidají **krby** (potvrzeno uživatelem 2. 12. 2026; přesné umístění krbů a komínů určí návrh). Ubytovny nad kuchyní mají teplo z kuchyňského komína.
 - **Přesah je malý, v anglickém stylu** (vložené trámy mírně vystupují ven, případně trojúhelníková konzola/vzpěra o zeď trámy drží). Reference: hrázděný dům s převisem nad ulicí, ale **u nás jen jedno patro**.
 - Důsledek pro kánon: LORE.md uvádí Přijímnu jako hlavní ubytování; po schválení návrhu upravit.
