@@ -123,3 +123,10 @@ Náčrt: `006-etapa-4/uzivatel-nacrt-etapa-4.png` (červeně přes v3). Referenc
 - **Terén se upravuje, hradby se nepřesouvají.** Zlom svahu má ležet u paty hradby, ne odsazen od ní (jinak má útočník rovnou plošinu u zdi). Vrstevnice nemají ostře kopírovat lomy hradby; mají být přirozeně zaoblené.
 - Zasahuje etapu 0, tedy i v1–v3 (zpětné doplnění, výjimka z 30. 11. 2026); hashe v README se aktualizují.
 - Bašty/rondely a příkop na mírných stranách: **neřešit teď**, patří k rozhodnutím etapy 4 (otevřené).
+
+## 006 — volby u návrhu etapy 4 (uživatel, 2. 12. 2026: „použiju tvoje doporučení“)
+- **Schodiště:** S1, renesanční schodišťová věžička v koutě kuchyně a skladu + malé vnitřní schody z kuchyně do ubytovny.
+- **Trojúhelník u hradby:** T1, malá strážní věž do asi +10 se strážnicí na úrovni ochozu +7. Hradba se na třech úsecích zvedne nad cimbuří; výhled a průchodnost ochozu musí zůstat (podmínka z rozhodnutí 006, bude ověřena v řezu K7).
+- **Krby a komíny v předhradí:** K-B, strážce bydlí nad průjezdem brány, krb v komíně ve východním pilíři brány; sklad mezi strážcem a čítárnou; čítárna má komín na požární příčné zdi (dva průduchy).
+- Koruna a ochoz východní hradby (+7,0) zůstávají předpokladem etapy 4 (ASSUMPTIONS), dokud se nezměří.
+- Pořadí: nejdřív 007 (úprava hradeb a terénu, mění v1–v3), potom kreslení v4 (K0–K9). Pravopis „Rychta“ zatím čeká na potvrzení.
