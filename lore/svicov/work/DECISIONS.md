@@ -158,3 +158,6 @@ Terén u paty přijat po revizích b-1 a b-2 (0 nálezů v kole 2). Výjimky: G1
 
 ## 007 — brief c přijat (master, 2. 12. 2026)
 Římsy v řezech a pohledech přijaty po revizi c-1 (3 drobné nálezy, bez změn výkresů). Mrtvý pás u paty po úpravě 0,36–0,63 m (před 0). Následuje brief d (regenerace v1–v3).
+
+## 007 — brief d přijat, úkol 007 uzavřen (master, 2. 12. 2026)
+Regenerované v1–v3 (zesílená pata ven, upravený terén, ustupující římsy) přijaty po revizích d-1 a d-2 (kosmetické minory: popisek „zahrada“ písmo 19,6 a dotyk paty, „prevét“ dotyk vrstevnice). Nové hashe v README generátoru a v `build/result-d.md`. Výjimky: G1/K13, kritérium 7 (b). Následuje etapa 4 (`work/006-etapa-4/build-brief-a..e.md`).
