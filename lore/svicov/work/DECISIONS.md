@@ -263,3 +263,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 4. 12. 2026 — 010a-2 (opravy review-1: D místo druhého C, mezery podskupin 112 v etapě 3, detail stájí 14,4, README) sloučeno, nový hash 75ec0a62dc51fcdfc484b256b9f9a6fcbd9f54999817fe296c7032074bb93612; čeká review-2, pak 010b.
 
 ## 4. 12. 2026 — 010a-2 přijato (review-2: 0/1/3; H1 a M1–M3 přecházejí do 010b). Designer píše build-brief-b.
+
+## 4. 12. 2026 — builder-010b spuštěn podle build-brief-b.md (titulky, odkazy, stopy řezů, šipky pohledů F–M). Nález designera pro 010c: pohledy 4.4 a 4.7 zrcadlově vůči titulku (Jih vlevo), oprava v etapa4_pohledy.py.
