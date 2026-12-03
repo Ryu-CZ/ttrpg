@@ -223,3 +223,6 @@ review-d-3: 0 blocking/hurts, 4 minor (úhel 56° vs 58° schodů, vynášecí �
 
 ## 2026-12-03 – f sloučeno
 Š1 (zděná šachta, vřetenové schody) místo S1 ve v4; regrese 9/9; kolo 1 revize f.
+
+## 2026-12-03 – f2 přijato
+Opravy review-f-1 (popisky, plochy bez otvorů, odvodnění Š1 žlábek – návrh záznamu pro ASSUMPTIONS v result-f2.md). Kolo 2 revize f.

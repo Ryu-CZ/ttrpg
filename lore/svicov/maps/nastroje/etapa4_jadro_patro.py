@@ -264,8 +264,8 @@ def _p2draw():
         (0.12 * M1, -e4_kuch_hw + 1), (E4_KUCH_OTVOR - 1, -e4_kuch_hw + 1),
         (E4_KUCH_OTVOR - 1, e4_kuch_hw - 1), (0.12 * M1, e4_kuch_hw - 1))],
         sw=0.8, style="dashed", closed=True)
-    x, y = e4_kuch_xy(E4_KUCH_OTVOR + 0.22 * M1, -e4_kuch_hw)
-    _p2t("e4-p2-schody-poklop-t", x - 5, y, "poklop", 3.2)
+    x, y = e4_kuch_xy(E4_KUCH_OTVOR - 0.35 * M1, -e4_kuch_hw)
+    _p2t("e4-p2-schody-poklop-t", x - 13, y, "poklop", 3.2)
 
     # ---- příčky: chodba | ložnice | jizba ----------------------------------------------------
     s_c = E4_KUCH_RAMENO + 2.5
@@ -289,9 +289,9 @@ def _p2draw():
     lozn = room_k.difference(chodba).difference(jizba)
     big = lambda g: max(_p2parts(g), key=lambda p: p.area)
     for k_, g_ in (("chodba", chodba), ("jizba", jizba), ("loznice", lozn)):
-        areas[k_] = big(g_).area * UNIT_M ** 2
-    areas["otvor"] = hole.intersection(chodba).area * UNIT_M ** 2
-    areas["ubytovani"] = room_k.area * UNIT_M ** 2
+        areas[k_] = big(g_).difference(hole).area * UNIT_M ** 2
+    areas["otvor"] = hole.area * UNIT_M ** 2
+    areas["ubytovani"] = room_k.difference(hole).area * UNIT_M ** 2
 
     # ---- schody trojúhelník +3,8 → +7,0: 15 stupňů, 14 nášlapů po 0,20 m, šířka 0,9 m -------------
     st_x0, st_x1, st_y1 = 182.0, 182.0 + 0.9 * M1, -209.8
@@ -325,16 +325,19 @@ def _p2draw():
     # ---- popisky ---------------------------------------------------------------------------
     f0 = lambda v: f"{v:.0f}".replace('.', ',')
     rp = lambda g: (lambda p: (p.x, p.y))(g.representative_point())
-    for id_, g, txt, fs in (("lozn", big(lozn), f"ložnice\n{f0(areas['loznice'])} m²", 5),
-                            ("chodba", big(chodba), f"chodba\n{f0(areas['chodba'])} m²", 3.4),
+    chodba_m2 = f"{areas['chodba']:.2f}".replace('.', ',')
+    for id_, g, txt, fs in (("lozn", big(lozn), f"ložnice\n{f0(areas['loznice'])} m²\nbez otvorů", 5),
+                            ("chodba", big(chodba), f"chodba\n{chodba_m2} m²\nbez otvorů", 3.4),
                             ("jizba", big(jizba), f"jizba\n{f0(areas['jizba'])} m²", 3.6),
-                            ("sklad", room_s, f"knihy\n{f0(areas['sklad'])} m²", 3.8),
+                            ("sklad", room_s, f"knihy\n{f0(areas['sklad'])} m²\nbez otvorů", 3.8),
                             ("vjezd", room_v, f"knihy\n{f0(areas['vjezd'])} m²", 3.8),
                             ("tri", tri, f"knihy\n{f0(areas['tri'])} m²", 3.2)):
         x, y = rp(g)
         if id_ == "chodba":
             hb = hole.bounds
             x, y = hb[2] + 3 + 12, (hb[1] + hb[3]) / 2 + 4         # vpravo od schodů, ne přes ně
+        if id_ == "sklad":
+            y -= 3
         if id_ == "tri":
             x, y = 208.0, -257.0
         _p2t(f"e4-p2-t-{id_}", x - 12, y - 4, txt, fs)
@@ -343,8 +346,8 @@ def _p2draw():
     _p2t("e4-p2-t-vschody", 190.5, -226, "schody\n+3,8→+7", 2.6)
     _p2t("e4-p2-t-g2", 150, -249, "zeď G2 s dveřmi", 3.2)
     _p2t("e4-p2-t-k3", 143, -182, "požární zeď K3", 3.2)
-    x, y = e4_sachta_xy(e4_sachta_strana, e4_sachta_strana / 2)
-    _p2t("e4-p2-t-sachta", x - 44, y - 5, "schody z nádvoří", 3.2)
+    x, y = e4_sachta_xy(e4_sachta_strana / 2, e4_sachta_vne)
+    _p2t("e4-p2-t-sachta", x + 2, y - 12, "schody\nz nádvoří", 3.2)
     _p2t("e4-p2-t-ochoz", 76, -326, "ochoz na koruně hradby +7,0", 3.6)
     _p2t("e4-p2-t-ochoz-sz", 72, -299, "ochoz pokračuje\nk SZ křídlu", 2.8)
     _p2t("e4-p2-t-ochoz-j", 90, -45, "ochoz pokračuje k dílně\n(mimo výřez)", 2.8)
@@ -353,6 +356,7 @@ def _p2draw():
     tx, ty = 205.0, -150.0
     _p2l("e4-p2-leg-zem", [(tx, ty), (tx + 20, ty)], sw=0.6, style="dashed", color=P2_GREY)
     _p2t("e4-p2-leg-zem-t", tx + 24, ty - 2.5, "přízemí (orientace)", 3.2)
+    _p2t("e4-p2-leg-plochy", tx, ty + 6, "plochy bez otvorů", 3.2)
     sby = ty + 20
     _p2l("e4-p2-meritko", [(tx, sby), (tx + 5 * M1, sby)], sw=2.0)
     for k in range(6):

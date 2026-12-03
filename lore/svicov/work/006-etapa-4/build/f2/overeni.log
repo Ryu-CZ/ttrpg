@@ -1,0 +1,15 @@
+Stará, hrubá a nová plocha knih, překryv S1 s patrem a přízemím: 46.92073 47.23757 44.09001 0.31684 0.00000
+Terén od prahu ven (0,01 / 0,25 / 0,5 / 1 / 2 m): -0.2529 -0.2481 -0.2432 -0.2339 -0.2173
+Terén u OUTLET -0.1688 m; vzdálenost od prahu k OUTLET / středu značky: 1.701 / 1.910 m
+Žlábek: (108.58790124755728, -177.78389681434746) → (107.55924864326683, -204.24621670168327), délka 3.178 m, terén -0.2123 → -0.3628 m, navržené dno -0.310 → -0.363 m (1.7%)
+Podchod Š1 2.116 m, dveře 0.80 m, šachta 3.14756 m², sklad 33.15325 m²
+Kuchyňský otvor 1.40 × 0.90 m, podchod 2.075 m
+ID odebrané, přidané, změněné: [] ['e4-p2-leg-plochy', 'e4-sachta-zlab--1', 'e4-sachta-zlab-1', 'e4-sachta-zlab-spad', 'e4-sachta-zlab-t'] ['e3-odtok-t', 'e4-p2-schody-poklop-t', 'e4-p2-t-chodba', 'e4-p2-t-lozn', 'e4-p2-t-sachta', 'e4-p2-t-sklad', 'e4-sachta-t']
+Překryvy textů: []
+e4-p2-t-sachta × čáry: []
+e4-p2-schody-poklop-t × čáry: []
+e4-p2-t-sklad × čáry: []
+e4-p2-t-chodba × čáry: []
+e4-p2-t-lozn × čáry: []
+e4-sachta-zlab-t × čáry: []
+e4-sachta-t × čáry: []
