@@ -75,7 +75,7 @@ def oblique(p, tangent, n, ends):
             continue
         f = toe(start, direction, True)
         terrain = profile(els, start, direction)
-        result = visible(terrain, f, sill, math.dist(e, start) * m)
+        result = visible(terrain, f, base, math.dist(e, start) * m)
         if result is not None:
             results.append((result[1], angle, result, f, terrain, start))
     assert results, "SV bez průsečíku i při šikmém profilu"
@@ -110,7 +110,9 @@ for name, p, tangent, n, ends in windows:
         print(f"{name}: hrana +{base:.2f} {g['T1_SPLAY_LIP']:.2f} m od vnitřního líce;"
               f" paprsek na vnějším líci +{front:.3f} m")
     elif name == "SV":
-        normal = visible(a, f, sill, depth)
+        assert 0.30 <= g["T1_SV_THROAT"] <= g["T1_WALL"]
+        assert math.dist(*ends) * m < g["T1_SV_INSIDE"] <= 1.20
+        normal = visible(a, f, base, depth)
         _, angle, measured, f, a, start = oblique(p, tangent, n, ends)
         print(f"SV: kolmo {fmt(normal)}; nejlepší změřený šikmý profil {angle:+}°,"
               f" výstup na vnějším líci ({start[0]:.3f}; {start[1]:.3f}) j.")
@@ -130,17 +132,9 @@ for name, p, tangent, n, ends in windows:
     if name in g["T1_SPLAY"]:
         assert measured and compared and compared[0] == "=" and measured[1] - compared[1] <= .5, name
     if name == "SV":
-        # Jen návrh pro mastera: přesun k severnímu zlomu a hlubší zásah do zdiva.
-        first, last = (199.39, -293.82), (242.13, -244.72)
-        probe = along(first, tangent, 0.10 * math.dist(first, last))
-        q = LineString([along(probe, n, -5), along(probe, n, 5)]).intersection(outer.boundary)
-        cand = (q.x, q.y)
-        lip = .15
-        front = eye - (eye - base) * depth / (g["T1_EYE_BACK"] + lip)
-        trial = visible(profile(els, cand, n), toe(cand, n, True), front, depth)
-        print(f"SV, nenakreslená varianta u zlomu ({cand[0]:.2f}; {cand[1]:.2f}) j.:"
-              f" hrana +{base:.2f} {lip:.2f} m od vnitřního líce;"
-              f" paprsek na vnějším líci +{front:.3f} m, výhled {fmt(trial)}")
+        print(f"SV: dolní hrana +{base:.2f} v celé tloušťce zdi;"
+              f" vnější hrdlo {g['T1_SV_THROAT']:.2f} m;"
+              f" šířka vně {math.dist(*ends) * m:.2f} m / uvnitř {g['T1_SV_INSIDE']:.2f} m")
 
 # Osa vjezdu: po 0,10 m proměř svislé i vodorovné zorné pole, pak průnik
 # s knihami c1 v +3,8. Výšku cesty odvozujeme jen mezi průsečíky s vrstevnicemi.
