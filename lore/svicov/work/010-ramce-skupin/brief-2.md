@@ -13,3 +13,9 @@ Zkoumej (každé zjištění podlož číslem nebo pohledem na `maps/svicov-plan
 6. **Šum.** Co ubírá čitelnosti (příliš mnoho rámečků do sebe, příliš silné čáry, příliš malé písmo v pohledech).
 
 Výstup: oddíl v `navrh.md`, doporučení seřazené podle přínosu/ceny, a které z nich patří do jednoho builder kroku (010a) a co by byla samostatná práce. Nic nestav. Po dokončení: herdr agent prompt master 'designer: 010 čitelnost hotovo'.
+
+## Dodatek (uživatel, později)
+7. **Podskupiny a slučování.** „Můžou existovat podgrupy, nebo můžou být některé jednodušší nákresy sloučeny?“ Posuď:
+   - **Podskupiny uvnitř etapy** (např. Etapa 3: Knihovna / Věžička a schodiště / SZ křídlo / Rychta; Etapa 4: Východní křídlo / Předhradí / Vjezd). Navrhni členění podle obsahu, jejich pořadí a zda mají mít vlastní rámeček (jemnější než rámeček etapy) nebo jen titulek. Hlídej, aby se nehromadily rámečky v rámečcích (viz šum).
+   - **Slučování malých nákresů** do jednoho společného náhledu (např. malé detaily jako parapet T1, detail stájí, měřítka, jednoduché pohledy z 009 tabulky). U každého kandidáta uveď rozměr, zda se dá sloučit bez změny měřítka a čitelnosti, a co by to stálo (přesun prvků = jen vektor, nebo přepracování rámečku). Nic nesluč, pokud se tím zhorší vazba na svou mapu/řez.
+   Doporuč: ano/ne + konkrétní seznam, včetně dopadu na plátno.
