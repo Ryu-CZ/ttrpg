@@ -197,3 +197,6 @@ Codex sol funguje (probe ok), cron 5dda9276 smazán. Evaluace: Claude buildery d
 
 ## 006 d1b: světlost pod trámy ve vjezdu (2026-12-03)
 Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pilíře) místo 4,40 m; průvlak je mimo pás cesty, ve stopě nad terénem 4,016 m. Rozhodnutí: kritérium sníženo na ≥ 4,0 m (vůz s nákladem ≈ 3,5–3,8 m); výšky a podlaha +3,80 beze změny. Viz build/answer-d1b.md.
+
+## 006 d1a: světlá šířka ochozu u kuchyně (2026-12-03)
+Řez C–C: koruna 0,86–0,90 m, po cimbuří 0,30 m zbývá 0,56–0,59 m (kritérium ≥ 0,7 nesplněno). Rozhodnutí: **výjimka** – v úseku, kde na hradbu navazuje kuchyně, je ochoz průchod (řetěz k T1), ne bojová plošina; 0,56 m se přijímá a v README/legendě uvede jako úzké místo; půdorys c1 a poloha zadní zdi se nemění. Alternativa (lávka rozšířená dovnitř o ≥ 0,15 m) zůstává možná, pokud ji uživatel bude chtít.
