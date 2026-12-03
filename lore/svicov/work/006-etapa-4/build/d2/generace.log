@@ -37,4 +37,4 @@ p2 plochy m2: {'chodba': 17.05, 'jizba': 13.38, 'loznice': 54.66, 'otvor': 1.97,
 T1: plochy hrubá/čistá m² 46.21 33.7
 T1: koruny dveří m / průchod m [('sever', 1.051, 0.8), ('jih', 0.867, 0.8)]
 T1: průnik trasy 0,8 m a zdiva / schodů, mimo půdorys m² 0.0 0.0 0.0
-contours 109 walls 5844 rock 68 rest 3 total 6540
+contours 109 walls 5846 rock 68 rest 3 total 6545

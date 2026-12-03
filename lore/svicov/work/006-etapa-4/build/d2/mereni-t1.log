@@ -37,16 +37,17 @@ p2 plochy m2: {'chodba': 17.05, 'jizba': 13.38, 'loznice': 54.66, 'otvor': 1.97,
 T1: plochy hrubá/čistá m² 46.21 33.7
 T1: koruny dveří m / průchod m [('sever', 1.051, 0.8), ('jih', 0.867, 0.8)]
 T1: průnik trasy 0,8 m a zdiva / schodů, mimo půdorys m² 0.0 0.0 0.0
-contours 109 walls 5844 rock 68 rest 3 total 6540
-SV: otvor (220.43; -269.85) j., pata 0.921, prof. 9, výhled bez průsečíku ve vzorku; v3 K05 vně (185.99; -295.59) j., pata 0.900, prof. 13, výhled = 3.645; rozdíl nelze určit m
-  vrstevnice T1: [(0.15, -3.9), (0.82, -4.9), (1.37, -5.9), (1.89, -6.9), (2.42, -7.9), (2.92, -8.9)] v3: [(1.22, -2.9), (2.97, -3.9), (4.31, -4.9), (5.42, -5.9), (6.5, -6.9), (7.58, -7.9)]
-  varianta s parapetem +7,00: bez průsečíku ve vzorku varianta +7,00 a špaleta 0,30 m: bez průsečíku ve vzorku
-JV: otvor (232.97; -234.22) j., pata 1.031, prof. 11, výhled = 9.848; v3 K13 vně (197.72; -206.67) j., pata 1.077, prof. 15, výhled = 2.645; rozdíl +7.204 m
-  vrstevnice T1: [(2.79, -2.9), (3.89, -3.9), (4.85, -4.9), (5.71, -5.9), (6.54, -6.9), (7.32, -7.9)] v3: [(0.2, -1.9), (3.59, -2.9), (10.21, -3.9), (13.56, -4.9), (14.91, -5.9), (16.27, -6.9)]
-  varianta s parapetem +7,00: = 6.557 varianta +7,00 a špaleta 0,30 m: = 3.184
-JZ: otvor (205.36; -212.33) j., pata 0.553, prof. 17, výhled = 6.001; v3 K13 vně (194.13; -203.97) j., pata 1.100, prof. 13, výhled = 2.668; rozdíl +3.333 m
+contours 109 walls 5846 rock 68 rest 3 total 6545
+SV: kolmo bez průsečíku ve vzorku; nejlepší změřený šikmý profil +4°, výstup na vnějším líci (220.726; -269.487) j.
+SV: otvor (220.43; -269.85) j., pata 0.922, prof. 10, výhled = 10.899; v3 K05 vně (185.99; -295.59) j., pata 0.900, prof. 13, výhled = 3.645; rozdíl +7.254 m
+  vrstevnice T1: [(0.19, -3.9), (0.87, -4.9), (1.42, -5.9), (1.93, -6.9), (2.45, -7.9), (2.94, -8.9)] v3: [(1.22, -2.9), (2.97, -3.9), (4.31, -4.9), (5.42, -5.9), (6.5, -6.9), (7.58, -7.9)]
+SV, nenakreslená varianta u zlomu (203.78; -289.01) j.: hrana +7.00 0.15 m od vnitřního líce; paprsek na vnějším líci +5.756 m, výhled = 3.663
+JV: hrana +7.00 0.30 m od vnitřního líce; paprsek na vnějším líci +6.467 m
+JV: otvor (230.08; -231.93) j., pata 0.954, prof. 11, výhled = 2.588; v3 K13 vně (197.72; -206.67) j., pata 1.077, prof. 15, výhled = 2.645; rozdíl -0.056 m
+  vrstevnice T1: [(3.45, -2.9), (4.65, -3.9), (5.61, -4.9), (6.48, -5.9), (7.32, -6.9), (8.1, -7.9)] v3: [(0.2, -1.9), (3.59, -2.9), (10.21, -3.9), (13.56, -4.9), (14.91, -5.9), (16.27, -6.9)]
+JZ: hrana +7.00 0.30 m od vnitřního líce; paprsek na vnějším líci +6.467 m
+JZ: otvor (205.36; -212.33) j., pata 0.553, prof. 17, výhled = 2.890; v3 K13 vně (194.13; -203.97) j., pata 1.100, prof. 13, výhled = 2.668; rozdíl +0.222 m
   vrstevnice T1: [(0.2, -1.9), (4.21, -2.9), (9.47, -3.9), (11.53, -4.9), (12.64, -5.9), (13.91, -6.9)] v3: [(0.25, -1.9), (2.6, -2.9), (10.68, -3.9), (14.51, -4.9), (15.8, -5.9), (17.8, -5.9)]
-  varianta s parapetem +7,00: = 4.478 varianta +7,00 a špaleta 0,30 m: = 3.111
 vjezd: otvor (188.65; -268.85) j., pata 0.000, prof. 28, výhled ≤ 10.298; v3 K05 dovnitř (184.02; -287.11) j., pata 0.000, prof. 9, výhled = 2.964; rozdíl ≤ +7.334 m
   vrstevnice T1: [(10.3, -0.9), (13.79, -0.9), (25.8, -1.9), (26.06, -2.9), (26.31, -3.9), (26.62, -4.9)] v3: [(0.1, -1.9), (2.96, -0.9), (16.57, -0.9), (28.11, -0.9), (28.71, -1.9), (29.1, -2.9)]
 dvůr: otvor (177.62; -216.03) j., pata 0.000, prof. 19, výhled ≤ 27.587; v3 K12 dovnitř (174.72; -193.18) j., pata 0.000, prof. 23, výhled ≤ 25.640; rozdíl nelze určit m

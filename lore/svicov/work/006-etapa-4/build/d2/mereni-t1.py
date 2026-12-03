@@ -56,6 +56,32 @@ def ref_face(p, n):
     return along(p, n, 10 - hit.distance(end))
 
 
+def oblique(p, tangent, n, ends):
+    """Prohledej skutečný otvor SV; oko je v ose, azimut po 1°, + k jihovýchodu."""
+    behind = g["T1_EYE_BACK"] + g["T1_WALL"]
+    e = along(p, n, -behind / m)
+    half = .5 * math.dist(*ends) * m
+    limit = math.floor(math.degrees(math.atan(half / behind)))
+    results = []
+    for angle in range(-limit, limit + 1):
+        a = math.radians(angle)
+        direction = tuple(math.cos(a) * u + math.sin(a) * v for u, v in zip(n, tangent))
+        line = LineString([e, along(e, direction, 16)])
+        q = line.intersection(outer.boundary)
+        if q.geom_type != "Point" or q.is_empty:
+            continue
+        start = (q.x, q.y)
+        if abs(sum((u-v)*w for u, v, w in zip(start, p, tangent))) * m > half:
+            continue
+        f = toe(start, direction, True)
+        terrain = profile(els, start, direction)
+        result = visible(terrain, f, sill, math.dist(e, start) * m)
+        if result is not None:
+            results.append((result[1], angle, result, f, terrain, start))
+    assert results, "SV bez průsečíku i při šikmém profilu"
+    return min(results, key=lambda a: a[0])
+
+
 references = {
     # Nejbližší nezvýšený úsek na téže straně. Dvorní pohled je z vnitřního líce.
     "SV": ((186, -295.5), (-0.145, -0.989), "K05 vně"),
@@ -75,7 +101,21 @@ for name, p, tangent, n, ends in windows:
     ext = name in ("SV", "JV", "JZ")
     f, f0 = toe(p, n, ext), toe(ref, n0, ext)
     a, b = profile(els, p, n), profile(els, ref, n0)
-    measured = visible(a, f, sill, .8)
+    depth = g["T1_EYE_BACK"] + g["T1_WALL"]
+    if name in g["T1_SPLAY"]:
+        edge = g["T1_EYE_BACK"] + g["T1_SPLAY_LIP"]
+        front = eye - (eye - base) * depth / edge
+        assert front >= base - g["T1_SPLAY_DROP"], "špaleta zakrývá paprsek"
+        measured = visible(a, f, front, depth)
+        print(f"{name}: hrana +{base:.2f} {g['T1_SPLAY_LIP']:.2f} m od vnitřního líce;"
+              f" paprsek na vnějším líci +{front:.3f} m")
+    elif name == "SV":
+        normal = visible(a, f, sill, depth)
+        _, angle, measured, f, a, start = oblique(p, tangent, n, ends)
+        print(f"SV: kolmo {fmt(normal)}; nejlepší změřený šikmý profil {angle:+}°,"
+              f" výstup na vnějším líci ({start[0]:.3f}; {start[1]:.3f}) j.")
+    else:
+        measured = visible(a, f, sill, depth)
     compared = visible(b, f0, base, .6)
     delta = "nelze určit"
     if measured and compared and measured[0] == compared[0] == "=":
@@ -87,9 +127,20 @@ for name, p, tangent, n, ends in windows:
           f" rozdíl {delta} m")
     print("  vrstevnice T1:", [(round(d, 2), round(z, 2)) for d, z in a[:6]],
           "v3:", [(round(d, 2), round(z, 2)) for d, z in b[:6]])
-    if not measured or measured[0] == "=" and compared and measured[1] > compared[1] + .5:
-        print("  varianta s parapetem +7,00:", fmt(visible(a, f, base, .8)),
-              "varianta +7,00 a špaleta 0,30 m:", fmt(visible(a, f, base, .6)))
+    if name in g["T1_SPLAY"]:
+        assert measured and compared and compared[0] == "=" and measured[1] - compared[1] <= .5, name
+    if name == "SV":
+        # Jen návrh pro mastera: přesun k severnímu zlomu a hlubší zásah do zdiva.
+        first, last = (199.39, -293.82), (242.13, -244.72)
+        probe = along(first, tangent, 0.10 * math.dist(first, last))
+        q = LineString([along(probe, n, -5), along(probe, n, 5)]).intersection(outer.boundary)
+        cand = (q.x, q.y)
+        lip = .15
+        front = eye - (eye - base) * depth / (g["T1_EYE_BACK"] + lip)
+        trial = visible(profile(els, cand, n), toe(cand, n, True), front, depth)
+        print(f"SV, nenakreslená varianta u zlomu ({cand[0]:.2f}; {cand[1]:.2f}) j.:"
+              f" hrana +{base:.2f} {lip:.2f} m od vnitřního líce;"
+              f" paprsek na vnějším líci +{front:.3f} m, výhled {fmt(trial)}")
 
 # Osa vjezdu: po 0,10 m proměř svislé i vodorovné zorné pole, pak průnik
 # s knihami c1 v +3,8. Výšku cesty odvozujeme jen mezi průsečíky s vrstevnicemi.
