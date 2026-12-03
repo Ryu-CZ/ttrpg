@@ -257,3 +257,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 3. 12. 2026 — uživatel: zůstává varianta A (A+ se nezadává). 009 uzavřeno.
 
 ## 4. 12. 2026 — uživatel deleguje rozhodnutí na master (nejlepší čitelnost a orientace). 010a schváleno (rámy #868e96 tl.2, nadpisy 64, číslování 0.1–4.7, g→c, j→k, zmenšené rámy; A2 se nedělá), 010b se zadá po 010a.
+
+## 4. 12. 2026 — 010a sloučeno do v4, nový hash a16d8bee2d549fca4712ffa58f0cae8b47115ca0e7e7c6f50ab0bd5b1bb8e563; čeká review (2 kola), pak 010b.

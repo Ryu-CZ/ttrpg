@@ -1,0 +1,58 @@
+7026 prvků, unikátní ID a přísně vzestupné indexy
+Mapa s legendou: 1567 prvků beze změny podle ID, (-912.0, -1832.0, 1720.0, 3524.0)
+| Rám / obsah | Prvků po | Levý horní roh | Rozměr |
+|---|---:|---|---|
+| `t-ramec` | 130 | (-912, -4408) | 1064 × 2288 |
+| `v-ramec` | 204 | (440, -4408) | 1508 × 1080 |
+| `r-ramec` | 271 | (2236, -4408) | 1508 × 1000 |
+| `u-ramec` | 59 | (2236, -3352) | 1508 × 1080 |
+| `c-ramec` | 765 | (2236, -2216) | 1508 × 2296 |
+| `g-ramec` | 139 | (2236, -920) | — (obsah) |
+| `s-ramec` | 73 | (3800, -4408) | 1508 × 1100 |
+| `k-ramec` | 117 | (3800, -3252) | 1508 × 2696 |
+| `j-ramec` | 45 | (3800, -1476) | — (obsah) |
+| `q-ramec` | 334 | (5364, -4408) | 1508 × 1560 |
+| `w-ramec` | 981 | (5364, -2792) | 1508 × 1360 |
+| `x-ramec` | 302 | (5364, -1320) | 1508 × 2040 |
+| `y-ramec` | 454 | (5364, 776) | 1508 × 1160 |
+| `e4-p2-ramec` | 433 | (-912, 3812) | 936 × 1324 |
+| `e4-c5-ramec` | 92 | (80, 3812) | 1320 × 920 |
+| `e4-t1-frame` | 199 | (1456, 3812) | 2240 × 1440 |
+| `e4-pohled-dvur-ramec` | 149 | (3752, 3812) | 1785 × 840 |
+| `e4c-ramec` | 504 | (-912, 5364) | 1639 × 1063 |
+| `d-ramec` | 83 | (783, 5364) | 1283 × 1361 |
+| `e4-pohled-predhradi-ramec` | 115 | (2122, 5364) | 1420 × 804 |
+Odstup obsahu od rámu: g-ramec: 24.00 (g-podtitul)
+Odstup obsahu od rámu: j-ramec: 24.00 (j-podtitul)
+Odstup obsahu od rámu: e4-p2-ramec: 16.00 (e4-p2-t-previs)
+Odstup obsahu od rámu: e4-pohled-dvur-ramec: 36.00 (e4-pohled-dvur-nadpis)
+Odstup obsahu od rámu: e4c-ramec: 24.00 (e4c-a-sub)
+Odstup obsahu od rámu: d-ramec: 44.00 (d-title)
+Odstup obsahu od rámu: e4-pohled-predhradi-ramec: 36.00 (e4-pohled-predhradi-nadpis)
+Náhledy včetně rámů: 5449
+Skupina 01: (-992, -4488), 1224 × 2448
+Skupina 2: (360, -4488), 1668 × 1240
+Skupina 3: (2156, -4488), 4796 × 6504
+Skupina 4: (-992, 3732), 6609 × 3073
+Skupina m: (-992, -1912), 2792 × 5516
+Mezery 01/2: rámy 128; nadpisy k cizímu rámu 987.2/176
+Mezery 01/3: rámy 1924; nadpisy k cizímu rámu 2783.2/1972
+Mezery 01/4: rámy 5772; nadpisy k cizímu rámu 8180/5732
+Mezery 01/m: rámy 128; nadpisy k cizímu rámu 2536/88
+Mezery 2/3: rámy 128; nadpisy k cizímu rámu 1501.6/176
+Mezery 2/4: rámy 6980; nadpisy k cizímu rámu 8180/6940
+Mezery 2/m: rámy 1336; nadpisy k cizímu rámu 2536/1296
+Mezery 3/4: rámy 1716; nadpisy k cizímu rámu 8180/2853.6
+Mezery 3/m: rámy 356; nadpisy k cizímu rámu 2536/2853.6
+Mezery 4/m: rámy 128; nadpisy k cizímu rámu 88/5604
+Mezery náhledů: min. 56; SZ křídlo/Rychta a mezi řadami etapy 4: 112
+Mezera mezi kresbami g → c: 124.00
+Mezera mezi kresbami j → k: 136.00
+Plátno: (-992.0, -4528.0, 6952.0, 6805.0) 7944 × 11333
+Výřez RS=1.2: nadpis-01, 480.8 × 188 j.
+Výřez RS=1.2: nadpis-2, 410.4 × 188 j.
+Výřez RS=1.2: nadpis-3, 410.4 × 188 j.
+Výřez RS=1.2: nadpis-4, 410.4 × 188 j.
+Výřez RS=1.2: nadpis-m, 410.4 × 188 j.
+Výřez RS=1.2: g-do-c, 1548 × 2336 j.
+Výřez RS=1.2: j-do-k, 1548 × 2736 j.
