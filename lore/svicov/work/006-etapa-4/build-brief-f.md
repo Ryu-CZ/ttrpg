@@ -1,4 +1,4 @@
-Builder: claude, sonnet (`--kind claude --model sonnet`) — dočasně místo pi (Codex má usage limit, DECISIONS 2. 12. 2026 22:30). Jde o úpravu dvou existujících modulů podle přesných id, bez nové kompozice.
+Builder: pi, openai-codex/gpt-6.2-sol, thinking medium — f. Úprava dvou existujících modulů podle přesných id, bez nové kompozice. Terén je od 3. 12. 2026 `work/008-teren-sever/build/teren-s.excalidraw` (místo teren-c; měř znovu na něm); `regrese-a.sh` musí dát exit 0. Stav: d přijato, v4 je aktuální.
 
 # 006 — brief f: vnitřní schodiště do knih místo věžičky S1
 
