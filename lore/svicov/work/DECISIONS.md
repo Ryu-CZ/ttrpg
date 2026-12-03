@@ -229,3 +229,6 @@ Opravy review-f-1 (popisky, plochy bez otvorů, odvodnění Š1 žlábek – ná
 
 ## 2026-12-03 – f3 přijato
 Odvodnění nádvoří u Š1: návrh krytého odtoku G2→G1 (předpoklad, ASSUMPTIONS 006-A? – zapíše designer, text v result-f3.md). Kolo 3 revize f.
+
+## 2026-12-03 – f4 přijato
+Vpust odsazena od zdi, popisky opraveny. Kolo 4 revize f.

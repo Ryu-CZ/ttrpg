@@ -266,7 +266,7 @@ def _p2draw():
         (E4_KUCH_OTVOR - ram, e4_kuch_hw - ram), (ram, e4_kuch_hw - ram))],
         sw=0.8, style="dashed", closed=True)
     x, y = e4_kuch_xy(E4_KUCH_OTVOR - 0.35 * M1, -e4_kuch_hw)
-    _p2t("e4-p2-schody-poklop-t", x - 13, y, "poklop", 3.2)
+    _p2t("e4-p2-schody-poklop-t", x - 13.5, y + 2, "poklop", 3.0)
 
     # ---- příčky: chodba | ložnice | jizba ----------------------------------------------------
     s_c = E4_KUCH_RAMENO + 2.5
@@ -356,7 +356,7 @@ def _p2draw():
     _p2l("e4-p2-leg-zem", [(tx, ty), (tx + 20, ty)], sw=0.6, style="dashed", color=P2_GREY)
     _p2t("e4-p2-leg-zem-t", tx + 24, ty - 2.5, "přízemí (orientace)", 3.2)
     _p2t("e4-p2-leg-plochy", tx, ty + 6, "plochy bez otvorů", 3.2)
-    _p2t("e4-p2-leg-poklop", tx, ty + 12, "poklop dosedá do rámu širokého 0,12 m", 3.2)
+    _p2t("e4-p2-leg-poklop", tx, ty + 13, "poklop dosedá do rámu širokého 0,12 m", 3.2)
     sby = ty + 28
     _p2l("e4-p2-meritko", [(tx, sby), (tx + 5 * M1, sby)], sw=2.0)
     for k in range(6):

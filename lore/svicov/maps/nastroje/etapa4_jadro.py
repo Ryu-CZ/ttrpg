@@ -47,8 +47,9 @@ EXTRA_TEXT.append(("e4-sachta-zlab-t", 81, -199, "žlábek\nod prahu", 3.2, WATE
 
 # Mřížka 008: obě povrchové větve klesají do téhož prostoru, ale samy
 # neprojdou branami. Návrh: společná vpusť a mělký krytý žlábek pod dlažbou
-# přes G2/G1, u spádu G1 stupňovaný; poslední úsek vyústí na předhradí.
-e4_odtok_trasa = [(114, -213), (114, -226), (114, -233), (118, -239),
+# přes bránu u skladu, pak otevřeným stupňovaným skluzem vnitřní branou
+# na předhradí. Vpusť a prvních 2,4 m žlábku drží odstup od zdi skladu.
+e4_odtok_trasa = [(107, -213), (107, -226), (107, -233), (118, -239),
                   (146, -242), (175, -243), (183, -242), (200, -229),
                   (209, -225), (219, -222), (225, -218)]
 e4_odtok_vpust = e4_odtok_trasa[0]
@@ -60,13 +61,15 @@ e4_odtok_vetve = [(e4_zlab_b, e4_odtok_vpust),
 for e4_i, e4_pts in enumerate(e4_odtok_vetve):
     L(f"e4-dvur-spad-{e4_i}", e4_pts, sw=0.8, color=WATER)
     e4_smer = _unit(*e4_pts[-2:])
-    _chevron(f"e4-dvur-spad-hrot-{e4_i}", _along(e4_pts[-1], e4_smer, -2.0), e4_smer, 1.8, WATER, 0.8)
+    _chevron(f"e4-dvur-spad-hrot-{e4_i}", _along(e4_pts[-1], e4_smer, -2.5 - e4_i * 4),
+             e4_smer, 1.8, WATER, 0.8)
 L("e4-dvur-vpust", circle(e4_odtok_vpust, 1.3, 16).exterior.coords,
   sw=1.0, color=WATER, closed=True)
 L("e4-dvur-kryty-odtok", e4_odtok_trasa[:-2], sw=1.3, style="dashed", color=WATER)
 L("e4-dvur-skluz", e4_odtok_trasa[-3:], sw=1.3, color=WATER)
 _chevron("e4-dvur-vyusteni", e4_odtok_vyusteni, _unit(*e4_odtok_trasa[-2:]), 2.5, WATER, 1.0)
-EXTRA_TEXT.append(("e4-dvur-odtok-t", 101, -264, "krytý odtok\nG2 → G1 (návrh)", 3.2, WATER))
+L("e4-dvur-odtok-odkaz", [(114, -253.5), (118, -239)], sw=0.7, color=WATER)
+EXTRA_TEXT.append(("e4-dvur-odtok-t", 93, -266, "krytý odtok (návrh)\nbranou u skladu\nk vnitřní bráně", 3.2, WATER))
 for e4_i, (e4_a, e4_b) in enumerate((((227, -213), (230, -200)),
                                      ((237, -141), (238, -128)),
                                      ((227, -43), (224, -29)),
