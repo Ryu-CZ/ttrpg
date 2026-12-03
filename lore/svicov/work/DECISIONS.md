@@ -235,3 +235,5 @@ Vpust odsazena od zdi, popisky opraveny. Kolo 4 revize f.
 
 ## 3. 12. 2026 — f přijato (review-f-4: 0 blocking, 0 hurts, 3 minor)
 Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do briefu e (doplněk mastera). Designer: zapsat předpoklad krytého odtoku G2→G1 a otázku podlahy kuchyně −0,20 m vs nádvoří +0,13 m (odvodnění).
+
+## 3. 12. 2026 — e sloučeno do v4 (hash a883f571…), review e-1 spuštěna
