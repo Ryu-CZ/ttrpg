@@ -1,3 +1,3 @@
-D–D: x = 150 j., od (150; −313) k (150; −220), sever vlevo, jih vpravo. Rovina protíná střední pilíř (150; −268,855) a osu cesty v (150; −251,951). Je to příčný profil vjezdu, nikoli podélný řez po zakřivené cestě.
+D–D: x = 150 j., od (150; −314) k (150; −220), sever vlevo, jih vpravo. Rovina protíná střední pilíř (150; −268,855) a osu cesty v (150; −251,951). Je to příčný profil vjezdu, nikoli podélný řez po zakřivené cestě.
 Rezervovaný rám D–D: x 2740…3100 j., y 1700…2090 j. (vpravo od d1a, nad pásmem d2; původní v4 končí na x ≈ 2102,5 j.). Detail stájí lze umístit do téhož rámu jako samostatný profil; hlavní řez jimi neprochází.
-Rám ani řez nebyly nakresleny: rozpor v kritériu 4, viz ../result-d1b.md.
+Řez a detail stájí mají měřítko plánu (1 j. = 0,12 m v obou osách). Kresleno podle answer-d1b.md.

@@ -164,6 +164,21 @@ def _p2build():
     return ch
 
 
+def _p2_t1_doors():
+    """Prahy na příčných profilech koruny; společná geometrie symbolů c1 a půdorysu +7."""
+    for name, a, b, station, sign in (
+        ("sever", (42, -317), (199, -294), 151, 1),
+        ("jih", (182.92, -194.86), (208.94, -215.25), 24, -1),
+    ):
+        t = _unit(a, b)
+        n = (-sign * t[1], sign * t[0])
+        p = _along(a, t, station)
+        start = Point(_along(p, n, -4))
+        band = LineString([start, _along(p, n, 18)]).intersection(CURTAIN_CROWN)
+        outer, inner = sorted((tuple(band.coords[0]), tuple(band.coords[-1])), key=lambda q: start.distance(Point(q)))
+        yield name, outer, inner, n, t, 0.80 * M1
+
+
 def _p2draw():
     global FOOTPRINT
     ch = _p2build()
@@ -307,16 +322,9 @@ def _p2draw():
         g2n = (-g2n[0], -g2n[1])
     g2c = (182.4, -243.3)
     swing("e4-p2-dv-g2", _along(g2c, g2d, -P2_DOOR / 2), g2d, g2n, P2_DOOR, conv=_p2p)
-    dn = _unit((199.5, -281.5), (232.5, -243.2))
-    cn = _along((199.5, -281.5), dn, 9.0)
-    swing("e4-p2-dv-t1-sever", _along(cn, dn, -P2_DOOR / 2), dn, (dn[1], -dn[0]), P2_DOOR, conv=_p2p)
-
-    dj = _unit((231.1, -242.0), (217.6, -231.2))
-    cj = _along((231.1, -242.0), dj, 9.0)
-    nj = (-dj[1], dj[0])
-    if (tri.centroid.x - cj[0]) * nj[0] + (tri.centroid.y - cj[1]) * nj[1] < 0:
-        nj = (-nj[0], -nj[1])                          # křídlo do místnosti
-    swing("e4-p2-dv-t1-jih", _along(cj, dj, -P2_DOOR / 2), dj, nj, P2_DOOR, conv=_p2p)
+    for name, outer, _, across, inward, width in _p2_t1_doors():
+        swing(f"e4-p2-dv-t1-{name}", _along(outer, across, 0.02 * M1),
+              across, inward, width, conv=_p2p)
     print("p2 koruna celá", [round(v, 1) for v in CURTAIN_CROWN.bounds])
     # označení konců ochozu v rámu výřezu (nález 6): řez čárkovaně + popisek
     _p2l("e4-p2-ochoz-konec-sz", [(70.0, -312.7), (70.0, -303.8)], sw=1.6, style="dashed")
@@ -339,7 +347,7 @@ def _p2draw():
             x, y = 208.0, -257.0
         _p2t(f"e4-p2-t-{id_}", x - 12, y - 4, txt, fs)
     _p2t("e4-p2-t-komin", 90, -52.5, "komín kuchyně", 3.2)
-    _p2t("e4-p2-t-t1", 196, -243, "nad ním T1:\nstrážnice +7,0", 3.0)
+    _p2t("e4-p2-t-t1", 196, -243, "nad ním T1:\npříčné dveře +7,0", 3.0)
     _p2t("e4-p2-t-vschody", 190.5, -226, "schody\n+3,8→+7", 2.6)
     _p2t("e4-p2-t-g2", 150, -249, "zeď G2 s dveřmi", 3.2)
     _p2t("e4-p2-t-k3", 118, -178, "požární zeď K3", 3.2)
