@@ -253,3 +253,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 3. 12. 2026 — 009 (rozložení náhledů, varianta A) sloučeno do v4; nový hash dd2b4d55f35b74c822cac054165eddf616fe7380ed40675baf8967831e049c80. Čeká review (2 kola); uživateli nabídnuto A+ (mapa víc uprostřed).
 
 ## 3. 12. 2026 — 009 přijato (review-1: 0/0/4 minor, review-2: 0/0/2 minor). Čeká se na uživatele: A+ ano/ne.
+
+## 3. 12. 2026 — uživatel: zůstává varianta A (A+ se nezadává). 009 uzavřeno.
