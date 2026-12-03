@@ -194,3 +194,6 @@ Všichni agenti pozastaveni (designer, builder-d1a, d1b, d2 přerušeni Escape; 
 
 ## Codex zpět, evaluace a rozdělení práce (2026-12-03 01:17)
 Codex sol funguje (probe ok), cron 5dda9276 smazán. Evaluace: Claude buildery d1a/d1b/d2 byly přerušeny před zápisem čehokoli (git čistý) → nahrazeny třemi paralelními pi buildery `openai-codex/gpt-6.2-sol --thinking medium` (každý vlastní modul rezy_c / rezy_d / t1). Designer (brief f) zůstává Claude – návrh a prosa. Reviewer zůstává nativní Claude (jiná rodina než builder; výjimka pro Claude buildery končí). Brief f půjde pi builderovi. Výzkum referencí: jen na vyžádání, Claude sonnet subagent, ne haiku (slabé výsledky). Pozor na spotřebu: 3 sol paralelně; při opětovném limitu zpět na Claude buildery.
+
+## 006 d1b: světlost pod trámy ve vjezdu (2026-12-03)
+Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pilíře) místo 4,40 m; průvlak je mimo pás cesty, ve stopě nad terénem 4,016 m. Rozhodnutí: kritérium sníženo na ≥ 4,0 m (vůz s nákladem ≈ 3,5–3,8 m); výšky a podlaha +3,80 beze změny. Viz build/answer-d1b.md.
