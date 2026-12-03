@@ -15,7 +15,9 @@ Kroky jsou z `navrh.md`, oddíl 11. Výstup: `work/006-etapa-4/build/result-e.md
 - Každý krok ≤ 10 min práce. Po každém kroku krátký zápis do `build/result-e.md`: co se nakreslilo, čísla kontroly, otisk v1–v3 shodný ano/ne. Necommituj. Po posledním kroku skonči.
 - Popisky v plánu česky, bez tajemství pro DM (Ramon, zakázaný archiv). Knihovní místnosti se v plánu popisují jen jako „knihy“.
 
-Předpoklad: briefy a–d jsou převzaté.
+Předpoklad: briefy a–d a f–f4 jsou převzaté. Terén je **teren-s** (úkol 008, `work/008-teren-sever/build/teren-s.excalidraw`), v1–v3 v `maps/` už jsou verze z 008; regrese: `bash work/006-etapa-4/build/regrese-a.sh` (musí skončit 0). Úvodní „Začni jen tehdy, když master potvrdil 007“ je splněno (007 i 008 hotové).
+Generování v4: `cd maps/nastroje; ETAPY=etapa4.py ~/.venvs/svicov/bin/python -B draw.py ../../work/008-teren-sever/build/teren-s.excalidraw ../svicov-plan-v4-etapa4.excalidraw`. Náhledy vždy `RS=0.6` (jinak se liší od odevzdaných) a navíc zvětšené výřezy RS≥1.2 měněných míst před/po. Panel po skončení nezavírej sám; napiš jen shrnutí.
+Moduly: edituj jen své (`etapa4_*.py`) a `build/e/`; hlavní v4 sloučí master.
 
 ## K8a — pohled z nádvoří: obrys a pole
 
@@ -23,7 +25,7 @@ Východní křídlo od dílny po trojúhelník: přízemí, převis, hrázdění
 
 ## K8b — pohled z nádvoří: detaily
 
-Křížová okna jednotné výšky v patře, zdobné vzpěry pod hlavními sloupky, věžička S1 s malou bání, kamenný portál, dveře kuchyně a skladu, vjezd s průvlakem a pilíři (navrh.md, oddíl 8).
+Křížová okna jednotné výšky v patře, zdobné vzpěry pod hlavními sloupky, BEZ věžičky S1 (zrušena; vnitřní zděná šachta Š1 ve skladu se zvenku neprojeví kromě dveří 0,8 m z nádvoří), kamenný portál, dveře kuchyně a skladu, vjezd s průvlakem a pilíři (navrh.md, oddíl 8).
 
 ## K8c — pohled z předhradí
 
@@ -45,3 +47,9 @@ Popisky bez překryvů, světlý a tmavý náhled v4 (`render.py` a `rsvg-conver
 
 ## Doplněk mastera (2. 12. 2026, po revizi b-1)
 V K9 odstraň z plánu všechny pracovní značky „(předpoklad)“ v popiscích (věžička, schody do jizby, schody strážce, krb, …). Předpoklady zůstávají v `build/result-*.md` a `ASSUMPTIONS.md`.
+
+## Doplněk mastera (3. 12. 2026) — drobnosti k opravě v e (z review-d-3 a review-f-4)
+
+- d-3 č. 1: úhel symbolu schodů v T1 sjednoť (56° vs 58°; měř skutečný sklon ze souřadnic). d-3 č. 2: kótu 2,21 m nevést odkazem skrz zeď. d-3 č. 3: popisek „0,50 m“ posunout k měřené věci. d-3 č. 4: nová hnědá osa schodů v poznámce plánu T1 popsat v legendě.
+- f-4 č. 1: osu krytého odtoku odsadit od rohu zdi skladu/hradby aspoň 0,6 m (nyní 0,44 m u ohybu (428;−932), konec skluzu 0,56 m od líce hradby); délky a spád znovu přeměř a uveď. f-4 č. 2: popisek odtoku sjednoť na „vnitřní brána“ (ne „brána u skladu“); odkaz kříží cestu — zkus přesunout popisek, ať nekříží. f-4 č. 3: V3 prvky `e3-odtok-osa`/`e3-odtok-hrot` (šipka přes zdivo jižně od Š1) se ve v4 smí skrýt/nepřevzít jen pokud to nezmění v3; jinak zapiš do `result-e.md`.
+- Ponech „(předpoklad)“ jen u `e4-sachta-t`, `e4-kuch-schody-t` a „(návrh)“ u krytého odtoku, pokud designer neurčí jinak; ostatní značky pryč (viz doplněk výše).
