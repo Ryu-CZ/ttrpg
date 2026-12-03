@@ -200,3 +200,8 @@ Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pi
 
 ## 006 d1a: světlá šířka ochozu u kuchyně (2026-12-03)
 Řez C–C: koruna 0,86–0,90 m, po cimbuří 0,30 m zbývá 0,56–0,59 m (kritérium ≥ 0,7 nesplněno). Rozhodnutí: **výjimka** – v úseku, kde na hradbu navazuje kuchyně, je ochoz průchod (řetěz k T1), ne bojová plošina; 0,56 m se přijímá a v README/legendě uvede jako úzké místo; půdorys c1 a poloha zadní zdi se nemění. Alternativa (lávka rozšířená dovnitř o ≥ 0,15 m) zůstává možná, pokud ji uživatel bude chtít.
+
+## 2026-12-03 – stav k uzavření sezení
+- 008 (terén sever): builder vrátil `work/008-teren-sever/returned.md` – pás bez vrstevnic je ve výškovém poli (mělké rameno kopce +10), ne v ořezu. Čeká rozhodnutí: doběh 15 m ve vnějším svahu a stočit od G1 (doporučeno), nebo kratší na východě. Mapy nezměněny.
+- review-d-1: reviewer brief nepochopil (nic nezkontroloval) → spustit znovu po `/clear`.
+- Brief f (vnitřní schodiště Š1) a brief e (K8–K9) čekají na d a 008. v4 hash d84ee8a5da66, regrese v1–v3 9× OK.
