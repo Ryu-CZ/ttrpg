@@ -211,3 +211,6 @@ Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pi
 - Oprava jen v `hill=1` (`sever.py`, `kopec.py`, `terrain.py`, `etapa4_rezy_d.py`). Master ověřil vizuálně před/po (RS 1,4) a reprodukcí v1, v3, v4 z `teren-s.excalidraw` (shodné hashe).
 - Měření etapy 4 beze změny (D–D 4,016 m, stáje 2,724 m, c2 2,243 m; T1 JV 2,588→2,616 m). Nové v1–v4 + náhledy v `maps/`, README a `otisky-a.txt` aktualizovány; regrese-a.sh používá teren-s.
 - Nový terén je jediný platný; v4 se tím mění → review-d-1 poběží nad ním.
+
+## 2026-12-03 – d3 přijat
+Řez E–E′ vedený po delší ose, kosmetika; změny jen v etapa4_t1/rezy_c/rezy_d. Nález 7 review-d-1 (podlaha kuchyně −0,20 m pod dvorem +0,13, odvod) předán designerovi jako otevřená otázka.

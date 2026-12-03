@@ -172,12 +172,21 @@ def _e4d_draw():
     leader("odk-stit", (drip,gable+.12), 2955, 1756)
     text("stit-t", 2959, 1752, "Severní štít: římsa a kapnice do dvora\n(předpoklad; směr odtoku modře)")
     leader("odk-strecha", (-224,roof(-224)), 2955, 1774)
-    text("strecha-t", 2959, 1771, "Pult 30° k západu, podélně v řezu\nPlášť 0,25 m (předpoklad)")
+    text("strecha-t", 2959, 1771, "Pult 30° k západu, podélně v řezu\nPlášť 0,25 m (předpoklad)\nKoruna čela +6,80 m mimo řez")
     leader("odk-zed", (lining1,1.3), 2955, 1820)
     text("zed-t", 2959, 1817, "Osamělá zeď a přizdívka (šrafy)")
-    text("vysky", 2754, 1756, "Cimbuří +8,00\nOchoz +7,00\nVazný trám do +7,05\nKoruna stěn +6,80\n\nPodlaha +3,80\nPodhled +3,45\nPrůvlak +3,10")
+    for key, desc, y, target in (
+        ("cimburi", "Cimbuří +8,00", 1756, (co+.30*M1, 8)),
+        ("vazny", "Vazný trám do +7,05", 1764, (support, 7.05)),
+        ("ochoz-vyska", "Ochoz +7,00", 1772, (ci, H_WALL)),
+        ("podlaha", "Podlaha +3,80", 1780, (support, floor)),
+        ("podhled", "Podhled +3,45", 1788, (support, soffit)),
+        ("pruvlak", "Průvlak +3,10", 1796, (beam0, lintel)),
+    ):
+        text("vyska-" + key, 2754, y-2.6, desc)
+        L("d-odk-vyska-" + key, [(2803, y), (2816, y), view(*target)], sw=.55,
+          color="#64748b")
     text("ochoz-t", 2754, 1811, "Ochoz mezi štítem a cimbuřím:\n"+fmt((ci-co)*UNIT_M-.30)+" m v řezu\nCimbuří 0,30 m (předpoklad)")
-    leader("odk-ochoz", ((co+ci)/2,H_WALL), 2828, 1812)
     text("staje-title", 2754, 1902, "Detail stájí  |  podél ramene strážce", 6)
     text("staje-sub", 2754, 1912, "Samostatný řez, průchod u stájových dveří; jih vpravo.")
     def st(s,h):
@@ -205,7 +214,8 @@ def _e4d_draw():
     for k in (0, 5):
         x = 2754+k*M1
         L(f"d-meritko-{k}", [(x,1998),(x,2002)], sw=1)
-    text("meritko-t", 2754, 2004, "0                      5 m")
+    text("meritko-0-t", 2754, 2004, "0")
+    text("meritko-5-t", 2754+5*M1, 2004, "5 m")
     text("legenda", 2754, 2021, "Prázdný obrys: starší zdivo • svislé šrafy: nové zdivo • čárkovaně: cimbuří a vazný trám mimo rovinu")
 
 

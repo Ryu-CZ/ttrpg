@@ -138,7 +138,9 @@ def _c5_draw():
     label("hradba", 194, 3.25, "hradba 007", 4.2)
     line("hradba-odkaz", [(192, 3), (180, 3), (co + 1, 3)], sw=0.6)
 
-    dim("kota-vazny", 6, 8.6, 112, tie, f"{height(tie)} vazný trám")
+    label("kota-vazny-text", 105, 6.62, f"{height(tie)} vazný trám", 3.8)
+    line("kota-vazny", [(124, 6.52), (124, tie)], sw=.6)
+    line("kota-vazny-znak", [(122.5, tie), (125.5, tie)], sw=.65)
     dim("kota-okap", 6, 7.65, eave, roof(eave), f"{height(roof(eave))} okap")
     dim("kota-hrazda", 6, 6.65, front_out, wall_top, f"{height(wall_top)} koruna stěny")
     dim("kota-patro", 6, 4.25, front_out, floor, f"{height(floor)} podlaha patra")
