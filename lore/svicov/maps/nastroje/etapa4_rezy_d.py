@@ -4,17 +4,23 @@ import numpy as np
 
 
 def _e4d_draw():
-    # Mřížka 007b odpovídá terénu c (ověřeno v teren-c.py); dlaždice
-    # curtain_ground sahá jen do x = 29 j., tudíž K05 a stáje nepokrývá.
+    # 008 dodává přesnou dlaždici severní opravy; vně ní platí mřížka 007b.
     grid = np.load(Path(os.environ["ETAPY"]).resolve().parents[2] /
                    "work/007-hradby-teren/build/mrizka-b-po.npy")
+    north = HILL.get("north_ground")
+    if north:
+        nx, ny, nd, ng = north
+        ng = np.asarray(ng)
 
     def ground(x, y):
-        u, v = (x + 230) / 2, (y + 460) / 2
+        field, x0, y0, step = grid, -230, -460, 2
+        if north and nx <= x < nx + nd*(ng.shape[1]-1) and ny <= y < ny + nd*(ng.shape[0]-1):
+            field, x0, y0, step = ng, nx, ny, nd
+        u, v = (x-x0)/step, (y-y0)/step
         i, j = int(u), int(v)
-        r, s = u - i, v - j
-        return float((1-s)*((1-r)*grid[j, i] + r*grid[j, i+1]) +
-                     s*((1-r)*grid[j+1, i] + r*grid[j+1, i+1]) - HILL["z_ref"])
+        r, s = u-i, v-j
+        return float((1-s)*((1-r)*field[j, i] + r*field[j, i+1]) +
+                     s*((1-r)*field[j+1, i] + r*field[j+1, i+1]) - HILL["z_ref"])
 
     xs = 150.0
     cut = LineString([(xs, -314), (xs, -220)])

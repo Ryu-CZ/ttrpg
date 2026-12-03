@@ -1,0 +1,139 @@
+--- a/maps/nastroje/kopec.py
++++ b/maps/nastroje/kopec.py
+@@ -18,11 +18,12 @@
+      open ground of the outer bailey, fix 1c).
+   8. sraz.py: rock bluff and spur under the tower, river drawn closer and southeast slope rebuilt in 005.
+ H(p) = A(p) (layers 1-6, analytic) + bilinear correction of layer 7 (none on the road and in the channel)
+-+ bilinear difference of layer 8."""
+++ bilinear difference of layer 8, followed by the local northern grade (008)."""
+ import heapq, math
+ from copy import copy
+ import jih
+ import sraz
++import sever
+ 
+ # --- 1 natural crown (proposal, section "Nove pole kopce") ---
+ SUMMIT, H_SUMMIT = (43.0, -52.0), 12.6
+@@ -185,6 +186,7 @@
+         self.pads = [(c, r0, r1, S.H(c) if z is None else None) for _, c, r0, r1, z in PADS]
+         self.corr = None
+         self.bluff = None
++        self.north_final = False
+         self._edge = None
+         self.foot_enabled = not t['par']('hradby_old', 0)
+         # axis averaged along its length, for the rock face only
+@@ -526,7 +528,14 @@
+         G1 = [[A[j][i] + self.correction((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
+         # 8: fix 1d (sraz.py) rebuilds the ground under the tower on top of this field
+         self.bluff = HillBluff(self.t, self.S, lambda p: self.A(p) + self.correction(p))
+-        return self.bluff.solve(X0, Y0, D, G1)
++        field = self.bluff.solve(X0, Y0, D, G1)
++        self.north_final = True
++        return [[self.north_grade(z, (X0+i*D, Y0+j*D)) for i, z in enumerate(row)]
++                 for j, row in enumerate(field)]
++
++    def north_grade(self, h, p):
++        return sever.grade(h, p, *FOOT_NW, NW_AXIS, frame,
++                           lambda q: self.bluff.S.nearest(q)[0], self.bluff.S.far)
+     @staticmethod
+     def _at(grid, p):
+         """bilinear value of one correction grid, zero outside it"""
+@@ -554,7 +563,9 @@
+         return c - min(c, over) * w if over > 0 else c
+     def H(self, p):
+         h = self.A(p) + self.correction(p)
+-        return h + self._at(self.bluff.grid, p) if self.bluff and self.bluff.grid else h    # layer 8 after solve()
++        if self.bluff and self.bluff.grid:
++            h += self._at(self.bluff.grid, p)
++        return self.north_grade(h, p) if self.north_final else h
+ 
+     # ---------- values read by the drawing ----------
+     def data(self, ns_lines):
+--- a/maps/nastroje/terrain.py
++++ b/maps/nastroje/terrain.py
+@@ -309,4 +309,10 @@
+     d['svicov_south'] = HILL.bluff.data(); d['svicov_river'] = d['svicov_south']['axis']
+     d['svicov_rock'] = kopec.sraz.FACES              # read (and removed) by draw.py
+     d['svicov_hill'] = HILL.data({'knihovna': kopec.library_line(), 'vez': kopec.tower_line()})
++    # Exact grid subset for stage-4 sections, including the amended north flank.
++    x0, x1, y0, y1 = kopec.sever.BOUNDS
++    i0, i1 = math.floor((x0-X0)/D), math.ceil((x1-X0)/D)
++    j0, j1 = math.floor((y0-Y0)/D), math.ceil((y1-Y0)/D)
++    d['svicov_hill']['north_ground'] = [X0+i0*D, Y0+j0*D, D,
++                                      [row[i0:i1+1] for row in grid[j0:j1+1]]]
+ json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)
+--- /dev/null
++++ b/maps/nastroje/sever.py
+@@ -0,0 +1,40 @@
++"""008: lokální odkop severního ramene na finálním poli hill=1."""
++SCALE = .12
++BOUNDS = (-170, 405, -460, -237)
++
++def ease(x, lo, hi):
++    u = min(1., max(0., (x-lo)/(hi-lo)))
++    return u**3 * (10 + u*(-15 + 6*u))
++
++def rounded_max(a, b, k):
++    return max(a, b) + max(0., k-abs(a-b))**2/(4*k)
++
++def grade(z, p, k05, k06, axes, frame, river, far):
++    x, y = p
++    x0, x1, y0, y1 = BOUNDS
++    if not (x0 < x < x1 and y0 < y < y1):
++        return z
++    _, a = frame(p, k05[0], axes[0])
++    _, b = frame(p, k06[0], axes[1])
++    a, b = (a-k05[2])*SCALE, (b-k06[2])*SCALE
++    d = rounded_max(a, b, 7.)
++    # On the east the station coordinate turns outwards, away from G1.
++    # The taper itself has 15 m width on both sides.
++    east = ((x-203)*.94+(y+300)*.34)*SCALE
++    west = ((y+254)*.91-(x+37)*.41)*SCALE
++    w = ((1-ease(east, 0, 15)) * (1-ease(west, 0, 15))
++         * ease(max(a,b), -1.05, -.13) * (1-ease(d, 9, 15))
++         * (1-ease(y,-264,-237)))
++    if not w:
++        return z
++    # Ease from 0.96 to 0.45 without a second bench; the old, steeper
++    # lower flank passes beneath the cap. The river band stays unchanged.
++    t = min(1., max(0., (d-5.2)/2.4))
++    cap = 10.83 - .96*d + .51*(2.4*(t**3 - .5*t**4) + max(0., d-7.6))
++    # The western flank is much steeper: spread the join over a wider
++    # height range there, so +9 does not turn abruptly at K06/K07.
++    blend = .38 + 2.82*ease(west, -7, 0)
++    h = -rounded_max(-z, -cap, blend)
++    if h == z or far(p):
++        return z
++    return z + w*ease(river(p), 14, 33)*(h-z)
+--- a/maps/nastroje/etapa4_rezy_d.py
++++ b/maps/nastroje/etapa4_rezy_d.py
+@@ -4,17 +4,23 @@
+ 
+ 
+ def _e4d_draw():
+-    # Mřížka 007b odpovídá terénu c (ověřeno v teren-c.py); dlaždice
+-    # curtain_ground sahá jen do x = 29 j., tudíž K05 a stáje nepokrývá.
++    # 008 dodává přesnou dlaždici severní opravy; vně ní platí mřížka 007b.
+     grid = np.load(Path(os.environ["ETAPY"]).resolve().parents[2] /
+                    "work/007-hradby-teren/build/mrizka-b-po.npy")
++    north = HILL.get("north_ground")
++    if north:
++        nx, ny, nd, ng = north
++        ng = np.asarray(ng)
+ 
+     def ground(x, y):
+-        u, v = (x + 230) / 2, (y + 460) / 2
++        field, x0, y0, step = grid, -230, -460, 2
++        if north and nx <= x < nx + nd*(ng.shape[1]-1) and ny <= y < ny + nd*(ng.shape[0]-1):
++            field, x0, y0, step = ng, nx, ny, nd
++        u, v = (x-x0)/step, (y-y0)/step
+         i, j = int(u), int(v)
+-        r, s = u - i, v - j
+-        return float((1-s)*((1-r)*grid[j, i] + r*grid[j, i+1]) +
+-                     s*((1-r)*grid[j+1, i] + r*grid[j+1, i+1]) - HILL["z_ref"])
++        r, s = u-i, v-j
++        return float((1-s)*((1-r)*field[j, i] + r*field[j, i+1]) +
++                     s*((1-r)*field[j+1, i] + r*field[j+1, i+1]) - HILL["z_ref"])
+ 
+     xs = 150.0
+     cut = LineString([(xs, -314), (xs, -220)])

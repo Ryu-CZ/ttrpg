@@ -309,4 +309,10 @@ if HILL:                                             # read (and removed) by eta
     d['svicov_south'] = HILL.bluff.data(); d['svicov_river'] = d['svicov_south']['axis']
     d['svicov_rock'] = kopec.sraz.FACES              # read (and removed) by draw.py
     d['svicov_hill'] = HILL.data({'knihovna': kopec.library_line(), 'vez': kopec.tower_line()})
+    # Exact grid subset for stage-4 sections, including the amended north flank.
+    x0, x1, y0, y1 = kopec.sever.BOUNDS
+    i0, i1 = math.floor((x0-X0)/D), math.ceil((x1-X0)/D)
+    j0, j1 = math.floor((y0-Y0)/D), math.ceil((y1-Y0)/D)
+    d['svicov_hill']['north_ground'] = [X0+i0*D, Y0+j0*D, D,
+                                      [row[i0:i1+1] for row in grid[j0:j1+1]]]
 json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)

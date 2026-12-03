@@ -8,9 +8,9 @@ Verze 1–3 vznikly z jednoho generátoru. Každá verze spouští soubor své e
 
 | Soubor | Stav | sha256 |
 |---|---|---|
-| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. [Úkol 007](../../work/007-hradby-teren/build-brief-d.md) doplnil vnější zesílení paty a místně upravil přilehlý terén. `ETAPY=etapa0.py` | `612072f14a60812fdde5289e868e8a18527fd2006cb64086b9b8644a4f479ab5` |
-| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `dfb2eb70dfb0f8af23e76226ff7f9d23c71a03692edf6ded45acab65efe2e701` |
-| `../svicov-plan-v3-etapa3.excalidraw` + `-nahled.png` | v3: pracovní návrh etapy 3. `ETAPY=etapa3.py` | `148c11a0cc16c988584f5cad85b930e907f2ecaafdf1aa38d6543bd221a4b015` |
+| `../svicov-plan-v1-jadro.excalidraw` + `-nahled.png` | v1, etapa 0: původní tvrz, předhradí se stájemi, brány, zahrada, přírodní kopec se strmým západním srázem, skalní sráz pod věží nad řekou, dravá řeka kolem jihu, most pod věží s příchodem ohnutým podél hradby, protější terasa klesající s údolím, směr do Voskovic, věž varianty B s vyvýšeným vstupem, studna z ruiny, kolmé průchody bran, cesta, měřítko, severka. [Úkol 007](../../work/007-hradby-teren/build-brief-d.md) doplnil vnější zesílení paty a místně upravil přilehlý terén. `ETAPY=etapa0.py` | `4a8362e64e3fe180d0429887621811d773013fee03d5a708e06f6146bd6e4856` |
+| `../svicov-plan-v2-etapa1-2.excalidraw` + `-nahled.png` | v2: v1 + etapy 1–2 (kuchyně se síní, Igorova dílna, dřevěné schody podél západní hradby a dřevěný ochoz ke dveřím věže, rumpál, prevét, gotická knihovna se schodišťovou věžičkou), výřez patra knihovny a pohled zvenčí, výřez věže (řez s dřevěnou nadstavbou a šindelovou stanovou střechou, vstupní podlaží s ochozem a dřevěnými schody). `ETAPY=etapy_vez.py` | `26d021220ce620ce3c1a851c5a1c463379881322c77268d6bc6ef57cd7c7f987` |
+| `../svicov-plan-v3-etapa3.excalidraw` + `-nahled.png` | v3: pracovní návrh etapy 3. `ETAPY=etapa3.py` | `e1f6de7323c7d88eefd7c2e10263c7bc586a05ab9d87cd23b650fc7b5c511b79` |
 
 Původní podoba v1 a v2 je v git tazích `svicov-plan-v1` a `svicov-plan-v2`. Bývalá samostatná v3 (v2 s výřezem věže) je v tagu `svicov-plan-v3`; uživatel ji 30. 11. 2026 sloučil do v2. Původní v1 vyrobí i dnešní `draw.py` bez `ETAPY` s terénem `t=0.6 gdrop=1.0` (sha256 `62e0f5e0d3625287ed28fa12502a76030669a4b41247d8df48a0387540f86748`).
 
@@ -177,3 +177,9 @@ Odtok se zkontroloval jen vizuálně na náhledech (rozhodnutí uživatele 30. 1
 - S `hill=1` jsou na vrstevnicích ostré zlomy na severovýchodě mezi bokem kopce a údolní obálkou, u rohu hradby u G1 a východně od hradní opěry mostu.
 - S `hill=1` vrstevnice nově víc protínají popisek „prevét“ na západním srázu.
 - Excalidraw nevykreslí vestavěnou výplň `hachure` u uzavřených čar. Šrafy jsou proto samostatné krátké čáry. Po ručním posunu zdi v Excalidraw se šrafy neposunou.
+
+### Severní svah u paty (008, pouze `hill=1`)
+
+`sever.py` přidává po stávajícím výpočtu terénu lokální odkop mělkého ramene u K05/K06. Profil vychází ze zaoblené obálky obou líců, na východě se doběh stáčí ven ze zdi do svahu a práh G1, K13, cesty a koryto se nemění. Ořez vrstevnic ani zdivo se nemění. Terén obsahuje dlaždici `svicov_hill.north_ground` pro D–D; se starým vstupem řez dál používá mřížku 007b.
+
+Příkazy pro v1–v3 se nemění; v4 ze stejného terénu: `ETAPY=etapa4.py ~/.venvs/svicov/bin/python draw.py /tmp/svicov-teren.excalidraw ../svicov-plan-v4-etapa4.excalidraw`. Otisky a kontrola: [008](../../work/008-teren-sever/build/result.md).

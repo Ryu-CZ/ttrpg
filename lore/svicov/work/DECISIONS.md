@@ -205,3 +205,9 @@ Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pi
 - 008 (terén sever): builder vrátil `work/008-teren-sever/returned.md` – pás bez vrstevnic je ve výškovém poli (mělké rameno kopce +10), ne v ořezu. Čeká rozhodnutí: doběh 15 m ve vnějším svahu a stočit od G1 (doporučeno), nebo kratší na východě. Mapy nezměněny.
 - review-d-1: reviewer brief nepochopil (nic nezkontroloval) → spustit znovu po `/clear`.
 - Brief f (vnitřní schodiště Š1) a brief e (K8–K9) čekají na d a 008. v4 hash d84ee8a5da66, regrese v1–v3 9× OK.
+
+## 2026-12-03 – 008 přijat a sloučen
+- Rozhodnutí (answer.md): doběh 15 m ve vnějším svahu, na východě stočený od G1; G1/K13/cesty beze změny. Příčina pásu: výškové pole (rameno kopce +10), ne ořez vrstevnic.
+- Oprava jen v `hill=1` (`sever.py`, `kopec.py`, `terrain.py`, `etapa4_rezy_d.py`). Master ověřil vizuálně před/po (RS 1,4) a reprodukcí v1, v3, v4 z `teren-s.excalidraw` (shodné hashe).
+- Měření etapy 4 beze změny (D–D 4,016 m, stáje 2,724 m, c2 2,243 m; T1 JV 2,588→2,616 m). Nové v1–v4 + náhledy v `maps/`, README a `otisky-a.txt` aktualizovány; regrese-a.sh používá teren-s.
+- Nový terén je jediný platný; v4 se tím mění → review-d-1 poběží nad ním.

@@ -18,11 +18,12 @@ Layers, in this order (all constants below):
      open ground of the outer bailey, fix 1c).
   8. sraz.py: rock bluff and spur under the tower, river drawn closer and southeast slope rebuilt in 005.
 H(p) = A(p) (layers 1-6, analytic) + bilinear correction of layer 7 (none on the road and in the channel)
-+ bilinear difference of layer 8."""
++ bilinear difference of layer 8, followed by the local northern grade (008)."""
 import heapq, math
 from copy import copy
 import jih
 import sraz
+import sever
 
 # --- 1 natural crown (proposal, section "Nove pole kopce") ---
 SUMMIT, H_SUMMIT = (43.0, -52.0), 12.6
@@ -185,6 +186,7 @@ class Hill:
         self.pads = [(c, r0, r1, S.H(c) if z is None else None) for _, c, r0, r1, z in PADS]
         self.corr = None
         self.bluff = None
+        self.north_final = False
         self._edge = None
         self.foot_enabled = not t['par']('hradby_old', 0)
         # axis averaged along its length, for the rock face only
@@ -526,7 +528,14 @@ class Hill:
         G1 = [[A[j][i] + self.correction((X0 + i * D, Y0 + j * D)) for i in range(nx)] for j in range(ny)]
         # 8: fix 1d (sraz.py) rebuilds the ground under the tower on top of this field
         self.bluff = HillBluff(self.t, self.S, lambda p: self.A(p) + self.correction(p))
-        return self.bluff.solve(X0, Y0, D, G1)
+        field = self.bluff.solve(X0, Y0, D, G1)
+        self.north_final = True
+        return [[self.north_grade(z, (X0+i*D, Y0+j*D)) for i, z in enumerate(row)]
+                 for j, row in enumerate(field)]
+
+    def north_grade(self, h, p):
+        return sever.grade(h, p, *FOOT_NW, NW_AXIS, frame,
+                           lambda q: self.bluff.S.nearest(q)[0], self.bluff.S.far)
     @staticmethod
     def _at(grid, p):
         """bilinear value of one correction grid, zero outside it"""
@@ -554,7 +563,9 @@ class Hill:
         return c - min(c, over) * w if over > 0 else c
     def H(self, p):
         h = self.A(p) + self.correction(p)
-        return h + self._at(self.bluff.grid, p) if self.bluff and self.bluff.grid else h    # layer 8 after solve()
+        if self.bluff and self.bluff.grid:
+            h += self._at(self.bluff.grid, p)
+        return self.north_grade(h, p) if self.north_final else h
 
     # ---------- values read by the drawing ----------
     def data(self, ns_lines):

@@ -1,0 +1,8 @@
+svicov-plan-v1-jadro.excalidraw 494 prvků; nastavení: []; pořadí netérénních ID shodné
+  vrstevnice: 48; další změny: []
+svicov-plan-v2-etapa1-2.excalidraw 981 prvků; nastavení: []; pořadí netérénních ID shodné
+  vrstevnice: 48; další změny: ['p-teren', 'p-teren-s0', 'p-teren-s1', 'p-teren-s2', 'p-teren-s3', 'p-teren-s4', 'pohled-hradba-lic-0-0']
+svicov-plan-v3-etapa3.excalidraw 5160 prvků; nastavení: []; pořadí netérénních ID shodné
+  vrstevnice: 52; další změny: ['p-teren', 'p-teren-s0', 'p-teren-s1', 'p-teren-s2', 'p-teren-s3', 'p-teren-s4', 'pohled-hradba-lic-0-0', 'q-teren-vne']
+svicov-plan-v4-etapa4.excalidraw 6707 prvků; nastavení: []; pořadí netérénních ID shodné
+  vrstevnice: 53; další změny: ['d-teren-0', 'e4-t1-sec-pata', 'e4-t1-sec-teren', 'p-teren', 'p-teren-s0', 'p-teren-s1', 'p-teren-s2', 'p-teren-s3', 'p-teren-s4', 'pohled-hradba-lic-0-0', 'q-teren-vne']

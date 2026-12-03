@@ -4,7 +4,7 @@ set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
 py=~/.venvs/svicov/bin/python
 build=$PWD/work/006-etapa-4/build
-terrain=$(realpath "${1:-work/007-hradby-teren/build/teren-c.excalidraw}")
+terrain=$(realpath "${1:-work/008-teren-sever/build/teren-s.excalidraw}")
 d=$(mktemp -d "$build/.test.XXXXXX")
 trap 'rm -rf "$d"' EXIT
 (
