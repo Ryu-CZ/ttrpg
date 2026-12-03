@@ -1,39 +1,61 @@
-"""K1d: schodišťová věžička S1, schody z kuchyně a přesunuté vyústění."""
+"""Brief f: schody z kuchyně a vnitřní schodiště do knih."""
 
-# 006-A13: střed je průsečík dvorních líců odsazených o vnější poloměr.
-E4_S1_R = 1.25 * M1
-E4_S1_IN = E4_S1_R - 0.4 * M1
-E4_S1_C = _cross(_along(K3_NW, GN, -E4_S1_R), GD,
-                _along(K3_NW, SN, -E4_S1_R), SU)
-E4_S1_OUTLINE = circle(E4_S1_C, E4_S1_R, 180)
-
-# Předpoklad: dvorní otvor šířky 0,9 m (jako dveře skladu z dvora).
-e4_s1_out = (-1, 0)
-e4_s1_tangent = (0, 1)
-e4_s1_half_door = 0.45 * M1
+# JZ roh SK_IN: dvorní líc je odsazený o WK, severní líc K3 zůstává.
+e4_sachta_roh = _cross(_along(K3_NW, SN, WK), SU, K3_NW, NU)
+# Plných 1,80 m dává u dveří v K3 jen 0,235 m; zmenšení zachová vůli ≥ 0,25 m.
+e4_sachta_strana = 1.78 * M1
+e4_sachta_zed = 0.3 * M1
 
 
-def e4_s1_door_xy(s, w):
-    return _along(_along(E4_S1_C, e4_s1_out, s), e4_s1_tangent, w)
+def e4_sachta_xy(s, t):
+    return _along(_along(e4_sachta_roh, SU, s), NU, t)
 
 
-E4_S1_ENTRY = Polygon([e4_s1_door_xy(s, w) for s, w in (
-    (0, -e4_s1_half_door), (E4_S1_R + 1, -e4_s1_half_door),
-    (E4_S1_R + 1, e4_s1_half_door), (0, e4_s1_half_door))])
-E4_S1_WALL = E4_S1_OUTLINE.difference(circle(E4_S1_C, E4_S1_IN, 180)).difference(E4_S1_ENTRY)
-e4_s1_jamb = math.sqrt(E4_S1_R**2 - e4_s1_half_door**2)
-swing("e4-s1-dvere", e4_s1_door_xy(e4_s1_jamb, -e4_s1_half_door),
-      e4_s1_tangent, e4_s1_out, 2 * e4_s1_half_door)
-FOOTPRINT = FOOTPRINT.union(E4_S1_OUTLINE)
+E4_SACHTA_IN = Polygon([e4_sachta_xy(s, t) for s, t in (
+    (0, 0), (e4_sachta_strana, 0), (e4_sachta_strana, e4_sachta_strana), (0, e4_sachta_strana))])
+e4_sachta_vne = e4_sachta_strana + e4_sachta_zed
+E4_SACHTA_OUT = Polygon([e4_sachta_xy(s, t) for s, t in (
+    (0, 0), (e4_sachta_vne, 0), (e4_sachta_vne, e4_sachta_vne), (0, e4_sachta_vne))])
+E4_SACHTA_ZED = E4_SACHTA_OUT.difference(unary_union([E4_SACHTA_IN, MAIN, KIT3_OUT, SK_WALL]))
 
-# Vřeteno a stupně jsou značkou, nikoli výkresem schodiště. Výstupy v patře patří do K3c.
-e4_s1_post = 0.12 * M1
-L("e4-s1-vreteno", circle(E4_S1_C, e4_s1_post).exterior.coords, sw=0.8, closed=True)
-for k in range(10):
-    angle = math.radians(-135 + k * 30)
-    direction = (math.cos(angle), math.sin(angle))
-    L(f"e4-s1-stupen-{k}", [_along(E4_S1_C, direction, r)
-                           for r in (e4_s1_post, E4_S1_IN)], sw=0.8)
+# Průraz přes celou dvorní zeď; závěs na severním ostění, 0,25 m za vnějším lícem.
+e4_sachta_prah = _along(e4_sachta_xy(e4_sachta_strana / 2, 0), SN, -WK)
+e4_sachta_dvere = 0.8 * M1
+e4_sachta_osteni = _along(_along(e4_sachta_prah, SU, e4_sachta_dvere / 2), SN, 0.25 * M1)
+E4_SACHTA_ENTRY = Polygon([_along(_along(e4_sachta_prah, SU, s), SN, t) for s, t in (
+    (-e4_sachta_dvere / 2, -1), (e4_sachta_dvere / 2, -1),
+    (e4_sachta_dvere / 2, WK + 1), (-e4_sachta_dvere / 2, WK + 1))])
+NEW_BODIES = [(name, geom.difference(E4_SACHTA_ENTRY) if name == "etapa3-sklad" else geom, style)
+              for name, geom, style in NEW_BODIES]
+swing("e4-sachta-dvere", e4_sachta_osteni, mul(SU, -1), mul(SN, -1), e4_sachta_dvere)
+FOOTPRINT = FOOTPRINT.union(E4_SACHTA_OUT)
+
+# Bilineární odečet terénu 008 před prahem (mimo severní dlaždici platí mřížka 007b).
+E4_SACHTA_PRAH_Z = -0.2529
+E4_SACHTA_STUPNE = math.ceil((3.8 - E4_SACHTA_PRAH_Z) / 0.20)
+e4_sachta_stred = e4_sachta_xy(e4_sachta_strana / 2, e4_sachta_strana / 2)
+e4_sachta_vreteno = circle(e4_sachta_stred, 0.12 * M1, 24)
+e4_sachta_vystup = _unit(e4_sachta_stred, e4_sachta_xy(e4_sachta_strana, e4_sachta_strana / 2))
+e4_sachta_konec = math.atan2(e4_sachta_vystup[1], e4_sachta_vystup[0])
+
+
+def e4_sachta_smer(k):
+    angle = e4_sachta_konec + (E4_SACHTA_STUPNE - k) * math.tau / 12
+    return (math.cos(angle), math.sin(angle))
+
+
+def e4_sachta_stupen(k):
+    return [_along(e4_sachta_stred, e4_sachta_smer(k), r * M1) for r in (0.12, 0.85)]
+
+
+# Dolní otáčka jako půdorysná značka: další paprsky by se překreslily.
+L("e4-sachta-vreteno", e4_sachta_vreteno.exterior.coords, sw=0.8, closed=True)
+for e4_k in range(1, 13):
+    L(f"e4-sachta-stupen-{e4_k}", e4_sachta_stupen(e4_k), sw=0.8)
+e4_d = e4_sachta_smer(6)
+_chevron("e4-sachta-hrot", _along(e4_sachta_stred, e4_d, 0.56 * M1),
+         (e4_d[1], -e4_d[0]), 1.4, INK, 1.0)
+EXTRA_TEXT.append(("e4-sachta-t", 87, -211, "schody do knih\n(předpoklad)", 3.5, INK))
 
 # Předpoklad: pata schodů v -0,2 m (rozmezí podlahy kuchyně v návrhu § 1).
 # U požární zdi K3 končí horní stupeň; podesta dole nechá dveře do skladu po straně volné.
@@ -64,21 +86,7 @@ e4_kuch_up = mul(NM, -1)
 L("e4-kuch-schody-smer", [e4_kuch_xy(e4_kuch_pata, 0), e4_kuch_tip], sw=1.3)
 _chevron("e4-kuch-schody-hrot", e4_kuch_tip, e4_kuch_up, 1.5, INK, 1.0)
 
-# Vyústění u jižního boku věžičky; staré vyústění leželo v jejím půdorysu.
-EXTRA_LINES[:] = [line for line in EXTRA_LINES
-                  if line[0] not in {"e3-odtok-osa", "e3-odtok-hrot", "e3-odtok-vyusteni"}]
-EXTRA_TEXT[:] = [label for label in EXTRA_TEXT if label[0] != "e3-odtok-t"]
-e4_s1_tangency = _along(E4_S1_C, GN, E4_S1_R)
-E4_SVOD = _along(_along(e4_s1_tangency, GD, -1.1 * M1), GN, -0.22 * M1)
-E4_SVOD_ZNACKA = circle(E4_SVOD, 0.12 * M1)
-L("e4-svod-vyusteni", E4_SVOD_ZNACKA.exterior.coords, sw=1.5, color=WATER, closed=True)
-L("e4-svod-odkaz", [(94, -167), (102, -167), _along(E4_SVOD, (-1, 0), 0.12 * M1)],
-  sw=0.8, color=WATER)
-EXTRA_TEXT.extend([
-    ("e4-s1-t", 77, -197, "schodišťová věžička\nvchod (předpoklad)", 3.5, INK),
-    ("e4-kuch-schody-t", 112, -138, "schody do jizby\n(předpoklad)", 3.5, INK),
-    ("e4-svod-t", 84, -171, "svod", 3.5, WATER),
-])
+EXTRA_TEXT.append(("e4-kuch-schody-t", 112, -138, "schody do ubytování\n(předpoklad)", 3.5, INK))
 
 # Hák v etapa4.py načítá modul před definicí e4_masonry.
 _e4_jadro_finish = FINISH_PLAN
@@ -86,4 +94,4 @@ _e4_jadro_finish = FINISH_PLAN
 
 def FINISH_PLAN():
     _e4_jadro_finish()
-    e4_masonry("e4-s1", E4_S1_WALL)
+    e4_masonry("e4-sachta", E4_SACHTA_ZED)

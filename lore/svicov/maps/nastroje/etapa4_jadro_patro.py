@@ -19,6 +19,7 @@ P2_BACK_T = 0.5 * M1                # zadní zeď 0,5 m (006-A5, navrh.md § 3)
 P2_AREAS = {}
 P2_DOOR = 0.9 * M1                  # dveře 0,9 m (jako dveře skladu, předpoklad)
 P2_PART_DOOR = 0.8 * M1             # dveře v lehkých příčkách 0,8 m (předpoklad)
+E4_KUCH_OTVOR = 1.4 * M1
 
 
 def _p2g(g):
@@ -188,7 +189,7 @@ def _p2draw():
     # ---- orientace: přízemí čárkovaně ------------------------------------------------------
     for name, g in (("kuch", KIT3_OUT), ("sklad", unary_union([SK_FOOT, SK_WALL])),
                     ("lining", E4_LINING), ("north", E4_NORTH), ("east", E4_EAST),
-                    ("pilire", unary_union(E4_PIERS)), ("s1", E4_S1_OUTLINE)):
+                    ("pilire", unary_union(E4_PIERS)), ("sachta", E4_SACHTA_OUT)):
         _p2rings(f"e4-p2-zem-{name}", g, sw=0.6, style="dashed", color=P2_GREY)
     for k, r in enumerate(getattr(E4_KUCH_SCHODY, "geoms", (E4_KUCH_SCHODY,))):
         _p2rings(f"e4-p2-zem-schody-{k}", r, sw=0.5, style="dashed", color=P2_GREY)
@@ -228,52 +229,43 @@ def _p2draw():
             t0, t1 = j * length / steps, (j + 1) * length / steps
             _p2l(f"e4-p2-vzpera-{k}-{j}", [_along(pa2, d, t0), _along(pa, d, t1)], sw=0.6)
     # severní konec čela dosedá na zadní zeď / hradbu
-    # ---- věžička S1 v patře: zeď, vřeteno, dveře do ubytování a do knih ------------------------
+    # ---- otvor šachty do knih: na K3 bez zábradlí, výstup na sever ----------------------------
     areas = {}
-    ring = E4_S1_OUTLINE.difference(circle(E4_S1_C, E4_S1_IN, 180))
-    rmid = (E4_S1_R + E4_S1_IN) / 2
-    s1_gaps = []
-    for tag, room in (("ub", room_k), ("kn", room_s)):
-        angs = [a for a in range(360) if room.contains(Point(_along(
-            E4_S1_C, (math.cos(math.radians(a)), math.sin(math.radians(a))), E4_S1_R + 0.6)))]
-        runs, cur = [], []
-        for a in angs:
-            if cur and a != cur[-1] + 1:
-                runs.append(cur)
-                cur = []
-            cur.append(a)
-        if cur:
-            runs.append(cur)
-        run = max(runs, key=len)
-        mid = (run[0] + run[-1]) / 2
-        half = 0.35 * M1                                   # dveře 0,7 m (předpoklad)
-        print('p2 s1 run', tag, len(run), run[0], run[-1], round(half / M1, 2))
-        da = math.degrees(half / rmid)
-        dirn = (math.cos(math.radians(mid)), math.sin(math.radians(mid)))
-        tang = (-dirn[1], dirn[0])
-        wedge = Polygon([E4_S1_C] + [_along(E4_S1_C, (math.cos(math.radians(mid - da + 2 * da * k / 8)),
-                                                      math.sin(math.radians(mid - da + 2 * da * k / 8))), E4_S1_R + 2)
-                                     for k in range(9)])
-        ring = ring.difference(wedge)
-        swing(f"e4-p2-dv-s1-{tag}", _along(_along(E4_S1_C, dirn, rmid), tang, -half), tang, dirn, 2 * half, conv=_p2p)
-        s1_gaps.append((tag, round(2 * half / M1, 2), round(mid)))
-    L("e4-p2-s1-vreteno", [_p2p(p) for p in circle(E4_S1_C, 0.12 * M1, 24).exterior.coords], sw=0.8, closed=True)
-    for k in range(10):
-        a = math.radians(-135 + k * 30)
-        d = (math.cos(a), math.sin(a))
-        _p2l(f"e4-p2-s1-stupen-{k}", [_along(E4_S1_C, d, 0.12 * M1), _along(E4_S1_C, d, E4_S1_IN)], sw=0.8)
-    room_k = room_k.difference(E4_S1_OUTLINE)
-    room_s = room_s.difference(E4_S1_OUTLINE)
+    room_s = room_s.difference(E4_SACHTA_IN)
+    _p2l("e4-p2-sachta-otvor", E4_SACHTA_IN.exterior.coords, sw=1.3, closed=True)
+    _p2l("e4-p2-sachta-vreteno", e4_sachta_vreteno.exterior.coords, sw=0.8, closed=True)
+    for k in range(E4_SACHTA_STUPNE - 5, E4_SACHTA_STUPNE + 1):
+        _p2l(f"e4-p2-sachta-stupen-{k}", e4_sachta_stupen(k), sw=0.6)
+    d = e4_sachta_vystup
+    _chevron("e4-p2-sachta-hrot", _p2p(_along(e4_sachta_stred, d, 0.65 * M1)), d, 1.4, INK, 1.0)
+    a = e4_sachta_strana
+    gap = (a - 0.8 * M1) / 2
+    for tag, pts in (("dvur", ((0, 0), (a, 0))),
+                     ("vychod", ((0, a), (a, a))),
+                     ("sever-zapad", ((a, 0), (a, gap))),
+                     ("sever-vychod", ((a, a - gap), (a, a)))):
+        _p2l(f"e4-p2-sachta-zabradli-{tag}", [e4_sachta_xy(*p) for p in pts], sw=2.0)
 
     # ---- otvor schodů z kuchyně (hlavice u K3) ------------------------------------------------
-    hole = Polygon([e4_kuch_xy(s, w) for s, w in ((0, -e4_kuch_hw), (E4_KUCH_RAMENO, -e4_kuch_hw),
-                                                   (E4_KUCH_RAMENO, e4_kuch_hw), (0, e4_kuch_hw))])
+    hole = Polygon([e4_kuch_xy(s, w) for s, w in ((0, -e4_kuch_hw), (E4_KUCH_OTVOR, -e4_kuch_hw),
+                                                 (E4_KUCH_OTVOR, e4_kuch_hw), (0, e4_kuch_hw))])
     _p2l("e4-p2-schody-otvor", hole.exterior.coords, sw=1.3, closed=True)
     for k in range(1, E4_KUCH_STUPNE):
         s = k * E4_KUCH_NASLAP
-        if s < E4_KUCH_RAMENO:
+        if s < E4_KUCH_OTVOR:
             _p2l(f"e4-p2-schody-stupen-{k}", [e4_kuch_xy(s, -e4_kuch_hw), e4_kuch_xy(s, e4_kuch_hw)], sw=0.4)
-    _chevron("e4-p2-schody-hrot", _p2p(e4_kuch_xy(E4_KUCH_RAMENO - 1.5, 0)), mul(e4_kuch_up, -1), 1.5, INK, 1.0)
+    _chevron("e4-p2-schody-hrot", _p2p(e4_kuch_xy(E4_KUCH_OTVOR - 1.5, 0)), mul(e4_kuch_up, -1), 1.5, INK, 1.0)
+    # Poklop je zavěšený na západní straně; výstup vpravo u hlavice.
+    for tag, pts in (("zapad", ((0, -e4_kuch_hw), (E4_KUCH_OTVOR, -e4_kuch_hw))),
+                     ("jih", ((E4_KUCH_OTVOR, -e4_kuch_hw), (E4_KUCH_OTVOR, e4_kuch_hw))),
+                     ("vychod", ((0.8 * M1, e4_kuch_hw), (E4_KUCH_OTVOR, e4_kuch_hw)))):
+        _p2l(f"e4-p2-schody-zabradli-{tag}", [e4_kuch_xy(*p) for p in pts], sw=2.0)
+    _p2l("e4-p2-schody-poklop", [e4_kuch_xy(s, w) for s, w in (
+        (0.12 * M1, -e4_kuch_hw + 1), (E4_KUCH_OTVOR - 1, -e4_kuch_hw + 1),
+        (E4_KUCH_OTVOR - 1, e4_kuch_hw - 1), (0.12 * M1, e4_kuch_hw - 1))],
+        sw=0.8, style="dashed", closed=True)
+    x, y = e4_kuch_xy(E4_KUCH_OTVOR + 0.22 * M1, -e4_kuch_hw)
+    _p2t("e4-p2-schody-poklop-t", x - 5, y, "poklop", 3.2)
 
     # ---- příčky: chodba | ložnice | jizba ----------------------------------------------------
     s_c = E4_KUCH_RAMENO + 2.5
@@ -336,9 +328,9 @@ def _p2draw():
     for id_, g, txt, fs in (("lozn", big(lozn), f"ložnice\n{f0(areas['loznice'])} m²", 5),
                             ("chodba", big(chodba), f"chodba\n{f0(areas['chodba'])} m²", 3.4),
                             ("jizba", big(jizba), f"jizba\n{f0(areas['jizba'])} m²", 3.6),
-                            ("sklad", room_s, f"knihy (sklad)\n{f0(areas['sklad'])} m²", 3.8),
-                            ("vjezd", room_v, f"knihy (vjezd)\n{f0(areas['vjezd'])} m²", 3.8),
-                            ("tri", tri, f"knihy v\ntrojúhelníku\n{f0(areas['tri'])} m²", 3.2)):
+                            ("sklad", room_s, f"knihy\n{f0(areas['sklad'])} m²", 3.8),
+                            ("vjezd", room_v, f"knihy\n{f0(areas['vjezd'])} m²", 3.8),
+                            ("tri", tri, f"knihy\n{f0(areas['tri'])} m²", 3.2)):
         x, y = rp(g)
         if id_ == "chodba":
             hb = hole.bounds
@@ -350,8 +342,9 @@ def _p2draw():
     _p2t("e4-p2-t-t1", 196, -243, "nad ním T1:\npříčné dveře +7,0", 3.0)
     _p2t("e4-p2-t-vschody", 190.5, -226, "schody\n+3,8→+7", 2.6)
     _p2t("e4-p2-t-g2", 150, -249, "zeď G2 s dveřmi", 3.2)
-    _p2t("e4-p2-t-k3", 118, -178, "požární zeď K3", 3.2)
-    _p2t("e4-p2-t-s1", E4_S1_C[0] - 10, E4_S1_C[1] - E4_S1_R - 6, "věžička S1", 3.2)
+    _p2t("e4-p2-t-k3", 143, -182, "požární zeď K3", 3.2)
+    x, y = e4_sachta_xy(e4_sachta_strana, e4_sachta_strana / 2)
+    _p2t("e4-p2-t-sachta", x - 44, y - 5, "schody z nádvoří", 3.2)
     _p2t("e4-p2-t-ochoz", 76, -326, "ochoz na koruně hradby +7,0", 3.6)
     _p2t("e4-p2-t-ochoz-sz", 72, -299, "ochoz pokračuje\nk SZ křídlu", 2.8)
     _p2t("e4-p2-t-ochoz-j", 90, -45, "ochoz pokračuje k dílně\n(mimo výřez)", 2.8)
@@ -365,10 +358,9 @@ def _p2draw():
     for k in range(6):
         _p2l(f"e4-p2-meritko-{k}", [(tx + M1 * k, sby - 2.5), (tx + M1 * k, sby + 2.5)], sw=1.0)
     _p2t("e4-p2-meritko-t", tx + 5 * M1 + 3, sby - 2.5, "5 m", 3.2)
-    e4_masonry("e4-p2-s1-zdivo", _p2g(ring))
     # ---- kontrola: nic za vnější líc hradby ani v průchodech G1/G2 ---------------------------
     band = Polygon(C_OUT)
-    allnew = unary_union([new_masonry, ring])
+    allnew = new_masonry
     floors = unary_union([room_k, room_s, room_v, tri])
     # vnější líc: paprsek ze zkoumaného bodu na sever a na východ musí zasáhnout hradbu (jinak je bod za ní)
     def _inside(pt):
@@ -384,7 +376,7 @@ def _p2draw():
           "| podlaha nad G1 m2", round(floors.intersection(g1z).area * UNIT_M ** 2, 2),
           "| podlaha nad G2 m2", round(floors.intersection(g2z).area * UNIT_M ** 2, 2),
           "| zdivo v G1/G2 m2", round(allnew.intersection(unary_union([g1z, g2z])).area * UNIT_M ** 2, 2))
-    print("p2 plochy m2:", {k: round(v, 2) for k, v in areas.items()}, "S1", s1_gaps)
+    print("p2 plochy m2:", {k: round(v, 2) for k, v in areas.items()})
 
 
 _e4_p2_finish = FINISH_PLAN

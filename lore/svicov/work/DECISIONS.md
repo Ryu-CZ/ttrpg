@@ -220,3 +220,6 @@ Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pi
 
 ## 2026-12-03 – d přijato
 review-d-3: 0 blocking/hurts, 4 minor (úhel 56° vs 58° schodů, vynášecí čára 2,21 m prochází zdí, štítek 0,50 m, nová osa schodu v půdorysu) – zapracovat při finishi (brief e). Spuštěn brief f.
+
+## 2026-12-03 – f sloučeno
+Š1 (zděná šachta, vřetenové schody) místo S1 ve v4; regrese 9/9; kolo 1 revize f.
