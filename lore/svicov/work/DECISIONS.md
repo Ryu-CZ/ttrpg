@@ -243,3 +243,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 3. 12. 2026 — e2 sloučeno do v4 (b9bf628d…), review e-2 spuštěna
 
 ## 3. 12. 2026 — e přijato (review-e-2: 0/0/3 minor); README opraveno. Etapa 4 (a,b1,b2,c,d,f,e + 008) uzavřena.
+
+## 3. 12. 2026 — uživatel: pohledy K8a/K8c mají držet jednotný černobílý styl. Barvy v etapa4_pohledy.py nahrazeny neutrálními (bílá, #e9ecef, #868e96, černé čáry); nový hash v4 f64f760224efcc36fed36fa2f7d2e5d4fa7cbe3ef49cd2549a09fec251900e42.

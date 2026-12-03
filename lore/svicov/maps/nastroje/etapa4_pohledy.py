@@ -2,12 +2,12 @@
 
 from shapely.ops import polylabel
 
-_E4V_WOOD = "#704c32"
-_E4V_STONE = "#e9e3da"
-_E4V_PLASTER = "#fff4df"
-_E4V_ROOF = "#a9b5b5"
-_E4V_GLASS = "#b9dbe5"
-_E4V_SHADE = "#888680"
+_E4V_WOOD = "#1e1e1e"
+_E4V_STONE = "#ffffff"
+_E4V_PLASTER = "#ffffff"
+_E4V_ROOF = "#e9ecef"
+_E4V_GLASS = "#e9ecef"
+_E4V_SHADE = "#868e96"
 _E4V_REF = "#64748b"
 
 
@@ -67,7 +67,7 @@ def _e4v_cross(line, tag, center, width, lo, hi):
 def _e4v_portal(line, tag, x, width, base, height=2.05):
     a, b, z = x - width / 2, x + width / 2, base + height
     _e4v_box(line, tag + "-osteni", a - .12, b + .12, base, z + .14, fill=_E4V_STONE, sw=1.15)
-    _e4v_box(line, tag, a, b, base, z, fill="#b4a08b", sw=.95)
+    _e4v_box(line, tag, a, b, base, z, fill="#e9ecef", sw=.95)
     line(tag + "-pas", [(a, base+.70), (b, base+.70)], color=_E4V_WOOD, sw=.8)
     line(tag + "-pas-horni", [(a, z-.48), (b, z-.48)], color=_E4V_WOOD, sw=.8)
 
