@@ -1,0 +1,57 @@
+diff --git a/lore/svicov/maps/nastroje/draw.py b/lore/svicov/maps/nastroje/draw.py
+index f51e5de..707050b 100644
+--- a/lore/svicov/maps/nastroje/draw.py
++++ b/lore/svicov/maps/nastroje/draw.py
+@@ -376,6 +376,7 @@ for e in d['elements']:
+     if e['type'] == 'text': e['fontSize'] = round(e['fontSize'] * SC, 2)
+     w = width_for(e)
+     if w is not None: e['strokeWidth'] = w
++if callable(globals().get('POST_LAYOUT')): POST_LAYOUT(d['elements'])     # etapa4.py: shluknutí vložených náhledů
+ ix = [e['index'] for e in d['elements']]
+ assert ix == sorted(ix), [(a, b) for a, b in zip(ix, ix[1:]) if a > b][:5]
+ assert len(set(e['id'] for e in d['elements'])) == len(d['elements']), 'dup ids'
+diff --git a/lore/svicov/maps/nastroje/etapa4.py b/lore/svicov/maps/nastroje/etapa4.py
+index 15d925d..3b49d0d 100644
+--- a/lore/svicov/maps/nastroje/etapa4.py
++++ b/lore/svicov/maps/nastroje/etapa4.py
+@@ -114,3 +114,40 @@ def FINISH_PLAN():
+     for k in range(3):
+         L(f"leg-e4-vzpera-{k}", [(x + k * 7.5, y + 19), (x + k * 7.5 + 7, y + 12)], sw=1.0)
+     EXTRA_TEXT.append(("leg-e4-hrazda-t", x + 28, y + 11, "hrázdění", 7, INK))
++
++
++# ---------- rozmístění vložených náhledů etapy 4 (po změně měřítka; konečné jednotky) ----------
++# Zdrojové oblasti jednotlivých náhledů (kam je kreslí moduly) a cílové levé horní rohy v bloku vpravo od mřížky v1–v3.
++def POST_LAYOUT(els):
++    import copy
++    G = 56                                    # mezera mezi rámečky jako v mřížce v1–v3
++    X0, Y0 = 6552, -192                       # za sloupcem x = 4988 (rámeček 1508), horní hrana jako u k-ramec
++    pred = (1888, 6832, 1639, 1270)           # předhradí: přízemí + patra (původně bez rámečku)
++    row1 = [("p2", (6900, -250, 8500, 1800), (6960, -192), 1080),
++            ("c5", (8150, 6950, 9600, 8000), (8200, 7000), 1320),
++            ("d", (10900, 6750, 12500, 8400), (10960, 6800), 1440)]
++    x = X0
++    plan = []
++    for key, reg, src, w in row1:
++        plan.append((reg, src, (x, Y0)))
++        x += w + G
++    y2 = Y0 + 1560 + G
++    plan.append(((1850, 6800, 3600, 8150), pred[:2], (X0, y2)))
++    plan.append(((8200, 8350, 10600, 9950), (8240, 8400), (X0 + pred[2] + G, y2)))
++    y3 = y2 + 1440 + G
++    plan.append(((8150, 9950, 10560, 11100), (8200, 10000), (X0, y3)))
++    plan.append(((10560, 9950, 12950, 11100), (10600, 10000), (X0 + 2320 + G, y3)))
++    for reg, src, dst in plan:
++        dx, dy = dst[0] - src[0], dst[1] - src[1]
++        for e in els:
++            cx = e["x"] + e.get("width", 0) / 2
++            cy = e["y"] + e.get("height", 0) / 2
++            if reg[0] <= cx <= reg[2] and reg[1] <= cy <= reg[3]:
++                e["x"] = round(e["x"] + dx, 2)
++                e["y"] = round(e["y"] + dy, 2)
++    fr = copy.deepcopy(next(e for e in els if e["id"] == "e4-c5-ramec"))
++    px, py = X0, y2
++    w, h = pred[2], pred[3]
++    fr.update(id="e4c-ramec", x=px, y=py, width=w, height=h, points=[[0.0, 0.0], [w, 0.0], [w, h], [0.0, h], [0.0, 0.0]],
++              index=els[-1]["index"] + "V")
++    els.append(fr)
