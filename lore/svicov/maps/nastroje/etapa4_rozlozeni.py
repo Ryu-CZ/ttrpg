@@ -1,4 +1,4 @@
-"""Rozmístění náhledů v4 (010a), v jednotkách po zvětšení 4×."""
+"""Rozmístění náhledů v4 (010a–b), v jednotkách po zvětšení 4×."""
 
 _E4_LAYOUT = (
     ("01", "Etapa 0–1", (("t-ramec", -912, -4408),)),
@@ -14,43 +14,75 @@ _E4_LAYOUT = (
     ("4", "Etapa 4", (
         ("e4-p2-ramec", -912, 3812), ("e4-c5-ramec", 80, 3812),
         ("e4-t1-frame", 1456, 3812), ("e4-pohled-dvur-ramec", 3752, 3812),
-        ("e4c-ramec", -912, 5364), ("d-ramec", 783, 5364),
-        ("e4-pohled-predhradi-ramec", 2122, 5364),
+        ("e4c-ramec", -912, 5364), ("d-ramec", 880, 5364),
+        ("e4-pohled-predhradi-ramec", 2219, 5364),
     )),
 )
 
 _E4_FRAME_SIZE = {
     "c-ramec": (1508, 2296), "k-ramec": (1508, 2696),
     "e4-p2-ramec": (936, 1324), "e4-pohled-dvur-ramec": (1785, 840),
-    "e4c-ramec": (1639, 1063), "d-ramec": (1283, 1361),
+    "e4c-ramec": (1736, 1063), "d-ramec": (1283, 1361),
     "e4-pohled-predhradi-ramec": (1420, 804),
 }
 _E4_MERGED = {"g-ramec", "j-ramec"}
 _E4_TITLES = {
     "t-titul": "0.1 Věž: řez a vstupní podlaží",
-    "v-titul": "2.1 Knihovna: sál v patře a pohled zvenčí",
+    "v-titul": "2.1 Knihovna: sál v patře a pohled F zvenčí",
     "r-titul": "3.1 Knihovna: příčný řez A–A",
     "u-titul": "3.2 Knihovna: řez za severním štítem",
-    "c-titul": "3.3 Knihovna: pohled z nádvoří",
-    "s-titul": "3.4 Věžička a severní konec patra: podélný náčrt",
+    "c-titul": "3.3 Knihovna: pohled G z nádvoří",
+    "s-titul": "3.4 Věžička a severní konec patra: pohled H od hradby (náčrt)",
     "k-titul": "3.5 Věžička: z ochozu do knihovny",
     "q-titul": "3.6 SZ křídlo: příčný řez B–B",
-    "w-titul": "3.7 SZ křídlo: pohled z nádvoří",
+    "w-titul": "3.7 SZ křídlo: pohled J z nádvoří",
     "x-titul": "3.8 Rychta: příčný řez",
-    "y-titul": "3.9 Rychta: pohled z nádvoří",
+    "y-titul": "3.9 Rychta: pohled K z nádvoří",
     "e4-p2-t-title": "4.1 2. patro +3,8 nad jádrem (výřez, sever nahoře)",
     "e4-c5-nadpis": "4.2 Kuchyně: příčný řez C–C",
-    "e4-t1-plan-title": "4.3 T1: půdorys +7,0 m",
-    "e4-pohled-dvur-nadpis": "4.4 Východní křídlo: pohled z nádvoří",
-    "e4c-a-titul": "4.5 Přízemí předhradí",
+    "e4-t1-plan-title": "4.3 T1: půdorys +7,0 m a řez E–E′",
+    "e4-pohled-dvur-nadpis": "4.4 Východní křídlo: pohled L z nádvoří",
+    "e4c-a-titul": "4.5 Předhradí: přízemí a patra",
     "d-title": "4.6 Vjezd: řez D–D",
-    "e4-pohled-predhradi-nadpis": "4.7 Brána a čítárna: pohled z předhradí (od západu)",
+    "e4-pohled-predhradi-nadpis": "4.7 Brána a čítárna: pohled M z předhradí (od západu)",
 }
 _E4_DETAIL_TITLES = {
     "g-titul": "Detail: jižní štít, svislý řez",
-    "j-titul": "D. Řez schodištěm věžičky",
+    "k-a-titul": "a) řez osou nového otvoru: vlevo ochoz, vpravo vřeteno",
+    "k-b-titul": "b) půdorys v podlaze nadstavby",
+    "k-c-titul": "c) rozvinutý řez po výstupní čáře: z ochozu po podlahu nadstavby",
+    "j-titul": "d) Řez schodištěm věžičky",
     "d-staje-title": None,
+    "d-staje-sub": None,
+    "e4-t1-sec-title": "Řez E–E′ (jihozápad–severovýchod)",
+    "e4c-b-titul": "b) Patra",
 }
+_E4_TEXT = {
+    "d-k-pruvlak-t": "h",
+    "d-pole": "h: 4,02 m pod průvlakem.",
+    "e2-vez-t": "schodišťová věžička\nviz pohled J, 3.7",
+    "s-t-zlab": "žlab pod lávkou +8,29 → +8,09,\nchrlič do dvora, viz řez 3.2",
+    "c-t-jih": "jižní štít spodní lodi\ndo +14,6 před ustoupeným\npatrem (viz detail níže)",
+    "s-rez-vezicka-t": "Dolní trasu ukazuje řez schodištěm věžičky, 3.5 d).",
+    "e4-c5-legenda-predpoklad": "Pracovní profil: zadní zeď nad vyzdívkou; hloubka založení převzata z řezu B–B, 3.6.",
+    "e4-pohled-dvur-roof-t": "řez C–C, 4.2: +11,28 u zadní zdi",
+    "e4c-b-pozarni": "požární zeď až pod\nstřechu, bez dveří\nčítárna – sklad",
+}
+_E4_TEXT_X = {
+    "e4c-a-schody-c": -700, "e4c-b-cesta-t": -236, "e4c-b-previs2": -232,
+    "e4c-b-strazce": -240, "e4c-b-okna": 234, "e4c-b-pozarni": 28,
+}
+_E4_TEXT_Y = {
+    "e4c-b-titul": 5436, "e4c-a-sub": 5460, "e4c-b-sub": 5460,
+    "e4c-b-pozarni": 5868,
+}
+
+
+def _e4_text(e, title, size):
+    text = text_el(e["id"], e["x"], e["y"], e["text"] if title is None else title,
+                   size, e["index"])
+    for attr in ("text", "originalText", "width", "height", "fontSize"):
+        e[attr] = text[attr]
 
 
 def _e4_bounds(e):
@@ -100,10 +132,21 @@ def POST_LAYOUT(els):
     for titles, size in ((_E4_TITLES, 24), (_E4_DETAIL_TITLES, 14.4)):
         for ident, title in titles.items():
             e = by_id[ident]
-            text = text_el(ident, e["x"], e["y"], e["text"] if title is None else title,
-                           size * scale, e["index"])
-            for attr in ("text", "originalText", "width", "height", "fontSize", "fontFamily"):
-                e[attr] = text[attr]
+            _e4_text(e, title, size * scale)
+            e["fontFamily"] = 5
+
+    for ident, title in _E4_TEXT.items():
+        e = by_id[ident]
+        _e4_text(e, title, e["fontSize"])
+    l, t, r, b = _e4_bounds(by_id["e4c-ramec"])
+    for e in by_id.values():
+        if e["type"] == "text" and e["fontSize"] < 12.8 * scale:
+            x0, y0, x1, y1 = _e4_bounds(e)
+            if l <= x0 and t <= y0 and x1 <= r and y1 <= b:
+                _e4_text(e, None, 12.8 * scale)
+    for attr, positions in (("x", _E4_TEXT_X), ("y", _E4_TEXT_Y)):
+        for ident, pos in positions.items():
+            by_id[ident][attr] = pos * scale
 
     groups = [(key, title, [_e4_bounds(by_id[ident]) for ident, _, _ in frames
                             if ident not in _E4_MERGED])
@@ -123,3 +166,112 @@ def POST_LAYOUT(els):
                                     [(gap_r, t), (r, t), (r, b), (l, b), (l, t), (gap_l, t)],
                                     index + "Z" + frame_suffix, None, color="#868e96", sw=2))
     els.extend(group_frames)
+    _e4_annotations(els, scale, index)
+
+
+_E4_MARKS = (
+    # ID, stopa řezu (nebo None), šipka, hrot, poloha písmene, odkaz.
+    ("e4-rez-C-z", ((150, -544), (186, -544)), ((150, -544), (150, -572)),
+     ((160, -566), (150, -584), (140, -566)), (108, -598), "C/4.2"),
+    ("e4-rez-C-v", ((876, -544), (840, -544)), ((876, -544), (876, -572)),
+     ((886, -566), (876, -584), (866, -566)), (892, -598), "C/4.2"),
+    ("e4-rez-D-s", ((600, -1300), (600, -1264)), ((600, -1300), (628, -1300)),
+     ((622, -1290), (640, -1300), (622, -1310)), (568, -1344), "D/4.6"),
+    ("e4-rez-D-j", ((600, -730), (600, -766)), ((600, -730), (628, -730)),
+     ((622, -720), (640, -730), (622, -740)), (568, -722), "D/4.6"),
+    ("e4-pohled-F", None, ((-436, -860), (-394, -838)),
+     ((-401, -830), (-380, -830), (-391, -847)), (-466, -894), "F/2.1"),
+    ("e4-pohled-H", None, ((-306, -1090), (-264, -1068)),
+     ((-271, -1060), (-250, -1060), (-261, -1077)), (-336, -1124), "H/3.4"),
+    ("e4-pohled-G", None, ((176, -760), (134, -782)),
+     ((141, -790), (120, -790), (131, -773)), (146, -754), "G/3.3"),
+    ("e4-pohled-J", None, ((447, -1017), (414, -1052)),
+     ((423, -1058), (403, -1064), (408, -1044)), (455, -1021), "J/3.7"),
+    ("e4-pohled-K", None, ((227, -393), (205, -350)),
+     ((197, -357), (198, -336), (215, -347)), (235, -427), "K/3.9"),
+    ("e4-pohled-L", None, ((269, -470), (315, -455)),
+     ((310, -446), (330, -450), (316, -465)), (235, -506), "L/4.4"),
+    ("e4-pohled-M", None, ((868, -70), (914, -59)),
+     ((910, -50), (930, -55), (915, -69)), (860, -110), "M/4.7"),
+)
+_E4_AB_NUMBERS = (
+    ("e3-rez-A-z-cislo", -410, -729, "/3.1"),
+    ("e3-rez-A-d-cislo", 16, -445, "/3.1"),
+    ("e3-rez-B-z-cislo", 8, -1229, "/3.6"),
+    ("e3-rez-B-d-cislo", 312, -961, "/3.6"),
+)
+_E4_SCALES = (
+    ("k-a-meritko", 3904, -2480, 100),
+    ("k-b-meritko", 5150, -2490, 87),
+    ("k-c-meritko", 4900, -1760, 150),
+)
+_E4_REGISTER = (
+    "0.1 Věž: řez a vstupní podlaží",
+    "2.1 Knihovna: sál v patře a pohled F zvenčí · v půdorysu F",
+    "3.1 Knihovna: příčný řez A–A · v půdorysu A–A",
+    "3.2 Knihovna: řez za severním štítem",
+    "3.3 Knihovna: pohled G z nádvoří · v půdorysu G",
+    "3.4 Věžička a severní konec patra: pohled H · v půdorysu H",
+    "3.5 Věžička: z ochozu do knihovny",
+    "3.6 SZ křídlo: příčný řez B–B · v půdorysu B–B",
+    "3.7 SZ křídlo: pohled J z nádvoří · v půdorysu J",
+    "3.8 Rychta: příčný řez",
+    "3.9 Rychta: pohled K z nádvoří · v půdorysu K",
+    "4.1 2. patro +3,8 nad jádrem (výřez)",
+    "4.2 Kuchyně: příčný řez C–C · v půdorysu C–C",
+    "4.3 T1: půdorys +7,0 m a řez E–E′",
+    "4.4 Východní křídlo: pohled L z nádvoří · v půdorysu L",
+    "4.5 Předhradí: přízemí a patra",
+    "4.6 Vjezd: řez D–D · v půdorysu D–D",
+    "4.7 Brána a čítárna: pohled M z předhradí · v půdorysu M",
+)
+
+
+# Korekce textu podle výřezů rsvg; stopy a směry šipek se nemění.
+_E4_MARK_TEXT_OFFSETS = {
+    "e4-rez-C-z": (0, -16),
+    "e4-rez-C-v": (-13, -8),
+    "e4-rez-D-s": (-2, 10),
+    "e4-rez-D-j": (12, 0),
+    "e4-pohled-F": (-10, 0),
+    "e4-pohled-H": (12, 0),
+    "e4-pohled-J": (0, -12),
+    "e4-pohled-M": (14, 7),
+}
+
+
+def _e4_annotations(els, scale, index):
+    start = len(els)
+
+    def key():
+        return index + f"Zb{len(els) - start + 1:03d}V"
+
+    def label(ident, x, y, value, size):
+        els.append(text_el(ident, x * scale, y * scale, value, size * scale, key()))
+
+    def line(ident, pts, sw, tip=False):
+        els.append(line_el(ident, [(x * scale, y * scale) for x, y in pts],
+                           key(), None, sw=sw * scale, closed=tip,
+                           fill="#1e1e1e" if tip else None, solid=tip))
+
+    label("e4c-a-cast", -888, 5436, "a) Přízemí", 14.4)
+    for ident, cut, arrow, tip, (x, y), ref in _E4_MARKS:
+        if cut:
+            line(ident + "-cara", cut, 4)
+        line(ident + "-sipka", arrow, 1.5)
+        line(ident + "-hrot", tip, 1, tip=True)
+        dx, dy = _E4_MARK_TEXT_OFFSETS.get(ident, (0, 0))
+        x, y = x + dx, y + dy
+        label(ident + "-t", x, y, ref[0], 24)
+        label(ident + "-cislo", x + (22 if ref[0] in "HM" else 20), y + 8, ref[1:], 14.4)
+    for ident, x, y, ref in _E4_AB_NUMBERS:
+        label(ident, x, y, ref, 14.4)
+    for ident, x, y, length in _E4_SCALES:
+        end = x + length
+        line(ident, ((x, y), (end, y)), 2)
+        for suffix, tick in (("-l", x), ("-p", end)):
+            line(ident + suffix, ((tick, y - 5), (tick, y + 5)), 1)
+        label(ident + "-t", end + 12, y - 10, "1 m", 14)
+    label("e4-rejstrik-t", 384, -3100, "Rejstřík náhledů", 24)
+    for i, row in enumerate(_E4_REGISTER, 1):
+        label(f"e4-rejstrik-{i:02d}", 384, -3052 + 26 * (i - 1), row, 16)

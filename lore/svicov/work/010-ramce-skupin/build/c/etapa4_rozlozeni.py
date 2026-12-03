@@ -70,7 +70,7 @@ _E4_TEXT = {
 }
 _E4_TEXT_X = {
     "e4c-a-schody-c": -700, "e4c-b-cesta-t": -236, "e4c-b-previs2": -232,
-    "e4c-b-strazce": -240, "e4c-b-okna": 230, "e4c-b-pozarni": 28,
+    "e4c-b-strazce": -240, "e4c-b-okna": 234, "e4c-b-pozarni": 28,
 }
 _E4_TEXT_Y = {
     "e4c-b-titul": 5436, "e4c-a-sub": 5460, "e4c-b-sub": 5460,
@@ -195,7 +195,7 @@ _E4_MARKS = (
      ((910, -50), (930, -55), (915, -69)), (860, -110), "M/4.7"),
 )
 _E4_AB_NUMBERS = (
-    ("e3-rez-A-z-cislo", -410, -713, "/3.1"),
+    ("e3-rez-A-z-cislo", -410, -729, "/3.1"),
     ("e3-rez-A-d-cislo", 16, -445, "/3.1"),
     ("e3-rez-B-z-cislo", 8, -1229, "/3.6"),
     ("e3-rez-B-d-cislo", 312, -961, "/3.6"),
@@ -227,6 +227,19 @@ _E4_REGISTER = (
 )
 
 
+# Korekce textu podle výřezů rsvg; stopy a směry šipek se nemění.
+_E4_MARK_TEXT_OFFSETS = {
+    "e4-rez-C-z": (0, -16),
+    "e4-rez-C-v": (-13, -8),
+    "e4-rez-D-s": (-2, 10),
+    "e4-rez-D-j": (12, 0),
+    "e4-pohled-F": (-10, 0),
+    "e4-pohled-H": (12, 0),
+    "e4-pohled-J": (0, -12),
+    "e4-pohled-M": (14, 7),
+}
+
+
 def _e4_annotations(els, scale, index):
     start = len(els)
 
@@ -239,7 +252,7 @@ def _e4_annotations(els, scale, index):
     def line(ident, pts, sw, tip=False):
         els.append(line_el(ident, [(x * scale, y * scale) for x, y in pts],
                            key(), None, sw=sw * scale, closed=tip,
-                           fill="#1e1e1e" if tip else None))
+                           fill="#1e1e1e" if tip else None, solid=tip))
 
     label("e4c-a-cast", -888, 5436, "a) Přízemí", 14.4)
     for ident, cut, arrow, tip, (x, y), ref in _E4_MARKS:
@@ -247,6 +260,8 @@ def _e4_annotations(els, scale, index):
             line(ident + "-cara", cut, 4)
         line(ident + "-sipka", arrow, 1.5)
         line(ident + "-hrot", tip, 1, tip=True)
+        dx, dy = _E4_MARK_TEXT_OFFSETS.get(ident, (0, 0))
+        x, y = x + dx, y + dy
         label(ident + "-t", x, y, ref[0], 24)
         label(ident + "-cislo", x + (22 if ref[0] in "HM" else 20), y + 8, ref[1:], 14.4)
     for ident, x, y, ref in _E4_AB_NUMBERS:
