@@ -241,3 +241,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 3. 12. 2026 — review-e-1: 0 blocking, 2 hurts, 6 minor → brief e2 (builder-e2, pane wA:p1C)
 
 ## 3. 12. 2026 — e2 sloučeno do v4 (b9bf628d…), review e-2 spuštěna
+
+## 3. 12. 2026 — e přijato (review-e-2: 0/0/3 minor); README opraveno. Etapa 4 (a,b1,b2,c,d,f,e + 008) uzavřena.

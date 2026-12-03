@@ -1,6 +1,6 @@
 # 006 e2 — opravy po review e-1
 
-Všech osm bodů zapracováno. [Pracovní v4](e2/po.excalidraw) nebyla sloučena do `maps/`. Výchozí [v4](e2/pred.excalidraw) má SHA-256 `a883f571d9638bff70bd054bba7099d141ee88cd5d0a826ca8b1871d3796b75b`.
+Všech osm bodů zapracováno. [Pracovní v4](e2/po.excalidraw) byla po sloučení masterem (3. 12. 2026) zkopírována do `maps/`. Výchozí [v4](e2/pred.excalidraw) má SHA-256 `a883f571d9638bff70bd054bba7099d141ee88cd5d0a826ca8b1871d3796b75b`.
 
 1. **Počty:** v [result-e.md](result-e.md) je nyní **16 polí a 11 křížových oken**. Ověřeno podle 17 sloupků a 11 samostatných obrysů oken v exportu.
 2. **Veřejné popisky:** v C–C „terén po zesílení hradby“ a „hradba“; z legendy zmizel také odkaz „Podrobnosti a měření: 007.“ Kontrola všech [572 popisků](e2/popisky.md) nenašla další 007/008/brief ani tajemství pro DM. Označení skutečných stavebních etap zůstala.
