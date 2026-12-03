@@ -6,10 +6,10 @@ _E4_LAYOUT = (
     ("3", "Etapa 3", (
         ("r-ramec", 2236, -4408), ("u-ramec", 2236, -3352),
         ("c-ramec", 2236, -2216), ("g-ramec", 2236, -920),
-        ("s-ramec", 3800, -4408), ("k-ramec", 3800, -3252),
-        ("j-ramec", 3800, -1476), ("q-ramec", 5364, -4408),
-        ("w-ramec", 5364, -2792), ("x-ramec", 5364, -1320),
-        ("y-ramec", 5364, 776),
+        ("s-ramec", 3856, -4408), ("k-ramec", 3856, -3252),
+        ("j-ramec", 3856, -1476), ("q-ramec", 5476, -4408),
+        ("w-ramec", 5476, -2792), ("x-ramec", 5476, -1320),
+        ("y-ramec", 5476, 776),
     )),
     ("4", "Etapa 4", (
         ("e4-p2-ramec", -912, 3812), ("e4-c5-ramec", 80, 3812),
@@ -48,7 +48,8 @@ _E4_TITLES = {
 }
 _E4_DETAIL_TITLES = {
     "g-titul": "Detail: jižní štít, svislý řez",
-    "j-titul": "C. Řez schodištěm věžičky",
+    "j-titul": "D. Řez schodištěm věžičky",
+    "d-staje-title": None,
 }
 
 
@@ -99,7 +100,8 @@ def POST_LAYOUT(els):
     for titles, size in ((_E4_TITLES, 24), (_E4_DETAIL_TITLES, 14.4)):
         for ident, title in titles.items():
             e = by_id[ident]
-            text = text_el(ident, e["x"], e["y"], title, size * scale, e["index"])
+            text = text_el(ident, e["x"], e["y"], e["text"] if title is None else title,
+                           size * scale, e["index"])
             for attr in ("text", "originalText", "width", "height", "fontSize", "fontFamily"):
                 e[attr] = text[attr]
 

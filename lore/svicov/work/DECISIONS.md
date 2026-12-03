@@ -259,3 +259,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 4. 12. 2026 — uživatel deleguje rozhodnutí na master (nejlepší čitelnost a orientace). 010a schváleno (rámy #868e96 tl.2, nadpisy 64, číslování 0.1–4.7, g→c, j→k, zmenšené rámy; A2 se nedělá), 010b se zadá po 010a.
 
 ## 4. 12. 2026 — 010a sloučeno do v4, nový hash a16d8bee2d549fca4712ffa58f0cae8b47115ca0e7e7c6f50ab0bd5b1bb8e563; čeká review (2 kola), pak 010b.
+
+## 4. 12. 2026 — 010a-2 (opravy review-1: D místo druhého C, mezery podskupin 112 v etapě 3, detail stájí 14,4, README) sloučeno, nový hash 75ec0a62dc51fcdfc484b256b9f9a6fcbd9f54999817fe296c7032074bb93612; čeká review-2, pak 010b.

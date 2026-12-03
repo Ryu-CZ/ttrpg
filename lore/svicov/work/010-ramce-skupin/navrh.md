@@ -260,7 +260,7 @@ Třetí úroveň rámů by byla šum (8.2 bod 6) a nic nového neřekne.
 | Etapa | Podskupina (pořadí) | Náhledy |
 |---|---|---|
 | 3 | Knihovna | r, u, c (+ detail g) |
-| 3 | Věžička | s, k (+ j jako část C) |
+| 3 | Věžička | s, k (+ j jako část D) |
 | 3 | SZ křídlo | q, w |
 | 3 | Rychta | x, y |
 | 4 | Jádro a východní křídlo | p2, c5, T1, dvůr |
@@ -291,8 +291,8 @@ Vlastní výklad, opřený o zdroje v závorce:
 | c Knihovna, pohled z nádvoří | vlastní rám, **pojme detail g** | 1508×1240 → 1508×2296 | Prodloužit body rámu c dolů. |
 | g Jižní štít, svislý řez | **detail bez rámu v c** | 1508×1000 → 0 (obsah 961×944 zůstane) | Obsah jen vektorem (stojí už pod c). Rám g ve v4 vypustit, titulek → „Detail: jižní štít, svislý řez“ size 14,4. Do 010b: značka v c a kontrola měřítka. |
 | s Věžička, podélný náčrt | vlastní rám | 1508×1100 → beze změny | — |
-| k Věžička z ochozu | vlastní rám, **pojme j jako část C** | 1508×1720 → 1508×2696 | Prodloužit body rámu. Chybí měřítko (do 010b). |
-| j Řez schodištěm věžičky | **část C v k** | 1508×920 → 0 (obsah 1430×804) | Obsah vektorem (stojí pod k). Rám j vypustit, titulek → „C. Řez schodištěm věžičky“ size 14,4. Měřítko 1 m zůstává u části C. |
+| k Věžička z ochozu | vlastní rám, **pojme j jako část D** | 1508×1720 → 1508×2696 | Prodloužit body rámu. Chybí měřítko (do 010b). |
+| j Řez schodištěm věžičky | **část D v k** | 1508×920 → 0 (obsah 1430×804) | Obsah vektorem (stojí pod k). Rám j vypustit, titulek → „D. Řez schodištěm věžičky“ size 14,4. Měřítko 1 m zůstává u části D. |
 | q SZ křídlo B–B | vlastní rám (stopa B v mapě) | beze změny | — |
 | w SZ křídlo, pohled | vlastní rám | beze změny | — |
 | x Rychta, řez | vlastní rám | beze změny | — |
@@ -333,7 +333,7 @@ Vlastní výklad, opřený o zdroje v závorce:
 1. **Rámy skupin s nadpisem v čáře** (oddíly 2–5), nadpis 64. *010a*
 2. **Čísla a jednotné titulky** náhledů. *010a*
 3. **Mezera 112 mezi podskupinami** (SZ křídlo | Rychta, řada 1 | řada 2 etapy 4). *010a*
-4. **Sloučení g → c (detail) a j → k (část C).** *010a*
+4. **Sloučení g → c (detail) a j → k (část D).** *010a*
 5. **Zmenšení rámů** p2, dvůr, e4c, d, předhradí na obsah + 56. *010a*
 6. **Stopy řezů C–C, D–D, šipky pohledů, odkaz na detail g, měřítko k.** *010b*: samostatná práce, mění obsah výkresu (etapa 3/4) a potřebuje polohy řezů.
 7. **Popisky e4c ≥ 12,8.** *010b*
@@ -376,7 +376,7 @@ Ověřeno skriptem:
 | g → detail v c | (1776, −688) | obsah na (2236, −920) | — |
 | s | (3340, −4176) | (3800, −4408) | 1508×1100 |
 | k (+ j) | (3340, −3020) | (3800, −3252) | 1508×2696 |
-| j → část C v k | (3340, −1244) | obsah na (3800, −1476) | — |
+| j → část D v k | (3340, −1244) | obsah na (3800, −1476) | — |
 | q | (4904, −4176) | (5364, −4408) | 1508×1560 |
 | w | (4904, −2560) | (5364, −2792) | 1508×1360 |
 | x | (4904, −1144) | (5364, −1320) | 1508×2040 |
@@ -421,7 +421,7 @@ Zůstávají tři volná pole:
    - `g-ramec` a `j-ramec` vypustit z výstupu v4. Nic jiného se nevypouští.
 4. **Titulky:**
    - g → „Detail: jižní štít, svislý řez“, size 14,4.
-   - j → „C. Řez schodištěm věžičky“, size 14,4.
+   - j → „D. Řez schodištěm věžičky“, size 14,4.
    - Ostatní titulky: číslo podle 8.7, bez „, etapa 3“ a „• etapa 4“, size 24, fontFamily 5. Šířku textu přepočítat přes `text_el`.
    - Podtitulky se nemění.
 5. **Skupiny:**
@@ -438,7 +438,7 @@ Zůstávají tři volná pole:
 
 - [ ] Polohy a rozměry náhledů podle 8.8, mapa na místě, v1–v3 beze změny.
 - [ ] Nadpisy skupin size 64 na čáře rámu. Mezery rámů skupin ≥ 128, nadpis k cizímu rámu ≥ 80.
-- [ ] g a j nemají vlastní rám a jejich obsah je celý uvnitř rámu c a k. Titulky detailu a části C jsou size 14,4.
+- [ ] g a j nemají vlastní rám a jejich obsah je celý uvnitř rámu c a k. Titulky detailu a části D jsou size 14,4.
 - [ ] Titulky očíslované 0.1 … 4.7 v pořadí čtení, bez „etapa N“, všechny size 24.
 - [ ] Zmenšené rámy nepřetínají žádný prvek svého obsahu (obsah + 56).
 - [ ] 7026 prvků, indexy vzestupné.
