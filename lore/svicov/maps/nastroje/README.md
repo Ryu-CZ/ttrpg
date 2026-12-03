@@ -183,3 +183,7 @@ Odtok se zkontroloval jen vizuálně na náhledech (rozhodnutí uživatele 30. 1
 `sever.py` přidává po stávajícím výpočtu terénu lokální odkop mělkého ramene u K05/K06. Profil vychází ze zaoblené obálky obou líců, na východě se doběh stáčí ven ze zdi do svahu a práh G1, K13, cesty a koryto se nemění. Ořez vrstevnic ani zdivo se nemění. Terén obsahuje dlaždici `svicov_hill.north_ground` pro D–D; se starým vstupem řez dál používá mřížku 007b.
 
 Příkazy pro v1–v3 se nemění; v4 ze stejného terénu: `ETAPY=etapa4.py ~/.venvs/svicov/bin/python draw.py /tmp/svicov-teren.excalidraw ../svicov-plan-v4-etapa4.excalidraw`. Otisky a kontrola: [008](../../work/008-teren-sever/build/result.md).
+
+### Etapa 4: moduly generátoru
+
+`etapa4.py` skládá moduly podle `E4_MODULES` (výchozí `jadro,predhradi,jadro_patro,predhradi_patro,rezy_c,rezy_d,t1`): `etapa4_rezy_c.py` (řez C–C kuchyní, K5), `etapa4_rezy_d.py` (řez D–D vjezdem a stájemi, K6), `etapa4_t1.py` (věž T1, K7). Ochoz za kuchyní je v místě řezu C–C jen 0,56 m široký (úzké místo, průchod, ne bojové stanoviště; výjimka v `work/DECISIONS.md`).

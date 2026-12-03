@@ -22,5 +22,5 @@ trap 'rm -rf "$d"' EXIT
   done
 )
 # Dodatek může nahradit starší otisk stejného souboru.
-(cd "$d"; awk 'NF==2 && $2 ~ /^maps\// {sub(/^maps\//,"",$2); h[$2]=$1}
+(cd "$d"; awk 'NF==2 && $2 ~ /^maps\/svicov-plan-v[123]-/ {sub(/^maps\//,"",$2); h[$2]=$1}
   END {for (f in h) print h[f] "  " f}' "$build/otisky-a.txt" | sha256sum --strict -c)
