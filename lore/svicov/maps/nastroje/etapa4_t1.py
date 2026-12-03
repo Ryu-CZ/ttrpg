@@ -169,7 +169,8 @@ def _t1_draw():
         L(f"e4-t1-meritko-{i}", [(x, 2392), (x, 2398)], sw=1.5)
     label("meritko-t", (2084 + 5 * M1, 2391), "5 m", 4)
 
-    # Dlouhá osa od dvorního okna přes schody a vrchol k SV hradbě.
+    # Dlouhá osa od dvorního okna přes vrchol k SV hradbě.
+    # Dolní část řezu odskakuje na osu ramene; stanice zůstávají v průmětu na E–E′.
     from shapely.ops import polylabel
 
     _, p, *_ = next(w for w in windows if w[0] == "dvůr")
@@ -227,54 +228,50 @@ def _t1_draw():
     box("zed-jz-nahore", left, a, T1_HEAD, T1_TOP, sw=1.6)
     box("zed-sv", b, right, T1_FLOOR, T1_TOP, sw=1.6)
     back = "#64748b"
-    for name in ("G2", "vjezd"):
+    for name, key, text_x, lead_x in (("G2", "back", 1.43, 2.00), ("vjezd", "entrance", 3.76, 4.97)):
         _, _, _, _, jambs = next(w for w in windows if w[0] == name)
-        x0_, x1_ = sorted(map(station, jambs))
-        box("okno-" + name, x0_, x1_, T1_SILL, T1_HEAD, sw=.85, color=back)
+        jamb, other = sorted(map(station, jambs))
+        box("okno-" + name, jamb, other, T1_SILL, T1_HEAD, sw=.85, color=back)
+        label("sec-" + key, sec(text_x, 9.16), name, 3.5, back)
+        sl(name + "-odkaz", [(lead_x, 8.90), (jamb, 8.90)], sw=.55, color=back)
     _, hinge, across, _, width = symbols[0]
     door0, door1 = sorted((station(hinge), station(_along(hinge, across, width))))
     # Vzdálenější ostění severních dveří zakrývá řezaná SV zeď.
     sl("dvere-sever", [(door0, T1_FLOOR), (door0, T1_DOOR_TOP), (min(b, door1), T1_DOOR_TOP)],
        sw=.85, color=back)
-    label("sec-room", sec(2.98, 8.28), "strážnice", 4)
-    label("sec-lower", sec(3.3, 5.2), "knihy", 4.5)
-    label("sec-back", sec(2.15, 9.95), "G2", 3.5, back)
-    label("sec-entrance", sec(5.05, 9.95), "vjezd", 3.5, back)
-    sl("dvere-odkaz", [(door0, 8.35), (6.2, 8.35), (6.2, 8.05)], sw=.55, color=back)
-    label("sec-door", sec(5.28, 8.02), "sev. dveře", 3.5, back)
+    label("sec-room", sec(2.93, 8.32), "strážnice", 3.5)
+    label("sec-lower", sec(3.55, 5.85), "knihy", 4.5)
+    sl("dvere-odkaz", [(door0, 8.35), (8.75, 8.35)], sw=.55, color=back)
+    label("sec-door", sec(8.9, 8.55), "sev. dveře", 3.5, back)
 
-    # V této ose místnost +3,8 sahá od líce k líci stávající hradby.
-    floor0, floor1 = span(cut.difference(CURTAIN_CROWN))
-    h0, h1 = span(axis.intersection(hole))
-    for k, (lo, hi) in enumerate(((left, h0), (h1, right))):
-        box(f"podlaha-7-{k}", lo, hi, T1_FLOOR - .35, T1_FLOOR, sw=1.3)
-    sl("podlaha-38", [(floor0, T1_LOWER), (floor1, T1_LOWER)], sw=1.2)
-    for k, (lo, hi) in enumerate(((floor0, left), (floor1, right))):
-        sl(f"podpora-{k}", [(lo, T1_LOWER), (lo, T1_FLOOR - .35), (hi, T1_FLOOR - .35)],
-           sw=1.15)
-    lo, hi = span(axis.intersection(stair))
     sx, sy, ex, ey = stair.bounds
-    # Průsečíky osy s nášlapy c1, nikoli délka ramene v průmětu.
-    rise_step = (T1_FLOOR - T1_LOWER) / 15
-    treads = [(sy + i * .20 * M1 - p[1]) * UNIT_M / direction[1] for i in range(1, 14)]
-    breaks = sorted([lo, hi, *(m for m in treads if lo < m < hi)])
-    steps = []
-    for u, v in zip(breaks, breaks[1:]):
-        y = plan_cut((u + v) / 2)[1]
-        z = T1_FLOOR - (1 + math.floor((y - sy) * UNIT_M / .20)) * rise_step
-        steps.extend([(u, z), (v, z)])
-    sl("schody", steps, sw=1.2, color="#704c32")
-    sl("schody-odkaz", [(hi, steps[-1][1]), (2.1, 5.65)], sw=.55, color="#704c32")
-    label("sec-stair", sec(2.1, 5.9), "schody v řezu", 3.6, "#704c32")
+    xm = (sx + ex) / 2
+    toe, landing = (xm, ey), (xm, sy)
+    lo, hi = station(toe), station(landing)
+    h0 = station((xm, hole.bounds[3]))
+    pl("osa-schodu", [toe, landing], color="#704c32", style="dashed", sw=.65)
 
-    for key, x, z, txt in (
-        ("vrchol", r, T1_RIDGE, "+13,00 vrchol"),
-        ("koruna", right, T1_TOP, "+10,00 koruna"),
-        ("strážnice", right, T1_FLOOR, "+7,00 strážnice a ochoz"),
-        ("knihy", floor1, T1_LOWER, "+3,80 knihy"),
-    ):
-        sl("kota-" + key, [(x, z), (8.65, z)], sw=.55, color=back)
-        label("sec-kota-text-" + key, sec(8.9, z + .30), txt, 4)
+    # Podlaha +7 v odsazené rovině schodů: otvor od hrany nad 3. nášlapem po podestu.
+    _, floor1 = span(cut.difference(CURTAIN_CROWN))
+    for k, (u, v) in enumerate(((left, h0), (hi, right))):
+        box(f"podlaha-7-{k}", u, v, T1_FLOOR - .35, T1_FLOOR, sw=1.3)
+    sl("podlaha-38", [(lo, T1_LOWER), (floor1, T1_LOWER)], sw=1.2)
+    for k, (u, v) in enumerate(((lo, left), (floor1, right))):
+        sl(f"podpora-{k}", [(u, T1_LOWER), (u, T1_FLOOR - .35), (v, T1_FLOOR - .35)],
+           sw=1.15)
+
+    count = 15
+    rise_step = (T1_FLOOR - T1_LOWER) / count
+    run = math.dist(toe, landing) * UNIT_M
+    step = (hi - lo) / (count - 1)
+    timber = "#704c32"
+    steps = [(lo, T1_LOWER)]
+    for i in range(count):
+        m, z = lo + i * step, T1_LOWER + (i + 1) * rise_step
+        steps.append((m, z))
+        if i < count - 1:
+            steps.append((m + step, z))
+    sl("schody", steps, sw=1.2, color=timber)
 
     def clear_dim(tag, x, z0, z1, txt, text_x, text_z):
         sl(tag, [(x, z0), (x, z1)], sw=.65, color=back)
@@ -282,9 +279,36 @@ def _t1_draw():
             sl(f"{tag}-{k}", [(x - .13, z), (x + .13, z)], sw=.65, color=back)
         label("sec-text-" + tag, sec(text_x, text_z), txt, 3.8, back)
 
-    clear_dim("svetla-koruna", 6.8, T1_FLOOR, T1_TOP, "3,00 m", 5.94, 9.60)
-    clear_dim("svetla-vrchol", r, T1_FLOOR, T1_RIDGE, "6,00 m", r + .18, 11.55)
-    clear_dim("svetla-dole", 6.8, T1_LOWER, T1_FLOOR - .35, "2,85 m", 6.98, 5.52)
+    z3 = T1_LOWER + 3 * rise_step
+    soffit = T1_FLOOR - .35
+    clear_dim("svetla-schody", -.65, z3, soffit, f"{soffit - z3:.2f} m".replace(".", ","),
+              -2.46, 5.78)
+    sl("svetla-schody-spodek", [(-.65, z3), (lo + 2.5 * step, z3)], sw=.55, color=back)
+    sl("svetla-schody-vrsek", [(-.65, soffit), (h0, soffit)], sw=.55, color=back)
+
+    # Úhlová kóta mezi vodorovnou a spojnicí hran nášlapů, odsazená pod rameno.
+    angle = math.atan2(rise_step, step)
+    m, z, radius = 2.54, 4.21, .56
+    sl("sklon-vodorovna", [(m, z), (m + 1.0, z)], sw=.55, color=timber)
+    sl("sklon-sikma", [(m, z), (m + .85 * math.cos(angle), z + .85 * math.sin(angle))],
+       sw=.55, color=timber)
+    sl("sklon-oblouk", [(m + radius * math.cos(t), z + radius * math.sin(t))
+       for t in (angle * i / 12 for i in range(13))], sw=.65, color=timber)
+    label("sec-sklon", sec(3.66, 4.49), f"{math.degrees(angle):.0f}° v řezu", 3.5, timber)
+
+    for key, x, z, stop, txt in (
+        ("vrchol", r, T1_RIDGE, 18.0, "+13,00 vrchol"),
+        ("koruna", right, T1_TOP, 15.4, "+10,00 koruna"),
+        ("strážnice", right, T1_FLOOR, 18.0, "+7,00 strážnice a ochoz"),
+        ("knihy", floor1, T1_LOWER, 14.5, "+3,80 knihy"),
+    ):
+        sl("kota-" + key, [(x, z), (stop, z)], sw=.55, color=back)
+        label("sec-kota-text-" + key, sec(8.9, z + .86), txt, 4)
+
+    sl("svetla-podhled-odkaz", [(right, soffit), (14.5, soffit)], sw=.55, color=back)
+    clear_dim("svetla-koruna", 15.4, T1_FLOOR, T1_TOP, "3,00 m", 15.64, 9.62)
+    clear_dim("svetla-vrchol", 18.0, T1_FLOOR, T1_RIDGE, "6,00 m", 18.24, 11.55)
+    clear_dim("svetla-dole", 14.5, T1_LOWER, soffit, "2,85 m", 14.74, 5.62)
 
     label("sec-roof", (2300, 2309),
           f"Stan bez přesahu: sklony ploch JZ {pitch[0]}° / SV {pitch[1]}° "
@@ -295,33 +319,45 @@ def _t1_draw():
           "Oko +8,60: 1,60 m nad podlahou, 0,85 m nad deskou stolu (+7,75; předpoklad).\n"
           "Nad podlahou: parapety SV/JV/JZ 0,00 m (účinná hrana), dovnitř 0,30 m.\n"
           "Horní hrana oken +9,40: 2,40 m nad podlahou.\n"
-          "Pod podlahou u 3. nášlapu je světlá výška 2,21 m.", 4)
+          "Schody: odsazený šikmý průsek (hnědě); 15 výšek, převýšení 3,20 m.\n"
+          f"Nášlapy: 14 × 0,20 m; rameno {f"{run:.2f}".replace(".", ",")} m, skutečný sklon "
+          f"{math.degrees(math.atan2(rise_step, run / 14)):.0f}°.", 4)
     print(f"T1 E–E′: šířka {right-left:.4f} m / světlá {b-a:.4f} m; "
           f"vrchol ({peak.x:.3f}; {peak.y:.3f}) j.; "
-          f"střecha plochy {pitch}°, v řezu {cut_pitch}°; schody v řezu {hi-lo:.4f} m")
+          f"střecha plochy {pitch}°, v řezu {cut_pitch}°; schody {count} výšek / "
+          f"{run:.4f} m v půdorysu / {hi-lo:.4f} m v průmětu; +{T1_LOWER:.2f} až "
+          f"+{T1_FLOOR:.2f} m; světlost nad 3. nášlapem {soffit-z3:.4f} m")
 
     # Detail snížených parapetů: účinná hrana uvnitř zdi, ne na vnějším líci.
     inside, lip = -T1_WALL, T1_SPLAY_LIP - T1_WALL
     dscale = 4 * M1
 
     def detail(x, z):
-        return 2550 + dscale * x, 2413 - dscale * (z - T1_FLOOR)
+        return 2530 + dscale * x, 2404 - dscale * (z - T1_FLOOR)
 
-    label("splay-title", (2540, 2370), "JV a JZ · detail parapetu (4×)", 5)
+    label("splay-title", (2490, 2338), "JV a JZ · detail parapetu (4×)", 5)
     L("e4-t1-splay-wall", [detail(x, z) for x, z in
       ((inside, 6), (inside, T1_FLOOR), (lip, T1_FLOOR),
-       (0, T1_FLOOR - T1_SPLAY_DROP), (0, 6))], sw=1.5)
+       (0, T1_FLOOR - T1_SPLAY_DROP), (0, 6))], closed=True, sw=1.5)
     L("e4-t1-splay-sight", [detail(x, z) for x, z in
       ((inside - T1_EYE_BACK, T1_EYE), (lip, T1_FLOOR),
        (.20, T1_FLOOR - (.20 - lip) * (T1_EYE - T1_FLOOR) / (T1_EYE_BACK + T1_SPLAY_LIP)))],
       sw=0.85, style="dashed", color="#1971c2")
-    label("splay-lip", (2556, 2405), "+7,00 · účinná hrana\n0,30 m od vnitřního líce", 4)
-    label("splay-front", (2556, 2431), "vnější líc +6,40", 4)
-    L("e4-t1-splay-meritko", [(2512, 2448), (2512 + .50*dscale, 2448)], sw=1.2)
+    for tag, start, z, title in (
+        ("lip", lip, T1_FLOOR, "+7,00 · účinná hrana"),
+        ("front", 0, T1_FLOOR - T1_SPLAY_DROP, "+6,40 · vnější líc"),
+    ):
+        y = detail(0, z)[1]
+        L(f"e4-t1-splay-kota-{tag}", [detail(start, z), (2570, y)], sw=.55, color=back)
+        L(f"e4-t1-splay-ryska-{tag}", [(2570, y - 2), (2570, y + 2)], sw=.55, color=back)
+        label("splay-" + tag, (2573, y - 2.5), title, 3.8)
+    L("e4-t1-splay-kota-vyska", [(2570, detail(0, z)[1])
+       for z in (T1_FLOOR, T1_FLOOR - T1_SPLAY_DROP)], sw=.55, color=back)
+    L("e4-t1-splay-meritko", [(2510, 2448), (2510 + .50 * dscale, 2448)], sw=1.2)
     for i in (0, 1):
-        x = 2512 + i * .50 * dscale
+        x = 2510 + i * .50 * dscale
         L(f"e4-t1-splay-meritko-{i}", [(x, 2446), (x, 2450)], sw=.8)
-    label("splay-meritko-t", (2532, 2445), "0,50 m", 3.8)
+    label("splay-meritko-t", (2532, 2441), "0,50 m", 3.8)
     print("T1: plochy hrubá/čistá m²", round(outer.area * UNIT_M**2, 2),
           round(outer.difference(walls.union(hole)).area * UNIT_M**2, 2))
     print("T1: koruny dveří m / průchod m", [(name, round(math.dist(a, b) * UNIT_M, 3),

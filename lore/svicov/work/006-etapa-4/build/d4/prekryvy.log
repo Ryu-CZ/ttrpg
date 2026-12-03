@@ -1,0 +1,16 @@
+23 textů, 34 prvků, překryvy: 14
+sec-room × sec-okno-vjezd
+sec-room × sec-svetla-vrchol
+sec-entrance × sec-svetla-vrchol
+sec-door × sec-zed-sv
+sec-door × sec-okno-vjezd
+sec-door × sec-dvere-sever
+sec-door × sec-svetla-koruna
+sec-stair × sec-schody-odkaz
+sec-text-svetla-koruna × sec-svetla-koruna
+sec-text-svetla-vrchol × sec-strecha
+sec-text-svetla-dole × sec-podpora-1
+splay-meritko-t × splay-wall
+sec-room × sec-door
+sec-entrance × sec-text-svetla-koruna
+24 textů, 49 prvků, překryvy: 0

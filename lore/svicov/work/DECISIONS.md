@@ -214,3 +214,6 @@ Podle terénu 007 vychází pod trámy 4,08–4,23 m (min 4,094 m u dvorního pi
 
 ## 2026-12-03 – d3 přijat
 Řez E–E′ vedený po delší ose, kosmetika; změny jen v etapa4_t1/rezy_c/rezy_d. Nález 7 review-d-1 (podlaha kuchyně −0,20 m pod dvorem +0,13, odvod) předán designerovi jako otevřená otázka.
+
+## 2026-12-03 – d4 přijat
+Řez T1: popisky bez překryvů, celé schody, detail JV/JZ, nativní kontrola. Kolo 3 revize d.
