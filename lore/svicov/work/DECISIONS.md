@@ -249,3 +249,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 3. 12. 2026 — uživatel chce rozmístění vložených náhledů: mapa uprostřed, kolem skupiny po etapách (po směru hodinových ručiček nebo čtení A4), inspirace skutečnou dokumentací hradů/zámků → úkol 009 (designer navrhne, builder implementuje jen pro v4, v1–v3 beze změny). Prototyp jen etapy 4: work/009-rozlozeni-nahledu/prototyp-etapa4.diff.
 
 ## 3. 12. 2026 — 009: zvolena varianta A (prstenec po směru hodin), builder-009 v panelu wA:p1D. Alternativa A+ (skupina 0–1 vlevo od mapy, mapa víc ve středu) nabídnuta uživateli.
+
+## 3. 12. 2026 — 009 (rozložení náhledů, varianta A) sloučeno do v4; nový hash dd2b4d55f35b74c822cac054165eddf616fe7380ed40675baf8967831e049c80. Čeká review (2 kola); uživateli nabídnuto A+ (mapa víc uprostřed).

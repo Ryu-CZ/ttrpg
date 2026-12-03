@@ -1,0 +1,67 @@
+mapa: 1567 (-912.0, -1832.0, 1720.0, 3524.0)
+t-ramec 130 (-912.0, -4176.0, 152.0, -1888.0)
+v-ramec 204 (208.0, -4176.0, 1716.0, -3096.0)
+r-ramec 271 (1776.0, -4176.0, 3284.0, -3176.0)
+u-ramec 59 (1776.0, -3120.0, 3284.0, -2040.0)
+c-ramec 765 (1776.0, -1984.0, 3284.0, -744.0)
+g-ramec 140 (1776.0, -688.0, 3284.0, 312.0)
+s-ramec 73 (3340.0, -4176.0, 4848.0, -3076.0)
+k-ramec 117 (3340.0, -3020.0, 4848.0, -1300.0)
+j-ramec 46 (3340.0, -1244.0, 4848.0, -324.0)
+q-ramec 334 (4904.0, -4176.0, 6412.0, -2616.0)
+w-ramec 981 (4904.0, -2560.0, 6412.0, -1200.0)
+x-ramec 302 (4904.0, -1144.0, 6412.0, 896.0)
+y-ramec 454 (4904.0, 952.0, 6412.0, 2112.0)
+e4-p2-ramec 433 (-912.0, 3676.0, 168.0, 5036.0)
+e4-c5-ramec 92 (224.0, 3676.0, 1544.0, 4596.0)
+e4-t1-frame 199 (1600.0, 3676.0, 3840.0, 5116.0)
+e4-pohled-dvur-ramec 149 (3896.0, 3676.0, 6216.0, 4516.0)
+e4c-ramec 503 (-912.0, 5172.0, 727.0, 6442.0)
+d-ramec 83 (783.0, 5172.0, 2223.0, 6732.0)
+e4-pohled-predhradi-ramec 115 (2279.0, 5172.0, 4559.0, 6012.0)
+plátno: (-912.0, -4272.0, 6412.0, 6732.0)
+nejmenší mezery po osách:
+56.0 c-ramec g-ramec
+56.0 c-ramec j-ramec
+56.0 c-ramec k-ramec
+56.0 d-ramec e4-pohled-predhradi-ramec
+56.0 e4-c5-ramec e4-t1-frame
+56.0 e4-p2-ramec e4-c5-ramec
+56.0 e4-p2-ramec e4-skupina-4-t
+56.0 e4-t1-frame d-ramec
+56.0 e4-t1-frame e4-pohled-dvur-ramec
+56.0 e4-t1-frame e4-pohled-predhradi-ramec
+56.0 e4c-ramec d-ramec
+56.0 g-ramec j-ramec
+56.0 j-ramec w-ramec
+56.0 j-ramec x-ramec
+56.0 k-ramec j-ramec
+56.0 k-ramec q-ramec
+56.0 k-ramec w-ramec
+56.0 mapa c-ramec
+56.0 mapa e4-skupina-4-t
+56.0 mapa g-ramec
+56.0 mapa t-ramec
+56.0 q-ramec w-ramec
+56.0 r-ramec e4-skupina-3-t
+56.0 r-ramec s-ramec
+56.0 r-ramec u-ramec
+56.0 s-ramec k-ramec
+56.0 s-ramec q-ramec
+56.0 t-ramec e4-skupina-01-t
+56.0 t-ramec e4-skupina-2-t
+56.0 t-ramec v-ramec
+56.0 u-ramec c-ramec
+56.0 u-ramec k-ramec
+56.0 u-ramec s-ramec
+56.0 v-ramec e4-skupina-2-t
+56.0 w-ramec x-ramec
+56.0 x-ramec y-ramec
+60.0 v-ramec e4-skupina-3-t
+60.0 v-ramec r-ramec
+60.0 v-ramec u-ramec
+výřez mapa : 1567 (-912.0, -1832.0, 1720.0000000000002, 3524.0)
+výřez 2 : 205 (208.0, -4272.0, 1716.0, -3096.0)
+výřez 0–1 : 131 (-912.0, -4272.0, 152.0, -1888.0)
+výřez 3 : 3543 (1776.0, -4272.0, 6412.0, 2112.0)
+výřez 4 : 1576 (-912.0, 3580.0, 6216.0, 6732.0)

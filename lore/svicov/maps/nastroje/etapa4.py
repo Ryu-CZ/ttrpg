@@ -9,8 +9,8 @@ exec(open(os.path.join(os.path.dirname(os.environ["ETAPY"]), "etapa3.py")).read(
 PLAN_TITLE = "Svícov – půdorys v4: etapa 4 (1 jednotka náčrtu = 0,12 m)"
 
 # Moduly kroků etapy 4: každý builder pracuje ve vlastním souboru (souběžná práce).
-# E4_MODULES=jadro,predhradi,jadro_patro,predhradi_patro,rezy_c,rezy_d,t1,pohledy (výchozí všechny existující); pro samostatný běh např. E4_MODULES=jadro.
-for _m in os.environ.get("E4_MODULES", "jadro,predhradi,jadro_patro,predhradi_patro,rezy_c,rezy_d,t1,pohledy").split(","):
+# E4_MODULES vybírá moduly; pro samostatný běh např. E4_MODULES=jadro.
+for _m in os.environ.get("E4_MODULES", "jadro,predhradi,jadro_patro,predhradi_patro,rezy_c,rezy_d,t1,pohledy,rozlozeni").split(","):
     _p = os.path.join(os.path.dirname(os.environ["ETAPY"]), f"etapa4_{_m}.py")
     if _m and os.path.exists(_p):
         exec(open(_p).read())
