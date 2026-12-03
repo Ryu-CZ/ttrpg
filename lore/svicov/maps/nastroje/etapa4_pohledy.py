@@ -118,7 +118,6 @@ def _e4v_court():
     terrain = [(0, .13), (a, .13), (cc, .13), (k3, E4_SACHTA_PRAH_Z),
                (lodge, -.70), (length, -1.0)]
     line("strecha", [(a, eave), (length, eave), *reversed(crown)], closed=True, fill=_E4V_ROOF, sw=1.5)
-    line("cimburi-kota", [(cc - 3, 8), (cc + 3, 8)], sw=.7, color=_E4V_REF, style="dashed")
     label("roof-t", cc - 2.75, high_c + .80, f"C–C: +{high_c:.2f} u zadní zdi".replace(".", ","))
     _e4v_box(line, "dilna-zed", 0, a, .13, 3.35, fill=_E4V_STONE)
     line("dilna-strecha", [(0, 3.35), (a, 3.35), (a, 5.5)], closed=True, fill=_E4V_ROOF)
@@ -151,7 +150,7 @@ def _e4v_court():
     _e4v_box(line, "vjezd-pruvlak", front_pier-.15, front_pier+.15, beam, soffit,
              fill=_E4V_WOOD, sw=.9)
     _e4v_box(line, "vjezd-osteni-sever", length-.40, length, -1.0, soffit, fill=_E4V_STONE)
-    label("sachta-t", loc(E4_SACHTA_ENTRY)-.35, -2.80, "Š1")
+    label("sachta-t", loc(E4_SACHTA_ENTRY)-.35, -2.80, "Š1 schody do knih")
     label("beam-t", lodge, -2.80, f"průvlak +{beam:.2f} · 2 pilíře".replace(".", ","))
     chimney_y = (-64.0 - 58.8) / 2  # obrys v půdorysu c1
     chimney_x = station((78, chimney_y))
@@ -181,7 +180,7 @@ def _e4v_court():
     label("sklad-t", k3 + 1.0, -1.75, "sklad")
     label("vjezd-t", lodge + 1.0, -1.75, "vjezd")
     _e4v_scale(line, label, -4.25)
-    label("urovne", 9, -4.05, "+3,80 podlaha · +3,45 podhled · +6,80 okap · čárkovaně +8,00 cimbuří")
+    label("urovne", 9, -4.05, "+3,80 podlaha · +3,45 podhled · +6,80 okap")
     print("K8a: pole [m]", [round(w, 3) for _, w in fields], "| C–C", round(high_c, 4),
           "| D–D", round(high_d, 4), "| T1", T1_TOP, T1_RIDGE)
 
@@ -224,7 +223,9 @@ def _e4v_bailey():
     _e4v_box(line, "pult-brana", 0, gate, e_g, g_hi, fill=_E4V_ROOF)
     _e4v_box(line, "pult-sever", b, north, e_r, r_hi, fill=_E4V_ROOF)
     _e4v_box(line, "strazce", 0, gate, s_g, e_g, fill=_E4V_STONE, sw=1.5)
-    _e4v_box(line, "pozarni-zed", a, b, -6.45, fire_top, fill=_E4V_STONE, sw=1.5)
+    # Viditelná pata sleduje terén od stájí k čítárně přes šířku zdi.
+    line("pozarni-zed", [*terrain[2:4], (b, fire_top), (a, fire_top)],
+         closed=True, fill=_E4V_STONE, sw=1.5)
 
     for k, tags, z, eave, soffit in (("sklad", ("s1", "s2"), z_g, e_g, s_g),
                                       ("citarna", ("c0", "c"), z_r, e_r, s_r)):
@@ -350,6 +351,8 @@ def _e4v_labels():
                    .replace("\n(předpoklad)", "").replace(" (předpoklad)", "")
                    .replace(", předpoklad)", ")").replace("; předpoklad)", ")")
                    .replace(" (výška předpoklad)", "").replace("\n(tvar předpoklad)", ""))
+        if key == "leg-teren-007":
+            txt = txt.split("\nPodrobnosti", 1)[0]
         if key == "e4-dvur-odtok-t":
             x, y, txt = 138, -241, "krytý odtok (návrh)\nk vnitřní bráně"
         EXTRA_TEXT[i] = key, x, y, txt, fs, color

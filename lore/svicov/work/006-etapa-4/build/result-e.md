@@ -1,7 +1,7 @@
 # 006 e — pohledy a dokončení pracovního v4
 
-- K8a: rozvinuté dvorní čelo od dílny k vjezdu a odsazený průmět T1. Členění 15 polí podle c1 (hlavní pole 1,811–2,713 m, pět úzkých polí v zalomení). Střecha v C–C +11,2829 m na vnějším líci zadní zdi, okap +6,80 m; D–D +9,4369 m u podpory štítu v rovině řezu; T1 +10,00/+13,00 m. [Regrese a otisk 9/9](e/k8a.log).
-- K8b: deset křížových oken se společným parapetem +4,65 m a nadpražím +6,25 m, tvarované konzoly, portál a dveře Š1 šířky 0,80 m, dveře dílny, kuchyně a skladu, průvlak +3,10 m a dva pilíře. Bez S1. [Regrese a otisk 9/9](e/k8b.log).
+- K8a: rozvinuté dvorní čelo od dílny k vjezdu a odsazený průmět T1. Členění 16 polí podle c1 (hlavní pole 1,811–2,713 m, pět úzkých polí v zalomení). Střecha v C–C +11,2829 m na vnějším líci zadní zdi, okap +6,80 m; D–D +9,4369 m u podpory štítu v rovině řezu; T1 +10,00/+13,00 m. [Regrese a otisk 9/9](e/k8a.log).
+- K8b: 11 křížových oken se společným parapetem +4,65 m a nadpražím +6,25 m, tvarované konzoly, portál a dveře Š1 šířky 0,80 m, dveře dílny, kuchyně a skladu, průvlak +3,10 m a dva pilíře. Bez S1. [Regrese a otisk 9/9](e/k8b.log).
 - K8c: západní pohled a rozvinutá čela; průjezd 3,85 m, patro čítárny o 0,80 m výš, dva komíny, požární zeď do +3,47 m, štíty +3,74 / +3,47 m. [Regrese a otisk 9/9](e/k8c.log).
 - K9: [pracovní v4](e/po.excalidraw), [světlý](e/po-nahled.png) a [tmavý](e/po-nahled-dark.png) náhled (RS 0,6); [dvůr](e/dvur-po.png), [předhradí](e/predhradi-po.png), [odtok před](e/odtok-pred.png)/[po](e/odtok-po.png) a [T1 před](e/t1-pred.png)/[po](e/t1-po.png) (RS 1,2). Před přidáním pohledů byla na jejich místě [prázdná plocha](e/dvur-pred.png). [Regrese a otisk 9/9](e/k9.log). Hlavní v4 v `maps/` nepřepsána.
 
@@ -10,17 +10,17 @@
 | # | Ověření |
 |---|---|
 | 1 | [Vstupní otisk](otisky-e.txt) a shoda všech devíti souborů po každém kroku. Řádky v1–v3 v README beze změny. |
-| 2 | [Kontrola](e/prekryvy-a-odtok.log): shodné srovnatelné výšky C–C, D–D a T1 v toleranci ±0,05 m. Hrázděná pole přebírají segmenty a dělení z c1; deset oken je v hlavních polích. |
+| 2 | [Kontrola](e/prekryvy-a-odtok.log): shodné srovnatelné výšky C–C, D–D a T1 v toleranci ±0,05 m. Hrázděná pole přebírají segmenty a dělení z c1; 11 oken je v hlavních polích. Počet ověřen z exportu: 17 sloupků vymezuje 16 polí. |
 | 3 | C–C: od čáry cimbuří +8,00 k horní hraně pultu +11,28 je vidět 3,28 m; střecha končí u vnitřního líce koruny, před ochozem. Stan T1 má půdorysný obrys z d, bez konstrukčního přesahu; pouze použité dvorní průměty, nikoli nový půdorys střech. |
 | 4 | [Dva shodné exporty](e/sha256.txt), SHA-256 `a883f571d9638bff70bd054bba7099d141ee88cd5d0a826ca8b1871d3796b75b`, stejný otisk v README. |
-| 5 | Oba náhledy existují. [Audit](e/prekryvy-a-odtok.log) uvádí všech 51 zděděných dotyků či překryvů obálek text–čára s ID a souřadnicemi; před úpravou 54, po ní žádný nový. Žádné překryvy text–text. Audit je konzervativní (celý rámeček, ne kresba znaků), vizuálně zkontrolovány nové pohledy v SVG náhledu. |
+| 5 | Oba náhledy existují. [Audit](e/prekryvy-a-odtok.log) uvádí všech 51 zbývajících dotyků či překryvů obálek text–čára s ID a souřadnicemi: 34 dvojic má oba prvky už ve v3, 17 obsahuje alespoň jeden prvek v4. Před dokončením e jich bylo 54, dokončení e žádnou dvojici nepřidalo. [Revize e2](result-e2.md) snížila počet na 50. Žádné překryvy text–text. Audit je konzervativní (celý rámeček, ne kresba znaků), vizuálně zkontrolovány nové pohledy v SVG náhledu. |
 | 6 | Níže je inventář všech 572 veřejných popisků. Pracovní „(předpoklad)“ zůstává u dvou určených popisků; odtok má „(návrh)“. |
 | 7 | Souhrn pod „Nové předpoklady“. |
 
 ### Drobnosti z revizí d-3 a f-4
 
 - T1: skutečný sklon ze souřadnic půdorysu a výšek stupňů je **46,848°** (0,2133 m na 0,20 m), symbol i poznámka ukazují 47°. Profil nášlapů zůstává v šikmém průmětu řezu. Kóta **2,21 m** je přímo u třetího nášlapu bez vynášení skrz zeď; „0,50 m“ u detailu je pod jeho měřítkem. Hnědá čárkovaná osa je v legendě.
-- Odtok: nový ohyb **(116; −241)**, u něj odstup osy od zdí **0,693 m**. Skluz má odstup od vnějšího líce koruny min. **0,657 m**; minimální odstup celé osy od zakreslených zdí také **0,657 m**. Krytý úsek **15,647 m**, spád **1,986–8,333 %**, dno **0,071–0,181 m** pod povrchem; skluz **2,097 m**, průměrné sklony dílů **12,752–65,767 %**. [Výpočet proti mřížce 008](e/prekryvy-a-odtok.log), nikoli hydraulické ověření.
+- Odtok: v souřadnicích Excalidraw (0,03 m/j.) ohyb **(428; −932)** zůstává, následující bod se z f-4 posunul **(472; −956) → (464; −964)** (v jednotkách náčrtu **(118; −239) → (116; −241)**). Lokální odstup u upraveného ohybu **0,693 m**, minimum celé osy **0,657 m**. Krytý úsek: **15,647 m v půdorysu**, **15,661 m po povrchu terénu**, **15,660 m po dně**. Hodnota ≈15,8 m z review je hrubý odečet (~525 j. místo 521,55 j.), nikoli rozdíl mezi půdorysem a terénem. Spád dna **1,986–8,333 %**, dno **0,071–0,181 m** pod povrchem; skluz **2,097 m v půdorysu**, průměrné sklony dílů **12,752–65,767 %**. [Přepočet e2](e2/kontrola.log), [ověření spádu a odstupů v e](e/prekryvy-a-odtok.log); nejde o hydraulické ověření.
 - Odkaz „k vnitřní bráně“ nekříží osu cesty. Šipka `e3-odtok-osa`/`e3-odtok-hrot` je skrytá pouze ve v4; vyústění svodu a v3 beze změny.
 
 ## Nové předpoklady

@@ -134,8 +134,8 @@ def _c5_draw():
     label("prizemi", 113, 1.9, "kuchyně", 5)
     label("nadvori", 67, -0.65, "nádvoří", 4)
     dim("kota-teren-vne", 218, -2.35, 205, _c5_terrain(205, 210)[0][1],
-        "terén po 007", right=True)
-    label("hradba", 194, 3.25, "hradba 007", 4.2)
+        "terén po zesílení hradby", right=True)
+    label("hradba", 194, 3.25, "hradba", 4.2)
     line("hradba-odkaz", [(192, 3), (180, 3), (co + 1, 3)], sw=0.6)
 
     label("kota-vazny-text", 105, 6.62, f"{height(tie)} vazný trám", 3.8)

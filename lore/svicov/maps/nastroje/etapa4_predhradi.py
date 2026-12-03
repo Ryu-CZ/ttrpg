@@ -113,7 +113,7 @@ E4B_GUARD_STAIR, E4B_GUARD_LANDING = e4b_stair(
     "e4b-strazce-schody", E4B_GUARD_XY, E4B_GUARD_START, E4B_GUARD_HEAD, E4B_GUARD_STEPS,
     E4B_GUARD_UP, e4b_half)
 EXTRA_TEXT.extend([
-    ("e4b-ctitarna-schody-t", 262, -38, "schody čítárny", 3, INK),
+    ("e4b-ctitarna-schody-t", 260, -33, "schody čítárny", 3, INK),
     ("e4b-strazce-schody-t", 243, 22, "schody strážce\n(předpoklad)", 3, INK),
 ])
 
