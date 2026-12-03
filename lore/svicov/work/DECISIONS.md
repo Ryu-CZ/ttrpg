@@ -265,3 +265,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 4. 12. 2026 — 010a-2 přijato (review-2: 0/1/3; H1 a M1–M3 přecházejí do 010b). Designer píše build-brief-b.
 
 ## 4. 12. 2026 — builder-010b spuštěn podle build-brief-b.md (titulky, odkazy, stopy řezů, šipky pohledů F–M). Nález designera pro 010c: pohledy 4.4 a 4.7 zrcadlově vůči titulku (Jih vlevo), oprava v etapa4_pohledy.py.
+
+## 4. 12. 2026 — uživatel (úkol až po 010b): v řezech jsou obranné zdi z vnější strany stupňovité (odsazené), což je z obranného hlediska chyba (útočníci by lezli). Vnější líc má být svislý nebo zkosený (úkos/talus); dohledat románskou praxi a opravit. = úkol 011, zadat po dokončení 010b (a 010c).
