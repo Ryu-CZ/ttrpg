@@ -191,3 +191,6 @@ Uživatel: uvnitř nemusí být věžičky, stačí vnitřní schodiště v budo
 
 ## Pauza práce do obnovení Codex limitu (2026-12-02 23:05, uživatel)
 Všichni agenti pozastaveni (designer, builder-d1a, d1b, d2 přerušeni Escape; researcher zastaven). Codex sol limit: obnova 3. 12. 2026 1:10. Časovač 1:17 obnoví práci a provede evaluaci a rozdělení práce i na ChatGPT modely v pi (pokyn uživatele). Rozpracované: brief d1a/d1b/d2 (moduly rezy_c, rezy_d, t1), brief f (vnitřní schody místo S1) u designera.
+
+## Codex zpět, evaluace a rozdělení práce (2026-12-03 01:17)
+Codex sol funguje (probe ok), cron 5dda9276 smazán. Evaluace: Claude buildery d1a/d1b/d2 byly přerušeny před zápisem čehokoli (git čistý) → nahrazeny třemi paralelními pi buildery `openai-codex/gpt-6.2-sol --thinking medium` (každý vlastní modul rezy_c / rezy_d / t1). Designer (brief f) zůstává Claude – návrh a prosa. Reviewer zůstává nativní Claude (jiná rodina než builder; výjimka pro Claude buildery končí). Brief f půjde pi builderovi. Výzkum referencí: jen na vyžádání, Claude sonnet subagent, ne haiku (slabé výsledky). Pozor na spotřebu: 3 sol paralelně; při opětovném limitu zpět na Claude buildery.
