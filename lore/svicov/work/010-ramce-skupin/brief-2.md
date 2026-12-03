@@ -1,0 +1,15 @@
+# 010 — doplněk: čitelnost celého listu a vedení oka (designer)
+
+Uživatel: „obecně se zamysli nad čitelností celého vizuálu a o tom, jak cestují oči po ploše, aby nebylo čtení namáhavé, ale zároveň logicky seřazené.“
+
+Rámečky skupin z `navrh.md` jsou jen jedna část. Posuď celý list v4 (po 009, varianta A potvrzená uživatelem; mapa se nehýbe) jako čtenář, který ho otevře poprvé, a navrhni úpravy. Přidej do `navrh.md` nový oddíl „Čitelnost a vedení oka“ a případně uprav oddíl 5 (polohy), pokud to rozložení vyžaduje.
+
+Zkoumej (každé zjištění podlož číslem nebo pohledem na `maps/svicov-plan-v4-etapa4-nahled.png`, RS=0.6 a zvětšený výřez):
+1. **Vstupní bod a pořadí.** Kam oko padne první, kudy jde dál (Z-vzor / po sloupcích / po řádcích). Sedí to s pořadím etap 0–1 → 2 → 3 → 4? Etapa 3 se čte po sloupcích, etapa 4 po řádcích: nepleť to oko? Nemá se sjednotit?
+2. **Hierarchie.** Nadpis etapy → titulek náhledu → popisky. Poměr velikostí písma při pohledu z dálky i zblízka (kolik px má titulek při celkovém náhledu 4431 px široký).
+3. **Prázdnota a hustota.** Volné pásy kolem mapy (~1260 j. nad ní, pravý dolní roh) vs. husté sloupce etapy 3. Dá se něco rozumně přesunout/zarovnat, bez přesunu mapy? Např. společný zarovnaný okraj, stejné šířky sloupců, stejné výšky řad.
+4. **Orientační pomůcky.** Je užitečné: číslování skupin, malý „čtecí klíč“ (miniatura rozložení se šipkou pořadí), odkaz u mapy na etapy, rejstřík náhledů v prázdném místě? Navrhni jen to, co se vejde do černobílého stylu výkresu a nepřidá šum. U každé pomůcky uveď cenu (počet prvků, místo) a zda je nutná.
+5. **Vazba mapa ↔ náhledy.** Jak čtenář najde, kde v půdorysu leží řez/pohled (popisky řezů, značky řezů v mapě se shodným označením)? Co chybí?
+6. **Šum.** Co ubírá čitelnosti (příliš mnoho rámečků do sebe, příliš silné čáry, příliš malé písmo v pohledech).
+
+Výstup: oddíl v `navrh.md`, doporučení seřazené podle přínosu/ceny, a které z nich patří do jednoho builder kroku (010a) a co by byla samostatná práce. Nic nestav. Po dokončení: herdr agent prompt master 'designer: 010 čitelnost hotovo'.
