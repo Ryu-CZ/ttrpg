@@ -226,3 +226,6 @@ review-d-3: 0 blocking/hurts, 4 minor (úhel 56° vs 58° schodů, vynášecí �
 
 ## 2026-12-03 – f2 přijato
 Opravy review-f-1 (popisky, plochy bez otvorů, odvodnění Š1 žlábek – návrh záznamu pro ASSUMPTIONS v result-f2.md). Kolo 2 revize f.
+
+## 2026-12-03 – f3 přijato
+Odvodnění nádvoří u Š1: návrh krytého odtoku G2→G1 (předpoklad, ASSUMPTIONS 006-A? – zapíše designer, text v result-f3.md). Kolo 3 revize f.

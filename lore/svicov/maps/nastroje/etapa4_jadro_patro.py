@@ -260,9 +260,10 @@ def _p2draw():
                      ("jih", ((E4_KUCH_OTVOR, -e4_kuch_hw), (E4_KUCH_OTVOR, e4_kuch_hw))),
                      ("vychod", ((0.8 * M1, e4_kuch_hw), (E4_KUCH_OTVOR, e4_kuch_hw)))):
         _p2l(f"e4-p2-schody-zabradli-{tag}", [e4_kuch_xy(*p) for p in pts], sw=2.0)
+    ram = 0.12 * M1
     _p2l("e4-p2-schody-poklop", [e4_kuch_xy(s, w) for s, w in (
-        (0.12 * M1, -e4_kuch_hw + 1), (E4_KUCH_OTVOR - 1, -e4_kuch_hw + 1),
-        (E4_KUCH_OTVOR - 1, e4_kuch_hw - 1), (0.12 * M1, e4_kuch_hw - 1))],
+        (ram, -e4_kuch_hw + ram), (E4_KUCH_OTVOR - ram, -e4_kuch_hw + ram),
+        (E4_KUCH_OTVOR - ram, e4_kuch_hw - ram), (ram, e4_kuch_hw - ram))],
         sw=0.8, style="dashed", closed=True)
     x, y = e4_kuch_xy(E4_KUCH_OTVOR - 0.35 * M1, -e4_kuch_hw)
     _p2t("e4-p2-schody-poklop-t", x - 13, y, "poklop", 3.2)
@@ -334,8 +335,7 @@ def _p2draw():
                             ("tri", tri, f"knihy\n{f0(areas['tri'])} m²", 3.2)):
         x, y = rp(g)
         if id_ == "chodba":
-            hb = hole.bounds
-            x, y = hb[2] + 3 + 12, (hb[1] + hb[3]) / 2 + 4         # vpravo od schodů, ne přes ně
+            x, y = 147, -155  # mezi šikmými čarami chodby, vpravo od otvoru
         if id_ == "sklad":
             y -= 3
         if id_ == "tri":
@@ -345,9 +345,8 @@ def _p2draw():
     _p2t("e4-p2-t-t1", 196, -243, "nad ním T1:\npříčné dveře +7,0", 3.0)
     _p2t("e4-p2-t-vschody", 190.5, -226, "schody\n+3,8→+7", 2.6)
     _p2t("e4-p2-t-g2", 150, -249, "zeď G2 s dveřmi", 3.2)
-    _p2t("e4-p2-t-k3", 143, -182, "požární zeď K3", 3.2)
-    x, y = e4_sachta_xy(e4_sachta_strana / 2, e4_sachta_vne)
-    _p2t("e4-p2-t-sachta", x + 2, y - 12, "schody\nz nádvoří", 3.2)
+    _p2t("e4-p2-t-k3", 138, -178.4, "požární zeď K3", 3.2)
+    _p2t("e4-p2-t-sachta", 143, -189, "schody\nz nádvoří", 3.2)
     _p2t("e4-p2-t-ochoz", 76, -326, "ochoz na koruně hradby +7,0", 3.6)
     _p2t("e4-p2-t-ochoz-sz", 72, -299, "ochoz pokračuje\nk SZ křídlu", 2.8)
     _p2t("e4-p2-t-ochoz-j", 90, -45, "ochoz pokračuje k dílně\n(mimo výřez)", 2.8)
@@ -357,7 +356,8 @@ def _p2draw():
     _p2l("e4-p2-leg-zem", [(tx, ty), (tx + 20, ty)], sw=0.6, style="dashed", color=P2_GREY)
     _p2t("e4-p2-leg-zem-t", tx + 24, ty - 2.5, "přízemí (orientace)", 3.2)
     _p2t("e4-p2-leg-plochy", tx, ty + 6, "plochy bez otvorů", 3.2)
-    sby = ty + 20
+    _p2t("e4-p2-leg-poklop", tx, ty + 12, "poklop dosedá do rámu širokého 0,12 m", 3.2)
+    sby = ty + 28
     _p2l("e4-p2-meritko", [(tx, sby), (tx + 5 * M1, sby)], sw=2.0)
     for k in range(6):
         _p2l(f"e4-p2-meritko-{k}", [(tx + M1 * k, sby - 2.5), (tx + M1 * k, sby + 2.5)], sw=1.0)
