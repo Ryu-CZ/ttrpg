@@ -1,4 +1,4 @@
-"""Rozmístění náhledů v4 (010a–b), v jednotkách po zvětšení 4×."""
+"""Rozmístění v4 (010a–b, 012), v jednotkách po zvětšení 4×."""
 
 _E4_LAYOUT = (
     ("01", "Etapa 0–1", (("t-ramec", -912, -4408),)),
@@ -93,6 +93,140 @@ def _e4_bounds(e):
     return x, y, x + e["width"], y + e["height"]
 
 
+_E4_L1 = {
+    "e4-p2-ramec": (3776, 2224), "e4-c5-ramec": (4768, 2224),
+    "e4-t1-frame": (6144, 2224), "e4-pohled-dvur-ramec": (3776, 3776),
+    "e4c-ramec": (5617, 3776), "d-ramec": (3776, 4951),
+    "e4-pohled-predhradi-ramec": (5115, 4951),
+}
+
+
+def _e4_inside(outer, inner):
+    l, t, r, b = outer
+    x0, y0, x1, y1 = inner
+    return l <= x0 <= x1 <= r and t <= y0 <= y1 <= b
+
+
+def _e4_clip_segment(a, b, box):
+    # Interval parametru segmentu uvnitř obou souřadnicových pásem.
+    start, end = 0, 1
+    for p, q, lo, hi in zip(a, b, box[:2], box[2:]):
+        if p == q:
+            if not lo <= p <= hi:
+                return None
+        else:
+            u, v = sorted(((lo - p) / (q - p), (hi - p) / (q - p)))
+            start, end = max(start, u), min(end, v)
+    if start < end:
+        return tuple(tuple(round(p + s * (q - p), 2) for p, q in zip(a, b))
+                     for s in (start, end))
+
+
+def _e4_clip_line(e, window):
+    assert e["type"] == "line" and e["id"].startswith(("vrst-", "e-reka-1")), e["id"]
+    points = [(round(e["x"] + x, 2), round(e["y"] + y, 2)) for x, y in e["points"]]
+    parts = []
+    current = None
+    for a, b in zip(points, points[1:]):
+        if a == b:
+            continue
+        clipped = _e4_clip_segment(a, b, window)
+        if clipped is None or clipped[0] == clipped[1]:
+            current = None
+            continue
+        start, end = clipped
+        if current is None or current[-1] != start:
+            current = [start]
+            parts.append(current)
+        current.append(end)
+        if end != b:
+            current = None
+    for i, part in enumerate(parts):
+        x, y = part[0]
+        xs, ys = zip(*part)
+        yield dict(e, id=e["id"] if not i else f'{e["id"]}-o{i + 1}',
+                   index=e["index"] if not i else f'{e["index"]}V{i}',
+                   x=x, y=y, width=round(max(xs) - min(xs), 2),
+                   height=round(max(ys) - min(ys), 2),
+                   points=[[round(px - x, 2), round(py - y, 2)] for px, py in part])
+
+
+def _e4_move(e, dx, dy):
+    e["x"] = round(e["x"] + dx, 2)
+    e["y"] = round(e["y"] + dy, 2)
+
+
+def _e4_l1(els, by_id, scale):
+    window = tuple(v * scale for v in (-912, -1832, 3488, 4528))
+    old_map = tuple(v * scale for v in (-992, -1912, 1800, 3604))
+    frames = []
+    for key, _, members in _E4_LAYOUT:
+        for ident, _, _ in members:
+            if ident in _E4_MERGED:
+                continue
+            l, t, r, b = _e4_bounds(by_id[ident])
+            if key == "4":
+                x, y = _E4_L1[ident]
+                dx, dy = x * scale - l, y * scale - t
+            else:
+                dx, dy = (1540 * scale if key == "3" else 0), 0
+            pad = 8 * scale
+            frames.append(((l - pad, t - pad, r + pad, b + pad), dx, dy))
+
+    bar_x = by_id["m-meritko"]["x"]
+    ticks = {n: by_id[f"m-meritko-{n}"]["x"] for n in (0, 5, 10)}
+    result, map_boxes = [], []
+    for e in els:
+        ident = e["id"]
+        l, t, r, b = _e4_bounds(e)
+        center = ((l + r) / 2, (t + b) / 2) * 2
+        views = [(dx, dy) for box, dx, dy in frames if _e4_inside(box, center)]
+        assert len(views) <= 1, (ident, views)
+        if views:
+            assert not ident.startswith(("leg", "m-meritko", "e4-rejstrik")), ident
+            _e4_move(e, *views[0])
+            result.append(e)
+            continue
+        if ident.startswith(("leg", "m-meritko")):
+            if ident == "leg-titul":
+                _e4_text(e, "Svícov – půdorys v4: etapa 4 (měřítko 2× větší než u řezů a pohledů)",
+                         e["fontSize"])
+            if ident.startswith("m-meritko"):
+                if e["type"] == "text":
+                    tick = ticks[int(ident.removeprefix("m-meritko-t"))]
+                    e["x"] = bar_x + 2 * (tick - bar_x) - e["width"] / 2
+                else:
+                    e["x"] = bar_x + 2 * (e["x"] - bar_x)
+                    e["width"] *= 2
+                    e["points"] = [[2 * x, y] for x, y in e["points"]]
+            _e4_move(e, -112 * scale, 2492 * scale)
+        elif ident.startswith("e4-rejstrik"):
+            _e4_move(e, 176 * scale, 7740 * scale)
+        else:
+            assert _e4_inside(old_map, center), (ident, center)
+            for k in ("x", "y", "width", "height"):
+                e[k] = round(2 * e[k], 2)
+            _e4_move(e, 848 * scale, 1608 * scale)
+            if e.get("points"):
+                e["points"] = [[round(2 * x, 2), round(2 * y, 2)] for x, y in e["points"]]
+            if e["type"] == "text":
+                w, h = e["width"], e["height"]
+                tower = ident == "MzTsiKBz0AsC11sm4P0VU"
+                _e4_text(e, None, 128 * scale if tower else 2 * e["fontSize"])
+                if tower:
+                    _e4_move(e, (w - e["width"]) / 2, (h - e["height"]) / 2)
+            if not _e4_inside(window, _e4_bounds(e)):
+                cropped = list(_e4_clip_line(e, window))
+                result.extend(cropped)
+                map_boxes.extend(_e4_bounds(part) for part in cropped)
+                continue
+        result.append(e)
+        # Nula je vystředěná na levém dílku a zasahuje jen do vnitřního odsazení rámu.
+        if ident != "m-meritko-t0":
+            map_boxes.append(_e4_bounds(e))
+    return result, map_boxes
+
+
 def POST_LAYOUT(els):
     by_id = {e["id"]: e for e in els}
     scale = SC / 4
@@ -106,7 +240,6 @@ def POST_LAYOUT(els):
             regions.append((box, tx * scale - box[0], ty * scale - box[1]))
 
     # Každý prvek posuzuj jednou v původních zdrojových oblastech.
-    map_boxes = []
     for e in els:
         x0, y0, x1, y1 = _e4_bounds(e)
         for (l, t, r, b), dx, dy in regions:
@@ -114,8 +247,6 @@ def POST_LAYOUT(els):
                 e["x"] = round(e["x"] + dx, 2)
                 e["y"] = round(e["y"] + dy, 2)
                 break
-        else:
-            map_boxes.append((x0, y0, x1, y1))
 
     index = els[-1]["index"]
     els[:] = [e for e in els if e["id"] not in _E4_MERGED]
@@ -153,10 +284,17 @@ def POST_LAYOUT(els):
     by_id["e3-vetrani-t"]["y"] += 18 * scale
     by_id["e3-sklad-t"]["y"] += 23 * scale  # Místo pro D pod hrotem, mimo šrafu.
 
+    annotations = []
+    _e4_annotations(annotations, scale, index)
+    els[:], map_boxes = _e4_l1(els + annotations, by_id, scale)
+    # Anotace se počítají před rámy, ale kreslí se nad nimi (až po jejich indexech).
+    annotations = els[-len(annotations):]
+    del els[-len(annotations):]
+
     groups = [(key, title, [_e4_bounds(by_id[ident]) for ident, _, _ in frames
                             if ident not in _E4_MERGED])
               for key, title, frames in _E4_LAYOUT]
-    groups.append(("m", "Půdorys", map_boxes))
+    groups.append(("m", "Půdorys (2× větší měřítko)", map_boxes))
     group_frames = []
     pad = 80 * scale
     for (key, title, boxes), suffix, frame_suffix in zip(groups, ("W", "X", "Y", "Z", "ZV"), "WXYZa"):
@@ -171,7 +309,7 @@ def POST_LAYOUT(els):
                                     [(gap_r, t), (r, t), (r, b), (l, b), (l, t), (gap_l, t)],
                                     index + "Z" + frame_suffix, None, color="#868e96", sw=2))
     els.extend(group_frames)
-    _e4_annotations(els, scale, index)
+    els.extend(annotations)
 
 
 _E4_MARKS = (
