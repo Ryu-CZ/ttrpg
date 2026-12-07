@@ -420,6 +420,13 @@ _vault = Rp([(_va - (53 - _ci) / 2 * math.cos(math.pi * k_ / _n), 1.8 + 1.6 * ma
 _vmid = (LS_IY + 53) / 2                                           # leader point of the widened crown
 _ra_wall, _ra_toe = (curtain_section(Rv, lambda v: P(LS_U, v), _co, _ci, H_FOOT, H_WALL, 4.5)
                      if CURTAIN_VIEWS else (Rr(_co, H_FOOT, _ci, H_WALL), _co))
+if CURTAIN_PROFILE == "prikos":
+    # A–A řeže pilíř; krytí mezi pilíři za řezem je proto čárkované.
+    _cover = curtain_cover(_co, _uw, H_WALL)
+    L("r-kryti-za-rezem", [Rv(*p) for p in (_cover[0], _cover[2])], sw=0.85, style="dashed")
+    L("r-kryti-odkaz", [Rv(_co - 12, 5.65), Rv(_co - 7, 5.65),
+                       Rv((_co + _uw)/2, (H_WALL + _cover[2][1])/2)], sw=0.6)
+    EXTRA_TEXT.append(("r-kryti-popis", *Rv(_co - 70, 5.85), "Za řezem: krytí 60° mezi pilíři", 3.2, INK))
 NEW_BODIES += [
     ("rez4b-hradba", _ra_wall, 'empty'),
     ("rez4b-nadezdeni", Rr(_uw, H_WALL, _ci, H_EAVE).difference(_pkw), 'solid'),   # outer face assumed
@@ -481,7 +488,8 @@ if CURTAIN_VIEWS:
     _ra_line = curtain_ground_line(lambda v: P(LS_U, v), _ra_toe - 6.5, _ra_toe)
     LS_GW = _ra_line[-1][1]
     _RL("r-teren-zapad", _ra_line, sw=1.5)
-    curtain_dimensions("r", Rv, _co, _ci, _ra_toe, 4.5, -3.25)
+    curtain_dimensions("r", Rv, _co, _ci, _ra_toe, 4.5, -3.25,
+                       z_toe=curtain_height(P(LS_U, _ra_toe)))
 else:
     _RL("r-teren-zapad", [(_co - 20, LS_GW), (_co, LS_GW)])
 _RL("r-teren-dvur", [(70 + _m(0.6), 0.0), (94, 0.0)])
@@ -656,13 +664,16 @@ _r16_wy = unary_union([_r16_win(c_, 52, 63) for c_ in CENT])
 _r16_slot = _Up([(52, r16_gut(52) - 0.04), (63, r16_gut(63) - 0.04), (63, r16_gut(63) + 0.12), (52, r16_gut(52) + 0.12)])
 if CURTAIN_VIEWS:
     _r16_wall, _r16_toe = curtain_section(Uv, lambda v: P(R16_US, v), _r16o, _r16i, H_FOOT, H_WALL, 4.5, clip=UH0)
-    curtain_dimensions("u", Uv, _r16o, _r16i, _r16_toe, 4.5)
+    curtain_dimensions("u", Uv, _r16o, _r16i, _r16_toe, 4.5,
+                       z_toe=curtain_height(P(R16_US, _r16_toe)))
 else:
     _r16_wall = _Up([(_r16o, UH0), (_r16i, UH0), (_r16i, H_WALL), (_r16o, H_WALL)])
 NEW_BODIES += [
     ("rez16-hradba", _r16_wall.difference(_r16_ww), 'empty'),
     ("rez16-nadezdeni", _Up([(_r16w, H_WALL), (_r16i, H_WALL), (_r16i, r16_gut(_r16i)), (_r16w, r16_gut(_r16w))]
                             ).difference(_r16_ww), 'solid'),
+    *([("rez16-kryti", _Up(curtain_cover(_r16o, _r16w, H_WALL)), 'solid')]
+      if CURTAIN_PROFILE == "prikos" else []),
     ("rez16-zed-dvur", _Up([(53, UH0), (62, UH0), (62, H_EAVE), (53, H_EAVE)]
                            ).difference(unary_union([_r16_wy, _r16_slot])), 'solid'),
     ("rez16-lavka", _Up([(R16_LV0, H_SUP0 + 0.3), (R16_LV1, H_SUP0 + 0.3), (R16_LV1, H_SUP0 + 0.45),
@@ -1152,7 +1163,8 @@ if CURTAIN_VIEWS:
     _qb_xy = lambda n: _nwq(LQ_S, n)
     _qb_wall, _qb_toe = curtain_section(Qv, _qb_xy, LQ_CO, LQ_CI, H_FOOT, H_WALL, 5.0)
     _QL("q-teren-vne", curtain_ground_line(_qb_xy, _qb_toe - 17, _qb_toe), sw=1.5)
-    curtain_dimensions("q", Qv, LQ_CO, LQ_CI, _qb_toe, 5.0, -3.25)
+    curtain_dimensions("q", Qv, LQ_CO, LQ_CI, _qb_toe, 5.0, -3.25,
+                       z_toe=curtain_height(_qb_xy(_qb_toe)))
 else:
     _qb_wall = Qr(LQ_CO, H_FOOT, LQ_CI, H_WALL)
 NEW_BODIES += [
@@ -1505,12 +1517,14 @@ if CURTAIN_VIEWS:
     _zx_wall, _zx_toe = curtain_section(Zv, _zx_xy, DZ_UO, DZ_UI, H_FOOT, H_WALL, 5.0)
     _Zground = curtain_ground_line(_zx_xy, _zx_toe, _zx_toe + 14)
     L("x-teren-vne", [Zv(*h) for h in _Zground], sw=1.5)
-    curtain_dimensions("x", Zv, DZ_UO, DZ_UI, _zx_toe, 5.0, -1.65)
+    curtain_dimensions("x", Zv, DZ_UO, DZ_UI, _zx_toe, 5.0, -1.65, z_toe=_Zground[0][1])
 else:
     _zx_wall = Zr(DZ_UI, H_FOOT, DZ_UO, H_WALL)
 NEW_BODIES += [
     ("rez6-hradba", _zx_wall, 'empty'),
     ("rez6-nadezdeni", Zr(DZ_UI, H_WALL, DZ_UN, DZ_EAVE), 'cross'),
+    *([("rez6-kryti", Polygon([Zv(*p) for p in curtain_cover(DZ_UO, DZ_UN, H_WALL)]), 'cross')]
+      if CURTAIN_PROFILE == "prikos" else []),
     ("rez6-celni-zed", Zr(E_GABLE, DZ_FOUND, DU_FR1, DZ_EAVE), 'cross'),
 ]
 def _ZL(id_, pts_, **kw_): L(id_, [Zv(*p_) for p_ in pts_], **kw_)

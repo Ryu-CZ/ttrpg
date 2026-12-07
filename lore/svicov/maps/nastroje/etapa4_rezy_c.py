@@ -70,7 +70,6 @@ def _c5_draw():
     west_in, _ = bounds(KIT3_IN)
     ci, co = bounds(CURTAIN_CROWN)
     foot = curtain_face(lambda x: (x, C5_Y), co + 20, ci, added_only=True)
-    mid = (co + foot) / 2
 
     # Čelo patra měříme přímo z čar výřezu c1. Hrázdění se tu řeže šikmo,
     # takže jeho 0,20 m a převis 0,45 m mají v řezu delší průmět.
@@ -97,13 +96,12 @@ def _c5_draw():
     label("nadpis", -26, 15.6, "C–C  |  příčný řez kuchyní", 6.4)
     label("podnadpis", -26, 14.2, "ZÁPAD → VÝCHOD  ·  y = −136 j.  ·  ±0,00 = nádvoří u studny", 4.2)
 
-    # Stejný stupňovitý profil 007 jako B–B; pata je změřena v nové geometrii.
+    # Stejný profil jako B–B; pata je změřena v půdorysu.
     terrain_toe = _c5_terrain(foot, 210)[0][1]
     foundation = min(H_FOOT, terrain_toe - 0.2)
     footing_step = [(co, H_FOOT), (co, foundation)] if foundation < H_FOOT else []
-    curtain = [(ci, H_FOOT), *footing_step, (foot, foundation),
-               (foot, 2.5 - CURTAIN_COVER_DROP), (mid, 2.5),
-               (mid, 5 - CURTAIN_COVER_DROP), (co, 5), (co, H_WALL), (ci, H_WALL)]
+    curtain = [(ci, H_FOOT), *footing_step, *curtain_outer(co, foot, foundation, terrain_toe, 5),
+               (co, H_WALL), (ci, H_WALL)]
     NEW_BODIES.extend([
         ("e4-c5-hradba", polygon(curtain), "empty"),
         ("e4-c5-dvorni-zed", polygon(corners(west, west_in, H_FOOT, soffit)), "empty"),
@@ -164,8 +162,12 @@ def _c5_draw():
         line(f"sirka-{k}", [(x, walk_dim - 0.18), (x, walk_dim + 0.18)], sw=0.8)
     dim("kota-sirka", 194, 8.7, merlon_in, walk_dim,
         f"{clear * wall_cos:.2f}".replace(".", ",") + " m kolmo · úzké místo, průchod", right=True)
-    for k, (x, z) in enumerate(((co, 5.0), (mid, 2.5))):
-        dim(f"kota-rimsa-{k}", 194, z - 0.35, x, z, height(z) + " římsa", right=True)
+    dim("kota-prikos", 197, 2.25, co, TALUS_TOP,
+        f"+2,50 horní hrana příkosu · ≈ {talus_angle(co, foot, terrain_toe):.0f}°", right=True)
+    line("kota-pata", [(ci, -4.25), (foot, -4.25)], sw=0.8)
+    for k, x in enumerate((ci, foot)):
+        line(f"kota-pata-{k}", [(x, -4.43), (x, -4.07)], sw=0.8)
+    label("kota-pata-text", (ci + foot) / 2 - 5, -4.5, f"{(foot-ci)*UNIT_M:.2f} m".replace(".", ","), 3.2)
 
     label("legenda", -26, -6.3,
           "Svislé šrafy: etapa 4   ·   hnědě: dřevo v řezu   ·   čárkovaně: cimbuří (tl. 0,30 m, předpoklad)", 4.1)

@@ -4,6 +4,7 @@ Souřadnice jsou v jednotkách náčrtu, výšky v metrech od nádvoří.
 """
 import os
 
+CURTAIN_PROFILE = "prikos"
 exec(open(os.path.join(os.path.dirname(os.environ["ETAPY"]), "etapa3.py")).read())
 
 PLAN_TITLE = "Svícov – půdorys v4: etapa 4 (1 jednotka náčrtu = 0,12 m)"

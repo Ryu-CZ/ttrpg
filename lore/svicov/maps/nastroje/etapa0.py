@@ -303,6 +303,8 @@ def _curtain_foot():
 
 # Old hill drawings without the elevation sample tile still reproduce from their terrain files.
 CURTAIN_VIEWS = bool(HILL and 'curtain_ground' in HILL)
+CURTAIN_PROFILE = globals().get("CURTAIN_PROFILE", "rimsy")
+TALUS_TOP = 2.5
 CURTAIN_COVER_DROP = 0.08  # m; high edge of each coping is at the dimensioned level
 _CURTAIN_ADDED = None
 
@@ -334,16 +336,30 @@ def curtain_face(xy, outside, inside, added_only=False):
     d_ = hit.distance(Point(a))
     return outside + math.copysign(d_, inside - outside)
 
+def curtain_outer(co, foot, founded, z_toe, upper):
+    """Outer section vertices from the foundation up to the vertical face."""
+    if CURTAIN_PROFILE == "prikos":
+        return [(foot, founded), (foot, z_toe), (co, TALUS_TOP)]
+    mid = (co + foot)/2
+    return [(foot, founded), (foot, 2.5-CURTAIN_COVER_DROP), (mid, 2.5),
+            (mid, upper-CURTAIN_COVER_DROP), (co, upper)]
+
+def talus_angle(co, foot, z_toe):
+    return math.degrees(math.atan2(TALUS_TOP - z_toe, abs(foot-co)*UNIT_M))
+
+def curtain_cover(co, raised, top):
+    """Triangular weathering over the exposed crown, with a 60° fall outward."""
+    return [(co, top), (raised, top), (raised, top + abs(raised-co)*UNIT_M*math.sqrt(3))]
+
 def curtain_section(view, xy, co, ci, bottom, top, upper, clip=None):
     """Return cut body and toe; section axes are in sketch units, heights in metres."""
     sign = math.copysign(1, co-ci)
     foot = curtain_face(xy, co + sign*25, ci, added_only=True)
     assert foot is not None, (co, ci, xy(co))
-    mid = (co + foot)/2
-    founded = min(bottom, curtain_height(xy(foot)) - 0.2)
-    profile = [(ci, bottom), (co, bottom), (co, founded), (foot, founded),
-               (foot, 2.5-CURTAIN_COVER_DROP), (mid, 2.5),
-               (mid, upper-CURTAIN_COVER_DROP), (co, upper), (co, top), (ci, top)]
+    z_toe = curtain_height(xy(foot))
+    founded = min(bottom, z_toe - 0.2)
+    profile = [(ci, bottom), (co, bottom), (co, founded),
+               *curtain_outer(co, foot, founded, z_toe, upper), (co, top), (ci, top)]
     body = Polygon([view(*p) for p in profile])
     if clip is not None:
         body = body.intersection(Polygon([view(x, h) for x, h in
@@ -355,16 +371,33 @@ def curtain_ground_line(xy, a, b):
     n = max(1, math.ceil(abs(b-a)))
     return [(x, curtain_height(xy(x))) for x in (a+(b-a)*i/n for i in range(n+1))]
 
-def curtain_dimensions(prefix, view, co, ci, foot, upper, hdim=None):
-    """Dimensions at the high edge of the coping; the low edge slopes outward."""
+def curtain_dimensions(prefix, view, co, ci, foot, upper, hdim=None, *, z_toe=None):
+    """Label the coping or talus and keep the original thickness dimension."""
     sign = math.copysign(1, co-ci)
-    for k, (h, face) in enumerate(((upper, co), (2.5, (co+foot)/2))):
-        if hdim is None and k: break                     # cropped cut shows only the upper setback
-        a, b = face + sign*5, face + sign*9
-        L(f"{prefix}-rimsa-kota-{k}", [view(face, h), view(a, h), view(b, h)], sw=0.65)
-        tx, ty = view(b, h)
-        EXTRA_TEXT.append((f"{prefix}-rimsa-popis-{k}", tx-8 if sign < 0 else tx+1, ty-5,
-                           f"+{h:.1f}".replace('.', ','), 3.2, INK))
+    if CURTAIN_PROFILE == "prikos":
+        angle = talus_angle(co, foot, z_toe)
+        text = f"+2,50 horní hrana příkosu\n≈ {angle:.0f}°"
+        if hdim is None:  # R1-6 starts above the talus; do not extend the cut or draw a false leader.
+            tx, ty = view(co, 3.5)
+            tx -= 64
+            ty += 7
+            text += " · pod výřezem"
+        else:
+            b = co + sign*17
+            h = TALUS_TOP if sign < 0 else TALUS_TOP + 0.9  # Rychta: nad odkazem ke kamnům
+            L(f"{prefix}-prikos-kota", [view(co, TALUS_TOP), view(b-sign*5, h), view(b, h)], sw=0.65)
+            tx, ty = view(b, h)
+            tx += -49 if sign < 0 else 2
+            ty -= 5
+        EXTRA_TEXT.append((f"{prefix}-prikos-popis", tx, ty, text, 3.2, INK))
+    else:
+        for k, (h, face) in enumerate(((upper, co), (2.5, (co+foot)/2))):
+            if hdim is None and k: break                 # cropped cut shows only the upper setback
+            a, b = face + sign*5, face + sign*9
+            L(f"{prefix}-rimsa-kota-{k}", [view(face, h), view(a, h), view(b, h)], sw=0.65)
+            tx, ty = view(b, h)
+            EXTRA_TEXT.append((f"{prefix}-rimsa-popis-{k}", tx-8 if sign < 0 else tx+1, ty-5,
+                               f"+{h:.1f}".replace('.', ','), 3.2, INK))
     if hdim is not None:
         L(f"{prefix}-pata-kota", [view(foot, hdim), view(ci, hdim)], sw=0.8)
         for k, x in enumerate((foot, ci)):
@@ -401,7 +434,8 @@ def FINISH_PLAN():
     elif RIVER: rows.append(("potok", "dravý potok (bystřina, vyhloubila západní sráz)"))
     if HILL:
         _draw_curtain_foot()
-        rows.append(("koruna", "líc koruny hradby (nad římsami)"))
+        rows.append(("koruna", "líc hradby nad příkosem (horní hrana příkosu)"
+                     if CURTAIN_PROFILE == "prikos" else "líc koruny hradby (nad římsami)"))
     x0, ya = LEGEND_ANCHOR
     y0 = ya + 51 + 12 * len(EXTRA_LEGEND)
     for j, (lid, txt) in enumerate(rows):
@@ -426,6 +460,9 @@ def FINISH_PLAN():
                        ("m-meritko-t10", SBX + 10 * M1 - 3, SBY + 4, "10 m", 5, INK)])
     if HILL:
         EXTRA_TEXT.append(("leg-teren-007", x0, SBY + 19,
-            "Pata hradby je zesílena směrem ven; terén u paty byl upraven.\n"
-            "Výjimka u G1: příjezd k bráně zůstává rovný.\n"
-            "Podrobnosti a měření: 007.", 6, INK))
+            ("Pata zesílena ven, terén upraven; u G1 zůstává rovný příjezd.\n"
+             "Příkos: tvar je návrh, statika neověřena. v1–v3 ukazují starší kresbu s římsami."
+             if CURTAIN_PROFILE == "prikos" else
+             "Pata hradby je zesílena směrem ven; terén u paty byl upraven.\n"
+             "Výjimka u G1: příjezd k bráně zůstává rovný.")
+            + "\nPodrobnosti a měření: 007.", 6, INK))

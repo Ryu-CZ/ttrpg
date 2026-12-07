@@ -81,10 +81,14 @@ if HILL:    # section along the entrance axis TC + RD*x (metres); the curtain wa
             return _projected_toe_line(a, -RO-6.0)[:-1] + _bottom
         _merlons = CUR.intersection(srect(-RO-6.0, H_F1, -RO, H_F1+1.1))
         CUR = Polygon([Sv(x, h) for x, h in _bottom] + [Sv(-RO, H_F1), Sv(-RO-6, H_F1)]).union(_merlons)
-        for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
-            for j, h in enumerate((2.5, 5.0)):
-                L(f"t-rimsa-{j}-{k}", [Sv(x, h+edge) for x in (-RO-6, -RO)], sw=0.8)
-        EXTRA_TEXT.append(("t-rimsa-popis", *Sv(-RO - 6, 1.65), "římsy +2,5 a +5,0", 3.2, INK))
+        if CURTAIN_PROFILE == "prikos":
+            L("t-hradba-prikos", [Sv(x, TALUS_TOP) for x in (-RO-6, -RO)], sw=0.8)
+            EXTRA_TEXT.append(("t-prikos-popis", *Sv(-RO - 6, 1.65), "příkos do +2,50", 3.2, INK))
+        else:
+            for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
+                for j, h in enumerate((2.5, 5.0)):
+                    L(f"t-rimsa-{j}-{k}", [Sv(x, h+edge) for x in (-RO-6, -RO)], sw=0.8)
+            EXTRA_TEXT.append(("t-rimsa-popis", *Sv(-RO - 6, 1.65), "římsy +2,5 a +5,0", 3.2, INK))
     else:
         GTC, GTC_LINE = GT, GT_LINE
         CUR = CUR.intersection(Polygon([Sv(x, h) for x, h in GT_LINE(-RO - 6.0, -RO)] +

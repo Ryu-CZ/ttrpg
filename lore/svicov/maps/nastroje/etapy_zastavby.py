@@ -268,13 +268,17 @@ if CURTAIN_VIEWS:
         return _lib_line(a, U0)[:-1] + _lib_ground + _lib_line(U1, b)[1:]
     ROM_E = unary_union([Polygon([Ev(u, h) for u, h in _lib_ground] +
                                  [Ev(U1, H_WALL), Ev(U0, H_WALL)])] + merl).difference(WINS_E)
-    for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
-        L(f"p-rimsa-spodni-{k}", [Ev(u, 2.5+edge) for u in (U0, U1)], sw=0.8)
-        L(f"p-rimsa-horni-{k}", [Ev(u, h+edge) for u, h in
-                                [(U0, 5), (TUR_C[0], 5), (TUR_C[0], 4.5),
-                                 (E_GABLE, 4.5), (E_GABLE, 5), (U1, 5)]], sw=0.8)
-    EXTRA_TEXT.append(("p-rimsa-popis", *Ev(U0 - 4, H_FOOT - 2.35),
-                       "Římsy: +2,5 a +5,0; pod okny +4,5 m", 3.2, INK))
+    if CURTAIN_PROFILE == "prikos":
+        L("p-hradba-prikos", [Ev(u, TALUS_TOP) for u in (U0, U1)], sw=0.8)
+        EXTRA_TEXT.append(("p-prikos-popis", *Ev(U0 - 4, H_FOOT - 2.35), "příkos do +2,50", 3.2, INK))
+    else:
+        for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
+            L(f"p-rimsa-spodni-{k}", [Ev(u, 2.5+edge) for u in (U0, U1)], sw=0.8)
+            L(f"p-rimsa-horni-{k}", [Ev(u, h+edge) for u, h in
+                                    [(U0, 5), (TUR_C[0], 5), (TUR_C[0], 4.5),
+                                     (E_GABLE, 4.5), (E_GABLE, 5), (U1, 5)]], sw=0.8)
+        EXTRA_TEXT.append(("p-rimsa-popis", *Ev(U0 - 4, H_FOOT - 2.35),
+                           "Římsy: +2,5 a +5,0; pod okny +4,5 m", 3.2, INK))
 elif HILL:    # the wall is visible down to the terrain at its outer face (same field and datum as the plan)
     GE, GE_LINE = ground('knihovna')
     ROM_E = Polygon([Ev(u, h) for u, h in GE_LINE(U0, U1)] + [Ev(U1, H_WALL), Ev(U0, H_WALL)])

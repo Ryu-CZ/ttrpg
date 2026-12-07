@@ -108,12 +108,18 @@ def _e4d_draw():
     text("title", 2754, 1711, "D–D  |  Vjezd  •  etapa 4", 7)
     text("sub", 2754, 1723, "Sever vlevo, jih vpravo • x = 150 j. • výšky od nádvoří ±0", 4.4)
 
-    mid = (co + foot)/2
-    founded = min(H_FOOT, z(foot)-.2)
-    draw("hradba", [(ci,H_FOOT),(co,H_FOOT),(co,founded),(foot,founded),
-                    (foot,2.5-CURTAIN_COVER_DROP),(mid,2.5),
-                    (mid,5-CURTAIN_COVER_DROP),(co,5),(co,H_WALL),(ci,H_WALL)],
+    z_toe = z(foot)
+    founded = min(H_FOOT, z_toe-.2)
+    draw("hradba", [(ci,H_FOOT),(co,H_FOOT),(co,founded),
+                    *curtain_outer(co, foot, founded, z_toe, 5), (co,H_WALL),(ci,H_WALL)],
          closed=True, sw=1.5)
+    L("d-kota-prikos", [view(co, TALUS_TOP), (2827, 1832), (2811, 1832)], sw=.6)
+    text("kota-prikos-t", 2754, 1829,
+         f"+2,50 horní hrana příkosu\n≈ {talus_angle(co, foot, z_toe):.0f}°", 3.8)
+    draw("kota-pata", [(foot, -4.1), (ci, -4.1)], sw=.8)
+    for k, y in enumerate((foot, ci)):
+        draw(f"kota-pata-{k}", [(y, -4.28), (y, -3.92)], sw=.8)
+    text("kota-pata-t", *view((foot+ci)/2-5, -4.32), fmt((ci-foot)*UNIT_M)+" m", 3.2)
     box("cimburi", co, co+.30*M1, H_WALL, H_WALL+1, sw=1, style="dashed")
 
     # § 4: pult klesá napříč řezem k západnímu dvoru. V D–D je vidět jen jeho průnik.
