@@ -446,10 +446,12 @@ if CURTAIN_PROFILE == "prikos":
         ("r-kryti-nadezdeni-t", _dx + _dz * 0.53, _dy - _dz * 0.82, "nadezdění", 3.2, INK),
         ("r-kryti-koruna-t", _dx + _dz * 0.57, _dy + 2, "koruna", 3.2, INK),
     ]
-    _cx, _cy = Rv(_co - 2.0, H_WALL - 0.12)
-    L("r-kryti-krouzek", circle((_cx, _cy), 1.75, 24).exterior.coords, sw=0.75, closed=True)
-    L("r-kryti-odkaz", [(_cx - 1.75, _cy), (_cx - 12, _cy + 2.5),
-                       (LSX0 + 13, _cy + 2.5), (LSX0 + 13, LSY0 + 132)], sw=0.6)
+    _cx, _cy = Rv((_co + _uw) / 2, H_WALL + 0.36)          # ring around the coping itself
+    _cr = 11
+    _ox, _oy = Rv(_co, H_WALL - 0.12)
+    L("r-kryti-krouzek", circle((_cx, _cy), _cr, 32).exterior.coords, sw=0.75, closed=True)
+    L("r-kryti-odkaz", [(_cx - _cr * 0.8, _cy + _cr * 0.6), (_ox - 14, _oy + 2.5),
+                       (LSX0 + 13, _oy + 2.5), (LSX0 + 13, LSY0 + 132)], sw=0.6)
 NEW_BODIES += [
     ("rez4b-hradba", _ra_wall, 'empty'),
     ("rez4b-nadezdeni", Rr(_uw, H_WALL, _ci, H_EAVE).difference(_pkw), 'solid'),   # outer face assumed

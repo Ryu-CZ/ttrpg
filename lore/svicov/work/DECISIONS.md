@@ -289,3 +289,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 7. 12. 2026 — 011-2 sloučeno do v4, hash 395006bb6e349d04aafd888dda39bde27e92d8c9c5924166fbba03b0033f64b3; čeká review-2. Otevřené: krytí na +7 se u oken sálu přerušuje, ukončení a odvod vody u ostění nevyřešen (hrot okna +7,9, krytí do +7,73).
 
 ## 7. 12. 2026 — 011-3 (detail krytí v 3.1, výplň a okna v pohledech) sloučeno, hash 9aa4681f6a77f082c19fb01db779dec2c7d37a4fcbeaf39fb6fa832b2eb841c9; krátká kontrola review-3.
+
+## 7. 12. 2026 — 011 přijato (review-3: 0/1/2; H1 kroužek detailu opravil master, hash a01b7aac4d80cc77cc5587bd74f813c91ff2e4da990ea8783582c1b1e9e34428). M1, M2 detailu ponechány. Otevřené: ukončení krytí u ostění oken. Dál 012.
