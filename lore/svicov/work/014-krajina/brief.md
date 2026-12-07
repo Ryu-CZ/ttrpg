@@ -10,3 +10,5 @@ Spodní nádvoří v příjezdové části (předhradí) **smí a má být vůč
 
 ## Doplnění uživatele 2: volná ruka k terénu a vadám
 Podle referencí doupravit terén, aby vypadal reálněji: cesta od mostu k první bráně **smí** překonat větší výškový rozdíl; doladit tvar kopce ve zlomech (ostré/pilovité hrany); a **najít a odstranit divné díry v rozích hradby** a podobné vady na styku hradby, paty a skály. Do návrhu dej seznam míst (souřadnice, rendr).
+
+U každé úpravy terénu a cesty v navrh.md uveď, o kterou referenci se opírá; co oporu nemá, označ ODHAD.
