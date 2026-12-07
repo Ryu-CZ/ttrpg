@@ -1,12 +1,13 @@
 """Kontaktní list, samostatné pohledy zůstávají v out/."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter
 
-out = Path('out')
+out = Path('out/008' if os.environ.get('SVICOV_TEREN') == '008' else 'out')
 views = ('SZ', 'SV', 'JV', 'JZ', 'shora', 'nadvori', 'nadvori-jih', 'most')
 if all((out / (v + '.png')).exists() for v in views):
     sheet = Image.new('RGB', (1480, 4 * 548), '#eeeeee')

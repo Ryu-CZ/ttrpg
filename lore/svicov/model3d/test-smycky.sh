@@ -83,17 +83,18 @@ else:
     src=src.replace("    exec(Path('prekryvy.py')",mutations[case]+"\n    exec(Path('prekryvy.py')")
 p.write_text(src)
 PY
-    rm -f out/kontroly.txt
-    ./make.sh --kontrola > test.log 2>&1 || rc=$?
-    if (( rc == 0 )) || ! grep -Eq "$expected" out/kontroly.txt; then
+    local report=out/008/kontroly.txt
+    rm -f "$report"
+    ./make.sh --teren=008 --kontrola > test.log 2>&1 || rc=$?
+    if (( rc == 0 )) || ! grep -Eq "$expected" "$report"; then
         printf 'SELHAL test %s (rc %s)\n' "$case" "$rc" >&2
         tail -20 test.log >&2
         exit 1
     fi
     printf 'OK %s (rc %s)\n' "$case" "$rc"
-    grep -m1 -E "$expected" out/kontroly.txt
-    if [[ "$case" == "kóty" ]]; then grep -q '^CHYBA kóta špice věže:' out/kontroly.txt; fi
-    if [[ "$case" == "chybějící stavby + kvádr" ]]; then grep -q '^CHYBA ukotvení:.*Kvádr ve vzduchu' out/kontroly.txt; fi
+    grep -m1 -E "$expected" "$report"
+    if [[ "$case" == "kóty" ]]; then grep -q '^CHYBA kóta špice věže:' "$report"; fi
+    if [[ "$case" == "chybějící stavby + kvádr" ]]; then grep -q '^CHYBA ukotvení:.*Kvádr ve vzduchu' "$report"; fi
 }
 test_case 'kóty' '^CHYBA kóta koruna hradby:'
 test_case 'Rychta +3 m' '^CHYBA půdorys Rychta:'

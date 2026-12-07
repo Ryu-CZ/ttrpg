@@ -316,9 +316,18 @@ def save(panels=None):
     below['_rays']=[
         (xyz(*src('_along')(shopline.interpolate(t,normalized=True).coords[0],normal,12),z),
          [-normal[0],normal[1],0],3.0) for t,z in ((.1,4.4),(.17,4.48),(.22,4.35))]
-    (CACHE/'scena.json').write_text(json.dumps(dict(meshes=meshes, checks=checks, failed=failed,
-                                                   panels=panels or {}, anchors=below), separators=(',',':')))
+    (CACHE/'scena.json').write_text(json.dumps(dict(meshes=meshes, checks=checks, failed=bool(failed),
+                                                   panels=panels or {}, anchors=below,
+                                                   krajina=globals().get('krajina'),
+                                                   rohy=globals().get('corner_levels',[])), separators=(',',':')))
 
 if __name__ == '__main__':
     exec(Path('prekryvy.py').read_text())
+    from kamery import CORNERS_XY
+    corner_levels=[ground(x/U,-y/U) for x,y in CORNERS_XY]
+    if os.environ.get('SVICOV_TEREN') == '014':
+        env = globals().copy()
+        exec(Path('krajina.py').read_text(), env)
+        ground, krajina, failed = env['ground'], env['krajina'], env['failed']
+        panels = {}
     save(panels)

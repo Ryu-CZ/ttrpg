@@ -1,6 +1,6 @@
-Sítě: 279 objektů v 14 kolekcích
+Sítě: 330 objektů v 15 kolekcích
 Manifold (incidence hran): OK
-SHA256 geometrie: 2af72aadd3cbc282786af3c74fba5b9357ca700e1905b35aebf3169da255cb5e
+SHA256 geometrie: 0ebcda3af93f757da59af2e0cba7242a9cc24dca478484e3f254a655cffaedea
 Opěra 1: pata minus terén (hrany v lomech mřížky) max -0.339 m
 Opěra 2: pata minus terén (hrany v lomech mřížky) max -0.276 m
 Příkos od terénu po svislý líc: pata minus terén (hrany v lomech mřížky) max -0.271 m
@@ -125,7 +125,86 @@ OK rovina Pult nad branou – krytina: max odchylka 0.00000 m
 OK výška a sklon krytí A: 6.997 až 7.721 m; max chyba tangenty 0.0000
 OK výška a sklon krytí R1-6: 6.997 až 7.693 m; max chyba tangenty 0.0000
 OK výška a sklon krytí Rychta: 6.997 až 7.434 m; max chyba tangenty 0.0002
+OK Serpentina od řeky: 888.83 m; návrh max. 9.02 %, oblouky 2.60 %, min. R 9.00 m
+Serpentina od řeky: v ose sítě po ≤0,50 m max. 9.02 %, oblouky 3.97 %; max. odchylka výšky sítě od návrhu 0.045 m; nejstrmější vzorek v (61.53, -131.34)
+OK Serpentina od řeky – lomy sítě: 9.02 % v (94.00, -104.09), oblouky 4.06 % v (174.00, -18.54)
+OK Rampa k G1: 151.80 m; návrh max. 9.24 %, oblouky 2.60 %, min. R 6.00 m
+Rampa k G1: v ose sítě po ≤0,50 m max. 9.25 %, oblouky 2.75 %; max. odchylka výšky sítě od návrhu 0.002 m; nejstrmější vzorek v (27.30, 9.60)
+OK Rampa k G1 – lomy sítě: 9.64 % v (27.30, 9.66), oblouky 3.26 % v (38.88, 9.96)
+OK křížení rampy: průjezdný podhled 8.13 m
+OK rampa × stáje a vnější brána: 0.000 m² v půdorysu
+OK nádvoří nad hladinou v mostním profilu: 90.000 m
+OK osa vnější brána: rozdíl směru 0.000°, průchod 2.50 m
+OK osa G1: rozdíl směru 0.000°, průchod 2.00 m
+ODCHYLKA terén mezi rameny: max. 70.2°, 4562/8359 uzlů nad 35°.
+014 podloží: 58 základových sítí; přesné zlomy všech 10035 hran dolního víka a paty
+OK 014 pata Přístavek: max -0.221 m (461 hran)
+OK 014 pata Brána dole – ostění: max -0.233 m (300 hran)
+OK 014 pata Plášť sálu: max -0.234 m (1612 hran)
+OK 014 pata Přízemní stěny kuchyně a skladu: max -0.243 m (113 hran)
+OK 014 pata Příkos od terénu po svislý líc: max -0.251 m (181 hran)
+OK 014 pata sklad vychodni podpora: max -0.255 m (229 hran)
+OK 014 pata Koruna hradeb jádra: max -0.256 m (2385 hran)
+OK 014 pata Stáje a schodišťová přístavba: max -0.267 m (584 hran)
+OK 014 pata Opěrná zeď předhradí 4: max -0.270 m (109 hran)
+OK 014 pata Dílna – boční a zadní plášť: max -0.270 m (717 hran)
+OK 014 pata Dílna – dvorní stěna: max -0.270 m (33 hran)
+OK 014 pata Příkos věže: max -0.270 m (96 hran)
+OK 014 pata Osmiboká věžička: max -0.319 m (110 hran)
+OK 014 pata Požární zeď: max -0.338 m (97 hran)
+OK 014 pata vjezd severni podpora: max -0.339 m (225 hran)
+OK 014 pata Opěrák 8: max -0.342 m (27 hran)
+OK 014 pata Opěrák 5: max -0.343 m (27 hran)
+OK 014 pata Obvod hlavní lodi: max -0.344 m (85 hran)
+OK 014 pata vjezd pilir stred: max -0.345 m (21 hran)
+OK 014 pata Zadní stěna: max -0.348 m (341 hran)
+OK 014 pata sklad prizdivka: max -0.348 m (153 hran)
+OK 014 pata Venkovní stupeň 7: max -0.349 m (25 hran)
+OK 014 pata Venkovní stupeň 6: max -0.349 m (25 hran)
+OK 014 pata Základ pilíře 1: max -0.349 m (21 hran)
+OK 014 pata Opěráky: max -0.349 m (317 hran)
+OK 014 pata Venkovní stupeň 5: max -0.349 m (25 hran)
+OK 014 pata Venkovní stupeň 4: max -0.349 m (25 hran)
+OK 014 pata Venkovní stupeň 3: max -0.349 m (25 hran)
+OK 014 pata Venkovní stupeň 2: max -0.349 m (25 hran)
+OK 014 pata Venkovní stupeň 1: max -0.349 m (25 hran)
+OK 014 pata Opěrák 7: max -0.350 m (27 hran)
+OK 014 pata Opěrák 6: max -0.350 m (27 hran)
+OK 014 pata Opěrák 2: max -0.350 m (25 hran)
+OK 014 pata Základ pilíře 2: max -0.350 m (21 hran)
+OK 014 pata vjezd pilir dvur: max -0.350 m (21 hran)
+OK 014 pata Kamenná obruba: max -0.350 m (720 hran)
+OK 014 pata Opěrák 3: max -0.350 m (25 hran)
+OK 014 pata Opěrák 4: max -0.350 m (25 hran)
+OK 014 pata Opěrák 1: max -0.350 m (25 hran)
+OK 014 pata Stojka rumpálu l: max -0.350 m (13 hran)
+OK 014 pata Základ pilíře 3: max -0.350 m (21 hran)
+OK 014 pata Základ pilíře 5: max -0.350 m (21 hran)
+OK 014 pata Stojka rumpálu p: max -0.350 m (13 hran)
+OK 014 pata Základ pilíře 4: max -0.350 m (21 hran)
+OK 014 pata Nízká zeď k bráně – stupeň 1: max -0.391 m (37 hran)
+OK 014 pata Podpěra G1.2: max -0.404 m (13 hran)
+OK 014 pata Dolní plášť čítárny: max -0.448 m (310 hran)
+OK 014 pata Nízká zeď k bráně – stupeň 3: max -0.539 m (43 hran)
+OK 014 pata Nízká zeď k bráně – stupeň 2: max -0.567 m (25 hran)
+OK 014 pata Pilíř nebo opěra 3: max -0.581 m (9 hran)
+OK 014 pata Pilíř nebo opěra 4: max -0.596 m (9 hran)
+OK 014 pata Pilíř nebo opěra 2: max -0.619 m (9 hran)
+OK 014 pata Pilíř nebo opěra 1: max -0.620 m (9 hran)
+OK 014 pata Podpěra G1.3: max -0.670 m (13 hran)
+OK 014 pata Podpěra G1.1: max -0.720 m (13 hran)
+OK 014 pata Opěrná zeď předhradí 3: max -0.856 m (115 hran)
+OK 014 pata Opěrná zeď předhradí 1: max -0.997 m (3 hran)
+OK 014 pata Opěrná zeď předhradí 2: max -0.997 m (3 hran)
+OK výsev lesa: 12468 instancí, min. odstup od říční osy mimo břeh, max. sklon stanoviště 1.100, kořen v povrchu sítě
+OK zachování nejvyšších bodů střech jádra a posun předhradí −6 m: max. odchylka 0.000000 m
 OK ukotvení: každá hmota dosažitelná z terénu spojením plášťů do 17 mm
 OK paprsky – zadní zeď východního patra: 8 průsečíků
 OK paprsky – spoj zadní zdi a střechy: 173/173 vrcholů s krytinou do 0,13 m
 OK paprsky – stěna pod pultem dílny: 3 průsečíky
+OK kamera reka-zapad: +14.87 m nad terénem, 3/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
+OK kamera udoli-jv: +23.33 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
+OK kamera pred-mostem: +2.63 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
+OK kamera protisvah: +17.50 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
+OK kamera krajina: +445.03 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
+OK GLB: 23,838,824 bajtů (limit 30 MB)
