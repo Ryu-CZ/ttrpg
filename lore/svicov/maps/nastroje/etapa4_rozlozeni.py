@@ -207,7 +207,7 @@ def _e4_l1(els, by_id, scale):
             if _e4_skip_legend_hatch(ident):
                 continue
             if ident == "leg-titul":
-                _e4_text(e, "Svícov – půdorys v4: etapa 4 (půdorys ≙ 1 : 100; řezy a pohledy mají vlastní měřítka)",
+                _e4_text(e, "Svícov – půdorys v4: etapa 4 (měřítko viz úsečka; náhledy mají vlastní)",
                          e["fontSize"])
             if ident.startswith("m-meritko"):
                 if e["type"] == "text":
