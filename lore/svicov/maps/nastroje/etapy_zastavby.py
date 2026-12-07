@@ -299,7 +299,7 @@ for k in range(1, 10):
 TW = TUR_R * math.cos(math.pi / 8)                      # half width of the octagon seen from the side
 if CURTAIN_PROFILE == "prikos":
     # Stage 2 has no later upper-storey piers; the turret masks the north end.
-    _cover_h = library_cover_edge("p", Ev, 0, E_GABLE, WINS_E, [(0, TW)])
+    _cover_h = library_cover_band("p", Ev, 0, E_GABLE, WINS_E, [(0, TW)])
     _cover_u = (WIN_U[2] + WIN_U[3]) / 2
     L("p-kryti-odkaz", [Ev(_cover_u, 4.65), Ev(_cover_u, _cover_h)], sw=0.6)
     EXTRA_TEXT.append(("p-kryti-popis", *Ev(_cover_u - 18, 4.6), "krytí 60° na koruně", 3.2, INK))

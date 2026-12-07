@@ -421,13 +421,35 @@ _vmid = (LS_IY + 53) / 2                                           # leader poin
 _ra_wall, _ra_toe = (curtain_section(Rv, lambda v: P(LS_U, v), _co, _ci, H_FOOT, H_WALL, 4.5)
                      if CURTAIN_VIEWS else (Rr(_co, H_FOOT, _ci, H_WALL), _co))
 if CURTAIN_PROFILE == "prikos":
-    # A–A řeže pilíř. Bílá vložka oddělí průmět krytí za řezem od šrafy pilíře.
-    _cover = curtain_cover(_co, _uw, H_WALL)
-    L("r-kryti-podklad", [Rv(*p) for p in _cover], sw=0.55, closed=True, fill="#ffffff")
-    L("r-kryti-za-rezem", [Rv(*p) for p in (_cover[0], _cover[2])], sw=1.35)
-    L("r-kryti-odkaz", [Rv(_co - 12, 5.65), Rv(_co - 7, 5.65),
-                       Rv((_co + _uw)/2, (H_WALL + _cover[2][1])/2)], sw=0.6)
-    EXTRA_TEXT.append(("r-kryti-popis", *Rv(_co - 70, 5.85), "Za řezem: krytí 60° mezi pilíři", 3.2, INK))
+    # A–A cuts a pier; the inset shows the crown between piers at 3× the section scale.
+    _dx, _dy = LSX0 + 25, LSY0 + 172
+    _dz = 3 * M1
+    _shelf = (_uw - _co) * UNIT_M
+    _rise = curtain_cover(_co, _uw, H_WALL)[2][1] - H_WALL
+
+    def _detail(name, pts, **style):
+        L("r-kryti-" + name, [(_dx + x * _dz, _dy - h * _dz) for x, h in pts], **style)
+
+    _detail("koruna", [(0, -0.25), (0, 0), (1.1, 0)], sw=1.1)
+    _detail("nadezdeni", [(_shelf, 0), (_shelf, 1.0), (1.1, 1.0)], sw=1.1)
+    _detail("trojuhelnik", [(0, 0), (_shelf, 0), (_shelf, _rise)],
+            sw=1.1, closed=True, color="#000000", fill=COVER_FILL)
+    _detail("kota-s", [(0, -0.29), (0, -0.17), (0, -0.23),
+                       (_shelf, -0.23), (_shelf, -0.17), (_shelf, -0.29)], sw=0.6)
+    _detail("kota-v", [(-0.15, 0), (-0.25, 0), (-0.2, 0),
+                       (-0.2, _rise), (-0.25, _rise), (-0.15, _rise)], sw=0.6)
+    EXTRA_TEXT += [
+        ("r-kryti-titul", LSX0 + 9, LSY0 + 134, "Detail: krytí koruny", 3.6, INK),
+        ("r-kryti-popis", LSX0 + 9, LSY0 + 139, "Mezi pilíři · zvětšeno 3× · sklon 60°", 3.2, INK),
+        ("r-kryti-kota-s-t", _dx - 1, _dy + 8.5, "0,42 m", 3.2, INK),
+        ("r-kryti-kota-v-t", _dx - 18, _dy - _rise * _dz / 2 - 2, "0,72 m", 3.2, INK),
+        ("r-kryti-nadezdeni-t", _dx + _dz * 0.53, _dy - _dz * 0.82, "nadezdění", 3.2, INK),
+        ("r-kryti-koruna-t", _dx + _dz * 0.57, _dy + 2, "koruna", 3.2, INK),
+    ]
+    _cx, _cy = Rv(_co - 2.0, H_WALL - 0.12)
+    L("r-kryti-krouzek", circle((_cx, _cy), 1.75, 24).exterior.coords, sw=0.75, closed=True)
+    L("r-kryti-odkaz", [(_cx - 1.75, _cy), (_cx - 12, _cy + 2.5),
+                       (LSX0 + 13, _cy + 2.5), (LSX0 + 13, LSY0 + 132)], sw=0.6)
 NEW_BODIES += [
     ("rez4b-hradba", _ra_wall, 'empty'),
     ("rez4b-nadezdeni", Rr(_uw, H_WALL, _ci, H_EAVE).difference(_pkw), 'solid'),   # outer face assumed
@@ -578,11 +600,14 @@ for _j, _u in enumerate([u_ for u_ in LF_AX_W if u_ + 2.5 <= NU1]):    # west pi
     _NL(f"s-pilir-{_j}", [(_u - 2.5, H_WALL), (_u - 2.5, 11.1), (_u, 11.3), (_u + 2.5, 11.1), (_u + 2.5, H_WALL)],
         sw=1.0, closed=True, fill="#ffffff")
 if CURTAIN_PROFILE == "prikos":
-    # Openings omitted from the sketch still interrupt the coping.
-    _s_wins = unary_union([Polygon([Nv(x - EX0, (EY0 - y) / M1) for x, y in lancet(u).exterior.coords])
-                           for u in WIN_U])
-    _cover_h = library_cover_edge("s", Nv, 0, NU1, _s_wins,
+    # Use the same lancets as F, cropped to the visible area above the crown.
+    _window_clip = Polygon([Nv(u, h) for u, h in [(0, H_WALL), (NU1, H_WALL), (NU1, H_EAVE), (0, H_EAVE)]])
+    _s_wins = [Polygon([Nv(x - EX0, (EY0 - y) / M1) for x, y in lancet(u).exterior.coords])
+               .intersection(_window_clip) for u in WIN_U if 0 < u < NU1]
+    _cover_h = library_cover_band("s", Nv, 0, NU1, unary_union(_s_wins),
                                   [(0, TW), *[(u - 2.5, u + 2.5) for u in LF_AX_W]])
+    for _j, _win in enumerate(_s_wins):
+        L(f"s-okno-horni-{_j}", _win.exterior.coords, sw=0.75, closed=True, fill="#ffffff")
     _cover_u = (WIN_U[0] + LF_AX_W[0]) / 2
     _NL("s-kryti-odkaz", [(_cover_u, 6.65), (_cover_u, _cover_h)], sw=0.6)
     EXTRA_TEXT.append(("s-kryti-popis", *Nv(_cover_u - 10, 6.6), "krytí 60° na koruně", 3.2, INK))
@@ -759,7 +784,9 @@ for _id, _ty, _t, _to in (("pult", 9.0, "nižší pult +9,15 (u dvora +8,65),\np
     L(f"s-odkaz-{_id}", [(_x - 2, Nv(0, _ty)[1]), Nv(*_to)], sw=0.6)
     EXTRA_TEXT.append((f"s-t-{_id}", _x, Nv(0, _ty)[1] - 2.0, _t, 3.2, INK))
 _S16 = ("Náčrt bez statického výpočtu. Podepření štítu a podesty není vyřešené. Pruh sálu severně od štítu kryje\n"
-        "nižší pult z plechu (předpoklad). Okna sálu a nadstavby nejsou zakreslená.")
+        "nižší pult z plechu (předpoklad). " +
+        ("Krytí přerušují okna sálu, zakreslená jen nad +7,0 m; okna nadstavby vynechána."
+         if CURTAIN_PROFILE == "prikos" else "Okna sálu a nadstavby nejsou zakreslená."))
 assert "s-pozn" in {t_[0] for t_ in EXTRA_TEXT}
 EXTRA_TEXT = [(t_[0], t_[1], t_[2], _S16, *t_[4:]) if t_[0] == "s-pozn" else t_ for t_ in EXTRA_TEXT]
 print("R1-6b: rez u", R16_US, "| pult u", round(_r16w, 2), "..", round(LF_V_Y, 2), "sklon", round(R16_PITCH, 2),
