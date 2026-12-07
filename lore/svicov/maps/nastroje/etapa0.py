@@ -351,6 +351,17 @@ def curtain_cover(co, raised, top):
     """Triangular weathering over the exposed crown, with a 60° fall outward."""
     return [(co, top), (raised, top), (raised, top + abs(raised-co)*UNIT_M*math.sqrt(3))]
 
+def library_cover_edge(prefix, view, start, end, openings, interruptions):
+    """Project the upper edge of W on the library crown (nominal shelf 0.42 m)."""
+    height = H_WALL + 0.42 * math.sqrt(3)
+    edge = LineString([view(start, height), view(end, height)])
+    gaps = [LineString([view(a, height), view(b, height)]) for a, b in interruptions]
+    visible = edge.difference(unary_union([openings, *gaps]))
+    for k, part in enumerate(visible.geoms if hasattr(visible, "geoms") else [visible]):
+        if not part.is_empty:
+            L(f"{prefix}-kryti-hrana-{k}", part.coords, sw=0.9)
+    return height
+
 def curtain_section(view, xy, co, ci, bottom, top, upper, clip=None):
     """Return cut body and toe; section axes are in sketch units, heights in metres."""
     sign = math.copysign(1, co-ci)

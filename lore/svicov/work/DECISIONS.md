@@ -285,3 +285,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 7. 12. 2026 — 011: master (podle delegace uživatele na rozhodování o kvalitě) volí variantu A (příkos od paty po +2,50, jen v4), police +7 (varianta W) jako 011b, v1–v3 zůstávají s římsami + poznámka v legendě v4 (zmrazené verze se nepřepisují; zpětná oprava jen na výslovné přání uživatele).
 
 ## 7. 12. 2026 — 011a+b sloučeno do v4, hash 04ed686b29cb3849427c42f0620666ab595efc27a4330750ebbd494292d72f92; čeká review (2 kola).
+
+## 7. 12. 2026 — 011-2 sloučeno do v4, hash 395006bb6e349d04aafd888dda39bde27e92d8c9c5924166fbba03b0033f64b3; čeká review-2. Otevřené: krytí na +7 se u oken sálu přerušuje, ukončení a odvod vody u ostění nevyřešen (hrot okna +7,9, krytí do +7,73).

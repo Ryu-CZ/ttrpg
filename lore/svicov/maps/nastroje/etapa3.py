@@ -421,9 +421,10 @@ _vmid = (LS_IY + 53) / 2                                           # leader poin
 _ra_wall, _ra_toe = (curtain_section(Rv, lambda v: P(LS_U, v), _co, _ci, H_FOOT, H_WALL, 4.5)
                      if CURTAIN_VIEWS else (Rr(_co, H_FOOT, _ci, H_WALL), _co))
 if CURTAIN_PROFILE == "prikos":
-    # A–A řeže pilíř; krytí mezi pilíři za řezem je proto čárkované.
+    # A–A řeže pilíř. Bílá vložka oddělí průmět krytí za řezem od šrafy pilíře.
     _cover = curtain_cover(_co, _uw, H_WALL)
-    L("r-kryti-za-rezem", [Rv(*p) for p in (_cover[0], _cover[2])], sw=0.85, style="dashed")
+    L("r-kryti-podklad", [Rv(*p) for p in _cover], sw=0.55, closed=True, fill="#ffffff")
+    L("r-kryti-za-rezem", [Rv(*p) for p in (_cover[0], _cover[2])], sw=1.35)
     L("r-kryti-odkaz", [Rv(_co - 12, 5.65), Rv(_co - 7, 5.65),
                        Rv((_co + _uw)/2, (H_WALL + _cover[2][1])/2)], sw=0.6)
     EXTRA_TEXT.append(("r-kryti-popis", *Rv(_co - 70, 5.85), "Za řezem: krytí 60° mezi pilíři", 3.2, INK))
@@ -517,7 +518,9 @@ for _id, _v, _h, _t, _lead in (
          [(90, 9.9), (_uy + _m(0.35), 8.75)]),
         ("operak", 92, 5.6, "opěrák etapy 2 (výška předpoklad)\na příložka 0,6 m (etapa 3)", [(90, 5.0), (73, 4.6)]),
         ("zaklad", 92, -1.2, "založení: hloubka a šířka neověřeny", [(90, -1.4), (70 + _m(0.6) + 3, LS_FOUND - 0.25)]),
-        ("pata-z", -90, 15.3, "stupňovaná pata pilíře na koruně\nhradby +7,0: rozšíření 0,42 m",
+        ("pata-z", -90, 15.3,
+         "pata pilíře se šikmými ústupky (do 0,10 m)\nna koruně +7,0: rozšíření 0,42 m"
+         if CURTAIN_PROFILE == "prikos" else "stupňovaná pata pilíře na koruně\nhradby +7,0: rozšíření 0,42 m",
          [(-30, 14.2), (_co + 0.8, 7.45)]),
         ("koruna", 7, 7.75, "koruna rozšířená dovnitř\no 0,22 m", [(45, 7.45), (_vmid + 0.3, 8.07)]),
         ("tram", 8, 10.7, "nové patro,\nsvětlá výška 3,0 m\nstropní trám 8,2–8,5", None),
@@ -574,6 +577,15 @@ _nbox("s-drik", -TW, NH0, TW, H_SUP0, sw=2.0, fill="#ffffff")
 for _j, _u in enumerate([u_ for u_ in LF_AX_W if u_ + 2.5 <= NU1]):    # west piers: foot on the +7 crown
     _NL(f"s-pilir-{_j}", [(_u - 2.5, H_WALL), (_u - 2.5, 11.1), (_u, 11.3), (_u + 2.5, 11.1), (_u + 2.5, H_WALL)],
         sw=1.0, closed=True, fill="#ffffff")
+if CURTAIN_PROFILE == "prikos":
+    # Openings omitted from the sketch still interrupt the coping.
+    _s_wins = unary_union([Polygon([Nv(x - EX0, (EY0 - y) / M1) for x, y in lancet(u).exterior.coords])
+                           for u in WIN_U])
+    _cover_h = library_cover_edge("s", Nv, 0, NU1, _s_wins,
+                                  [(0, TW), *[(u - 2.5, u + 2.5) for u in LF_AX_W]])
+    _cover_u = (WIN_U[0] + LF_AX_W[0]) / 2
+    _NL("s-kryti-odkaz", [(_cover_u, 6.65), (_cover_u, _cover_h)], sw=0.6)
+    EXTRA_TEXT.append(("s-kryti-popis", *Nv(_cover_u - 10, 6.6), "krytí 60° na koruně", 3.2, INK))
 _nbox("s-tram", CXT - SW_ - 1, H_SUP0, CXT + SW_ + 1, H_SUP0 + 0.3, fill="#ffffff")
 for _nm, _sg in (("l", -1), ("p", 1)):
     _NL(f"s-kosnik-{_nm}", [(_sg * TW, H_SUP0 - 0.9), (CXT + _sg * (SW_ - 0.5), H_SUP0)], sw=1.0)

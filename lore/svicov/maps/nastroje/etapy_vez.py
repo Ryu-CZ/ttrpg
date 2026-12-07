@@ -83,7 +83,7 @@ if HILL:    # section along the entrance axis TC + RD*x (metres); the curtain wa
         CUR = Polygon([Sv(x, h) for x, h in _bottom] + [Sv(-RO, H_F1), Sv(-RO-6, H_F1)]).union(_merlons)
         if CURTAIN_PROFILE == "prikos":
             L("t-hradba-prikos", [Sv(x, TALUS_TOP) for x in (-RO-6, -RO)], sw=0.8)
-            EXTRA_TEXT.append(("t-prikos-popis", *Sv(-RO - 6, 1.65), "příkos do +2,50", 3.2, INK))
+            EXTRA_TEXT.append(("t-prikos-popis", *Sv(-RO - 5.5, 1.65), "příkos do +2,50", 3.2, INK))
         else:
             for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
                 for j, h in enumerate((2.5, 5.0)):

@@ -270,7 +270,8 @@ if CURTAIN_VIEWS:
                                  [Ev(U1, H_WALL), Ev(U0, H_WALL)])] + merl).difference(WINS_E)
     if CURTAIN_PROFILE == "prikos":
         L("p-hradba-prikos", [Ev(u, TALUS_TOP) for u in (U0, U1)], sw=0.8)
-        EXTRA_TEXT.append(("p-prikos-popis", *Ev(U0 - 4, H_FOOT - 2.35), "příkos do +2,50", 3.2, INK))
+        L("p-prikos-odkaz", [Ev(U0 - 12, TALUS_TOP), Ev(U0, TALUS_TOP)], sw=0.6)
+        EXTRA_TEXT.append(("p-prikos-popis", *Ev(U0 - 41, TALUS_TOP + 0.25), "příkos do +2,50", 3.2, INK))
     else:
         for k, edge in enumerate((0.0, -CURTAIN_COVER_DROP)):
             L(f"p-rimsa-spodni-{k}", [Ev(u, 2.5+edge) for u in (U0, U1)], sw=0.8)
@@ -296,6 +297,12 @@ for k in range(1, 10):
     L(f"p-strecha-s{k}", [Ev(TUR_C[0], hh), Ev(E_GABLE, hh)], sw=0.8)
 # stair turret above the wall, drawn after the roof so it stands in front of the library's north end
 TW = TUR_R * math.cos(math.pi / 8)                      # half width of the octagon seen from the side
+if CURTAIN_PROFILE == "prikos":
+    # Stage 2 has no later upper-storey piers; the turret masks the north end.
+    _cover_h = library_cover_edge("p", Ev, 0, E_GABLE, WINS_E, [(0, TW)])
+    _cover_u = (WIN_U[2] + WIN_U[3]) / 2
+    L("p-kryti-odkaz", [Ev(_cover_u, 4.65), Ev(_cover_u, _cover_h)], sw=0.6)
+    EXTRA_TEXT.append(("p-kryti-popis", *Ev(_cover_u - 18, 4.6), "krytí 60° na koruně", 3.2, INK))
 # masonry shaft to +8 m, timber superstructure on beams with braces, boarded, shingled tent roof with
 # bell-cast eaves and a finial, like the main tower (user 30. 11. 2026)
 H_SUP0, H_SUP1, H_TOP = 8.0, 13.2, 15.8
