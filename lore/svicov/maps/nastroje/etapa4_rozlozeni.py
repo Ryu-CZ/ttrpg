@@ -156,6 +156,19 @@ def _e4_move(e, dx, dy):
     e["y"] = round(e["y"] + dy, 2)
 
 
+def _e4_skip_legend_hatch(ident):
+    # Vynech každou druhou už oříznutou čáru; obdélník vzorku zůstává stejný.
+    if ident.startswith("leg-mladsi-s"):
+        return int(ident.removeprefix("leg-mladsi-s")) % 2 == 0
+    if ident.startswith("leg-etapa1-srafa-"):
+        return int(ident.rsplit("-", 1)[1]) % 2 == 1
+    if ident.startswith("leg-etapa3-srafa-"):
+        return int(ident.rsplit("-", 1)[1]) % 2 == 0
+    if ident.startswith("leg-e4-zdivo-srafa-"):
+        return int(ident.rsplit("-", 2)[1]) % 2 == 1
+    return False
+
+
 def _e4_l1(els, by_id, scale):
     window = tuple(v * scale for v in (-912, -1832, 3488, 4528))
     old_map = tuple(v * scale for v in (-992, -1912, 1800, 3604))
@@ -178,18 +191,23 @@ def _e4_l1(els, by_id, scale):
     result, map_boxes = [], []
     for e in els:
         ident = e["id"]
+        if ident.startswith("e4-rejstrik"):
+            result.append(e)
+            continue
         l, t, r, b = _e4_bounds(e)
         center = ((l + r) / 2, (t + b) / 2) * 2
         views = [(dx, dy) for box, dx, dy in frames if _e4_inside(box, center)]
         assert len(views) <= 1, (ident, views)
         if views:
-            assert not ident.startswith(("leg", "m-meritko", "e4-rejstrik")), ident
+            assert not ident.startswith(("leg", "m-meritko")), ident
             _e4_move(e, *views[0])
             result.append(e)
             continue
         if ident.startswith(("leg", "m-meritko")):
+            if _e4_skip_legend_hatch(ident):
+                continue
             if ident == "leg-titul":
-                _e4_text(e, "Svícov – půdorys v4: etapa 4 (měřítko 2× větší než u řezů a pohledů)",
+                _e4_text(e, "Svícov – půdorys v4: etapa 4 (půdorys ≙ 1 : 100; řezy a pohledy mají vlastní měřítka)",
                          e["fontSize"])
             if ident.startswith("m-meritko"):
                 if e["type"] == "text":
@@ -200,8 +218,6 @@ def _e4_l1(els, by_id, scale):
                     e["width"] *= 2
                     e["points"] = [[2 * x, y] for x, y in e["points"]]
             _e4_move(e, -112 * scale, 2492 * scale)
-        elif ident.startswith("e4-rejstrik"):
-            _e4_move(e, 176 * scale, 7740 * scale)
         else:
             assert _e4_inside(old_map, center), (ident, center)
             for k in ("x", "y", "width", "height"):
@@ -216,7 +232,8 @@ def _e4_l1(els, by_id, scale):
                 if tower:
                     _e4_move(e, (w - e["width"]) / 2, (h - e["height"]) / 2)
             if not _e4_inside(window, _e4_bounds(e)):
-                cropped = list(_e4_clip_line(e, window))
+                cropped = [part for part in _e4_clip_line(e, window)
+                           if part["id"] != "vrst--3-10-0"]
                 result.extend(cropped)
                 map_boxes.extend(_e4_bounds(part) for part in cropped)
                 continue
@@ -294,7 +311,7 @@ def POST_LAYOUT(els):
     groups = [(key, title, [_e4_bounds(by_id[ident]) for ident, _, _ in frames
                             if ident not in _E4_MERGED])
               for key, title, frames in _E4_LAYOUT]
-    groups.append(("m", "Půdorys (2× větší měřítko)", map_boxes))
+    groups.append(("m", "Půdorys", map_boxes))
     group_frames = []
     pad = 80 * scale
     for (key, title, boxes), suffix, frame_suffix in zip(groups, ("W", "X", "Y", "Z", "ZV"), "WXYZa"):
@@ -414,6 +431,19 @@ def _e4_annotations(els, scale, index):
         for suffix, tick in (("-l", x), ("-p", end)):
             line(ident + suffix, ((tick, y - 5), (tick, y + 5)), 1)
         label(ident + "-t", end + 12, y - 10, "1 m", 14)
-    label("e4-rejstrik-t", 384, -3100, "Rejstřík náhledů", 24)
+    l, t, r = (v * scale for v in (2160, -4488, 3560))
+    x = 2208
+    label("e4-rejstrik-t", x, -4513, "Rejstřík náhledů", 40)
+    head = els[-1]
+    y = -4424
     for i, row in enumerate(_E4_REGISTER, 1):
-        label(f"e4-rejstrik-{i:02d}", 384, -3052 + 26 * (i - 1), row, 16)
+        if i > 1 and row[0] != _E4_REGISTER[i - 2][0]:
+            y += 24
+        label(f"e4-rejstrik-{i:02d}", x, y, row, 40)
+        y += 54
+    b = (y + 22) * scale
+    gap_l = head["x"] - 16 * scale
+    gap_r = head["x"] + head["width"] + 16 * scale
+    els.append(line_el("e4-rejstrik-ramec",
+                       [(gap_r, t), (r, t), (r, b), (l, b), (l, t), (gap_l, t)],
+                       key(), None, color="#868e96", sw=2))
