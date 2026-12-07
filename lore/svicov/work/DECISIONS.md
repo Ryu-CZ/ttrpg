@@ -281,3 +281,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 7. 12. 2026 — 010c-2 (jižní čelo 4.7 neotáčet, D/4.6 u značky, popisek Š1) sloučeno, hash e19d7e8620f5bb9b0fcbe3ff57b6f8a7cb63889e82cce2c593637d719aab7bd1; čeká krátká kontrola b3.
 
 ## 7. 12. 2026 — 010 (a, b, c) přijato: review-b3 0/0/0. Dál 011 (designer pracuje), pak 012.
+
+## 7. 12. 2026 — 011: master (podle delegace uživatele na rozhodování o kvalitě) volí variantu A (příkos od paty po +2,50, jen v4), police +7 (varianta W) jako 011b, v1–v3 zůstávají s římsami + poznámka v legendě v4 (zmrazené verze se nepřepisují; zpětná oprava jen na výslovné přání uživatele).
