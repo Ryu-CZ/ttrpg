@@ -7,3 +7,6 @@ Terén ve 3D: `model3d/` (nyní ho upravuje builder 013 — jen čti). 2D výkre
 
 ## Doplnění uživatele (má přednost před bodem 2)
 Spodní nádvoří v příjezdové části (předhradí) **smí a má být vůči hradu níž** než dnes, v logické vazbě na výškové zvětšení terénu. Stavby předhradí a brána klesnou jako celek (rozměry beze změny). Urči o kolik, jak se projde výškový rozdíl k vnitřní bráně sjízdně pro povoz (délka, sklon, zdi/most) a co to udělá s opěrnými zdmi.
+
+## Doplnění uživatele 2: volná ruka k terénu a vadám
+Podle referencí doupravit terén, aby vypadal reálněji: cesta od mostu k první bráně **smí** překonat větší výškový rozdíl; doladit tvar kopce ve zlomech (ostré/pilovité hrany); a **najít a odstranit divné díry v rozích hradby** a podobné vady na styku hradby, paty a skály. Do návrhu dej seznam míst (souřadnice, rendr).
