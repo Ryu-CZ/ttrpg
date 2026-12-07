@@ -299,3 +299,6 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 7. 12. 2026 — 012-2 sloučeno, hash b7f01574bc67d1cdb8990c4c1b7996ccda460f3b9096ae56c4b85e533a283959; čeká review-2.
 
 ## 7. 12. 2026 — 012 přijato (review-2: 0/0/4). Master opravil m1, m3 (popis měřítka, README), hash 2d8e395655cdf036bd8aed2fa196ed4716f7a06a9335d3e8800989f2965b1ba0; m2, m4 ponechány. Fronta 010–012 hotová.
+
+## 7. 12. 2026 — 013: 3D model poslední etapy (uživatel: rozhodni, jak vést práci; nutné rychlé vizuální smyčky; pi, pokud brání sandbox)
+- Master zvolil: jeden builder (pi/Codex) + stávající reviewer; designer ne. Jen vnější hmota, vnitřek zatím ne.
