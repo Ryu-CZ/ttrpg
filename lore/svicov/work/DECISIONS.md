@@ -291,3 +291,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 7. 12. 2026 — 011-3 (detail krytí v 3.1, výplň a okna v pohledech) sloučeno, hash 9aa4681f6a77f082c19fb01db779dec2c7d37a4fcbeaf39fb6fa832b2eb841c9; krátká kontrola review-3.
 
 ## 7. 12. 2026 — 011 přijato (review-3: 0/1/2; H1 kroužek detailu opravil master, hash a01b7aac4d80cc77cc5587bd74f813c91ff2e4da990ea8783582c1b1e9e34428). M1, M2 detailu ponechány. Otevřené: ukončení krytí u ostění oken. Dál 012.
+
+## 7. 12. 2026 — 012: master volí B (mapa 2×) a rozložení L1 (etapa 4 vpravo pod etapou 3; pořadí 0–1→2→3→4 zachováno) podle delegace uživatele. Pozor: mění tvar prstence potvrzeného v 009 — uživateli oznámit, L2 (etapa 4 dole) jako návrat.
