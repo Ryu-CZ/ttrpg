@@ -1,0 +1,12 @@
+OK kóty (rc 1)
+CHYBA kóta koruna hradby: síť +5.000 / v4 +7.000 m
+OK Rychta +3 m (rc 1)
+CHYBA půdorys Rychta: IoU 0.24848; Δmax 1.6846 m (etapa3-prijimna-lic-0-0; svědek líce)
+OK chybějící stavby + kvádr (rc 1)
+CHYBA povinný objekt Plášť sálu
+OK malé střechy (rc 1)
+CHYBA pokrytí Pult kuchyně a vjezdu: 0.0% pláště pod krytinou
+OK otevřená síť (rc 1)
+Manifold (incidence hran): CHYBA
+OK díra v zadní zdi (rc 1)
+CHYBA paprsky – zadní zeď východního patra: mezery v y,z: [(16.3, 7.6), (16.3, 9.0)]

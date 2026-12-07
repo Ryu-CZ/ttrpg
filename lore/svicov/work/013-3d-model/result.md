@@ -1,19 +1,56 @@
-# 013 — hmotový model Svícova (v4)
+# 013-2 — opravy hmotového modelu po review
 
-První ověřený model: [Blender](../../model3d/svicov.blend) · [GLB](../../model3d/svicov.glb) · [kontaktní list](../../model3d/out/prehled.png) · [jak sestavit a otevřít](../../model3d/README.md).
+[Blender](../../model3d/svicov.blend) · [GLB](../../model3d/svicov.glb) · [kontaktní list](../../model3d/out/prehled.png) · [protokol](../../model3d/out/kontroly.txt) · [rozpory a odhady](../../model3d/ROZPORY.md)
 
-Model obsahuje terén a řeku, most, hradby, hlavní věž, knihovnu s věžičkou, SZ křídlo, Rychtu, východní křídlo a T1, předhradí se stájemi, branou a čítárnou a studnu. Jde o vnější hmoty, nikoli o podlaží, vnitřní schodiště nebo stavební detaily. SZ a most jsem zkontroloval po zesvětlení Workbench. Terén, zdivo a střechy jsou odlišené, voda modrá; na skále u mostu zůstává několik ostrých zlomů.
+## Nálezy z review-1
 
-| Ověření | Naměřeno |
+| Nález | Stav a ověření |
 |---|---|
-| Dva plné běhy `model3d/make.sh` | 10,85 a 10,66 s; oba rc 0; shodný SHA256 geometrie |
-| Jeden pohled `model3d/make.sh --jen SZ` | 4,92 s, rc 0 |
-| Čistý import GLB v Blenderu 5.3 | 251 sítí; načetl se i terén |
-| Uzavřenost sítí a vzorky pat u terénu | Bez zjištěné otevřené hrany či mezery ve vzorkovaných patách |
-| Nezávislé obrysy ze souboru v4 | Mostovka 0,0006 m, studna 0,0008 m, přízemí požární zdi 0,0006 m (největší odchylka); regenerovaný v4 je bajtově shodný |
-| Kóty | Zaznamenané kontroly vybraných hlavních kót jsou v toleranci 0,10 m; nejde o měření všech detailů |
-| `git status --short -- maps` | Beze změn |
+| B1 · kontrolní smyčka | **Opraveno pro ohlášené poruchy.** Nezávislé kóty z v4, polohové svědky pro všechny pojmenované stavby a seznam povinných sítí; testy ukotvení, vybraných průniků a mezery pod střechou. Neopraveno v plném rozsahu přijetí: svědek líce není obousměrná kontrola celého obvodu, prostorové kontroly nejsou úplný kolizní audit. |
+| B2 · zadní stěna východního patra | **Opraveno.** Souvislá stěna tl. 0,50 m při vnitřním líci hradby od +3,80 a zakončení pultu, viditelné v [C–C](../../model3d/out/prekryv-C.png). Všech osm paprsků od východu zasáhne stěnu. |
+| B3 · pulty předhradí ve fasádách | **Opraveno.** Krytiny neklesají pod okap. V [M](../../model3d/out/prekryv-M.png) sedí kóty hran a jsou čitelná okna; konce a podnože nemají totožnou siluetu s výkresem. |
+| B4 · mezera nad dvorní zdí dílny | **Opraveno.** Doplněné zdivo sleduje rub střechy; tři kontrolní paprsky už neprojdou. |
+| B5 · hradba ve věži | **Opraveno.** Ořez s rezervou 6 cm a odstranění zbytkových čoček. Průnik v průmětu 0,0000 m², svislé lišty zmizely v [JZ](../../model3d/out/JZ.png) i [od mostu](../../model3d/out/most.png). |
+| B6 · nečitelné otvory v překryvech | **Opraveno.** Tmavé zapuštěné výplně oddělí otvor od stěny za ním; např. [K](../../model3d/out/prekryv-K.png), [L](../../model3d/out/prekryv-L.png), M. Rámy a členění oken nejsou součástí hmotového modelu. |
+| H1 · hrot nad vjezdem | **Opraveno.** Horní mez pultu klesá k vjezdu podle L. Krajní detaily se od L ještě liší. |
+| H2 · cimbuří v oknech knihovny | **Opraveno.** Cimbuří vynechá celou zástavbu knihovny včetně pláště nahrazujícího hradbu; průnik 0,0000 m². |
+| H3 · krytí koruny | **Opraveno hmotově.** Šikmé krytí 60° na odkrytých přímých úsecích; styky v rozích zjednodušené. |
+| H4 · pilíře a hlavy opěráků | **Opraveno hmotově.** Přílože patra po obou stranách a šikmé hlavy opěráků. |
+| H5 · střecha T1 | **Opraveno.** Jedna uzavřená síť od okapu k +13,00, silueta odpovídá L. |
+| H6 · pult přístavku Rychty | **Opraveno.** Okap +4,00 a zalomená horní hrana +5,50 v K. |
+| H7 · visící rumpál, prevét a ochoz | **Opraveno.** Stojky dosedají k terénu, prevét a ochoz nesou doplněné podpory; graf kontaktů nemá volnou hmotu. |
+| H8 · vstup hlavní věže | **Opraveno.** Vstup +7,00 na straně lávky, viz [řez 0.1](../../model3d/out/prekryv-vez.png). |
+| H9 · obdélníkové nebo průhledné otvory | **Opraveno hmotově.** Lomené otvory knihovny a Rychty, tmavé výplně; osazení není truhlářský detail. |
+| H10 · kamery a světlo | **Opraveno.** [Nádvoří](../../model3d/out/nadvori.png) ukazuje knihovnu a podloubí, most je čitelný v popředí a věž celá. Světlo je neutrální. |
+| H11 · pásy a moaré | **Opraveno na pásovaných pláštích.** Nahrazeny souvislou sítí bez vnitřních stěn a víček; styky samostatných hmot a některé plošky u střech a korun jsou nadále vidět. |
+| M1 · podhled a pulty v okolním zdivu | **Částečně opraveno.** Podhled a pulty dílny/přístavku oříznuty; bez plošného kolizního auditu. |
+| M2 · most | **Částečně opraveno.** Přidáno zábradlí (ODHAD), konstrukční pilíře nepřidány. |
+| M3 · pilovité skalní hrany | **Neopraveno.** Beze změny schváleného terénu 008. |
+| M4 · úlomky střechy T1 | **Opraveno.** Jedna uzavřená síť. |
+| M5 · dvojí koruna a popis F | **Opraveno.** Koruna generována jednou; omezení překryvu F výslovně uvedeno v ROZPORY.md. |
+| M6 · kontaktní list, řez věží, barvy GLB | **Částečně opraveno.** List se obnovuje i po `--jen`, přidán řez 0.1. GLB zůstává bez materiálů. |
 
-Prohlédl jsem překryvy [půdorysu](../../model3d/out/prekryv-pudorys.png), [F](../../model3d/out/prekryv-F.png), [G](../../model3d/out/prekryv-G.png), [H](../../model3d/out/prekryv-H.png), [J](../../model3d/out/prekryv-J.png), [K](../../model3d/out/prekryv-K.png), [L](../../model3d/out/prekryv-L.png), [M](../../model3d/out/prekryv-M.png) i řezy [A](../../model3d/out/prekryv-A.png), [B](../../model3d/out/prekryv-B.png), [C](../../model3d/out/prekryv-C.png), [D](../../model3d/out/prekryv-D.png). [Popis rozdílů](../../model3d/ROZPORY.md) · [číselný protokol](../../model3d/out/kontroly.txt).
+## Ověření
 
-**Přijetí zatím není úplné.** Odchylka do 0,20 m není nezávisle doložená pro každou stavbu, úplný test visících těles a průniků střech chybí a překryvy stále ukazují odchylky zejména u L/M a v detailech F. Nulový kód potvrzuje jen skutečně provedené kontroly.
+- Dvě plná sestavení: **12,56 s a 12,74 s**, obě rc 0, shodný SHA256 geometrie `739f3d52c06c0433ba6b8860be20e64083ac9df4db4c3fa13e80546b0a226bb4`. Jeden pohled JZ: **6,68 s**.
+- Čistý import GLB v Blenderu 5.3: **285 sítí**. Hrany sítí prošly kontrolou incidence. V4 se regeneruje bajtově shodně a `maps/` je beze změn.
+- Po první úpravě smyčky jsem prohlédl K, C a oba pohledy z výšky očí; po opravách znovu zejména K, L, M, C, JZ, nádvoří a most. Zbývající odchylky jsou v [ROZPORY.md](../../model3d/ROZPORY.md).
+
+### Výpis `model3d/test-smycky.sh`
+
+```text
+OK kóty (rc 1)
+CHYBA kóta koruna hradby: síť +5.000 / v4 +7.000 m
+OK Rychta +3 m (rc 1)
+CHYBA půdorys Rychta: IoU 0.24848; Δmax 1.6846 m (etapa3-prijimna-lic-0-0; svědek líce)
+OK chybějící stavby + kvádr (rc 1)
+CHYBA povinný objekt Plášť sálu
+OK malé střechy (rc 1)
+CHYBA pokrytí Pult kuchyně a vjezdu: 0.0% pláště pod krytinou
+OK otevřená síť (rc 1)
+Manifold (incidence hran): CHYBA
+OK díra v zadní zdi (rc 1)
+CHYBA paprsky – zadní zeď východního patra: mezery v y,z: [(16.3, 7.6), (16.3, 9.0)]
+```
+
+Skript navíc vyžaduje, aby první porucha vyvolala chybu kóty špice věže a třetí porucha přímo ohlásila visící kvádr. Samotný skript po šesti zamítnutých kopiích skončil rc 0.

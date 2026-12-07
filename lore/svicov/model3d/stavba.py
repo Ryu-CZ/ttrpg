@@ -11,6 +11,7 @@ from mathutils import Vector
 
 p = argparse.ArgumentParser()
 p.add_argument('--jen', nargs='+')
+p.add_argument('--kontrola', action='store_true', help='kontroly bez renderů a exportu')
 args = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 data = json.loads(Path('.cache/scena.json').read_text())
 bpy.ops.object.select_all(action='SELECT')
@@ -63,6 +64,18 @@ for group, name, kind, vs, fs in data['meshes']:
     if bad:
         failures.append(f'{name}: {bad} hran s incidencí jinou než 2')
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from kontroly_blender import inspect
+mesh_errors = len(failures)
+spatial = inspect(data['meshes'],data['anchors'],failures)
+lines = [f'Sítě: {sum(counts.values())} objektů v {len(counts)} kolekcích',
+         'Manifold (incidence hran): ' + ('CHYBA' if mesh_errors else 'OK'),
+         'SHA256 geometrie: ' + hashlib.sha256(json.dumps(data['meshes']).encode()).hexdigest()]
+lines += data.get('checks', []) + spatial + failures[:mesh_errors]
+Path('out/kontroly.txt').write_text('\n'.join(lines) + '\n')
+if args.kontrola:
+    sys.exit(1 if failures or data.get('failed') else 0)
+
 cam = bpy.data.objects.new('Kamera', bpy.data.cameras.new('Kamera'))
 scene.collection.objects.link(cam)
 scene.camera = cam
@@ -72,7 +85,7 @@ scene.render.resolution_percentage = 100
 scene.display.render_aa = '8'
 sh = scene.display.shading
 sh.light = 'STUDIO'
-sh.studio_light = 'paint.sl'
+sh.studio_light = 'studio.sl'
 sh.show_cavity = True
 sh.cavity_type = 'SCREEN'
 sh.color_type = 'OBJECT'
@@ -107,8 +120,8 @@ views = {
     'SZ': ((-83, 87, 67), target, 94), 'SV': ((81, 84, 66), target, 94),
     'JV': ((86, -73, 65), target, 94), 'JZ': ((-78, -74, 64), target, 94),
     'shora': ((9, 8, 110), (9, 8.00001, 0), 71),
-    'nadvori': ((13, 26, 1.65), (7, 11, 6), None),
-    'most': ((-20.0, -25.8, -9.0), (-2, -15.5, -4), None)
+    'nadvori': ((8, 12.5, 1.65), (2, 25, 7.5), None),
+    'most': ((-17.8, -24.8, -9.0), (0.0, -12.0, 5), None)
 }
 known = set(views) | set(data.get('panels', {}))
 if args.jen and not set(args.jen) <= known:
@@ -142,6 +155,8 @@ if not args.jen:
 for name, view in views.items():
     if not args.jen or name in args.jen:
         camera(*view, (740, 520))
+        if name=='most':
+            cam.data.lens=14
         render(name)
 
 def develop(wing, xy):
@@ -211,10 +226,5 @@ for name,panel in data.get('panels',{}).items():
         obj.data.vertices.foreach_set('co',[v for p in original_coords[obj.name] for v in p])
         obj.data.update()
 
-lines = [f'Sítě: {sum(counts.values())} objektů v {len(counts)} kolekcích',
-         'Manifold (incidence hran): ' + ('CHYBA' if failures else 'OK'),
-         'SHA256 geometrie: ' + hashlib.sha256(json.dumps(data['meshes']).encode()).hexdigest()]
-lines += data.get('checks', []) + failures
-Path('out/kontroly.txt').write_text('\n'.join(lines) + '\n')
 if failures or data.get('failed'):
     sys.exit(1)

@@ -3,21 +3,36 @@
 def fr(name):
     return src(name)
 
-def planbounds(geom, label):
-    checks.append(f'{label}: zdrojová plocha {geom.area*U**2:.2f} m²')
+from plaste import continuous
 
-def walls(group, name, footprint, base, top, openings):
-    """Průchozí otvory z půdorysných výřezů; ostění zůstává součástí sítě zdí."""
-    lower = ground(*footprint.representative_point().coords[0]) if callable(base) else base
-    zs = sorted(set([lower, top] + [z for _, a, b in openings for z in (a, b) if lower < z < top]))
-    expected = footprint
-    for i, (a,b) in enumerate(zip(zs,zs[1:])):
-        active = [p for p,lo,hi in openings if lo < (a+b)/2 < hi]
-        f = footprint.difference(unary_union(active))
-        if f.area > .0001:
-            solid(group, name if i == 0 else f'{name} – pás {i+1}', f, base if i == 0 else a, b,
-                  direct_ground=callable(base) and i == 0)
-    planbounds(expected, name)
+def walls(group, name, footprint, base, top, openings, arch_specs=()):
+    """Souvislý vnější plášť; tmavé výplně se do sítě zdiva neslučují."""
+    footprint=set_precision(footprint.buffer(0),.0001)
+    openings=[(set_precision(p.buffer(0),.0001),a,b) for p,a,b in openings]
+    lower=min(base(*a) for p in parts(footprint) for a in p.exterior.coords) if callable(base) else base
+    zs=sorted(set([lower,top]+[z for _,a,b in openings for z in (a,b) if lower<z<top]))
+    from shapely.ops import split
+    arches=[]
+    by_index={}
+    for i,axis,c,width,spring in arch_specs:
+        p,_,apex=openings[i]
+        a,b=(P(c,-100),P(c,300)) if axis==0 else (P(-100,c),P(250,c))
+        line=LineString([a,b])
+        def peak(x,y,axis=axis,c=c,width=width,spring=spring,apex=apex):
+            return spring+(apex-spring)*max(0,1-2*abs(uv((x,y))[axis]-c)/width)
+        arches.append((p,apex,line.intersection(p.buffer(.01)),peak))
+        by_index[i]=(line,peak)
+    continuous(footprint,openings,zs,add,group,name,base if callable(base) else None,arches)
+    for i,(p,a,b) in enumerate(openings):
+        shape=footprint.intersection(p).buffer(-.018/U)
+        cap=min(top,b)
+        if i in by_index:
+            line,profile=by_index[i]
+            shape=split(shape,line)
+            cap=lambda x,y:profile(x,y)-.015
+        for j,q in enumerate(parts(shape),1):
+            if q.area>.06 and min(top,b)>max(a,lower)+.05:
+                solid(group,f'{name} – výplň {i+1}.{j}',q,max(a,lower)+.012,cap,'otvor')
 
 def roof(group, name, footprint, z, thickness=.15):
     return solid(group,name,footprint,lambda x,y:z(x,y)-thickness,z,'střecha')
@@ -40,6 +55,17 @@ def frontcut(line, station, width, deep=9):
 # Knihovna: původní sál, zachovaný jižní štít a ustoupené patro.
 G = 'Knihovna'
 P, uv, urect = fr('P'), fr('_uv'), fr('urect')
+rd,td=src('RD'),src('TD')
+def door_xy(s,t):
+    return src('_along')(src('_along')(tc,rd,s/U),td,t/U)
+def tower_cut(side,width):
+    return Polygon([door_xy(side*s,t) for s,t in [(3.9,-width/2),(7.5,-width/2),(7.5,width/2),(3.9,width/2)]])
+walls('Hlavní věž','Románský plášť',stone,h('věž příkos'),h('věž koruna'),
+      [(tower_cut(-1,1.),src('H_F1'),src('H_F1')+2)]
+      + [(tower_cut(sign,.65),src(key)+1.2,src(key)+head) for sign,key,head in
+         [(-1,'H_F2',2.6),(1,'H_F3',2.6),(-1,'H_F4',2.2)]])
+solid('Hlavní věž','Komín věže',Polygon([door_xy(s,t) for s,t in
+      [(4.25,-.45),(5.15,-.45),(5.15,.45),(4.25,.45)]]),h('věž okap'),h('věž komín'))
 wing_base = fr('LIB_SHELL').union(fr('RING').intersection(urect(-10, 0, 0, 62))).buffer(0)
 lf0, lf1 = src('LF_U0'), src('LF_U1')
 # Vnější řada oken: hradba v úseku sálu dostane průrazy, mimo stavbu zůstává.
@@ -47,19 +73,29 @@ win_outer = [src('win_out')(c) for c in src('WIN_U')]
 win_inner = [src('win_yard')(c) for c in src('CENT')]
 def replace_main(poly):
     global main
-    old = next(i for i,m in enumerate(meshes) if m[1] == 'Koruna hradeb jádra')
-    meshes.pop(old)
-    solid('Hradby','Koruna hradeb jádra',poly,founded,h('hradba'),plan=True,direct_ground=True)
+    main=poly
+    solid('Hradby','Koruna hradeb jádra',main,founded,h('hradba'),direct_ground=True)
 
 lib_wall_patch = main.intersection(urect(1,-21,src('E_GABLE'),12))
 replace_main(main.difference(lib_wall_patch))
 lib_high = (wing_base.union(lib_wall_patch).union(urect(1,-1,src('E_GABLE'),3))).buffer(.005).buffer(-.005)
 walls(G,'Plášť sálu',lib_high,founded,h('knihovna koruna'),
       [(p,src('H_SILL'),src('H_APEX')) for p in win_outer+win_inner]
-      + [(src('SOUTH_DOOR'),-1,2.1),(src('TUR_DOOR'),src('R2_SILL'),src('R2_DOOR_COURT'))])
+      + [(src('SOUTH_DOOR'),-1,2.1),(src('TUR_DOOR'),src('R2_SILL'),src('R2_DOOR_COURT'))],
+      [(i,0,c,(Polygon([uv(q) for q in p.exterior.coords]).bounds[2]-
+               Polygon([uv(q) for q in p.exterior.coords]).bounds[0]),src('H_SPRING'))
+       for i,(c,p) in enumerate(zip([*src('WIN_U'),*src('CENT')],win_outer+win_inner))])
 for i, p in enumerate(src('LF_PAD_Y')+src('LF_PAD_W')):
     if p.area > .01:
-        solid(G,f'Opěrák {i+1}',p,founded,7.0,direct_ground=True)
+        _,v0,_,v1=Polygon([uv(q) for q in p.exterior.coords]).bounds
+        slope=lambda x,y:h('hradba')-.8*max(0,min(1,(uv((x,y))[1]-v0)/(v1-v0)))
+        solid(G,f'Opěrák {i+1}',p,founded,slope,direct_ground=True)
+for side,axes in [('dvůr',src('LF_AX_Y')),('západ',src('LF_AX_W'))]:
+    for i,u in enumerate(axes,1):
+        v=src('LF_V_Y')-src('LS_T') if side=='dvůr' else src('lf_west')(u)+src('LS_T')
+        d=-.25/U if side=='dvůr' else .25/U
+        pier=urect(u-2.5,min(v-.1,v+d),u+2.5,max(v+.1,v+d))
+        solid(G,f'Přílož patra {side} {i}',pier,h('knihovna koruna'),h('knihovna patro koruna'))
 sg = urect(src('SG_IN'),-3,src('E_GABLE'),62)
 def gable(x,y):
     _,v=uv((x,y))
@@ -74,7 +110,8 @@ lfwall = lf.difference(lf.buffer(-src('LS_T'),join_style=2))
 walls(G,'Ustoupené patro',lfwall,h('knihovna koruna'),h('knihovna patro koruna'),
       [(urect(t-src('LC_WW')/2,src('LF_V_Y')-src('LS_T')-1,
               t+src('LC_WW')/2,src('LF_V_Y')+2),src('LC_SILL'),src('LC_APEX'))
-       for t in src('LC_WIN')])
+       for t in src('LC_WIN')],
+      [(i,0,t,src('LC_WW'),src('LC_SPRING')) for i,t in enumerate(src('LC_WIN'))])
 def libroof(u):
     v0,v1 = src('lf_west')(u),src('LF_V_Y')
     vm=(v0+v1)/2
@@ -149,7 +186,7 @@ fac = box(0,0,src('LQ_LEN'),h('SZ koruna')+.25).difference(
 facademesh(G,'Podloubí a dvorní průčelí',fac,facade_pos,src('LQ_T'))
 for i,p in enumerate(src('LW_PIERS')):
     solid(G,f'Základ pilíře {i+1}',p,founded,.05,direct_ground=True)
-solid(G,'Opěráky',src('LW_BUTT'),founded,7,plan=True,direct_ground=True)
+solid(G,'Opěráky',src('LW_BUTT'),founded,7,direct_ground=True)
 solid(G,'Zadní stěna',src('LW_SUPP'),founded,
       lambda x,y:src('lq_h')(src('lq_td')((x,y))[1])-.12,direct_ground=True)
 for i,p in enumerate(src('LW_FILLS')):
@@ -162,14 +199,20 @@ du=src('DU_FOOT')
 south_v=src('DU_GV1')
 main_du=du.intersection(urect(src('E_GABLE')-.1,src('DF_HIPV'),180,south_v))
 annex=du.difference(main_du)
-du_wall=main_du.difference(main_du.buffer(-.48/U,join_style=2))
+du_wall=main_du.difference(main_du.buffer(-.48/U,join_style=2)).union(src('DU_BODY').intersection(main_du))
 du_gaps=[(urect(src('E_GABLE')-4,a,src('DU_FR1')+4,b),.0,2.1) for _,a,b,_ in src('DU_DOORS')]
+du_arches=[]
 for k in ('DF_L1','DF_L2'):
-    z,_,apex=src(k)
+    z,spring,apex=src(k)
+    w=src('DF_LW')
     for c in (src('DF_AXH'),src('DF_AXJ')):
-        du_gaps.append((urect(src('E_GABLE')-4,c-3.1,src('DU_FR1')+4,c+3.1), z,apex))
-walls(G,'Obvod hlavní lodi',du_wall,founded,h('Rychta koruna'),du_gaps)
-walls(G,'Přístavek',annex.difference(annex.buffer(-.45/U,join_style=2)),
+        du_arches.append((len(du_gaps),1,c,w,spring))
+        du_gaps.append((urect(src('E_GABLE')-4,c-w/2,src('DU_FR1')+4,c+w/2),z,apex))
+for c in (src('DF_AXJ'),src('DF_AXA')):
+    w=src('DF_SW')
+    du_gaps.append((urect(src('E_GABLE')-4,c-w/2,src('DU_FR1')+4,c+w/2),1.5,2.4))
+walls(G,'Obvod hlavní lodi',du_wall,founded,h('Rychta koruna'),du_gaps,du_arches)
+walls(G,'Přístavek',annex.difference(annex.buffer(-.45/U,join_style=2)).union(src('DU_BODY').difference(main_du)),
       founded,h('Rychta přístavek'),du_gaps)
 a,m,b=src('E_GABLE')-src('DZ_OV')/U,src('DZ_UM'),src('DZ_UN')+src('DZ_OV')/U
 dz=h('Rychta okap')
@@ -179,11 +222,33 @@ gabled(G,'Střecha Rychty',[
                 (src('DY_HIP'),h('Rychta hřeben')),(south_v,src('DY_GTOP'))]])
 quota('Rychta hřeben',max(p[2] for p in meshes[-1][3]))
 quota('Rychta okap',min(p[2] for p in meshes[-1][3]))
-roof(G,'Pult přístavku',annex,lambda x,y:h('Rychta přístavek')+(h('Rychta pult')-h('Rychta přístavek'))*
-                              max(0,min(1,(uv((x,y))[0]-src('E_GABLE'))/(src('DZ_UN')-src('E_GABLE')))))
+annex_roof=annex.difference(tower.buffer(.1))
+def annex_z(x,y):
+    u,v=uv((x,y))
+    t=max(0,min(1,(v-south_v)/(src('DY_ST')-south_v)))
+    chord=annex_roof.intersection(LineString([P(-180,v),P(240,v)]))
+    points=[uv(q)[0] for g in getattr(chord,'geoms',(chord,)) if not g.is_empty for q in g.coords]
+    low=src('E_GABLE')
+    wide=max(.1,max(points,default=u)-low,u-low)
+    return h('Rychta přístavek')+(h('Rychta pult')-h('Rychta přístavek'))*t*max(0,min(1,(u-low)/wide))
+for aa,bb in [(south_v-1,src('DY_ST')),(src('DY_ST'),250)]:
+    f=annex_roof.intersection(urect(-200,aa,210,bb))
+    if f.area>1:
+        roof(G,'Pult přístavku',f,annex_z)
+solid(G,'Přístavek – zvýšené čelo',annex_roof.difference(annex_roof.buffer(-.45/U,join_style=2)),
+      h('Rychta přístavek')-.16,lambda x,y:annex_z(x,y)-.15)
 solid(G,'Komín',src('DU_CHIM'),h('Rychta koruna')-.02,src('DZ_CHH'))
 solid(G,'Lávka k věži',src('DU_BRIDGE'),6.68,7.)
-solid(G,'Venkovní ochoz k prevétu',src('DU_BALC'),6.68,7.)
+balcony=src('DU_BALC')
+solid(G,'Venkovní ochoz k prevétu',balcony,6.68,7.)
+# Krátká stropnice přes projektovanou spáru mezi ochozem a lícem.
+from shapely.ops import nearest_points
+def tie(label,a,b,z,span):
+    p,q=nearest_points(a,b)
+    if p.distance(q)>.001:
+        solid(G,label,LineString([p,q]).buffer(span/U,cap_style=3),z-.22,z)
+tie('Nosník ochozu',balcony,main,6.84,.12)
+tie('Krakorec prevétu',src('PREVET'),main,6.66,.15)
 solid('Hradby','Prevét',src('PREVET'),6.60,9.24)
 
 # Východní křídlo: skutečná zalomená čára průčelí a půdorys patra.
@@ -201,8 +266,13 @@ walls(G,'Dílna – dvorní stěna',shop_wall,founded,h('dílna okap'),
 shopline=src('_wface')
 workends=list(shopline.coords)
 k=workends[0]
-roof(G,'Pult dílny',shop,lambda x,y:h('dílna okap')+(h('dílna střecha')-h('dílna okap'))*
-                                      max(0,1-Point(x,y).distance(Point(k))/shopline.length))
+def shopz(x,y):
+    return h('dílna střecha')-(h('dílna střecha')-h('dílna okap'))*shopline.project(Point(x,y),normalized=True)
+roof(G,'Pult dílny',shop,shopz)
+cap=shop_wall.intersection(shop)
+solid(G,'Dílna – dvorní stěna pod střechou',cap,h('dílna okap')-.003,lambda x,y:shopz(x,y)-.15)
+returns=shop.difference(shop.buffer(-.42/U,join_style=2)).difference(shop_wall)
+solid(G,'Dílna – boční a zadní plášť',returns,founded,lambda x,y:shopz(x,y)-.15,direct_ground=True)
 kit=src('KIT3_OUT').difference(src('KIT3_IN')).difference(main)
 walls(G,'Přízemní stěny kuchyně a skladu',kit.union(src('SK_WALL')).difference(main),
       founded,h('východ podhled'),[(src('KIT_DOOR_Y'),-.20,1.85),(src('SK_DOOR'),-.48,1.57),
@@ -226,7 +296,10 @@ def eaves_dist(x,y):
     dx,dy=src('_unit')(a,b)
     return (-(x-a[0])*dy+(y-a[1])*dx)*U
 def eastz(x,y):
-    return h('východ okap')+pitch*(eaves_dist(x,y)+.85)
+    # Horní mez podle L: od řezu C–C ke konci nad vjezdem klesá.
+    pos=max(0,min(1,(-y-224)/66))
+    limit=(1-pos)*h('východ hřbet C')+pos*h('východ hřbet D')
+    return min(limit,h('východ okap')+pitch*(eaves_dist(x,y)+.85))
 outface=ch['strip_out'].difference(ch['strip_in']).intersection(east_foot)
 op=[]
 for a,b in zip(fline.coords,list(fline.coords)[1:]):
@@ -236,18 +309,25 @@ for a,b in zip(fline.coords,list(fline.coords)[1:]):
     if length/n>=1.8:
         op.extend((frontcut(seg,seg.length*(i+.5)/n,.9),4.65,6.25) for i in range(n))
 walls(G,'Dvorní průčelí patra',outface,h('východ podhled'),h('východ okap'),op)
-back=unary_union([ch['back_k'],ch['back_s'],ch['back_v']]).intersection(east_foot).difference(outface)
-if back.area:
-    solid(G,'Zadní zeď patra',back,h('východ podhled'),lambda x,y:eastz(x,y)-.15)
-for i,p in enumerate(parts(east_foot)):
-    solid(G,f'Podhled patra {i+1}',p,h('východ podhled'),3.80)
-# Pult jako po částech rovinná plocha; přerušený v T1.
-ef = east_foot.union(src('_p2strip')(fline,.85/U)).difference(t1).difference(src('CURTAIN_CROWN')).buffer(0)
+crown=src('CURTAIN_CROWN')
+ef = east_foot.union(src('_p2strip')(fline,.85/U)).difference(t1).difference(crown).buffer(0)
+# 4.2/C: 0,50 m při vnitřním líci hradby. Před G2 obvod uzavírá
+# vlastní zeď T1; tam tuto stěnu ani střechu nezdvojujeme.
+back=ef.intersection(crown.buffer(.50/U,join_style=2)).difference(outface)
+back=unary_union([p for p in parts(back) if p.area>.25])
+solid(G,'Zadní zeď patra',back,3.8,lambda x,y:eastz(x,y)-.15)
+for i,p in enumerate(parts(east_foot.difference(crown))):
+    if p.area>.08:
+        solid(G,f'Podhled patra {i+1}',p,h('východ podhled'),3.80)
 roof(G,'Pult kuchyně a vjezdu',ef,eastz)
-for pos, geom in enumerate([ch['s_wall'],ch['n_band'].intersection(ch['kit_floor']),
-                            ch['gw1'].difference(t1),ch['gw2'].difference(t1)]):
+solid(G,'Pás nad dvorním průčelím',outface,h('východ okap'),lambda x,y:eastz(x,y)-.15)
+# Čela jen na koncích dlouhého pultu, bez vnitřních stěn z plného podlaží.
+s_end=LineString([fline.coords[0],(147,-60)])
+n_end=LineString([fline.coords[-1],(195,-288)])
+for pos, edge in enumerate([s_end,n_end],1):
+    geom=ef.intersection(edge.buffer(.35/U,cap_style=2)).difference(back).difference(outface)
     if geom.area > 1:
-        solid(G,f'Pohledová část štítu {pos+1}',geom,6.8,lambda x,y:eastz(x,y)-.15)
+        solid(G,f'Pohledová část štítu {pos}',geom,3.8,lambda x,y:eastz(x,y)-.15)
 solid(G,'Sdílený komín kuchyně a dílny',box(78-2.6,-64.0,78+2.6,-58.8),3.3,h('východ komín'))
 
 G='Věž T1'
@@ -256,50 +336,85 @@ t_ring=t_outer.difference(t_outer.buffer(-src('T1_WALL')/U,join_style=2))
 walls(G,'Nadezdění T1',t_ring,7.,h('T1 koruna'),
       [(Polygon([along(p,n,s) for p,s in [(a,4),(b,4),(b,-7),(a,-7)]]),
         src('T1_SILL'),src('T1_HEAD')) for _,_,_,n,(a,b) in t_windows])
-from shapely.ops import polylabel
-tip=polylabel(t_outer,tolerance=.01).coords[0]
-# Pro vrchol mimo jádro nekonvexního mnohoúhelníku použijeme triangulovaný
-# půdorys a ponecháme vnější okap spojitý.
-if t_outer.convex_hull.difference(t_outer).area<.01:
-    loft(G,'Stan T1',[(list(orient(t_outer,1).exterior.coords)[:-1],h('T1 koruna')),([tip],h('T1 špice'))])
-else:
-    # Bod se vloží do trojúhelníku, ke kterému patří. Výšku po vzdálenosti od obvodu
-    # drží polygon, nikoli konvexní obal přetékající do průjezdu.
-    from shapely import delaunay_triangles
-    tris=delaunay_triangles(t_outer.boundary.union(Point(tip))).geoms
-    rr=[]
-    for tri in tris:
-        rr.extend(parts(tri.intersection(t_outer)))
-    rmax=Point(tip).distance(t_outer.boundary)
-    for i,tri in enumerate(rr):
-        roof(G,f'Krytina T1 – pole {i+1}',tri,
-             lambda x,y:h('T1 koruna')+(h('T1 špice')-h('T1 koruna'))*min(1,Point(x,y).distance(t_outer.boundary)/rmax))
+# Špice nad středem T1 z řezu E–E′. Vějíř se nejdřív ořízne
+# skutečným obvodem; jeho vpadlé rohy ukončí roviny zase na okapu.
+from shapely.ops import polylabel, polygonize
+outline=orient(set_precision(t_outer.simplify(.025),.0001),1)
+tip=polylabel(outline,.01).coords[0]
+spokes=[LineString([tip,p]) for p in list(outline.convex_hull.exterior.coords)[:-1]]
+edges=unary_union([outline.boundary,*spokes])
+segments={}
+vs,fs,node=[],[],{}
+def r_id(p,top):
+    key=(round(p[0],8),round(p[1],8),top)
+    if key not in node:
+        z=h('T1 koruna') if top else h('T1 koruna')-.12
+        if top and math.dist(tip,p)<1e-6:
+            z=h('T1 špice')
+        elif top and outline.boundary.distance(Point(p))>1.e-6:
+            radius=outline.boundary.distance(Point(tip))
+            z+=min(1,outline.boundary.distance(Point(p))/radius)*(h('T1 špice')-z)
+        node[key]=len(vs)
+        vs.append((*p,z))
+    return node[key]
+for panel_part in polygonize(edges):
+    if not outline.covers(panel_part.representative_point()):
+        continue
+    for tri in constrained_delaunay_triangles(orient(panel_part,1)).geoms:
+        cs=list(orient(tri,1).exterior.coords)[:-1]
+        top=[r_id(p,True) for p in cs]
+        base=[r_id(p,False) for p in cs]
+        fs.extend([top,base[::-1]])
+        for i,j in [(0,1),(1,2),(2,0)]:
+            k=tuple(sorted((top[i],top[j])))
+            if k in segments:
+                del segments[k]
+            else:
+                segments[k]=[base[i],base[j],top[j],top[i]]
+fs.extend(segments.values())
+add(G,'Stan T1','střecha',vs,fs)
 quota('T1 špice',max(p[2] for m in meshes if m[0]==G for p in m[3]))
 
 # Předhradí, tři pulty, oddělující požární zeď, průjezd dolní branou.
 G='Vnější brána'
 gate=src('GATE')
 plate=h('strážce okap')
-solid(G,'Brána dole – ostění',src('GATEB'),founded,-4.0,plan=True,direct_ground=True)
+solid(G,'Brána dole – ostění',src('GATEB'),founded,-4.0,direct_ground=True)
 gate_shell=gate.difference(gate.buffer(-.50/U,join_style=2))
 gate_cuts=[]
 for frame,a,b in src('E4C_WINDOWS'):
     gate_cuts.append((Polygon([frame(a,-9),frame(b,-9),frame(b,9),frame(a,9)]),-2.75,-1.25))
 walls(G,'Byt strážce – horní plášť',gate_shell,-4.0,plate,gate_cuts)
 solid(G,'Nadpraží průjezdu',gate.intersection(src('_gcut')),-4.65,-4.)
-def slope_z(frame,eave):
+def baileyroof(group,name,f,frame,west,high):
     p,q=frame(0,0),frame(1,0)
+    # Na šikmém půdorysu je výška nezávislá na podélné poloze:
+    # v každém příčném řezu je západní hrana okap a východní hřbet.
     d=src('_unit')(p,q)
     n=(d[1],-d[0])
     if n[0]<0:
         n=(-n[0],-n[1])
-    return lambda x,y:eave+pitch*((x-p[0])*n[0]+(y-p[1])*n[1])*U
-gatez=slope_z(src('E4B_GUARD_XY'),plate)
-def baileyroof(group,name,f,z,west):
+    def along_axis(x,y):
+        return (x-p[0])*d[0]+(y-p[1])*d[1]
+    vertices=[v for poly in parts(f) for v in poly.exterior.coords]
+    start,end=min(along_axis(*v) for v in vertices),max(along_axis(*v) for v in vertices)
+    def z(x,y):
+        s=max(start+.002,min(end-.002,along_axis(x,y)))
+        base=along(p,d,s)
+        band=f.intersection(LineString([along(base,n,-200),along(base,n,250)]))
+        span=[(v[0]-base[0])*n[0]+(v[1]-base[1])*n[1]
+              for g in getattr(band,'geoms',(band,)) if not g.is_empty for v in g.coords]
+        if not span or max(span)-min(span)<.02:
+            return west
+        t=((x-base[0])*n[0]+(y-base[1])*n[1]-min(span))/(max(span)-min(span))
+        return west+(high-west)*max(0,min(1,t))
     wall=f.difference(f.buffer(-.46/U,join_style=2))
-    solid(group,name+' – štíty',wall,west,lambda x,y:z(x,y)-.14)
+    # Na okapu fasáda doběhne až k hornímu líci hmotové krytiny,
+    # na štítech do spodního líce. Nikde se nezakryje otvor pod korunou.
+    solid(group,name+' – štíty',wall,west-.155,lambda x,y:z(x,y)-.149)
     roof(group,name+' – krytina',f,z)
-baileyroof(G,'Pult nad branou',gate,gatez,plate)
+    return z
+gatez=baileyroof(G,'Pult nad branou',gate,src('e4c_gw'),plate,h('brána vysoká hrana'))
 solid(G,'Komín strážce',src('E4B_GUARD_CHIM'),plate-.22,4.0)
 G='Stáje'
 guard=src('E4C_STAB_UP').union(src('E4C_JET_POLY').intersection(src('E4C_STAB_UP').buffer(6))).difference(gate)
@@ -321,7 +436,7 @@ def bailey_windows(tags,z):
             yield cut(seg['fr'],(t-.375,t+.375)),z+.85,z+2.35
 walls(G,'Sýpka',guard.difference(guard.buffer(-.46/U,join_style=2)),-3.6,plate,
       list(bailey_windows(('s1','s2'),-3.6)))
-baileyroof(G,'Pult nad sýpkou',guard,gatez,plate)
+baileyroof(G,'Pult nad sýpkou',guard,src('E4B_GUARD_XY'),plate,h('sýpka vysoká hrana'))
 G='Čítárna'
 reader=src('E4C_LIB_UP').union(src('E4C_JET_POLY').intersection(src('E4C_LIB_UP').buffer(6))).difference(guard)
 reader=reader.difference(src('E4C_FIRE_UP'))
@@ -330,17 +445,16 @@ walls(G,'Dolní plášť čítárny',reader.difference(reader.buffer(-.6/U,join_
 solid(G,'Podhled čítárny',reader,-3.15,-2.8)
 walls(G,'Horní plášť čítárny',reader.difference(reader.buffer(-.4/U,join_style=2)),-2.8,0,
       list(bailey_windows(('c0','c'),-2.8)))
-readerz=slope_z(src('E4B_READ_XY'),0)
-baileyroof(G,'Pult nad čítárnou',reader,readerz,0)
+baileyroof(G,'Pult nad čítárnou',reader.buffer(.03/U,join_style=2),src('E4B_READ_XY'),0,h('čítárna vysoká hrana'))
 solid(G,'Komín čítárny',src('E4B_READ_CHIM'),-3.15,4.2)
-solid(G,'Požární zeď',src('E4B_FIRE'),founded,-2.8,plan=True,direct_ground=True)
+solid(G,'Požární zeď',src('E4B_FIRE'),founded,-2.8,direct_ground=True)
 solid(G,'Požární zeď – nadezdění',src('E4C_FIRE_UP'),-2.8,h('požární zeď koruna'))
 
 G='Studna'
 for nm in ('l','p'):
     key='e1-rumpal-sloup-'+nm
     if key in pline(''):
-        solid(G,'Stojka rumpálu '+nm,planpoly(key),.62,1.88)
+        solid(G,'Stojka rumpálu '+nm,planpoly(key),founded,1.88,direct_ground=True)
 else:
     pts=pline('')['e1-rumpal-val']
     solid(G,'Hřídel rumpálu',LineString(pts).buffer(.10/U,cap_style=2),1.48,1.68)

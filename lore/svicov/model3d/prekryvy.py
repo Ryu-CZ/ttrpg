@@ -105,6 +105,9 @@ north=['Severozápadní křídlo']
 land=['Krajina','Hradby']
 east=['Východní křídlo','Věž T1']
 bailey=['Vnější brána','Stáje','Čítárna']
+tower_view=panel('vez','t-ramec','t-meritko',src('Sv'),tc,src('_along')(tc,src('RD'),1/U),
+                 ['Hlavní věž','Hradby','Krajina'],cut=tc,
+                 clip=lambda bb,f:[bb[0],bb[1],bb[2],min(bb[3],f(0,-5)[1])])
 panel('F','v-ramec','v-meritko',src('Ev'),P(0,0),P(1,0),lib+land,
       clip=lambda bb,f:[bb[0],max(bb[1],f(0,21)[1]),bb[2],bb[3]])
 panel('G','c-ramec','c-meritko',src('Cv'),P(0,0),P(1,0),lib, clip=lambda bb,f:[bb[0],bb[1],bb[2],min(bb[3],f(0,-3)[1])])
@@ -151,26 +154,7 @@ bb=[mx+8*-222,my+8*-338,mx+8*321,my+8*235]
 def canonical_xy(eid):
     return [((x-mx)*U/8, -(y-my)*U/8) for x,y in point2(elements[eid])]
 
-def footprint(names, expected):
-    global failed
-    polys = []
-    for _, name, _, coords, faces in meshes:
-        if name not in names:
-            continue
-        for face_idx in faces:
-            p = Polygon([coords[i][:2] for i in face_idx])
-            if p.area > 1e-10:
-                polys.append(p)
-    actual = unary_union(polys)
-    delta = actual.boundary.hausdorff_distance(expected.boundary)
-    iou = actual.intersection(expected).area/actual.union(expected).area
-    checks.append('v4 podklad → síť, '+', '.join(names)+f': IoU {iou:.5f}; obrys Δmax {delta:.4f} m')
-    failed |= delta > .20
-
-footprint(['Mostovka'],Polygon(canonical_xy('e0-most-hrana-l')+canonical_xy('e0-most-hrana-p')[::-1]))
-footprint(['Kamenná obruba'],Polygon(canonical_xy('etapa0-studna-lic-0-0'),
-                                      [canonical_xy('etapa0-studna-lic-0-1')]))
-footprint(['Požární zeď'],Polygon(canonical_xy('e4b-pozarni-zed-lic-0-0')))
+exec(Path('kontrola_v4.py').read_text())
 panels['pudorys']=dict(bbox=bb,center=[(-222+321)*U/2,-(-338+235)*U/2,0],
                        width=(321+222)*U,height=(338+235)*U,
                        groups=[],top=True,ppm=8/U)

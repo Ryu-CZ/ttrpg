@@ -67,7 +67,7 @@ failed = False
 def add(group, name, kind, vs, fs):
     meshes.append((group, name, kind, [xyz(*p) for p in vs], fs))
 
-def solid(group, name, geom, lo, hi, kind='zdivo', plan=None, direct_ground=False):
+def solid(group, name, geom, lo, hi, kind='zdivo', direct_ground=False):
     """Extruze s funkcí výšky spodku a vršku; víčka jsou triangulována i u polygonu s děrami."""
     global failed
     vs, fs = [], []
@@ -75,13 +75,6 @@ def solid(group, name, geom, lo, hi, kind='zdivo', plan=None, direct_ground=Fals
     if raw.is_empty:
         raise ValueError(name + ': prázdný polygon')
     poly = set_precision(raw.buffer(0), .0001)
-    if plan:
-        # Polygonální prach z průniků (šířka desetiny mm) nemá stavební obrys.
-        expected = set_precision(raw, .000001) if plan is True else plan
-        iou = poly.intersection(expected).area/poly.union(expected).area
-        delta = poly.boundary.hausdorff_distance(expected.boundary) * U
-        checks.append(f'{name}: IoU {iou:.5f}; obrys Δmax {delta:.4f} m')
-        failed |= delta > .20
     elevations = []
     gaps = []
     if direct_ground:
@@ -128,7 +121,7 @@ def quota(key, measured):
     global failed
     expected = h(key)
     delta = abs(measured - expected)
-    checks.append(f'{key}: model {measured:+.3f} / výkres {expected:+.3f} m; Δ {delta:.3f} ({KOTY[key][1]})')
+    checks.append(f'{key}: model {measured:+.3f} / stavební konstanta {expected:+.3f} m; Δ {delta:.3f} ({KOTY[key][1]})')
     failed |= delta > .10
 
 def loft(group, name, levels, kind='střecha'):
@@ -183,20 +176,35 @@ solid('Krajina', 'Řeka', axis.buffer(8, cap_style=2).intersection(box(-230,-460
       lambda x,y: water_z(x,y)-.25, water_z, 'voda')
 deck = Polygon(br['deck'])
 zdeck = br['deck_level'] - ref
-solid('Most', 'Mostovka', deck, zdeck - h('most tloušťka'), zdeck, plan=True)
+solid('Most', 'Mostovka', deck, zdeck - h('most tloušťka'), zdeck)
 for i, point in enumerate((br['castle_end'], br['village_end'])):
     seat = deck.intersection(Point(point).buffer(10))
     solid('Most', f'Opěra {i+1}', seat, founded, zdeck - h('most tloušťka'), direct_ground=True)
+
+# Schématické zábradlí po obou dlouhých hranách mostovky.
+for j,(a,b) in enumerate(((br['deck'][0],br['deck'][1]),(br['deck'][3],br['deck'][2])),1):
+    side=LineString([a,b])
+    rail=side.buffer(.065/U,cap_style=2).intersection(deck)
+    solid('Most',f'Madlo {j}',rail,zdeck+.95,zdeck+1.07)
+    for i in range(7):
+        p=side.interpolate(.035+i*.155,normalized=True)
+        solid('Most',f'Sloupek mostu {j}.{i+1}',p.buffer(.095/U,quad_segs=2).intersection(deck),
+              zdeck-.008,zdeck+1.03)
 
 tc = src('TC')
 ro, ri = src('TR_O'), src('TR_I')
 tower = Polygon(ring(tc, ro))
 stone = Polygon(ring(tc, ro), [ring(tc,ri)])
-main = src('CURTAIN_CROWN').difference(tower.buffer(.10)).difference(src('E4_GATES'))
+main = src('CURTAIN_CROWN').difference(tower.buffer(.06/U)).difference(src('E4_GATES'))
+# V4 zachovává v kresbě i tětivy původního vnějšího líce věže.
+# Odebereme tenké zbytkové čočky mezi těmito tětivami a výřezem,
+# nikoli skutečné navazující úseky hradby.
+near_tower=tower.buffer(.45/U)
+cleanup=main.buffer(-.09/U,join_style=2).buffer(.09/U,join_style=2)
+main=main.difference(near_tower).union(cleanup.intersection(near_tower)).difference(tower.buffer(.06/U))
 # V západní knihovně nahradí korunu plášť, nikoli cimbuří.
-quota('hradba', solid('Hradby', 'Koruna hradeb jádra', main, founded, h('hradba'),
-                     plan=True, direct_ground=True))
-added = src('_curtain_addition')()
+# Definitivní síť koruny vznikne po odečtení pláště knihovny.
+added = src('_curtain_addition')().difference(tower.buffer(.1))
 outer = unary_union([main, added])
 near = src('CURTAIN_CROWN').boundary
 def batter(x,y):
@@ -205,15 +213,30 @@ def batter(x,y):
     if a+b < .001:
         return h('příkos')
     return h('příkos') + (ground(x,y) - h('příkos'))*a/(a+b)
-solid('Hradby', 'Příkos od terénu po svislý líc', added, founded, batter, plan=True, direct_ground=True)
-covered = unary_union([src('LIB_SHELL').convex_hull, src('DU_FOOT'),
-                       src('LW_OUT'), src('_t1_build')()[0]])
+solid('Hradby', 'Příkos od terénu po svislý líc', added, founded, batter, direct_ground=True)
+covered = unary_union([src('LIB_SHELL').convex_hull,
+                       main.intersection(src('urect')(1,-21,src('E_GABLE'),12)),
+                       src('DU_FOOT'),src('LW_OUT'),src('_t1_build')()[0]]).buffer(.2/U)
 for i, run in enumerate(src('_CURTAIN_RUNS')):
     for a,b in zip(run,run[1:]):
         line = LineString([a,b])
         band = line.buffer(4,cap_style=2).intersection(main)
         if band.is_empty:
             continue
+        # Sklon 60°: na vnitřním okraji +7, o 8 cm níže na vnějším.
+        width=src('CURTAIN_COVER_DROP')/math.sqrt(3)/U
+        ux,uy=src('_unit')(a,b)
+        n=(-uy,ux)
+        def offset(p,d):
+            return src('_along')(p,n,d)
+        middle=line.interpolate(.5,normalized=True).coords[0]
+        if main.covers(Point(offset(middle,width))):
+            n=(-n[0],-n[1])
+        coping=Polygon([a,b,offset(b,width),offset(a,width)]).difference(covered).difference(main)
+        coping=coping.intersection(main.buffer(width+.10))
+        if coping.area>.1:
+            solid('Hradby',f'Krytí koruny {i+1}.{len(meshes)}',coping,h('hradba')-.09,
+                  lambda x,y:h('hradba')-math.sqrt(3)*U*Point(x,y).distance(line))
         for j in range(1, int(line.length*U/1.85)):
             post = LineString([line.interpolate(j*1.85/U), line.interpolate((j*1.85+.9)/U)]).buffer(
                 .16/U, cap_style=2).intersection(band)
@@ -225,22 +248,34 @@ for i, run in enumerate(src('_CURTAIN_RUNS')):
 for ident, name, key in [('RET','Opěrná zeď předhradí','opěrná zeď převýšení'),
                          ('ENTR','Nízká zeď k bráně','zahradní zeď převýšení')]:
     solid('Hradby', name, src(ident), founded, lambda x,y: ground(x,y)+h(key),
-          plan=True, direct_ground=True)
+          direct_ground=True)
 foot = src('XFOOT') / U
 loft('Hlavní věž','Příkos věže',[(ring(tc,foot), min(h('věž pata')-.4, min(ground(*p) for p in ring(tc,foot))-.35)),
      (ring(tc,foot), h('věž pata')), (ring(tc,ro), h('věž příkos'))], 'zdivo')
-quota('věž koruna', solid('Hlavní věž', 'Románský plášť', stone, h('věž příkos'), h('věž koruna'), plan=True))
+# Plášť s vyvýšeným vstupem sestaví budovy.py po načtení operace walls().
 solid('Hlavní věž','Bedněná nástavba',Polygon(ring(tc,src('GX')/U)),h('věž koruna'),h('věž okap'))
 loft('Hlavní věž','Stanová střecha',[(ring(tc,src('EXV')/U),h('věž okap')),
      (ring(tc,src('ZX')/U), h('věž zlom')),([tc],h('věž špice'))])
 quota('věž špice', max(p[2] for p in meshes[-1][3]))
 solid('Hlavní věž','Makovice',Polygon(ring(tc,.23/U,16)),h('věž špice'),h('věž makovice'))
-solid('Studna','Kamenná obruba',src('WELL'),founded,h('studna'),plan=True,direct_ground=True)
+solid('Studna','Kamenná obruba',src('WELL'),founded,h('studna'),direct_ground=True)
 
 exec(Path('budovy.py').read_text())
 def save(panels=None):
+    # Samostatná tělesa u terénu kotví graf kontaktů. Kontrola se vztahuje
+    # ke skutečným vrcholům hotové sítě, nikoli k názvu nebo očekávané patě.
+    below={n:True for g,n,k,vs,fs in meshes if g!='Krajina' and
+           any(z<=ground(x/U,-y/U)+.017 for x,y,z in vs)}
+    a,b=shopline.coords
+    dx,dy=src('_unit')(a,b)
+    normal=(-dy,dx)
+    if shop.covers(Point(src('_along')(shopline.interpolate(.5,normalized=True).coords[0],normal,5))):
+        normal=(-normal[0],-normal[1])
+    below['_rays']=[
+        (xyz(*src('_along')(shopline.interpolate(t,normalized=True).coords[0],normal,12),z),
+         [-normal[0],normal[1],0],3.0) for t,z in ((.1,4.4),(.17,4.48),(.22,4.35))]
     (CACHE/'scena.json').write_text(json.dumps(dict(meshes=meshes, checks=checks, failed=failed,
-                                                   panels=panels or {}), separators=(',',':')))
+                                                   panels=panels or {}, anchors=below), separators=(',',':')))
 
 if __name__ == '__main__':
     exec(Path('prekryvy.py').read_text())
