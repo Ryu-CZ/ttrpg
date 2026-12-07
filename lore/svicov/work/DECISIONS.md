@@ -311,3 +311,4 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - Uživatel: designer smí být pověřen, aby si na výpočetní úkoly sám vytvořil (levnějšího) workera.
 - 013 přijato s přiznanými zbytky (ROZPORY.md, result.md); třetí kontrola se spojí s 014.
 - 014 master (delegace): varianta V-A (voda −90), předhradí Δ = 6 m. Studna W1–W3 a jeskyně K1–K3 čekají na uživatele (kánon).
+- Uživatel 7. 12.: „tvoje doporuceni se mi libi pouzijeme je W2 + K!“ (čteno K1). Zapsáno do ARCHITECTURE.md (veřejné: studna ≈90 m, nádvoří ≈90 m nad řekou) a LORE.md DM ONLY (jeskyně 20–35 m).
