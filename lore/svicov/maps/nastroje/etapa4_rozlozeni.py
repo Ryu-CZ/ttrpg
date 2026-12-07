@@ -151,6 +151,7 @@ def POST_LAYOUT(els):
     # Uvolni osu jižního konce D–D; sklad zůstává na místě.
     by_id["e3-vetrani-t"]["x"] -= 8 * scale
     by_id["e3-vetrani-t"]["y"] += 18 * scale
+    by_id["e3-sklad-t"]["y"] += 23 * scale  # Místo pro D pod hrotem, mimo šrafu.
 
     groups = [(key, title, [_e4_bounds(by_id[ident]) for ident, _, _ in frames
                             if ident not in _E4_MERGED])
@@ -182,7 +183,7 @@ _E4_MARKS = (
     ("e4-rez-D-s", ((600, -1300), (600, -1264)), ((600, -1300), (628, -1300)),
      ((622, -1290), (640, -1300), (622, -1310)), (568, -1344), "D/4.6"),
     ("e4-rez-D-j", ((600, -880), (600, -916)), ((600, -880), (628, -880)),
-     ((622, -870), (640, -880), (622, -890)), (580, -834), "D/4.6"),
+     ((622, -870), (640, -880), (622, -890)), (627, -871), "D/4.6"),
     ("e4-pohled-F", None, ((-436, -860), (-394, -838)),
      ((-401, -830), (-380, -830), (-391, -847)), (-466, -894), "F/2.1"),
     ("e4-pohled-H", None, ((-306, -1090), (-264, -1068)),

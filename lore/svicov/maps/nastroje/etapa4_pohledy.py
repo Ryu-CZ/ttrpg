@@ -168,7 +168,9 @@ def _e4v_court():
     _e4v_box(line, "vjezd-pruvlak", front_pier-.15, front_pier+.15, beam, soffit,
              fill=_E4V_WOOD, sw=.9)
     _e4v_box(line, "vjezd-osteni-sever", length-.40, length, -1.0, soffit, fill=_E4V_STONE)
-    label("sachta-t", loc(E4_SACHTA_ENTRY)-.35, -2.80, "Š1 schody do knih")
+    sachta_text = "Š1 schody do knih"
+    label("sachta-t", loc(E4_SACHTA_ENTRY) - len(sachta_text) * 4.2 * .55 / (2 * M1),
+          -2.80, sachta_text)
     label("beam-t", lodge, -2.80, f"průvlak +{beam:.2f} · 2 pilíře".replace(".", ","))
     chimney_y = (-64.0 - 58.8) / 2  # obrys v půdorysu c1
     chimney_x = station((78, chimney_y))
@@ -281,20 +283,20 @@ def _e4v_bailey():
         line(tag, contour, closed=True, fill=_E4V_STONE, sw=1.45)
         line(tag + "-pult", [(start, eave), (start+width, high)], style="dashed", sw=.65, color=_E4V_REF)
 
-    start = north + 4
+    # Jižní čelo zůstává pohledem od jihu: západ vlevo, východ vpravo.
     south_start = north + read_w + 7
-    line, _ = _e4v_mirror(panel_line, panel_label, start + gate_w + south_start)
-    gable("stit-brany", start, gate_w, e_g, g_hi, g_top, -7.8)
+    line = panel_line
+    gable("stit-brany", south_start, gate_w, e_g, g_hi, g_top, -7.8)
     edge = LineString([south_a, south_b])
     opening = edge.intersection(_gcut)
-    oa, ob = sorted(start + edge.project(Point(p)) * UNIT_M for p in opening.coords)
+    oa, ob = sorted(south_start + edge.project(Point(p)) * UNIT_M for p in opening.coords)
     _e4v_box(line, "prujezd", oa, ob, -7.8, s_g, fill=_E4V_SHADE, sw=1.3)
     _e4v_box(line, "prujezd-ram", oa-.14, ob+.14, -7.8, s_g+.18, sw=.9)
     for j, (fr, lo, hi) in enumerate(E4C_WINDOWS):
         if fr is e4c_gs:
-            _e4v_cross(line, f"jih-strazce-{j}", start + (lo+hi)/2, hi-lo, z_g+.85, z_g+2.35)
+            _e4v_cross(line, f"jih-strazce-{j}", south_start + (lo+hi)/2, hi-lo, z_g+.85, z_g+2.35)
     panel_label("stit-brany-t", south_start, -8.35, "jižní čelo · hlavní brána")
-    rstart = start + gate_w + 3
+    rstart = north + 4 + gate_w + 3
     line, _ = _e4v_mirror(panel_line, panel_label, rstart + read_w)
     gable("stit-citarny", rstart, read_w, e_r, r_hi, r_top, -6.2)
     panel_label("stit-citarny-t", 0, -8.35, "severní čelo · čítárna")
