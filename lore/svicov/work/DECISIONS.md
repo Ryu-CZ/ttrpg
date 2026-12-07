@@ -302,3 +302,7 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 
 ## 7. 12. 2026 — 013: 3D model poslední etapy (uživatel: rozhodni, jak vést práci; nutné rychlé vizuální smyčky; pi, pokud brání sandbox)
 - Master zvolil: jeden builder (pi/Codex) + stávající reviewer; designer ne. Jen vnější hmota, vnitřek zatím ne.
+
+## 7. 12. 2026 — 014 krajina
+- Uživatel: terén má být karpatský/alpský, hrad víc se tyčící na skále; hrad se nezvětšuje. Náhled „terén 2×“ překonán.
+- Uživatel: „necham to na tobe podle referenci ktere najdes ale doporuceni se mi zatim libi“ → karpatský ráz, nádvoří ≈80–100 m nad řekou; zbytek rozhoduje master podle referencí. 2D výkresy se zatím nemění.
