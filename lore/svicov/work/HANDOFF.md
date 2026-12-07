@@ -6,3 +6,4 @@
 - Limity: Codex týdenní 23 % večer 7. 12. (reset 10. 12. 10:50). Dojde-li: stav commitnout, zapsat, čekat; nepřepínat na drahé modely.
 - Agenti: designer wA:p8 (idle, smí si spustit levného workera), reviewer wA:pF. wB:p1 se nedotýkat. Po dokončení zavřít builder pane.
 - Ráno uživateli česky: pohledy, co vyšlo/nevyšlo (sklony cesty), otevřené body.
+- 00:xx velký tvar 014 viděn, připomínky poslány (vlnky, řeka, kamera, okraj). Monitor b074u9n1a (builder idle 4 min), platí 30 min – obnovit.
