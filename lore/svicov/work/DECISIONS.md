@@ -271,3 +271,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 4. 12. 2026 — 010b sloučeno do v4 (7110 prvků), hash 44636bb0e5f9f065fc6bb06b21be3b967a2e91c2871b0f391920d46b97f62771; review 010b (2 kola), pak 010c a 011.
 
 ## 4. 12. 2026 — uživatel: do fronty k rozložení: nemá být mapa (Půdorys) relativně větší než vložené náhledy kolem? = úkol 012 (designer: zhodnotit poměr velikostí a čitelnost mapy proti náhledům podle zdrojů, navrhnout měřítko zvětšení mapy a nové rozložení; po 010b, 010c, 011).
+
+## 7. 12. 2026 — pokračování po týdenním limitu: dokončit review 010b, pak 010c, 011, 012. Po dokončení zavřít Codex panel uživatele wA:p1J (jeho časovač obnovil práci).
