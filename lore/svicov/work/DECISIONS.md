@@ -275,3 +275,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 7. 12. 2026 — pokračování po týdenním limitu: dokončit review 010b, pak 010c, 011, 012. Po dokončení zavřít Codex panel uživatele wA:p1J (jeho časovač obnovil práci).
 
 ## 7. 12. 2026 — review-b1: 0/1/3. Master: značku D–D posunout na skutečný konec řezu; spojeno s 010c (zrcadlení 4.4, 4.7: sever vlevo).
+
+## 7. 12. 2026 — 010b-2 + 010c sloučeno do v4, hash 46c15a7ceaf9b15d61cd9d267242e6c28c03a968e597c2f6cd5ac03628376b1e; čeká review-b2.

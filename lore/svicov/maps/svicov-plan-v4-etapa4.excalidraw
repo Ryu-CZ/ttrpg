@@ -17983,8 +17983,8 @@
   },
   {
    "id": "e3-vetrani-t",
-   "x": 504.0,
-   "y": -896.0,
+   "x": 496.0,
+   "y": -878.0,
    "width": 123.2,
    "height": 17.5,
    "angle": 0,
@@ -35883,7 +35883,7 @@
    "id": "e4-pohled-dvur-podnadpis",
    "x": 3832.0,
    "y": 3892.0,
-   "width": 739.2,
+   "width": 757.68,
    "height": 21.0,
    "angle": 0,
    "frameId": null,
@@ -35907,19 +35907,19 @@
    "strokeStyle": "solid",
    "roughness": 0,
    "roundness": null,
-   "text": "Jih vlevo · rozvinuté dvorní líce · T1 v odsazeném průmětu · výšky od nádvoří ±0",
+   "text": "Sever vlevo · rozvinuté dvorní líce · T1 v odsazeném průmětu · výšky od nádvoří ±0",
    "fontSize": 16.8,
    "fontFamily": 5,
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
-   "originalText": "Jih vlevo · rozvinuté dvorní líce · T1 v odsazeném průmětu · výšky od nádvoří ±0",
+   "originalText": "Sever vlevo · rozvinuté dvorní líce · T1 v odsazeném průmětu · výšky od nádvoří ±0",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
    "id": "e4-pohled-dvur-roof-t",
-   "x": 4244.3,
+   "x": 4773.2,
    "y": 4041.24,
    "width": 295.68000000000006,
    "height": 21.0,
@@ -35957,7 +35957,7 @@
   },
   {
    "id": "e4-pohled-dvur-sachta-t",
-   "x": 4520.07,
+   "x": 4636.02,
    "y": 4537.33,
    "width": 157.08,
    "height": 21.0,
@@ -35995,7 +35995,7 @@
   },
   {
    "id": "e4-pohled-dvur-beam-t",
-   "x": 4727.23,
+   "x": 4364.19,
    "y": 4537.33,
    "width": 221.76,
    "height": 21.0,
@@ -36033,7 +36033,7 @@
   },
   {
    "id": "e4-pohled-dvur-komin-t",
-   "x": 4048.33,
+   "x": 5153.96,
    "y": 4023.33,
    "width": 110.88,
    "height": 21.0,
@@ -36071,7 +36071,7 @@
   },
   {
    "id": "e4-pohled-dvur-t1-t",
-   "x": 5122.15,
+   "x": 3904.58,
    "y": 4502.33,
    "width": 286.44,
    "height": 21.0,
@@ -36109,7 +36109,7 @@
   },
   {
    "id": "e4-pohled-dvur-dilna-t",
-   "x": 3832.0,
+   "x": 5434.98,
    "y": 4502.33,
    "width": 46.2,
    "height": 21.0,
@@ -36147,7 +36147,7 @@
   },
   {
    "id": "e4-pohled-dvur-kuch-t",
-   "x": 4051.4,
+   "x": 5197.1,
    "y": 4502.33,
    "width": 64.68,
    "height": 21.0,
@@ -36185,7 +36185,7 @@
   },
   {
    "id": "e4-pohled-dvur-sklad-t",
-   "x": 4538.41,
+   "x": 4728.56,
    "y": 4502.33,
    "width": 46.2,
    "height": 21.0,
@@ -36223,7 +36223,7 @@
   },
   {
    "id": "e4-pohled-dvur-vjezd-t",
-   "x": 4760.56,
+   "x": 4506.42,
    "y": 4502.33,
    "width": 46.2,
    "height": 21.0,
@@ -36377,7 +36377,7 @@
    "id": "e4-pohled-predhradi-podnadpis",
    "x": 2299.0,
    "y": 5444.0,
-   "width": 711.48,
+   "width": 729.96,
    "height": 21.0,
    "angle": 0,
    "frameId": null,
@@ -36401,19 +36401,19 @@
    "strokeStyle": "solid",
    "roughness": 0,
    "roundness": null,
-   "text": "Jih vlevo · obě čela jsou vedle pohledu rozvinuta kolmo · výšky od nádvoří ±0",
+   "text": "Sever vlevo · obě čela jsou vedle pohledu rozvinuta kolmo · výšky od nádvoří ±0",
    "fontSize": 16.8,
    "fontFamily": 5,
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
-   "originalText": "Jih vlevo · obě čela jsou vedle pohledu rozvinuta kolmo · výšky od nádvoří ±0",
+   "originalText": "Sever vlevo · obě čela jsou vedle pohledu rozvinuta kolmo · výšky od nádvoří ±0",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
    "id": "e4-pohled-predhradi-strazce-t",
-   "x": 2299.0,
+   "x": 3158.69,
    "y": 5982.33,
    "width": 64.68,
    "height": 21.0,
@@ -36451,7 +36451,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-t",
-   "x": 2448.33,
+   "x": 2916.96,
    "y": 5982.33,
    "width": 157.08,
    "height": 21.0,
@@ -36489,7 +36489,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-t",
-   "x": 2686.88,
+   "x": 2650.69,
    "y": 5982.33,
    "width": 184.8,
    "height": 21.0,
@@ -36527,7 +36527,7 @@
   },
   {
    "id": "e4-pohled-predhradi-pozarni-t",
-   "x": 2597.67,
+   "x": 2832.74,
    "y": 5543.41,
    "width": 91.96,
    "height": 19.0,
@@ -36565,7 +36565,7 @@
   },
   {
    "id": "e4-pohled-predhradi-stit-brany-t",
-   "x": 3037.59,
+   "x": 3323.37,
    "y": 5982.33,
    "width": 231.0,
    "height": 21.0,
@@ -36603,7 +36603,7 @@
   },
   {
    "id": "e4-pohled-predhradi-stit-citarny-t",
-   "x": 3379.71,
+   "x": 2299.0,
    "y": 5982.33,
    "width": 203.28,
    "height": 21.0,
@@ -357763,7 +357763,7 @@
   },
   {
    "id": "e4-pohled-dvur-strecha",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4217.32,
    "width": 977.4,
    "height": 149.4,
@@ -357797,23 +357797,23 @@
      0.0
     ],
     [
-     977.4,
+     -977.4,
      0.0
     ],
     [
-     977.4,
+     -977.4,
      -87.88
     ],
     [
-     715.84,
+     -715.8,
      -149.4
     ],
     [
-     493.68,
+     -493.68,
      -149.4
     ],
     [
-     324.56,
+     -324.56,
      -149.4
     ],
     [
@@ -357833,7 +357833,7 @@
   },
   {
    "id": "e4-pohled-dvur-dilna-zed",
-   "x": 3832.0,
+   "x": 5481.16,
    "y": 4439.68,
    "width": 179.4,
    "height": 107.36,
@@ -357867,11 +357867,11 @@
      0.0
     ],
     [
-     179.4,
+     -179.4,
      0.0
     ],
     [
-     179.4,
+     -179.4,
      -107.36
     ],
     [
@@ -357891,7 +357891,7 @@
   },
   {
    "id": "e4-pohled-dvur-dilna-strecha",
-   "x": 3832.0,
+   "x": 5481.16,
    "y": 4332.32,
    "width": 179.4,
    "height": 71.64,
@@ -357925,11 +357925,11 @@
      0.0
     ],
     [
-     179.4,
+     -179.4,
      0.0
     ],
     [
-     179.4,
+     -179.4,
      -71.64
     ],
     [
@@ -357945,9 +357945,9 @@
   },
   {
    "id": "e4-pohled-dvur-prizemi",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4439.68,
-   "width": 715.84,
+   "width": 715.8,
    "height": 138.32,
    "angle": 0,
    "frameId": null,
@@ -357979,19 +357979,19 @@
      0.0
     ],
     [
-     324.56,
+     -324.56,
      0.0
     ],
     [
-     493.68,
+     -493.68,
      12.76
     ],
     [
-     715.84,
+     -715.8,
      27.64
     ],
     [
-     715.84,
+     -715.8,
      -110.68
     ],
     [
@@ -358011,9 +358011,9 @@
   },
   {
    "id": "e4-pohled-dvur-vjezd-stin",
-   "x": 4727.24,
+   "x": 4585.96,
    "y": 4477.32,
-   "width": 261.56,
+   "width": 261.6,
    "height": 148.32,
    "angle": 0,
    "frameId": null,
@@ -358045,11 +358045,11 @@
      0.0
     ],
     [
-     261.56,
+     -261.6,
      0.0
     ],
     [
-     261.56,
+     -261.6,
      -148.32
     ],
     [
@@ -358069,7 +358069,7 @@
   },
   {
    "id": "e4-pohled-dvur-teren",
-   "x": 3832.0,
+   "x": 5481.16,
    "y": 4439.68,
    "width": 1156.8,
    "height": 37.64,
@@ -358103,23 +358103,23 @@
      0.0
     ],
     [
-     179.4,
+     -179.4,
      0.0
     ],
     [
-     503.96,
+     -503.96,
      0.0
     ],
     [
-     673.08,
+     -673.08,
      12.76
     ],
     [
-     895.24,
+     -895.2,
      27.64
     ],
     [
-     1156.8,
+     -1156.8,
      37.64
     ]
    ],
@@ -358131,7 +358131,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-omitka",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4329.0,
    "width": 977.4,
    "height": 111.68,
@@ -358165,11 +358165,11 @@
      0.0
     ],
     [
-     977.4,
+     -977.4,
      0.0
     ],
     [
-     977.4,
+     -977.4,
      -111.68
     ],
     [
@@ -358189,7 +358189,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-vodorovna-0",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4329.0,
    "width": 977.4,
    "height": 0.0,
@@ -358223,7 +358223,7 @@
      0.0
     ],
     [
-     977.4,
+     -977.4,
      0.0
     ]
    ],
@@ -358235,7 +358235,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-vodorovna-1",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4317.32,
    "width": 977.4,
    "height": 0.0,
@@ -358269,7 +358269,7 @@
      0.0
     ],
     [
-     977.4,
+     -977.4,
      0.0
     ]
    ],
@@ -358281,7 +358281,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-vodorovna-2",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4217.32,
    "width": 977.4,
    "height": 0.0,
@@ -358315,7 +358315,7 @@
      0.0
     ],
     [
-     977.4,
+     -977.4,
      0.0
     ]
    ],
@@ -358327,7 +358327,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-0",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358373,7 +358373,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-1",
-   "x": 4027.4,
+   "x": 5285.76,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358419,7 +358419,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-2",
-   "x": 4054.24,
+   "x": 5258.92,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358465,7 +358465,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-3",
-   "x": 4081.08,
+   "x": 5232.08,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358511,7 +358511,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-4",
-   "x": 4097.56,
+   "x": 5215.6,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358557,7 +358557,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-5",
-   "x": 4113.0,
+   "x": 5200.16,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358603,7 +358603,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-6",
-   "x": 4203.44,
+   "x": 5109.72,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358649,7 +358649,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-7",
-   "x": 4293.88,
+   "x": 5019.28,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358695,7 +358695,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-8",
-   "x": 4384.36,
+   "x": 4928.84,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358741,7 +358741,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-9",
-   "x": 4444.72,
+   "x": 4868.48,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358787,7 +358787,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-10",
-   "x": 4505.08,
+   "x": 4808.08,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358833,7 +358833,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-11",
-   "x": 4579.12,
+   "x": 4734.04,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358879,7 +358879,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-12",
-   "x": 4653.16,
+   "x": 4660.0,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358925,7 +358925,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-13",
-   "x": 4727.24,
+   "x": 4585.96,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -358971,7 +358971,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-14",
-   "x": 4814.44,
+   "x": 4498.76,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -359017,7 +359017,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-15",
-   "x": 4901.64,
+   "x": 4411.56,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -359063,7 +359063,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-sloupek-16",
-   "x": 4988.8,
+   "x": 4324.36,
    "y": 4317.32,
    "width": 0.0,
    "height": 100.0,
@@ -359109,7 +359109,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-0-0",
-   "x": 4011.4,
+   "x": 5301.76,
    "y": 4310.68,
    "width": 4.8,
    "height": 24.0,
@@ -359119,52 +359119,6 @@
    "seed": 1314370684,
    "version": 1,
    "versionNonce": 840519975,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     4.8,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
-   "id": "e4-pohled-dvur-hrazda-pole-0-1",
-   "x": 4027.4,
-   "y": 4310.68,
-   "width": 4.8,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzaE",
-   "seed": 961578218,
-   "version": 1,
-   "versionNonce": 721576038,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -359200,8 +359154,54 @@
    "polygon": false
   },
   {
+   "id": "e4-pohled-dvur-hrazda-pole-0-1",
+   "x": 5285.76,
+   "y": 4310.68,
+   "width": 4.8,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzaE",
+   "seed": 961578218,
+   "version": 1,
+   "versionNonce": 721576038,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.8,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
    "id": "e4-pohled-dvur-hrazda-pole-1-0",
-   "x": 4027.4,
+   "x": 5285.76,
    "y": 4310.68,
    "width": 8.04,
    "height": 24.0,
@@ -359235,7 +359235,7 @@
      0.0
     ],
     [
-     8.04,
+     -8.04,
      -24.0
     ]
    ],
@@ -359247,9 +359247,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-1-1",
-   "x": 4054.24,
+   "x": 5258.92,
    "y": 4310.68,
-   "width": 8.04,
+   "width": 8.08,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359281,7 +359281,7 @@
      0.0
     ],
     [
-     -8.04,
+     8.08,
      -24.0
     ]
    ],
@@ -359293,7 +359293,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-2-0",
-   "x": 4054.24,
+   "x": 5258.92,
    "y": 4310.68,
    "width": 8.04,
    "height": 24.0,
@@ -359327,7 +359327,7 @@
      0.0
     ],
     [
-     8.04,
+     -8.04,
      -24.0
     ]
    ],
@@ -359339,9 +359339,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-2-1",
-   "x": 4081.08,
+   "x": 5232.08,
    "y": 4310.68,
-   "width": 8.04,
+   "width": 8.08,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359373,7 +359373,7 @@
      0.0
     ],
     [
-     -8.04,
+     8.08,
      -24.0
     ]
    ],
@@ -359385,9 +359385,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-3-0",
-   "x": 4081.08,
+   "x": 5232.08,
    "y": 4310.68,
-   "width": 4.96,
+   "width": 4.92,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359395,52 +359395,6 @@
    "seed": 1276185125,
    "version": 1,
    "versionNonce": 548208329,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     4.96,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
-   "id": "e4-pohled-dvur-hrazda-pole-3-1",
-   "x": 4097.56,
-   "y": 4310.68,
-   "width": 4.92,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzaK",
-   "seed": 991312563,
-   "version": 1,
-   "versionNonce": 968347528,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -359476,17 +359430,17 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-dvur-hrazda-pole-4-0",
-   "x": 4097.56,
+   "id": "e4-pohled-dvur-hrazda-pole-3-1",
+   "x": 5215.6,
    "y": 4310.68,
-   "width": 4.64,
+   "width": 4.96,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
-   "index": "b0zzaL",
-   "seed": 1230904480,
+   "index": "b0zzaK",
+   "seed": 991312563,
    "version": 1,
-   "versionNonce": 1031521904,
+   "versionNonce": 968347528,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -359511,7 +359465,7 @@
      0.0
     ],
     [
-     4.64,
+     4.96,
      -24.0
     ]
    ],
@@ -359522,17 +359476,17 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-dvur-hrazda-pole-4-1",
-   "x": 4113.0,
+   "id": "e4-pohled-dvur-hrazda-pole-4-0",
+   "x": 5215.6,
    "y": 4310.68,
    "width": 4.64,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
-   "index": "b0zzaM",
-   "seed": 1046031414,
+   "index": "b0zzaL",
+   "seed": 1230904480,
    "version": 1,
-   "versionNonce": 610334513,
+   "versionNonce": 1031521904,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -359568,10 +359522,56 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-dvur-hrazda-pole-5-0",
-   "x": 4113.0,
+   "id": "e4-pohled-dvur-hrazda-pole-4-1",
+   "x": 5200.16,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 4.64,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzaM",
+   "seed": 1046031414,
+   "version": 1,
+   "versionNonce": 610334513,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.64,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
+   "id": "e4-pohled-dvur-hrazda-pole-5-0",
+   "x": 5200.16,
+   "y": 4310.68,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359603,7 +359603,7 @@
      0.0
     ],
     [
-     13.36,
+     -13.32,
      -24.0
     ]
    ],
@@ -359615,7 +359615,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-5-1",
-   "x": 4203.44,
+   "x": 5109.72,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -359649,7 +359649,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.32,
      -24.0
     ]
    ],
@@ -359661,9 +359661,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-6-0",
-   "x": 4203.44,
+   "x": 5109.72,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359695,7 +359695,7 @@
      0.0
     ],
     [
-     13.36,
+     -13.32,
      -24.0
     ]
    ],
@@ -359707,7 +359707,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-6-1",
-   "x": 4293.88,
+   "x": 5019.28,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -359741,7 +359741,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.32,
      -24.0
     ]
    ],
@@ -359753,9 +359753,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-7-0",
-   "x": 4293.88,
+   "x": 5019.28,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359787,7 +359787,7 @@
      0.0
     ],
     [
-     13.36,
+     -13.32,
      -24.0
     ]
    ],
@@ -359799,9 +359799,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-7-1",
-   "x": 4384.36,
+   "x": 4928.84,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359833,7 +359833,7 @@
      0.0
     ],
     [
-     -13.36,
+     13.32,
      -24.0
     ]
    ],
@@ -359845,7 +359845,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-8-0",
-   "x": 4384.36,
+   "x": 4928.84,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -359879,7 +359879,7 @@
      0.0
     ],
     [
-     13.32,
+     -13.32,
      -24.0
     ]
    ],
@@ -359891,9 +359891,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-8-1",
-   "x": 4444.72,
+   "x": 4868.48,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -359901,6 +359901,52 @@
    "seed": 927192402,
    "version": 1,
    "versionNonce": 1857439881,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     13.32,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
+   "id": "e4-pohled-dvur-hrazda-pole-9-0",
+   "x": 4868.48,
+   "y": 4310.68,
+   "width": 13.36,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzaV",
+   "seed": 1099337715,
+   "version": 1,
+   "versionNonce": 1326522029,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -359936,56 +359982,10 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-dvur-hrazda-pole-9-0",
-   "x": 4444.72,
-   "y": 4310.68,
-   "width": 13.32,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzaV",
-   "seed": 1099337715,
-   "version": 1,
-   "versionNonce": 1326522029,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     13.32,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
    "id": "e4-pohled-dvur-hrazda-pole-9-1",
-   "x": 4505.08,
+   "x": 4808.08,
    "y": 4310.68,
-   "width": 13.32,
+   "width": 13.36,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -360017,7 +360017,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.36,
      -24.0
     ]
    ],
@@ -360029,7 +360029,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-10-0",
-   "x": 4505.08,
+   "x": 4808.08,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -360063,52 +360063,6 @@
      0.0
     ],
     [
-     13.32,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
-   "id": "e4-pohled-dvur-hrazda-pole-10-1",
-   "x": 4579.12,
-   "y": 4310.68,
-   "width": 13.32,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzaY",
-   "seed": 160415310,
-   "version": 1,
-   "versionNonce": 2055854253,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
      -13.32,
      -24.0
     ]
@@ -360120,17 +360074,17 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-dvur-hrazda-pole-11-0",
-   "x": 4579.12,
+   "id": "e4-pohled-dvur-hrazda-pole-10-1",
+   "x": 4734.04,
    "y": 4310.68,
    "width": 13.36,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
-   "index": "b0zzaZ",
-   "seed": 2135614703,
+   "index": "b0zzaY",
+   "seed": 160415310,
    "version": 1,
-   "versionNonce": 1529777801,
+   "versionNonce": 2055854253,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -360166,8 +360120,54 @@
    "polygon": false
   },
   {
+   "id": "e4-pohled-dvur-hrazda-pole-11-0",
+   "x": 4734.04,
+   "y": 4310.68,
+   "width": 13.32,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzaZ",
+   "seed": 2135614703,
+   "version": 1,
+   "versionNonce": 1529777801,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -13.32,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
    "id": "e4-pohled-dvur-hrazda-pole-11-1",
-   "x": 4653.16,
+   "x": 4660.0,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -360201,7 +360201,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.32,
      -24.0
     ]
    ],
@@ -360213,9 +360213,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-12-0",
-   "x": 4653.16,
+   "x": 4660.0,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -360247,7 +360247,7 @@
      0.0
     ],
     [
-     13.36,
+     -13.32,
      -24.0
     ]
    ],
@@ -360259,9 +360259,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-12-1",
-   "x": 4727.24,
+   "x": 4585.96,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -360293,7 +360293,7 @@
      0.0
     ],
     [
-     -13.36,
+     13.32,
      -24.0
     ]
    ],
@@ -360305,9 +360305,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-13-0",
-   "x": 4727.24,
+   "x": 4585.96,
    "y": 4310.68,
-   "width": 13.32,
+   "width": 13.36,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -360339,7 +360339,7 @@
      0.0
     ],
     [
-     13.32,
+     -13.36,
      -24.0
     ]
    ],
@@ -360351,9 +360351,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-13-1",
-   "x": 4814.44,
+   "x": 4498.76,
    "y": 4310.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -360385,7 +360385,7 @@
      0.0
     ],
     [
-     -13.36,
+     13.32,
      -24.0
     ]
    ],
@@ -360397,9 +360397,9 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-14-0",
-   "x": 4814.44,
+   "x": 4498.76,
    "y": 4310.68,
-   "width": 13.32,
+   "width": 13.36,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -360407,6 +360407,52 @@
    "seed": 2038507012,
    "version": 1,
    "versionNonce": 1827700411,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -13.36,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
+   "id": "e4-pohled-dvur-hrazda-pole-14-1",
+   "x": 4411.56,
+   "y": 4310.68,
+   "width": 13.32,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzag",
+   "seed": 243668626,
+   "version": 1,
+   "versionNonce": 1978355706,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -360442,54 +360488,8 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-dvur-hrazda-pole-14-1",
-   "x": 4901.64,
-   "y": 4310.68,
-   "width": 13.36,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzag",
-   "seed": 243668626,
-   "version": 1,
-   "versionNonce": 1978355706,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     -13.36,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
    "id": "e4-pohled-dvur-hrazda-pole-15-0",
-   "x": 4901.64,
+   "x": 4411.56,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -360523,7 +360523,7 @@
      0.0
     ],
     [
-     13.32,
+     -13.32,
      -24.0
     ]
    ],
@@ -360535,7 +360535,7 @@
   },
   {
    "id": "e4-pohled-dvur-hrazda-pole-15-1",
-   "x": 4988.8,
+   "x": 4324.36,
    "y": 4310.68,
    "width": 13.32,
    "height": 24.0,
@@ -360569,7 +360569,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.32,
      -24.0
     ]
    ],
@@ -360581,7 +360581,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-0",
-   "x": 4012.72,
+   "x": 5300.44,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -360615,19 +360615,19 @@
      0.0
     ],
     [
-     4.68,
+     -4.68,
      -1.64
     ],
     [
-     6.68,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -360647,7 +360647,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-5",
-   "x": 4143.24,
+   "x": 5169.96,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -360681,11 +360681,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -360705,7 +360705,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-5-svisle",
-   "x": 4158.24,
+   "x": 5154.96,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -360751,7 +360751,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-5-pricle",
-   "x": 4143.24,
+   "x": 5169.96,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -360785,7 +360785,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -360797,7 +360797,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-5",
-   "x": 4114.36,
+   "x": 5198.84,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -360831,19 +360831,19 @@
      0.0
     ],
     [
-     4.64,
+     -4.68,
      -1.64
     ],
     [
-     6.64,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -360863,7 +360863,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-6",
-   "x": 4233.68,
+   "x": 5079.48,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -360897,11 +360897,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -360921,7 +360921,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-6-svisle",
-   "x": 4248.68,
+   "x": 5064.48,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -360967,7 +360967,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-6-pricle",
-   "x": 4233.68,
+   "x": 5079.48,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -361001,7 +361001,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -361013,7 +361013,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-6",
-   "x": 4204.8,
+   "x": 5108.4,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -361047,19 +361047,19 @@
      0.0
     ],
     [
-     4.64,
+     -4.68,
      -1.64
     ],
     [
-     6.64,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -361079,7 +361079,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-7",
-   "x": 4324.12,
+   "x": 4989.04,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -361113,11 +361113,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -361137,7 +361137,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-7-svisle",
-   "x": 4339.12,
+   "x": 4974.04,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -361183,7 +361183,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-7-pricle",
-   "x": 4324.12,
+   "x": 4989.04,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -361217,7 +361217,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -361229,7 +361229,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-7",
-   "x": 4295.24,
+   "x": 5017.96,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -361263,19 +361263,19 @@
      0.0
     ],
     [
-     4.64,
+     -4.68,
      -1.64
     ],
     [
-     6.64,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -361295,7 +361295,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-8",
-   "x": 4399.52,
+   "x": 4913.64,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -361329,11 +361329,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -361353,7 +361353,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-8-svisle",
-   "x": 4414.52,
+   "x": 4898.64,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -361399,7 +361399,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-8-pricle",
-   "x": 4399.52,
+   "x": 4913.64,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -361433,7 +361433,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -361445,7 +361445,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-8",
-   "x": 4385.68,
+   "x": 4927.52,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -361479,19 +361479,19 @@
      0.0
     ],
     [
-     4.68,
+     -4.68,
      -1.64
     ],
     [
-     6.68,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -361511,7 +361511,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-9",
-   "x": 4459.88,
+   "x": 4853.28,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -361545,11 +361545,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -361569,7 +361569,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-9-svisle",
-   "x": 4474.88,
+   "x": 4838.28,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -361615,7 +361615,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-9-pricle",
-   "x": 4459.88,
+   "x": 4853.28,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -361649,7 +361649,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -361661,7 +361661,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-9",
-   "x": 4446.04,
+   "x": 4867.12,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -361695,19 +361695,19 @@
      0.0
     ],
     [
-     4.68,
+     -4.64,
      -1.64
     ],
     [
-     6.68,
+     -6.64,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -361727,7 +361727,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-10",
-   "x": 4527.12,
+   "x": 4786.08,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -361761,11 +361761,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -361785,7 +361785,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-10-svisle",
-   "x": 4542.12,
+   "x": 4771.08,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -361831,7 +361831,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-10-pricle",
-   "x": 4527.12,
+   "x": 4786.08,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -361865,7 +361865,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -361877,7 +361877,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-10",
-   "x": 4506.4,
+   "x": 4806.76,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -361911,19 +361911,19 @@
      0.0
     ],
     [
-     4.68,
+     -4.68,
      -1.64
     ],
     [
-     6.68,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -361943,7 +361943,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-11",
-   "x": 4601.16,
+   "x": 4712.04,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -361977,11 +361977,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -362001,7 +362001,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-11-svisle",
-   "x": 4616.16,
+   "x": 4697.04,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -362047,7 +362047,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-11-pricle",
-   "x": 4601.16,
+   "x": 4712.04,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -362081,7 +362081,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -362093,7 +362093,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-11",
-   "x": 4580.48,
+   "x": 4732.72,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -362127,19 +362127,19 @@
      0.0
     ],
     [
-     4.64,
+     -4.68,
      -1.64
     ],
     [
-     6.64,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -362159,7 +362159,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-12",
-   "x": 4675.2,
+   "x": 4637.96,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -362193,11 +362193,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -362217,7 +362217,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-12-svisle",
-   "x": 4690.2,
+   "x": 4622.96,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -362263,7 +362263,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-12-pricle",
-   "x": 4675.2,
+   "x": 4637.96,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -362297,7 +362297,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -362309,7 +362309,7 @@
   },
   {
    "id": "e4-pohled-dvur-konzola-12",
-   "x": 4654.52,
+   "x": 4658.68,
    "y": 4348.32,
    "width": 14.0,
    "height": 19.32,
@@ -362343,19 +362343,19 @@
      0.0
     ],
     [
-     4.64,
+     -4.68,
      -1.64
     ],
     [
-     6.64,
+     -6.68,
      -8.64
     ],
     [
-     13.0,
+     -13.0,
      -15.32
     ],
     [
-     14.0,
+     -14.0,
      -19.32
     ],
     [
@@ -362375,7 +362375,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-13",
-   "x": 4755.84,
+   "x": 4557.36,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -362409,11 +362409,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -362433,7 +362433,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-13-svisle",
-   "x": 4770.84,
+   "x": 4542.36,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -362479,7 +362479,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-13-pricle",
-   "x": 4755.84,
+   "x": 4557.36,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -362513,7 +362513,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -362525,7 +362525,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-14",
-   "x": 4843.04,
+   "x": 4470.16,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -362559,11 +362559,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -362583,7 +362583,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-14-svisle",
-   "x": 4858.04,
+   "x": 4455.16,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -362629,7 +362629,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-14-pricle",
-   "x": 4843.04,
+   "x": 4470.16,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -362663,7 +362663,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -362675,7 +362675,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-15",
-   "x": 4930.2,
+   "x": 4382.96,
    "y": 4289.0,
    "width": 30.0,
    "height": 53.32,
@@ -362709,11 +362709,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -53.32
     ],
     [
@@ -362733,7 +362733,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-15-svisle",
-   "x": 4945.2,
+   "x": 4367.96,
    "y": 4289.0,
    "width": 0.0,
    "height": 53.32,
@@ -362779,7 +362779,7 @@
   },
   {
    "id": "e4-pohled-dvur-kriz-15-pricle",
-   "x": 4930.2,
+   "x": 4382.96,
    "y": 4255.4,
    "width": 30.0,
    "height": 0.0,
@@ -362813,7 +362813,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -362825,7 +362825,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-dilna-osteni",
-   "x": 3929.76,
+   "x": 5383.44,
    "y": 4439.68,
    "width": 38.0,
    "height": 73.0,
@@ -362859,11 +362859,11 @@
      0.0
     ],
     [
-     38.0,
+     -38.0,
      0.0
     ],
     [
-     38.0,
+     -38.0,
      -73.0
     ],
     [
@@ -362883,7 +362883,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-dilna",
-   "x": 3933.76,
+   "x": 5379.44,
    "y": 4439.68,
    "width": 30.0,
    "height": 68.36,
@@ -362917,11 +362917,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -68.36
     ],
     [
@@ -362941,7 +362941,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-dilna-pas",
-   "x": 3933.76,
+   "x": 5379.44,
    "y": 4416.32,
    "width": 30.0,
    "height": 0.0,
@@ -362975,7 +362975,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -362987,7 +362987,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-dilna-pas-horni",
-   "x": 3933.76,
+   "x": 5379.44,
    "y": 4387.32,
    "width": 30.0,
    "height": 0.0,
@@ -363021,7 +363021,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -363033,7 +363033,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-kuch-osteni",
-   "x": 4183.4,
+   "x": 5129.8,
    "y": 4450.68,
    "width": 44.0,
    "height": 73.0,
@@ -363067,11 +363067,11 @@
      0.0
     ],
     [
-     44.0,
+     -44.0,
      0.0
     ],
     [
-     44.0,
+     -44.0,
      -73.0
     ],
     [
@@ -363091,7 +363091,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-kuch",
-   "x": 4187.4,
+   "x": 5125.8,
    "y": 4450.68,
    "width": 36.0,
    "height": 68.36,
@@ -363125,11 +363125,11 @@
      0.0
     ],
     [
-     36.0,
+     -36.0,
      0.0
     ],
     [
-     36.0,
+     -36.0,
      -68.36
     ],
     [
@@ -363149,7 +363149,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-kuch-pas",
-   "x": 4187.4,
+   "x": 5125.8,
    "y": 4427.32,
    "width": 36.0,
    "height": 0.0,
@@ -363183,7 +363183,7 @@
      0.0
     ],
     [
-     36.0,
+     -36.0,
      0.0
     ]
    ],
@@ -363195,7 +363195,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-kuch-pas-horni",
-   "x": 4187.4,
+   "x": 5125.8,
    "y": 4398.32,
    "width": 36.0,
    "height": 0.0,
@@ -363229,7 +363229,7 @@
      0.0
     ],
     [
-     36.0,
+     -36.0,
      0.0
     ]
    ],
@@ -363241,9 +363241,9 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sachta-osteni",
-   "x": 4514.4,
+   "x": 4798.76,
    "y": 4452.44,
-   "width": 34.68,
+   "width": 34.64,
    "height": 73.0,
    "angle": 0,
    "frameId": null,
@@ -363275,11 +363275,11 @@
      0.0
     ],
     [
-     34.68,
+     -34.64,
      0.0
     ],
     [
-     34.68,
+     -34.64,
      -73.0
     ],
     [
@@ -363299,9 +363299,9 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sachta",
-   "x": 4518.4,
+   "x": 4794.76,
    "y": 4452.44,
-   "width": 26.68,
+   "width": 26.64,
    "height": 68.36,
    "angle": 0,
    "frameId": null,
@@ -363333,11 +363333,11 @@
      0.0
     ],
     [
-     26.68,
+     -26.64,
      0.0
     ],
     [
-     26.68,
+     -26.64,
      -68.36
     ],
     [
@@ -363357,9 +363357,9 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sachta-pas",
-   "x": 4518.4,
+   "x": 4794.76,
    "y": 4429.08,
-   "width": 26.68,
+   "width": 26.64,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -363391,7 +363391,7 @@
      0.0
     ],
     [
-     26.68,
+     -26.64,
      0.0
     ]
    ],
@@ -363403,9 +363403,9 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sachta-pas-horni",
-   "x": 4518.4,
+   "x": 4794.76,
    "y": 4400.08,
-   "width": 26.68,
+   "width": 26.64,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -363437,7 +363437,7 @@
      0.0
     ],
     [
-     26.68,
+     -26.64,
      0.0
     ]
    ],
@@ -363449,7 +363449,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sklad-osteni",
-   "x": 4578.52,
+   "x": 4734.64,
    "y": 4460.0,
    "width": 44.0,
    "height": 73.0,
@@ -363483,11 +363483,11 @@
      0.0
     ],
     [
-     44.0,
+     -44.0,
      0.0
     ],
     [
-     44.0,
+     -44.0,
      -73.0
     ],
     [
@@ -363507,7 +363507,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sklad",
-   "x": 4582.52,
+   "x": 4730.64,
    "y": 4460.0,
    "width": 36.0,
    "height": 68.32,
@@ -363541,11 +363541,11 @@
      0.0
     ],
     [
-     36.0,
+     -36.0,
      0.0
     ],
     [
-     36.0,
+     -36.0,
      -68.32
     ],
     [
@@ -363565,7 +363565,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sklad-pas",
-   "x": 4582.52,
+   "x": 4730.64,
    "y": 4436.68,
    "width": 36.0,
    "height": 0.0,
@@ -363599,7 +363599,7 @@
      0.0
     ],
     [
-     36.0,
+     -36.0,
      0.0
     ]
    ],
@@ -363611,7 +363611,7 @@
   },
   {
    "id": "e4-pohled-dvur-dvere-sklad-pas-horni",
-   "x": 4582.52,
+   "x": 4730.64,
    "y": 4407.68,
    "width": 36.0,
    "height": 0.0,
@@ -363645,7 +363645,7 @@
      0.0
     ],
     [
-     36.0,
+     -36.0,
      0.0
     ]
    ],
@@ -363657,7 +363657,7 @@
   },
   {
    "id": "e4-pohled-dvur-vjezd-stredni-pilir",
-   "x": 4870.76,
+   "x": 4442.4,
    "y": 4477.0,
    "width": 20.0,
    "height": 136.32,
@@ -363691,11 +363691,11 @@
      0.0
     ],
     [
-     20.0,
+     -20.0,
      0.0
     ],
     [
-     20.0,
+     -20.0,
      -136.32
     ],
     [
@@ -363715,7 +363715,7 @@
   },
   {
    "id": "e4-pohled-dvur-vjezd-dvorni-pilir",
-   "x": 4880.52,
+   "x": 4432.68,
    "y": 4475.0,
    "width": 20.0,
    "height": 134.32,
@@ -363749,11 +363749,11 @@
      0.0
     ],
     [
-     20.0,
+     -20.0,
      0.0
     ],
     [
-     20.0,
+     -20.0,
      -134.32
     ],
     [
@@ -363773,7 +363773,7 @@
   },
   {
    "id": "e4-pohled-dvur-vjezd-pruvlak",
-   "x": 4885.52,
+   "x": 4427.68,
    "y": 4340.68,
    "width": 10.0,
    "height": 11.68,
@@ -363807,11 +363807,11 @@
      0.0
     ],
     [
-     10.0,
+     -10.0,
      0.0
     ],
     [
-     10.0,
+     -10.0,
      -11.68
     ],
     [
@@ -363831,7 +363831,7 @@
   },
   {
    "id": "e4-pohled-dvur-vjezd-osteni-sever",
-   "x": 4975.48,
+   "x": 4337.68,
    "y": 4477.32,
    "width": 13.32,
    "height": 148.32,
@@ -363865,11 +363865,11 @@
      0.0
     ],
     [
-     13.32,
+     -13.32,
      0.0
     ],
     [
-     13.32,
+     -13.32,
      -148.32
     ],
     [
@@ -363889,9 +363889,9 @@
   },
   {
    "id": "e4-pohled-dvur-komin",
-   "x": 4014.68,
+   "x": 5298.52,
    "y": 4067.92,
-   "width": 20.64,
+   "width": 20.68,
    "height": 27.24,
    "angle": 0,
    "frameId": null,
@@ -363923,11 +363923,11 @@
      0.0
     ],
     [
-     20.64,
+     -20.68,
      0.0
     ],
     [
-     20.64,
+     -20.68,
      -27.24
     ],
     [
@@ -363947,9 +363947,9 @@
   },
   {
    "id": "e4-pohled-dvur-t1-stan",
-   "x": 5122.16,
+   "x": 4191.04,
    "y": 4110.68,
-   "width": 359.0,
+   "width": 359.04,
    "height": 100.0,
    "angle": 0,
    "frameId": null,
@@ -363981,11 +363981,11 @@
      0.0
     ],
     [
-     164.24,
+     -164.24,
      -100.0
     ],
     [
-     359.0,
+     -359.04,
      0.0
     ],
     [
@@ -364001,9 +364001,9 @@
   },
   {
    "id": "e4-pohled-dvur-t1-teleso",
-   "x": 5122.16,
+   "x": 4191.04,
    "y": 4477.32,
-   "width": 359.0,
+   "width": 359.04,
    "height": 366.64,
    "angle": 0,
    "frameId": null,
@@ -364035,11 +364035,11 @@
      0.0
     ],
     [
-     359.0,
+     -359.04,
      0.0
     ],
     [
-     359.0,
+     -359.04,
      -366.64
     ],
     [
@@ -364059,7 +364059,7 @@
   },
   {
    "id": "e4-pohled-dvur-t1-okno-vjezd",
-   "x": 5366.52,
+   "x": 3946.64,
    "y": 4200.68,
    "width": 22.04,
    "height": 70.0,
@@ -364093,11 +364093,11 @@
      0.0
     ],
     [
-     22.04,
+     -22.04,
      0.0
     ],
     [
-     22.04,
+     -22.04,
      -70.0
     ],
     [
@@ -364117,7 +364117,7 @@
   },
   {
    "id": "e4-pohled-dvur-t1-okno-dvůr",
-   "x": 5156.24,
+   "x": 4156.92,
    "y": 4200.68,
    "width": 20.0,
    "height": 70.0,
@@ -364151,11 +364151,11 @@
      0.0
     ],
     [
-     20.0,
+     -20.0,
      0.0
     ],
     [
-     20.0,
+     -20.0,
      -70.0
     ],
     [
@@ -364175,9 +364175,9 @@
   },
   {
    "id": "e4-pohled-dvur-t1-patro-0",
-   "x": 5122.16,
+   "x": 4191.04,
    "y": 4317.32,
-   "width": 359.0,
+   "width": 359.04,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -364209,7 +364209,7 @@
      0.0
     ],
     [
-     359.0,
+     -359.04,
      0.0
     ]
    ],
@@ -364221,9 +364221,9 @@
   },
   {
    "id": "e4-pohled-dvur-t1-patro-1",
-   "x": 5122.16,
+   "x": 4191.04,
    "y": 4210.68,
-   "width": 359.0,
+   "width": 359.04,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -364255,7 +364255,7 @@
      0.0
     ],
     [
-     359.0,
+     -359.04,
      0.0
     ]
    ],
@@ -364647,7 +364647,7 @@
   },
   {
    "id": "e4-pohled-predhradi-podnoz",
-   "x": 2299.0,
+   "x": 3223.36,
    "y": 5964.0,
    "width": 605.24,
    "height": 155.0,
@@ -364681,31 +364681,31 @@
      0.0
     ],
     [
-     126.0,
+     -126.0,
      -10.0
     ],
     [
-     328.68,
+     -328.64,
      -45.0
     ],
     [
-     354.56,
+     -354.52,
      -53.32
     ],
     [
-     605.24,
+     -605.24,
      -53.32
     ],
     [
-     605.24,
+     -605.24,
      -155.0
     ],
     [
-     354.56,
+     -354.52,
      -155.0
     ],
     [
-     354.56,
+     -354.52,
      -128.32
     ],
     [
@@ -364725,9 +364725,9 @@
   },
   {
    "id": "e4-pohled-predhradi-pult-sklad",
-   "x": 2425.0,
+   "x": 3097.36,
    "y": 5730.68,
-   "width": 202.68,
+   "width": 202.64,
    "height": 107.28,
    "angle": 0,
    "frameId": null,
@@ -364759,11 +364759,11 @@
      0.0
     ],
     [
-     202.68,
+     -202.64,
      0.0
     ],
     [
-     202.68,
+     -202.64,
      -107.28
     ],
     [
@@ -364783,7 +364783,7 @@
   },
   {
    "id": "e4-pohled-predhradi-pult-brana",
-   "x": 2299.0,
+   "x": 3223.36,
    "y": 5730.68,
    "width": 126.0,
    "height": 139.8,
@@ -364817,11 +364817,11 @@
      0.0
     ],
     [
-     126.0,
+     -126.0,
      0.0
     ],
     [
-     126.0,
+     -126.0,
      -139.8
     ],
     [
@@ -364841,9 +364841,9 @@
   },
   {
    "id": "e4-pohled-predhradi-pult-sever",
-   "x": 2653.56,
+   "x": 2868.84,
    "y": 5704.0,
-   "width": 250.68,
+   "width": 250.72,
    "height": 107.24,
    "angle": 0,
    "frameId": null,
@@ -364875,11 +364875,11 @@
      0.0
     ],
     [
-     250.68,
+     -250.72,
      0.0
     ],
     [
-     250.68,
+     -250.72,
      -107.24
     ],
     [
@@ -364899,7 +364899,7 @@
   },
   {
    "id": "e4-pohled-predhradi-strazce",
-   "x": 2299.0,
+   "x": 3223.36,
    "y": 5835.68,
    "width": 126.0,
    "height": 105.0,
@@ -364933,11 +364933,11 @@
      0.0
     ],
     [
-     126.0,
+     -126.0,
      0.0
     ],
     [
-     126.0,
+     -126.0,
      -105.0
     ],
     [
@@ -364957,7 +364957,7 @@
   },
   {
    "id": "e4-pohled-predhradi-pozarni-zed",
-   "x": 2627.68,
+   "x": 2894.72,
    "y": 5919.0,
    "width": 25.88,
    "height": 330.6,
@@ -364991,11 +364991,11 @@
      0.0
     ],
     [
-     25.88,
+     -25.88,
      -8.32
     ],
     [
-     25.88,
+     -25.88,
      -330.6
     ],
     [
@@ -365015,7 +365015,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-omitka",
-   "x": 2574.48,
+   "x": 2947.88,
    "y": 5835.68,
    "width": 59.84,
    "height": 105.0,
@@ -365049,11 +365049,11 @@
      0.0
     ],
     [
-     59.84,
+     -59.84,
      0.0
     ],
     [
-     59.84,
+     -59.84,
      -105.0
     ],
     [
@@ -365073,7 +365073,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-vodorovna-0",
-   "x": 2574.48,
+   "x": 2947.88,
    "y": 5835.68,
    "width": 59.84,
    "height": 0.0,
@@ -365107,7 +365107,7 @@
      0.0
     ],
     [
-     59.84,
+     -59.84,
      0.0
     ]
    ],
@@ -365119,7 +365119,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-vodorovna-1",
-   "x": 2574.48,
+   "x": 2947.88,
    "y": 5824.0,
    "width": 59.84,
    "height": 0.0,
@@ -365153,7 +365153,7 @@
      0.0
     ],
     [
-     59.84,
+     -59.84,
      0.0
     ]
    ],
@@ -365165,7 +365165,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-vodorovna-2",
-   "x": 2574.48,
+   "x": 2947.88,
    "y": 5730.68,
    "width": 59.84,
    "height": 0.0,
@@ -365199,7 +365199,7 @@
      0.0
     ],
     [
-     59.84,
+     -59.84,
      0.0
     ]
    ],
@@ -365211,7 +365211,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-sloupek-0",
-   "x": 2574.48,
+   "x": 2947.88,
    "y": 5824.0,
    "width": 0.0,
    "height": 93.32,
@@ -365257,7 +365257,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-sloupek-1",
-   "x": 2634.32,
+   "x": 2888.04,
    "y": 5824.0,
    "width": 0.0,
    "height": 93.32,
@@ -365303,7 +365303,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-pole-0-0",
-   "x": 2574.48,
+   "x": 2947.88,
    "y": 5817.32,
    "width": 13.36,
    "height": 24.0,
@@ -365337,7 +365337,7 @@
      0.0
     ],
     [
-     13.36,
+     -13.36,
      -24.0
     ]
    ],
@@ -365349,7 +365349,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-pole-0-1",
-   "x": 2634.32,
+   "x": 2888.04,
    "y": 5817.32,
    "width": 13.32,
    "height": 24.0,
@@ -365383,7 +365383,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.32,
      -24.0
     ]
    ],
@@ -365395,7 +365395,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-okno-0",
-   "x": 2591.92,
+   "x": 2930.44,
    "y": 5795.68,
    "width": 25.0,
    "height": 50.0,
@@ -365429,11 +365429,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -365453,7 +365453,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-okno-0-svisle",
-   "x": 2604.4,
+   "x": 2917.96,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -365499,7 +365499,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s1-okno-0-pricle",
-   "x": 2591.92,
+   "x": 2930.44,
    "y": 5764.16,
    "width": 25.0,
    "height": 0.0,
@@ -365533,7 +365533,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -365545,9 +365545,9 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-omitka",
-   "x": 2399.0,
+   "x": 3123.4,
    "y": 5835.68,
-   "width": 189.56,
+   "width": 189.6,
    "height": 105.0,
    "angle": 0,
    "frameId": null,
@@ -365579,11 +365579,11 @@
      0.0
     ],
     [
-     189.56,
+     -189.6,
      0.0
     ],
     [
-     189.56,
+     -189.6,
      -105.0
     ],
     [
@@ -365603,9 +365603,9 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-vodorovna-0",
-   "x": 2399.0,
+   "x": 3123.4,
    "y": 5835.68,
-   "width": 189.56,
+   "width": 189.6,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -365637,7 +365637,7 @@
      0.0
     ],
     [
-     189.56,
+     -189.6,
      0.0
     ]
    ],
@@ -365649,9 +365649,9 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-vodorovna-1",
-   "x": 2399.0,
+   "x": 3123.4,
    "y": 5824.0,
-   "width": 189.56,
+   "width": 189.6,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -365683,7 +365683,7 @@
      0.0
     ],
     [
-     189.56,
+     -189.6,
      0.0
     ]
    ],
@@ -365695,9 +365695,9 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-vodorovna-2",
-   "x": 2399.0,
+   "x": 3123.4,
    "y": 5730.68,
-   "width": 189.56,
+   "width": 189.6,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -365729,7 +365729,7 @@
      0.0
     ],
     [
-     189.56,
+     -189.6,
      0.0
     ]
    ],
@@ -365741,7 +365741,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-sloupek-0",
-   "x": 2399.0,
+   "x": 3123.4,
    "y": 5824.0,
    "width": 0.0,
    "height": 93.32,
@@ -365787,7 +365787,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-sloupek-1",
-   "x": 2462.16,
+   "x": 3060.2,
    "y": 5824.0,
    "width": 0.0,
    "height": 93.32,
@@ -365833,7 +365833,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-sloupek-2",
-   "x": 2525.36,
+   "x": 2997.0,
    "y": 5824.0,
    "width": 0.0,
    "height": 93.32,
@@ -365879,7 +365879,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-sloupek-3",
-   "x": 2588.56,
+   "x": 2933.8,
    "y": 5824.0,
    "width": 0.0,
    "height": 93.32,
@@ -365925,9 +365925,9 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-pole-0-0",
-   "x": 2399.0,
+   "x": 3123.4,
    "y": 5817.32,
-   "width": 13.32,
+   "width": 13.36,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -365935,6 +365935,52 @@
    "seed": 1556967639,
    "version": 1,
    "versionNonce": 1930408323,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -13.36,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
+   "id": "e4-pohled-predhradi-sklad-s2-pole-0-1",
+   "x": 3060.2,
+   "y": 5817.32,
+   "width": 13.32,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzcQ",
+   "seed": 734675009,
+   "version": 1,
+   "versionNonce": 1779728578,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -365970,17 +366016,17 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-predhradi-sklad-s2-pole-0-1",
-   "x": 2462.16,
+   "id": "e4-pohled-predhradi-sklad-s2-pole-1-0",
+   "x": 3060.2,
    "y": 5817.32,
    "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
-   "index": "b0zzcQ",
-   "seed": 734675009,
+   "index": "b0zzcR",
+   "seed": 1561271008,
    "version": 1,
-   "versionNonce": 1779728578,
+   "versionNonce": 1270077158,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -366016,54 +366062,8 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-predhradi-sklad-s2-pole-1-0",
-   "x": 2462.16,
-   "y": 5817.32,
-   "width": 13.36,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzcR",
-   "seed": 1561271008,
-   "version": 1,
-   "versionNonce": 1270077158,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     13.36,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
    "id": "e4-pohled-predhradi-sklad-s2-pole-1-1",
-   "x": 2525.36,
+   "x": 2997.0,
    "y": 5817.32,
    "width": 13.32,
    "height": 24.0,
@@ -366097,7 +366097,7 @@
      0.0
     ],
     [
-     -13.32,
+     13.32,
      -24.0
     ]
    ],
@@ -366109,9 +366109,9 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-pole-2-0",
-   "x": 2525.36,
+   "x": 2997.0,
    "y": 5817.32,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -366119,6 +366119,52 @@
    "seed": 1598661817,
    "version": 1,
    "versionNonce": 1493596424,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -13.32,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
+   "id": "e4-pohled-predhradi-sklad-s2-pole-2-1",
+   "x": 2933.8,
+   "y": 5817.32,
+   "width": 13.36,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzcU",
+   "seed": 676238383,
+   "version": 1,
+   "versionNonce": 1075660873,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -366154,54 +366200,8 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-predhradi-sklad-s2-pole-2-1",
-   "x": 2588.56,
-   "y": 5817.32,
-   "width": 13.32,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzcU",
-   "seed": 676238383,
-   "version": 1,
-   "versionNonce": 1075660873,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     -13.32,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
    "id": "e4-pohled-predhradi-sklad-s2-okno-0",
-   "x": 2418.08,
+   "x": 3104.28,
    "y": 5795.68,
    "width": 25.0,
    "height": 50.0,
@@ -366235,11 +366235,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -366259,7 +366259,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-0-svisle",
-   "x": 2430.56,
+   "x": 3091.8,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -366305,7 +366305,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-0-pricle",
-   "x": 2418.08,
+   "x": 3104.28,
    "y": 5764.16,
    "width": 25.0,
    "height": 0.0,
@@ -366339,7 +366339,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -366351,7 +366351,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-1",
-   "x": 2481.28,
+   "x": 3041.08,
    "y": 5795.68,
    "width": 25.0,
    "height": 50.0,
@@ -366385,11 +366385,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -366409,7 +366409,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-1-svisle",
-   "x": 2493.76,
+   "x": 3028.6,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -366455,7 +366455,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-1-pricle",
-   "x": 2481.28,
+   "x": 3041.08,
    "y": 5764.16,
    "width": 25.0,
    "height": 0.0,
@@ -366489,7 +366489,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -366501,7 +366501,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-2",
-   "x": 2544.48,
+   "x": 2977.92,
    "y": 5795.68,
    "width": 25.0,
    "height": 50.0,
@@ -366535,11 +366535,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -366559,7 +366559,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-2-svisle",
-   "x": 2556.96,
+   "x": 2965.4,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -366605,7 +366605,7 @@
   },
   {
    "id": "e4-pohled-predhradi-sklad-s2-okno-2-pricle",
-   "x": 2544.48,
+   "x": 2977.92,
    "y": 5764.16,
    "width": 25.0,
    "height": 0.0,
@@ -366639,7 +366639,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -366651,7 +366651,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-omitka",
-   "x": 2849.88,
+   "x": 2672.48,
    "y": 5809.0,
    "width": 56.92,
    "height": 105.0,
@@ -366685,11 +366685,11 @@
      0.0
     ],
     [
-     56.92,
+     -56.92,
      0.0
     ],
     [
-     56.92,
+     -56.92,
      -105.0
     ],
     [
@@ -366709,7 +366709,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-vodorovna-0",
-   "x": 2849.88,
+   "x": 2672.48,
    "y": 5809.0,
    "width": 56.92,
    "height": 0.0,
@@ -366743,7 +366743,7 @@
      0.0
     ],
     [
-     56.92,
+     -56.92,
      0.0
     ]
    ],
@@ -366755,7 +366755,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-vodorovna-1",
-   "x": 2849.88,
+   "x": 2672.48,
    "y": 5797.32,
    "width": 56.92,
    "height": 0.0,
@@ -366789,7 +366789,7 @@
      0.0
     ],
     [
-     56.92,
+     -56.92,
      0.0
     ]
    ],
@@ -366801,7 +366801,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-vodorovna-2",
-   "x": 2849.88,
+   "x": 2672.48,
    "y": 5704.0,
    "width": 56.92,
    "height": 0.0,
@@ -366835,7 +366835,7 @@
      0.0
     ],
     [
-     56.92,
+     -56.92,
      0.0
     ]
    ],
@@ -366847,7 +366847,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-sloupek-0",
-   "x": 2849.88,
+   "x": 2672.48,
    "y": 5797.32,
    "width": 0.0,
    "height": 93.32,
@@ -366893,7 +366893,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-sloupek-1",
-   "x": 2906.8,
+   "x": 2615.56,
    "y": 5797.32,
    "width": 0.0,
    "height": 93.32,
@@ -366939,9 +366939,9 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-pole-0-0",
-   "x": 2849.88,
+   "x": 2672.48,
    "y": 5790.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -366949,52 +366949,6 @@
    "seed": 509936868,
    "version": 1,
    "versionNonce": 1285388513,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     13.36,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
-   "id": "e4-pohled-predhradi-citarna-c0-pole-0-1",
-   "x": 2906.8,
-   "y": 5790.68,
-   "width": 13.32,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzcl",
-   "seed": 1768043634,
-   "version": 1,
-   "versionNonce": 1434864032,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -367030,8 +366984,54 @@
    "polygon": false
   },
   {
+   "id": "e4-pohled-predhradi-citarna-c0-pole-0-1",
+   "x": 2615.56,
+   "y": 5790.68,
+   "width": 13.36,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzcl",
+   "seed": 1768043634,
+   "version": 1,
+   "versionNonce": 1434864032,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     13.36,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
    "id": "e4-pohled-predhradi-citarna-c0-okno-0",
-   "x": 2865.84,
+   "x": 2656.52,
    "y": 5769.0,
    "width": 25.0,
    "height": 50.0,
@@ -367065,11 +367065,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -367089,7 +367089,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-okno-0-svisle",
-   "x": 2878.36,
+   "x": 2644.04,
    "y": 5769.0,
    "width": 0.0,
    "height": 50.0,
@@ -367135,7 +367135,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c0-okno-0-pricle",
-   "x": 2865.84,
+   "x": 2656.52,
    "y": 5737.52,
    "width": 25.0,
    "height": 0.0,
@@ -367169,7 +367169,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -367181,7 +367181,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-omitka",
-   "x": 2660.04,
+   "x": 2862.32,
    "y": 5809.0,
    "width": 193.48,
    "height": 105.0,
@@ -367215,11 +367215,11 @@
      0.0
     ],
     [
-     193.48,
+     -193.48,
      0.0
     ],
     [
-     193.48,
+     -193.48,
      -105.0
     ],
     [
@@ -367239,7 +367239,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-vodorovna-0",
-   "x": 2660.04,
+   "x": 2862.32,
    "y": 5809.0,
    "width": 193.48,
    "height": 0.0,
@@ -367273,7 +367273,7 @@
      0.0
     ],
     [
-     193.48,
+     -193.48,
      0.0
     ]
    ],
@@ -367285,7 +367285,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-vodorovna-1",
-   "x": 2660.04,
+   "x": 2862.32,
    "y": 5797.32,
    "width": 193.48,
    "height": 0.0,
@@ -367319,7 +367319,7 @@
      0.0
     ],
     [
-     193.48,
+     -193.48,
      0.0
     ]
    ],
@@ -367331,7 +367331,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-vodorovna-2",
-   "x": 2660.04,
+   "x": 2862.32,
    "y": 5704.0,
    "width": 193.48,
    "height": 0.0,
@@ -367365,7 +367365,7 @@
      0.0
     ],
     [
-     193.48,
+     -193.48,
      0.0
     ]
    ],
@@ -367377,7 +367377,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-sloupek-0",
-   "x": 2660.04,
+   "x": 2862.32,
    "y": 5797.32,
    "width": 0.0,
    "height": 93.32,
@@ -367423,7 +367423,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-sloupek-1",
-   "x": 2756.8,
+   "x": 2765.6,
    "y": 5797.32,
    "width": 0.0,
    "height": 93.32,
@@ -367469,7 +367469,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-sloupek-2",
-   "x": 2853.52,
+   "x": 2668.84,
    "y": 5797.32,
    "width": 0.0,
    "height": 93.32,
@@ -367515,9 +367515,9 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-pole-0-0",
-   "x": 2660.04,
+   "x": 2862.32,
    "y": 5790.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -367549,7 +367549,7 @@
      0.0
     ],
     [
-     13.36,
+     -13.32,
      -24.0
     ]
    ],
@@ -367561,9 +367561,9 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-pole-0-1",
-   "x": 2756.8,
+   "x": 2765.6,
    "y": 5790.68,
-   "width": 13.36,
+   "width": 13.32,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
@@ -367571,52 +367571,6 @@
    "seed": 645331066,
    "version": 1,
    "versionNonce": 1536349534,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1796000000000,
-   "created": 1796000000000,
-   "link": null,
-   "locked": false,
-   "groupIds": [
-    "etapy"
-   ],
-   "opacity": 100,
-   "type": "line",
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "roundness": null,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     -13.36,
-     -24.0
-    ]
-   ],
-   "startBinding": null,
-   "endBinding": null,
-   "startArrowhead": null,
-   "endArrowhead": null,
-   "polygon": false
-  },
-  {
-   "id": "e4-pohled-predhradi-citarna-c-pole-1-0",
-   "x": 2756.8,
-   "y": 5790.68,
-   "width": 13.32,
-   "height": 24.0,
-   "angle": 0,
-   "frameId": null,
-   "index": "b0zzcy",
-   "seed": 1353949915,
-   "version": 1,
-   "versionNonce": 2050327418,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -367652,17 +367606,17 @@
    "polygon": false
   },
   {
-   "id": "e4-pohled-predhradi-citarna-c-pole-1-1",
-   "x": 2853.52,
+   "id": "e4-pohled-predhradi-citarna-c-pole-1-0",
+   "x": 2765.6,
    "y": 5790.68,
    "width": 13.36,
    "height": 24.0,
    "angle": 0,
    "frameId": null,
-   "index": "b0zzcz",
-   "seed": 666145357,
+   "index": "b0zzcy",
+   "seed": 1353949915,
    "version": 1,
-   "versionNonce": 1664004667,
+   "versionNonce": 2050327418,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1796000000000,
@@ -367698,8 +367652,54 @@
    "polygon": false
   },
   {
+   "id": "e4-pohled-predhradi-citarna-c-pole-1-1",
+   "x": 2668.84,
+   "y": 5790.68,
+   "width": 13.36,
+   "height": 24.0,
+   "angle": 0,
+   "frameId": null,
+   "index": "b0zzcz",
+   "seed": 666145357,
+   "version": 1,
+   "versionNonce": 1664004667,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796000000000,
+   "created": 1796000000000,
+   "link": null,
+   "locked": false,
+   "groupIds": [
+    "etapy"
+   ],
+   "opacity": 100,
+   "type": "line",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "roundness": null,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     13.36,
+     -24.0
+    ]
+   ],
+   "startBinding": null,
+   "endBinding": null,
+   "startArrowhead": null,
+   "endArrowhead": null,
+   "polygon": false
+  },
+  {
    "id": "e4-pohled-predhradi-citarna-c-okno-0",
-   "x": 2695.92,
+   "x": 2826.44,
    "y": 5769.0,
    "width": 25.0,
    "height": 50.0,
@@ -367733,11 +367733,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -367757,7 +367757,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-okno-0-svisle",
-   "x": 2708.4,
+   "x": 2813.96,
    "y": 5769.0,
    "width": 0.0,
    "height": 50.0,
@@ -367803,7 +367803,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-okno-0-pricle",
-   "x": 2695.92,
+   "x": 2826.44,
    "y": 5737.52,
    "width": 25.0,
    "height": 0.0,
@@ -367837,7 +367837,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -367849,7 +367849,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-okno-1",
-   "x": 2792.64,
+   "x": 2729.72,
    "y": 5769.0,
    "width": 25.0,
    "height": 50.0,
@@ -367883,11 +367883,11 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ],
     [
-     25.0,
+     -25.0,
      -50.0
     ],
     [
@@ -367907,7 +367907,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-okno-1-svisle",
-   "x": 2805.16,
+   "x": 2717.24,
    "y": 5769.0,
    "width": 0.0,
    "height": 50.0,
@@ -367953,7 +367953,7 @@
   },
   {
    "id": "e4-pohled-predhradi-citarna-c-okno-1-pricle",
-   "x": 2792.64,
+   "x": 2729.72,
    "y": 5737.52,
    "width": 25.0,
    "height": 0.0,
@@ -367987,7 +367987,7 @@
      0.0
     ],
     [
-     25.0,
+     -25.0,
      0.0
     ]
    ],
@@ -367999,7 +367999,7 @@
   },
   {
    "id": "e4-pohled-predhradi-zapad-strazce",
-   "x": 2362.36,
+   "x": 3160.0,
    "y": 5795.68,
    "width": 29.68,
    "height": 50.0,
@@ -368033,11 +368033,11 @@
      0.0
     ],
     [
-     29.68,
+     -29.68,
      0.0
     ],
     [
-     29.68,
+     -29.68,
      -50.0
     ],
     [
@@ -368057,7 +368057,7 @@
   },
   {
    "id": "e4-pohled-predhradi-zapad-strazce-svisle",
-   "x": 2377.2,
+   "x": 3145.16,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -368103,7 +368103,7 @@
   },
   {
    "id": "e4-pohled-predhradi-zapad-strazce-pricle",
-   "x": 2362.36,
+   "x": 3160.0,
    "y": 5764.16,
    "width": 29.68,
    "height": 0.0,
@@ -368137,7 +368137,7 @@
      0.0
     ],
     [
-     29.68,
+     -29.68,
      0.0
     ]
    ],
@@ -368149,9 +368149,9 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-staje-osteni",
-   "x": 2399.72,
+   "x": 3122.64,
    "y": 5946.32,
-   "width": 51.52,
+   "width": 51.48,
    "height": 84.64,
    "angle": 0,
    "frameId": null,
@@ -368183,11 +368183,11 @@
      0.0
     ],
     [
-     51.52,
+     -51.48,
      0.0
     ],
     [
-     51.52,
+     -51.48,
      -84.64
     ],
     [
@@ -368207,9 +368207,9 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-staje",
-   "x": 2403.72,
+   "x": 3118.64,
    "y": 5946.32,
-   "width": 43.52,
+   "width": 43.48,
    "height": 80.0,
    "angle": 0,
    "frameId": null,
@@ -368241,11 +368241,11 @@
      0.0
     ],
     [
-     43.52,
+     -43.48,
      0.0
     ],
     [
-     43.52,
+     -43.48,
      -80.0
     ],
     [
@@ -368265,9 +368265,9 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-staje-pas",
-   "x": 2403.72,
+   "x": 3118.64,
    "y": 5923.0,
-   "width": 43.52,
+   "width": 43.48,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -368299,7 +368299,7 @@
      0.0
     ],
     [
-     43.52,
+     -43.48,
      0.0
     ]
    ],
@@ -368311,9 +368311,9 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-staje-pas-horni",
-   "x": 2403.72,
+   "x": 3118.64,
    "y": 5882.32,
-   "width": 43.52,
+   "width": 43.48,
    "height": 0.0,
    "angle": 0,
    "frameId": null,
@@ -368345,7 +368345,7 @@
      0.0
     ],
     [
-     43.52,
+     -43.48,
      0.0
     ]
    ],
@@ -368357,7 +368357,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-strazce-osteni",
-   "x": 2530.2,
+   "x": 2992.16,
    "y": 5930.68,
    "width": 35.96,
    "height": 73.0,
@@ -368391,11 +368391,11 @@
      0.0
     ],
     [
-     35.96,
+     -35.96,
      0.0
     ],
     [
-     35.96,
+     -35.96,
      -73.0
     ],
     [
@@ -368415,7 +368415,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-strazce",
-   "x": 2534.2,
+   "x": 2988.16,
    "y": 5930.68,
    "width": 27.96,
    "height": 68.36,
@@ -368449,11 +368449,11 @@
      0.0
     ],
     [
-     27.96,
+     -27.96,
      0.0
     ],
     [
-     27.96,
+     -27.96,
      -68.36
     ],
     [
@@ -368473,7 +368473,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-strazce-pas",
-   "x": 2534.2,
+   "x": 2988.16,
    "y": 5907.32,
    "width": 27.96,
    "height": 0.0,
@@ -368507,7 +368507,7 @@
      0.0
     ],
     [
-     27.96,
+     -27.96,
      0.0
     ]
    ],
@@ -368519,7 +368519,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-strazce-pas-horni",
-   "x": 2534.2,
+   "x": 2988.16,
    "y": 5878.32,
    "width": 27.96,
    "height": 0.0,
@@ -368553,7 +368553,7 @@
      0.0
     ],
     [
-     27.96,
+     -27.96,
      0.0
     ]
    ],
@@ -368565,7 +368565,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-citarna-osteni",
-   "x": 2812.92,
+   "x": 2709.44,
    "y": 5910.68,
    "width": 72.68,
    "height": 73.0,
@@ -368599,11 +368599,11 @@
      0.0
     ],
     [
-     72.68,
+     -72.68,
      0.0
     ],
     [
-     72.68,
+     -72.68,
      -73.0
     ],
     [
@@ -368623,7 +368623,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-citarna",
-   "x": 2816.92,
+   "x": 2705.44,
    "y": 5910.68,
    "width": 64.68,
    "height": 68.36,
@@ -368657,11 +368657,11 @@
      0.0
     ],
     [
-     64.68,
+     -64.68,
      0.0
     ],
     [
-     64.68,
+     -64.68,
      -68.36
     ],
     [
@@ -368681,7 +368681,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-citarna-pas",
-   "x": 2816.92,
+   "x": 2705.44,
    "y": 5887.32,
    "width": 64.68,
    "height": 0.0,
@@ -368715,7 +368715,7 @@
      0.0
     ],
     [
-     64.68,
+     -64.68,
      0.0
     ]
    ],
@@ -368727,7 +368727,7 @@
   },
   {
    "id": "e4-pohled-predhradi-dvere-citarna-pas-horni",
-   "x": 2816.92,
+   "x": 2705.44,
    "y": 5858.32,
    "width": 64.68,
    "height": 0.0,
@@ -368761,7 +368761,7 @@
      0.0
     ],
     [
-     64.68,
+     -64.68,
      0.0
     ]
    ],
@@ -368773,7 +368773,7 @@
   },
   {
    "id": "e4-pohled-predhradi-komin-strazce",
-   "x": 2325.8,
+   "x": 3196.56,
    "y": 5594.2,
    "width": 42.4,
    "height": 23.32,
@@ -368807,11 +368807,11 @@
      0.0
     ],
     [
-     42.4,
+     -42.4,
      0.0
     ],
     [
-     42.4,
+     -42.4,
      -23.32
     ],
     [
@@ -368831,7 +368831,7 @@
   },
   {
    "id": "e4-pohled-predhradi-komin-citarna",
-   "x": 2628.0,
+   "x": 2894.36,
    "y": 5591.76,
    "width": 30.0,
    "height": 23.36,
@@ -368865,11 +368865,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -23.36
     ],
     [
@@ -368889,7 +368889,7 @@
   },
   {
    "id": "e4-pohled-predhradi-stit-brany",
-   "x": 3037.6,
+   "x": 3565.48,
    "y": 5964.0,
    "width": 242.12,
    "height": 384.8,
@@ -368923,27 +368923,27 @@
      0.0
     ],
     [
-     242.12,
+     -242.12,
      0.0
     ],
     [
-     242.12,
+     -242.12,
      -384.8
     ],
     [
-     176.76,
+     -176.72,
      -384.8
     ],
     [
-     176.76,
+     -176.72,
      -353.48
     ],
     [
-     101.68,
+     -101.68,
      -353.48
     ],
     [
-     101.68,
+     -101.68,
      -300.36
     ],
     [
@@ -368963,7 +368963,7 @@
   },
   {
    "id": "e4-pohled-predhradi-stit-brany-pult",
-   "x": 3037.6,
+   "x": 3565.48,
    "y": 5730.68,
    "width": 242.12,
    "height": 139.8,
@@ -368997,7 +368997,7 @@
      0.0
     ],
     [
-     242.12,
+     -242.12,
      -139.8
     ]
    ],
@@ -369009,7 +369009,7 @@
   },
   {
    "id": "e4-pohled-predhradi-prujezd",
-   "x": 3091.56,
+   "x": 3511.52,
    "y": 5964.0,
    "width": 85.04,
    "height": 128.32,
@@ -369043,11 +369043,11 @@
      0.0
     ],
     [
-     85.04,
+     -85.04,
      0.0
     ],
     [
-     85.04,
+     -85.04,
      -128.32
     ],
     [
@@ -369067,9 +369067,9 @@
   },
   {
    "id": "e4-pohled-predhradi-prujezd-ram",
-   "x": 3086.88,
+   "x": 3516.2,
    "y": 5964.0,
-   "width": 94.4,
+   "width": 94.36,
    "height": 134.32,
    "angle": 0,
    "frameId": null,
@@ -369101,11 +369101,11 @@
      0.0
     ],
     [
-     94.4,
+     -94.36,
      0.0
     ],
     [
-     94.4,
+     -94.36,
      -134.32
     ],
     [
@@ -369125,7 +369125,7 @@
   },
   {
    "id": "e4-pohled-predhradi-jih-strazce-0",
-   "x": 3077.6,
+   "x": 3525.48,
    "y": 5795.68,
    "width": 30.0,
    "height": 50.0,
@@ -369159,11 +369159,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -50.0
     ],
     [
@@ -369183,7 +369183,7 @@
   },
   {
    "id": "e4-pohled-predhradi-jih-strazce-0-svisle",
-   "x": 3092.6,
+   "x": 3510.48,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -369229,7 +369229,7 @@
   },
   {
    "id": "e4-pohled-predhradi-jih-strazce-0-pricle",
-   "x": 3077.6,
+   "x": 3525.48,
    "y": 5764.16,
    "width": 30.0,
    "height": 0.0,
@@ -369263,7 +369263,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -369275,7 +369275,7 @@
   },
   {
    "id": "e4-pohled-predhradi-jih-strazce-1",
-   "x": 3197.6,
+   "x": 3405.48,
    "y": 5795.68,
    "width": 30.0,
    "height": 50.0,
@@ -369309,11 +369309,11 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ],
     [
-     30.0,
+     -30.0,
      -50.0
     ],
     [
@@ -369333,7 +369333,7 @@
   },
   {
    "id": "e4-pohled-predhradi-jih-strazce-1-svisle",
-   "x": 3212.6,
+   "x": 3390.48,
    "y": 5795.68,
    "width": 0.0,
    "height": 50.0,
@@ -369379,7 +369379,7 @@
   },
   {
    "id": "e4-pohled-predhradi-jih-strazce-1-pricle",
-   "x": 3197.6,
+   "x": 3405.48,
    "y": 5764.16,
    "width": 30.0,
    "height": 0.0,
@@ -369413,7 +369413,7 @@
      0.0
     ],
     [
-     30.0,
+     -30.0,
      0.0
     ]
    ],
@@ -369425,7 +369425,7 @@
   },
   {
    "id": "e4-pohled-predhradi-stit-citarny",
-   "x": 3379.72,
+   "x": 2484.76,
    "y": 5910.68,
    "width": 185.76,
    "height": 322.28,
@@ -369459,27 +369459,27 @@
      0.0
     ],
     [
-     185.76,
+     -185.76,
      0.0
     ],
     [
-     185.76,
+     -185.76,
      -322.28
     ],
     [
-     135.6,
+     -135.6,
      -322.28
     ],
     [
-     135.6,
+     -135.6,
      -300.84
     ],
     [
-     78.04,
+     -78.0,
      -300.84
     ],
     [
-     78.04,
+     -78.0,
      -260.08
     ],
     [
@@ -369499,7 +369499,7 @@
   },
   {
    "id": "e4-pohled-predhradi-stit-citarny-pult",
-   "x": 3379.72,
+   "x": 2484.76,
    "y": 5704.0,
    "width": 185.76,
    "height": 107.24,
@@ -369533,7 +369533,7 @@
      0.0
     ],
     [
-     185.76,
+     -185.76,
      -107.24
     ]
    ],
@@ -377294,7 +377294,7 @@
   {
    "id": "e4-rez-D-j-cara",
    "x": 600.0,
-   "y": -730.0,
+   "y": -880.0,
    "width": 0.0,
    "height": 36.0,
    "angle": 0,
@@ -377338,7 +377338,7 @@
   {
    "id": "e4-rez-D-j-sipka",
    "x": 600.0,
-   "y": -730.0,
+   "y": -880.0,
    "width": 28.0,
    "height": 0.0,
    "angle": 0,
@@ -377382,7 +377382,7 @@
   {
    "id": "e4-rez-D-j-hrot",
    "x": 622.0,
-   "y": -720.0,
+   "y": -870.0,
    "width": 18.0,
    "height": 20.0,
    "angle": 0,
@@ -377434,7 +377434,7 @@
   {
    "id": "e4-rez-D-j-t",
    "x": 580.0,
-   "y": -722.0,
+   "y": -834.0,
    "width": 13.200000000000001,
    "height": 30.0,
    "angle": 0,
@@ -377472,7 +377472,7 @@
   {
    "id": "e4-rez-D-j-cislo",
    "x": 600.0,
-   "y": -714.0,
+   "y": -826.0,
    "width": 31.680000000000003,
    "height": 18.0,
    "angle": 0,
@@ -377853,7 +377853,7 @@
   },
   {
    "id": "e4-pohled-G-sipka",
-   "x": 176.0,
+   "x": 210.0,
    "y": -760.0,
    "width": 42.0,
    "height": 22.0,
@@ -377897,7 +377897,7 @@
   },
   {
    "id": "e4-pohled-G-hrot",
-   "x": 141.0,
+   "x": 175.0,
    "y": -790.0,
    "width": 21.0,
    "height": 17.0,
@@ -377949,7 +377949,7 @@
   },
   {
    "id": "e4-pohled-G-t",
-   "x": 146.0,
+   "x": 180.0,
    "y": -754.0,
    "width": 13.200000000000001,
    "height": 30.0,
@@ -377987,7 +377987,7 @@
   },
   {
    "id": "e4-pohled-G-cislo",
-   "x": 166.0,
+   "x": 200.0,
    "y": -746.0,
    "width": 31.680000000000003,
    "height": 18.0,
@@ -378541,7 +378541,7 @@
   },
   {
    "id": "e4-pohled-M-sipka",
-   "x": 868.0,
+   "x": 880.0,
    "y": -70.0,
    "width": 46.0,
    "height": 11.0,
@@ -378585,7 +378585,7 @@
   },
   {
    "id": "e4-pohled-M-hrot",
-   "x": 910.0,
+   "x": 922.0,
    "y": -50.0,
    "width": 20.0,
    "height": 19.0,
@@ -378637,7 +378637,7 @@
   },
   {
    "id": "e4-pohled-M-t",
-   "x": 874.0,
+   "x": 886.0,
    "y": -103.0,
    "width": 13.200000000000001,
    "height": 30.0,
@@ -378675,7 +378675,7 @@
   },
   {
    "id": "e4-pohled-M-cislo",
-   "x": 896.0,
+   "x": 908.0,
    "y": -95.0,
    "width": 31.680000000000003,
    "height": 18.0,

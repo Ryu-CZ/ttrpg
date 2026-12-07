@@ -31,6 +31,18 @@ def _e4v_panel(key, frame, zero, title, note):
     return line, label
 
 
+def _e4v_mirror(line, label, axis_sum):
+    # U textu se překlápí box, nikoli písmo.
+    def mirrored_line(id_, pts, **style):
+        line(id_, [(axis_sum - x, z) for x, z in pts], **style)
+
+    def mirrored_label(id_, x, z, s, fs=4.2, color=INK):
+        width = max(map(len, s.splitlines())) * fs * .55 / M1
+        label(id_, axis_sum - x - width, z, s, fs, color)
+
+    return mirrored_line, mirrored_label
+
+
 def _e4v_box(line, tag, a, b, low, high, **kw):
     line(tag, [(a, low), (b, low), (b, high), (a, high)], closed=True, **kw)
 
@@ -97,9 +109,15 @@ def _e4v_court():
     def subline(prefix, line):
         return lambda tag, pts, **kw: line(prefix + tag, pts, **kw)
 
-    line, label = _e4v_panel("dvur", (2050, 2500, 2630, 2710), 2658,
+    panel_line, panel_label = _e4v_panel("dvur", (2050, 2500, 2630, 2710), 2658,
                             "Východní křídlo · pohled z nádvoří",
-                            "Jih vlevo · rozvinuté dvorní líce · T1 v odsazeném průmětu · výšky od nádvoří ±0")
+                            "Sever vlevo · rozvinuté dvorní líce · T1 v odsazeném průmětu · výšky od nádvoří ±0")
+    outer, _, _, _, _, _, windows, _ = _t1_build()
+    left, ymin, right, ymax = outer.bounds
+    offset = length + 4
+    tx = lambda p: offset + (ymax - p[1]) * UNIT_M
+    r = tx((left, ymin))
+    line, label = _e4v_mirror(panel_line, panel_label, r)
     src = {name: pts for name, pts, *_ in EXTRA_LINES}
     cz = lambda p: (C5_FRAME[1] + 140 - p[1]) / M1
     dz = lambda p: (1844 - p[1]) / M1
@@ -118,7 +136,7 @@ def _e4v_court():
     terrain = [(0, .13), (a, .13), (cc, .13), (k3, E4_SACHTA_PRAH_Z),
                (lodge, -.70), (length, -1.0)]
     line("strecha", [(a, eave), (length, eave), *reversed(crown)], closed=True, fill=_E4V_ROOF, sw=1.5)
-    label("roof-t", cc - 2.75, high_c + .80, f"C–C: +{high_c:.2f} u zadní zdi".replace(".", ","))
+    label("roof-t", cc - 2.75, high_c + .80, "řez C–C, 4.2: +" + f"{high_c:.2f}".replace(".", ",") + " u zadní zdi")
     _e4v_box(line, "dilna-zed", 0, a, .13, 3.35, fill=_E4V_STONE)
     line("dilna-strecha", [(0, 3.35), (a, 3.35), (a, 5.5)], closed=True, fill=_E4V_ROOF)
     line("prizemi", terrain[1:-1] + [(lodge, soffit), (a, soffit)], closed=True, fill=_E4V_STONE, sw=1.5)
@@ -157,12 +175,7 @@ def _e4v_court():
     _e4v_box(line, "komin", chimney_x - .31, chimney_x + .31, high_c, 12.10, fill=_E4V_STONE)
     label("komin-t", chimney_x + .7, 12.62, "komín +12,10")
 
-    outer, _, _, _, _, _, windows, _ = _t1_build()
     # Odsazený průmět: T1 je za vjezdem; záhyb se nepředstírá jako rovná fasáda.
-    offset = length + 4
-    left, ymin, right, ymax = outer.bounds
-    tx = lambda p: offset + (ymax - p[1]) * UNIT_M
-    r = tx((left, ymin))
     peak = polylabel(outer, tolerance=.01)
     assert outer.covers(peak)
     line("t1-stan", [(offset, T1_TOP), (tx(peak.coords[0]), T1_RIDGE), (r, T1_TOP)],
@@ -179,16 +192,16 @@ def _e4v_court():
     label("kuch-t", a + 1.2, -1.75, "kuchyně")
     label("sklad-t", k3 + 1.0, -1.75, "sklad")
     label("vjezd-t", lodge + 1.0, -1.75, "vjezd")
-    _e4v_scale(line, label, -4.25)
-    label("urovne", 9, -4.05, "+3,80 podlaha · +3,45 podhled · +6,80 okap")
+    _e4v_scale(panel_line, panel_label, -4.25)
+    panel_label("urovne", 9, -4.05, "+3,80 podlaha · +3,45 podhled · +6,80 okap")
     print("K8a: pole [m]", [round(w, 3) for _, w in fields], "| C–C", round(high_c, 4),
           "| D–D", round(high_d, 4), "| T1", T1_TOP, T1_RIDGE)
 
 
 def _e4v_bailey():
-    line, label = _e4v_panel("predhradi", (2650, 2500, 3220, 2710), 2585,
+    panel_line, panel_label = _e4v_panel("predhradi", (2650, 2500, 3220, 2710), 2585,
                             "Brána a čítárna · pohled z předhradí (od západu)",
-                            "Jih vlevo · obě čela jsou vedle pohledu rozvinuta kolmo · výšky od nádvoří ±0")
+                            "Sever vlevo · obě čela jsou vedle pohledu rozvinuta kolmo · výšky od nádvoří ±0")
     x = lambda p: (GATE.bounds[3] - p[1]) * UNIT_M
     z_g, z_r = E4C_Z["guard1"], E4C_Z["read1"]
     e_g, e_r = z_g + 2.8, z_r + 2.8
@@ -216,6 +229,8 @@ def _e4v_bailey():
     fire_top = r_hi + .25
     # Štíty jen zakrývají pulty; jejich šířky jsou převzaty z příslušných čel.
     g_top, r_top = g_hi + .35, r_hi + .25
+    # Severní čelo bude vlevo od hlavního pohledu, jižní čelo vpravo.
+    line, label = _e4v_mirror(panel_line, panel_label, north + read_w + 4)
     terrain = [(0, -7.80), (gate, -7.50), (a, -6.45), (b, -6.2), (north, -6.2)]
     line("podnoz", terrain + [(north, s_r), (b, s_r), (b, s_g), (0, s_g)],
          closed=True, fill=_E4V_STONE, sw=1.5)
@@ -267,6 +282,8 @@ def _e4v_bailey():
         line(tag + "-pult", [(start, eave), (start+width, high)], style="dashed", sw=.65, color=_E4V_REF)
 
     start = north + 4
+    south_start = north + read_w + 7
+    line, _ = _e4v_mirror(panel_line, panel_label, start + gate_w + south_start)
     gable("stit-brany", start, gate_w, e_g, g_hi, g_top, -7.8)
     edge = LineString([south_a, south_b])
     opening = edge.intersection(_gcut)
@@ -276,12 +293,13 @@ def _e4v_bailey():
     for j, (fr, lo, hi) in enumerate(E4C_WINDOWS):
         if fr is e4c_gs:
             _e4v_cross(line, f"jih-strazce-{j}", start + (lo+hi)/2, hi-lo, z_g+.85, z_g+2.35)
-    label("stit-brany-t", start, -8.35, "jižní čelo · hlavní brána")
+    panel_label("stit-brany-t", south_start, -8.35, "jižní čelo · hlavní brána")
     rstart = start + gate_w + 3
+    line, _ = _e4v_mirror(panel_line, panel_label, rstart + read_w)
     gable("stit-citarny", rstart, read_w, e_r, r_hi, r_top, -6.2)
-    label("stit-citarny-t", rstart, -8.35, "severní čelo · čítárna")
-    _e4v_scale(line, label, -11.85)
-    label("urovne", 9, -11.60, "Patra −3,60 / −2,80 · čítárna dole −6,20 · průjezd 3,85 m pod stropem")
+    panel_label("stit-citarny-t", 0, -8.35, "severní čelo · čítárna")
+    _e4v_scale(panel_line, panel_label, -11.85)
+    panel_label("urovne", 9, -11.60, "Patra −3,60 / −2,80 · čítárna dole −6,20 · průjezd 3,85 m pod stropem")
     print(f"K8c: průjezd {s_g+7.8:.2f} m; čítárna o {z_r-z_g:.2f} m výš; "
           f"vrcholy štítů brána {g_top:+.3f}, čítárna {r_top:+.3f}; požární zeď {fire_top:+.3f}")
 
