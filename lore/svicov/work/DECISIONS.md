@@ -313,3 +313,4 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - 014 master (delegace): varianta V-A (voda −90), předhradí Δ = 6 m. Studna W1–W3 a jeskyně K1–K3 čekají na uživatele (kánon).
 - Uživatel 7. 12.: „tvoje doporuceni se mi libi pouzijeme je W2 + K!“ (čteno K1). Zapsáno do ARCHITECTURE.md (veřejné: studna ≈90 m, nádvoří ≈90 m nad řekou) a LORE.md DM ONLY (jeskyně 20–35 m).
 - Uživatel šel spát: dokončovat logické celky tak, aby vystačily limity; master smí sám zvážit kompakci (přes herdr).
+- 8. 12. uživatel: hradby/nádvoří možná moc vysoké, skála vyšší a hrad víc do ní zapojený (jako reference). Zadáno designerovi: work/014-krajina/skala-brief.md (A terén = stavět po dokončení builderu; B změna výšek hradu = jen návrh, čeká na uživatele).
