@@ -273,3 +273,5 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 4. 12. 2026 — uživatel: do fronty k rozložení: nemá být mapa (Půdorys) relativně větší než vložené náhledy kolem? = úkol 012 (designer: zhodnotit poměr velikostí a čitelnost mapy proti náhledům podle zdrojů, navrhnout měřítko zvětšení mapy a nové rozložení; po 010b, 010c, 011).
 
 ## 7. 12. 2026 — pokračování po týdenním limitu: dokončit review 010b, pak 010c, 011, 012. Po dokončení zavřít Codex panel uživatele wA:p1J (jeho časovač obnovil práci).
+
+## 7. 12. 2026 — review-b1: 0/1/3. Master: značku D–D posunout na skutečný konec řezu; spojeno s 010c (zrcadlení 4.4, 4.7: sever vlevo).
