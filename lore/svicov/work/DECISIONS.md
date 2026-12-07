@@ -308,3 +308,6 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - Uživatel: „necham to na tobe podle referenci ktere najdes ale doporuceni se mi zatim libi“ → karpatský ráz, nádvoří ≈80–100 m nad řekou; zbytek rozhoduje master podle referencí. 2D výkresy se zatím nemění.
 - Uživatel (doplnění): spodní nádvoří v příjezdové části bude vůči hradu níž, logicky to souvisí s výškovým škálováním terénu.
 - Uživatel: volná ruka doupravit terén podle referencí, aby vypadal reálněji: např. cesta od mostu k první bráně smí překonat větší výškový rozdíl; doladit tvar kopce ve zlomech; odstranit divné díry v rozích hradby a podobné vady.
+- Uživatel: designer smí být pověřen, aby si na výpočetní úkoly sám vytvořil (levnějšího) workera.
+- 013 přijato s přiznanými zbytky (ROZPORY.md, result.md); třetí kontrola se spojí s 014.
+- 014 master (delegace): varianta V-A (voda −90), předhradí Δ = 6 m. Studna W1–W3 a jeskyně K1–K3 čekají na uživatele (kánon).

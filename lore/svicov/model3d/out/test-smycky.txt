@@ -10,3 +10,17 @@ OK otevřená síť (rc 1)
 Manifold (incidence hran): CHYBA
 OK díra v zadní zdi (rc 1)
 CHYBA paprsky – zadní zeď východního patra: mezery v y,z: [(16.3, 7.6), (16.3, 9.0)]
+OK dům navíc (rc 1)
+CHYBA neočekávané objekty: Dům navíc
+OK štěrbina 3 m mimo paprsky (rc 1)
+CHYBA zadní zeď po délce: bez zdi 2.970 m z 27.72 m v +7,60; y = [(23.415, 26.385)]
+OK střecha knihovny +2,+2 (rc 1)
+CHYBA poloha střechy Sedlová střecha patra: Δmax mezí XY 2.000 m
+OK smazané prvky (rc 1)
+CHYBA chybějící objekty: Komín věže, Románský plášť – výplň 1.1, Románský plášť – výplň 2.1, Románský plášť – výplň 3.1, Románský plášť – výplň 4.1, Cimbuří 2.22, Cimbuří 2.23, Cimbuří 2.24 (+163 dalších)
+OK východní hřbet +5 (rc 1)
+CHYBA kóta východní hřbet: síť +16.283 / v4 +11.280 m
+OK drobná střecha T1 (rc 1)
+CHYBA poloha střechy Stan T1: Δmax mezí XY 5.851 m
+OK štít nad krytinou (rc 1)
+CHYBA zdivo nad krytinou Pult nad sýpkou – krytina: max 1.0500 m (překryvy projekcí trojúhelníků)

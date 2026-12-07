@@ -1,6 +1,12 @@
 """Zdrojové kóty v metrech, svisle od Z_REF, a volby pro hmotovou studii."""
 # Záznam: výška nebo název proměnné v generátoru, zdroj.
 KOTY = {
+    'krytí A výška': (.721, '011, A–A: 60° a police 0,416 m'),
+    'krytí R1-6 výška': (.693, '011, R1-6: police 0,400 m'),
+    'krytí Rychta výška': (.434, '011, řez 6: police 0,250 m'),
+    'makovice koule poloměr': (.45, '0.1, etapy_vez.py: t-makovice'),
+    'makovice koule odsazení': (.70, '0.1, pod koncem tyče'),
+    'makovice tyč poloměr': (.045, 'ODHAD tloušťky tyče z čáry t-makovice-tyc'),
     'hradba': ('H_WALL', 'etapy_zastavby.py / řez C–C 4.2'),
     'příkos': ('TALUS_TOP', 'etapa0.py / 011-A1'),
     'cimbuří': (8.0, 'řez D–D 4.6'),

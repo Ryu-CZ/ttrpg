@@ -1,65 +1,67 @@
-Sítě: 285 objektů v 14 kolekcích
+Sítě: 279 objektů v 14 kolekcích
 Manifold (incidence hran): OK
-SHA256 geometrie: 739f3d52c06c0433ba6b8860be20e64083ac9df4db4c3fa13e80546b0a226bb4
-Opěra 1: pata minus terén (vzorky hran) max -0.340 m
-Opěra 2: pata minus terén (vzorky hran) max -0.284 m
-Příkos od terénu po svislý líc: pata minus terén (vzorky hran) max -0.285 m
-Opěrná zeď předhradí: pata minus terén (vzorky hran) max -0.305 m
-Nízká zeď k bráně: pata minus terén (vzorky hran) max -0.305 m
+SHA256 geometrie: 2af72aadd3cbc282786af3c74fba5b9357ca700e1905b35aebf3169da255cb5e
+Opěra 1: pata minus terén (hrany v lomech mřížky) max -0.339 m
+Opěra 2: pata minus terén (hrany v lomech mřížky) max -0.276 m
+Příkos od terénu po svislý líc: pata minus terén (hrany v lomech mřížky) max -0.271 m
+Opěrná zeď předhradí: pata minus terén (hrany v lomech mřížky) max -0.304 m
+Nízká zeď k bráně: pata minus terén (hrany v lomech mřížky) max -0.302 m
 věž špice: model +33.000 / stavební konstanta +33.000 m; Δ 0.000 (etapy_vez.py / 0.1)
-Kamenná obruba: pata minus terén (vzorky hran) max -0.350 m
-Koruna hradeb jádra: pata minus terén (vzorky hran) max -0.304 m
-Opěrák 1: pata minus terén (vzorky hran) max -0.350 m
-Opěrák 2: pata minus terén (vzorky hran) max -0.350 m
-Opěrák 3: pata minus terén (vzorky hran) max -0.350 m
-Opěrák 4: pata minus terén (vzorky hran) max -0.350 m
-Opěrák 5: pata minus terén (vzorky hran) max -0.348 m
-Opěrák 6: pata minus terén (vzorky hran) max -0.350 m
-Opěrák 7: pata minus terén (vzorky hran) max -0.350 m
-Opěrák 8: pata minus terén (vzorky hran) max -0.348 m
+Kamenná obruba: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Koruna hradeb jádra: pata minus terén (hrany v lomech mřížky) max -0.264 m
+Opěrák 1: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěrák 2: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěrák 3: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěrák 4: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěrák 5: pata minus terén (hrany v lomech mřížky) max -0.348 m
+Opěrák 6: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěrák 7: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěrák 8: pata minus terén (hrany v lomech mřížky) max -0.348 m
 knihovna štít: model +14.600 / stavební konstanta +14.600 m; Δ 0.000 (etapa3.py / 3.3)
 knihovna patro hřeben: model +16.607 / stavební konstanta +16.607 m; Δ 0.000 (etapa3.py / 3.3)
 knihovna patro okap: model +11.373 / stavební konstanta +11.373 m; Δ 0.000 (etapa3.py / 3.1)
 věžička špice: model +17.700 / stavební konstanta +17.700 m; Δ 0.000 (etapa3.py / 3.4)
-Venkovní stupeň 1: pata minus terén (vzorky hran) max -0.350 m
-Venkovní stupeň 2: pata minus terén (vzorky hran) max -0.350 m
-Venkovní stupeň 3: pata minus terén (vzorky hran) max -0.350 m
-Venkovní stupeň 4: pata minus terén (vzorky hran) max -0.349 m
-Venkovní stupeň 5: pata minus terén (vzorky hran) max -0.349 m
-Venkovní stupeň 6: pata minus terén (vzorky hran) max -0.349 m
-Venkovní stupeň 7: pata minus terén (vzorky hran) max -0.349 m
-Základ pilíře 1: pata minus terén (vzorky hran) max -0.349 m
-Základ pilíře 2: pata minus terén (vzorky hran) max -0.350 m
-Základ pilíře 3: pata minus terén (vzorky hran) max -0.350 m
-Základ pilíře 4: pata minus terén (vzorky hran) max -0.350 m
-Základ pilíře 5: pata minus terén (vzorky hran) max -0.350 m
-Opěráky: pata minus terén (vzorky hran) max -0.349 m
-Zadní stěna: pata minus terén (vzorky hran) max -0.349 m
+Venkovní stupeň 1: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Venkovní stupeň 2: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Venkovní stupeň 3: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Venkovní stupeň 4: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Venkovní stupeň 5: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Venkovní stupeň 6: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Venkovní stupeň 7: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Základ pilíře 1: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Základ pilíře 2: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Základ pilíře 3: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Základ pilíře 4: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Základ pilíře 5: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Opěráky: pata minus terén (hrany v lomech mřížky) max -0.349 m
+Zadní stěna: pata minus terén (hrany v lomech mřížky) max -0.349 m
 SZ zadní: model +13.782 / stavební konstanta +13.782 m; Δ 0.000 (etapa3.py / 3.7)
 Rychta hřeben: model +13.806 / stavební konstanta +13.806 m; Δ 0.000 (etapa3.py / 3.9)
 Rychta okap: model +8.803 / stavební konstanta +8.803 m; Δ 0.000 (etapa3.py / 3.9 (špička přesahu))
-Dílna – boční a zadní plášť: pata minus terén (vzorky hran) max -0.339 m
-vjezd pilir dvur: pata minus terén (vzorky hran) max -0.349 m
-vjezd pilir stred: pata minus terén (vzorky hran) max -0.346 m
-sklad prizdivka: pata minus terén (vzorky hran) max -0.349 m
-vjezd severni podpora: pata minus terén (vzorky hran) max -0.347 m
-sklad vychodni podpora: pata minus terén (vzorky hran) max -0.313 m
+Dílna – boční a zadní plášť: pata minus terén (hrany v lomech mřížky) max -0.341 m
+vjezd pilir dvur: pata minus terén (hrany v lomech mřížky) max -0.349 m
+vjezd pilir stred: pata minus terén (hrany v lomech mřížky) max -0.345 m
+sklad prizdivka: pata minus terén (hrany v lomech mřížky) max -0.348 m
+vjezd severni podpora: pata minus terén (hrany v lomech mřížky) max -0.348 m
+sklad vychodni podpora: pata minus terén (hrany v lomech mřížky) max -0.300 m
 T1 špice: model +13.000 / stavební konstanta +13.000 m; Δ 0.000 (etapa4_t1.py / 4.5)
-Brána dole – ostění: pata minus terén (vzorky hran) max -0.292 m
-Požární zeď: pata minus terén (vzorky hran) max -0.350 m
-Stojka rumpálu l: pata minus terén (vzorky hran) max -0.350 m
-Stojka rumpálu p: pata minus terén (vzorky hran) max -0.350 m
+Brána dole – ostění: pata minus terén (hrany v lomech mřížky) max -0.278 m
+Požární zeď: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Stojka rumpálu l: pata minus terén (hrany v lomech mřížky) max -0.350 m
+Stojka rumpálu p: pata minus terén (hrany v lomech mřížky) max -0.350 m
 Regenerovaný výkres v4: bajtově shodný
+OK neočekávané objekty: 279 sítí
+OK chybějící objekty: 279 sítí
 OK povinné střechy
-OK půdorys hradby – severovýchodní blok: IoU 0.99427; Δmax 0.0007 m (zdivo-lic-1-0; svědek líce)
+OK půdorys hradby – severovýchodní blok: IoU 0.99168; Δmax 0.0094 m (zdivo-lic-1-0; svědek líce)
 OK půdorys zahradní zeď: IoU 0.99957; Δmax 0.0007 m (zdivo-vstup-lic-0-0; celý obrys)
 OK půdorys opěrná zeď: IoU 0.99829; Δmax 0.0008 m (zdivo-operna-lic-2-0; svědek líce)
 OK půdorys věž – vnitřní líc: IoU 0.91212; Δmax 0.0000 m (zdivo-lic-2-1; svědek líce)
-OK půdorys knihovna: IoU 0.89683; Δmax 0.0008 m (etapa2-knihovna-lic-0-0; svědek líce)
+OK půdorys knihovna: IoU 0.89684; Δmax 0.0008 m (etapa2-knihovna-lic-0-0; svědek líce)
 OK půdorys věžička: IoU 0.69954; Δmax 0.0005 m (etapa2-knihovna-lic-7-0; svědek líce)
 OK půdorys SZ opěry: IoU 0.87583; Δmax 0.0008 m (etapa3-szk-pilire-lic-0-0; svědek líce)
 OK půdorys Rychta: IoU 0.82730; Δmax 0.0006 m (etapa3-prijimna-lic-0-0; svědek líce)
-OK půdorys kuchyně a sklad: IoU 0.85705; Δmax 0.0006 m (etapa3-kuchyne-lic-0-0; svědek líce)
+OK půdorys kuchyně a sklad: IoU 0.85658; Δmax 0.0050 m (etapa3-kuchyne-lic-0-0; svědek líce)
 OK půdorys dílna: IoU 0.83784; Δmax 0.0007 m (etapa3-dilna-lic-0-0; svědek líce)
 OK půdorys T1: pokrytí v4 100.0%
 OK půdorys vnější brána: IoU 0.99955; Δmax 0.0007 m (zdivo-brana-lic-0-0; celý obrys)
@@ -78,8 +80,22 @@ OK kóta okap knihovny: síť +11.373 / v4 +11.400 m
 OK kóta vrchol věžičky: síť +17.700 / v4 +17.700 m
 OK kóta horní hrana SZ: síť +13.782 / v4 +13.780 m
 OK kóta hřeben Rychty: síť +13.806 / v4 +13.800 m
-OK kóta hrana přístavku: síť +5.500 / v4 +5.500 m
+OK kóta hrana přístavku: síť +5.430 / v4 +5.500 m
 OK kóta koruna T1: síť +10.000 / v4 +10.000 m
+OK kóta východní hřbet: síť +11.283 / v4 +11.280 m
+OK poloha střechy Pult dílny: Δmax mezí XY 0.000 m
+OK poloha střechy Pult kuchyně a vjezdu: Δmax mezí XY 0.000 m
+OK poloha střechy Pult nad branou – krytina: Δmax mezí XY 0.000 m
+OK poloha střechy Pult nad severní částí sálu: Δmax mezí XY 0.000 m
+OK poloha střechy Pult nad sýpkou – krytina: Δmax mezí XY 0.000 m
+OK poloha střechy Pult nad čítárnou – krytina: Δmax mezí XY 0.000 m
+OK poloha střechy Pult přístavku: Δmax mezí XY 0.000 m
+OK poloha střechy Pultová střecha: Δmax mezí XY 0.000 m
+OK poloha střechy Sedlová střecha patra: Δmax mezí XY 0.000 m
+OK poloha střechy Stan T1: Δmax mezí XY 0.000 m
+OK poloha střechy Stanová střecha: Δmax mezí XY 0.000 m
+OK poloha střechy Střecha Rychty: Δmax mezí XY 0.000 m
+OK poloha střechy Střecha věžičky: Δmax mezí XY 0.000 m
 OK kóta špice T1
 OK kóta horní hrana Pult nad branou: síť +3.394 / v4 +3.394 m
 OK kóta okap Pult nad branou: síť -0.950 / v4 -0.950 m
@@ -94,10 +110,22 @@ OK pokrytí Pult dílny: 100.0% pláště pod krytinou
 OK pokrytí Pult nad branou – krytina: 100.0% pláště pod krytinou
 OK pokrytí Pult nad sýpkou – krytina: 100.0% pláště pod krytinou
 OK pokrytí Pult nad čítárnou – krytina: 100.0% pláště pod krytinou
+OK zdivo nad krytinou Pult kuchyně a vjezdu: max 0.0000 m (překryvy projekcí trojúhelníků)
+OK zdivo nad krytinou Pult dílny: max 0.0000 m (překryvy projekcí trojúhelníků)
+OK zdivo nad krytinou Pult přístavku: max 0.0000 m (překryvy projekcí trojúhelníků)
+OK zdivo nad krytinou Pult nad sýpkou – krytina: max 0.0000 m (překryvy projekcí trojúhelníků)
+OK zdivo nad krytinou Pult nad čítárnou – krytina: max 0.0000 m (překryvy projekcí trojúhelníků)
+OK zdivo nad krytinou Pult nad branou – krytina: max 0.0000 m (překryvy projekcí trojúhelníků)
+OK zadní zeď po délce: bez zdi 0.000 m z 27.72 m v +7,60
+OK spára – západní styk hradby s věží: 0.0000 m v průmětu
+OK spára – jihovýchodní styk hradby s věží: 0.0000 m v průmětu
+OK rovina Pult nad sýpkou – krytina: max odchylka 0.00000 m
+OK rovina Pult nad čítárnou – krytina: max odchylka 0.00000 m
+OK rovina Pult nad branou – krytina: max odchylka 0.00000 m
+OK výška a sklon krytí A: 6.997 až 7.721 m; max chyba tangenty 0.0000
+OK výška a sklon krytí R1-6: 6.997 až 7.693 m; max chyba tangenty 0.0000
+OK výška a sklon krytí Rychta: 6.997 až 7.434 m; max chyba tangenty 0.0002
 OK ukotvení: každá hmota dosažitelná z terénu spojením plášťů do 17 mm
 OK paprsky – zadní zeď východního patra: 8 průsečíků
-OK paprsky – spoj zadní zdi a střechy: 390/402 vrcholů s krytinou do 0,13 m
+OK paprsky – spoj zadní zdi a střechy: 173/173 vrcholů s krytinou do 0,13 m
 OK paprsky – stěna pod pultem dílny: 3 průsečíky
-OK průnik Pult nad branou – krytina: nejnižší spodek krytiny -0.950; koruna fasády -0.800 m
-OK průnik Pult nad sýpkou – krytina: nejnižší spodek krytiny -0.950; koruna fasády -0.800 m
-OK průnik Pult nad čítárnou – krytina: nejnižší spodek krytiny -0.150; koruna fasády 0.000 m

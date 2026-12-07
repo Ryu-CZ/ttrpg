@@ -54,3 +54,29 @@ CHYBA paprsky – zadní zeď východního patra: mezery v y,z: [(16.3, 7.6), (1
 ```
 
 Skript navíc vyžaduje, aby první porucha vyvolala chybu kóty špice věže a třetí porucha přímo ohlásila visící kvádr. Samotný skript po šesti zamítnutých kopiích skončil rc 0.
+
+## Revize 013-3 — review-2
+
+| Nález | Výsledný stav a doklad |
+|---|---|
+| N1 · prorážení krytiny | **Opraveno v měřených místech.** Stěny a střechy používají stejné roviny a dělicí hrany. Sýpka, čítárna a severní konec východního křídla prohlédnuty zblízka; šest zkoušených dvojic stěna/krytina má max. přesah **0,0000 m**. U východní zadní zdi je krytina do 0,13 m nad **173/173** horních vrcholů. |
+| H1 · krytí koruny | **Opraven směr, poloha a sklon.** Krytí stoupá 60° z police +7,00. A: **+6,997 až +7,721**, R1–6: **+6,997 až +7,693**, Rychta: **+6,997 až +7,434 m**; max. chyba tangenty 0,0002. Viz [A](../../model3d/out/prekryv-A.png); napojení u otvorů a opěr zůstává schematické. |
+| H2 · kontroly | **Rozšířeny, ne úplný audit.** Inventář hlásí přidané i odebrané objekty; meze XY střech hlídají posuny a smršťování. Řez zadní zdí na +7,60 pokrývá všech 27,72 m zkoušeného úseku; východní hřbet +11,283 proti +11,280 z v4. Všech **13** mutací včetně opakování šesti sabotáží z review-2 končí rc 1 a očekávaným hlášením; samotný skript končí rc 0. Viz [výpis smyčky](../../model3d/out/test-smycky.txt). |
+| H3 · roviny střech | **Částečně opraveno.** Každý ze tří pultů předhradí je rovina (max. odchylka pod 0,001 m). Dílna je rovinná, přístavek a východní pult jsou dělené na rovinné části. V [K](../../model3d/out/prekryv-K.png) sedí hlavní okap přístavku; v [L](../../model3d/out/prekryv-L.png) zůstávají odchylky konců a dílny, v [M](../../model3d/out/prekryv-M.png) šikmý levý kraj čítárny a sklon průmětu okapů. T1 zůstává členěný jako vějíř. |
+| H4 / M1 · hlavní věž | **Opraveno.** Zaoblení dříku už nevyhlazuje zlom krytiny ani hranatý komín. Doplněna koule s tyčí podle [0.1](../../model3d/out/prekryv-vez.png). |
+| H5 · pásy a překryvy | **Zmenšeny, ne odstraněny.** Především omezeny překrývající se pláště u dílny, přístavku a předhradí. V detailu ještě zůstávají svislé pruhy příkosu, úzké hrany u brány a styků krytin; není doloženo, že ve všech úhlech zmizí blikání. |
+| H6 · kamery | **Částečně opraveno.** Nádvoří má dva protisměrné pohledy ([sever](../../model3d/out/nadvori.png), [jih](../../model3d/out/nadvori-jih.png)). Vyvýšený [pohled od mostu](../../model3d/out/most.png) ukazuje celou střechu s makovicí, most i předhradí; věž stále zakrývá část jádra. Není to pohled z výšky očí. |
+| M2 · starší zbytky | **Ponechány.** Schválený terén 008 včetně skalních zubů, most bez hlubokých pilířů, GLB bez barev. Staré průniky podhledu nebyly plošně přeměřeny. |
+
+### Detailní kontrola rohů, příkopu a pat hradeb
+
+[14 detailních pohledů](../../model3d/out/detail-hradeb.png) pokrývá obvod jádra od knihovny přes Rychty a věž po východní lomy, dolní bránu G1, rohy T1 a sever pod podloubím; zvlášť patu předhradí u příkopu a obě opěry mostu.
+
+- **Uzavřené mezery:** západní a jihovýchodní napojení kurtiny na hlavní věž. Oba konce sahají až k dříku (mezera v půdorysném průmětu **0,0000 m**, překryv ploch **0,0000 m²**). Doplnění je jen u konců, ne přes průchody.
+- **Opravené styky příkosu:** souvislé zasunutí pod svislý líc o 4 cm uzavřelo drobné štěrbiny pásu a omezilo klíny v lomech. Upravený výškový přechod je nejlépe čitelný u SZ rohu a západního lomu knihovny, JZ paty Rychty, jižního rohu dvora a severu pod podloubím.
+- **Paty a skála:** ve zlomech triangulované mřížky jsou zkoušené hrany pat nejméně **0,264 m** pod terénem u kurtiny, **0,271 m** u příkosu, **0,304 m** u opěrné zdi předhradí a **0,276 m** u opěr mostu. V prohlédnutých místech nebyla doložena otevřená spodní hrana. Průchod G1 a příkop zůstaly volné. V detailu jsou pořád vidět stíny ve zlomech skály, trojúhelníkové plochy konců příkosu a vlasové čáry na styku samostatných sítí.
+
+### Ověření a omezení
+
+- Dvě úspěšná plná sestavení: **13,01 a 12,52 s**; SHA256 geometrie shodný: `2af72aadd3cbc282786af3c74fba5b9357ca700e1905b35aebf3169da255cb5e`. Samostatný JZ **6,53 s**, čistý import GLB **279 sítí**. Hrany sítí prošly kontrolou incidence. `maps/` beze změn, bez commitu.
+- Viz [číselné kontroly](../../model3d/out/kontroly.txt), [kontaktní list](../../model3d/out/prehled.png) a [zbývající odchylky](../../model3d/ROZPORY.md). Jde o vnější hmotu: bez interiérů, krovů a rámů, s tmavými výplněmi otvorů. F neověřuje spodní část; základy, tloušťky krytin a drobné podpory jsou odhady. Pro detaily jsou směrodatné 2D výkresy.

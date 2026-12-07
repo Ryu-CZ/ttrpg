@@ -1,11 +1,22 @@
 """Nezávislé svědky polohy a kót ze schváleného souboru v4, nikoli z vysky.py."""
 import re
+from collections import Counter
+
+# Revidovaný inventář odpovídající tomuto vydání modelu. Při vědomé
+# změně geometrie se referenční inventář upravuje odděleně od sestavení.
+reference=json.loads(Path('referencni-sit.json').read_text())
 
 def check(label, good, detail=''):
     global failed
     checks.append(('OK ' if good else 'CHYBA ')+label+(f': {detail}' if detail else ''))
     failed |= not good
 
+got=Counter((g,n,k) for g,n,k,_,_ in meshes)
+want=Counter(map(tuple,reference['objekty']))
+for key,diff in [('neočekávané objekty',got-want),('chybějící objekty',want-got)]:
+    names=[k[1] for k in diff]
+    detail=', '.join(names[:8])+(f' (+{len(names)-8} dalších)' if len(names)>8 else '')
+    check(key,not diff,detail or f'{sum(got.values())} sítí')
 mesh_names = {m[1] for m in meshes}
 def matching(name):
     return [m for m in meshes if m[1] == name or m[1].startswith(name+' – pás ')]
@@ -131,6 +142,12 @@ for label,name,id,selector in [
 ]:
     # U krytiny s pevnou tloušťkou dolní kótu reprezentuje horní líc (kde je relevantní).
     compare_height(label,name,cote(id),selector)
+compare_height('východní hřbet','Pult kuchyně a vjezdu',cote('e4-pohled-dvur-roof-t'))
+for name,expected in reference['střechy'].items():
+    pts=[p for m in matching(name) for p in m[3]]
+    bounds=[fn(p[i] for p in pts) for fn in (min,max) for i in range(2)] if pts else []
+    error=max((abs(a-b) for a,b in zip(bounds,expected)),default=float('inf'))
+    check('poloha střechy '+name,error<=.15,f'Δmax mezí XY {error:.3f} m')
 check('kóta špice T1',any(abs(p[2]-cote('e4-t1-sec-kota-text-vrchol'))<=.10
                      for g,_,k,vs,_ in meshes if g=='Věž T1' and k=='střecha' for p in vs))
 for m,roof_id in [('Pult nad branou','brana'),('Pult nad sýpkou','sklad'),('Pult nad čítárnou','sever')]:
@@ -153,3 +170,5 @@ for wall,top in [('Dvorní průčelí patra','Pult kuchyně a vjezdu'),('Dílna 
     a,b=projection(matching(wall)),projection(matching(top))
     cover=a.intersection(b.buffer(.12)).area/max(a.area,.001)
     check('pokrytí '+top,cover>.80,f'{cover:.1%} pláště pod krytinou')
+
+exec(Path('kontrola_krytiny.py').read_text())

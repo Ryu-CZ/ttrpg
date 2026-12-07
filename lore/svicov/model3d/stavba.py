@@ -48,11 +48,14 @@ for group, name, kind, vs, fs in data['meshes']:
     if name == 'Skalní ostroh a údolí':
         for poly in mesh.polygons:
             poly.use_smooth = len(poly.vertices) == 3
-    elif group == 'Hlavní věž' or name == 'Kamenná obruba':
-        # U oblých hmot vyhladit plášť, nikoli vodorovná víka.
+    elif name in ('Příkos věže','Románský plášť','Bedněná nástavba',
+                  'Kamenná obruba','Koule makovice') or kind=='zdivo' and name in (
+                  'Koruna hradeb jádra','Příkos od terénu po svislý líc',
+                  'Plášť sálu','Obvod hlavní lodi','Zadní zeď patra'):
+        # Zachovat lomené hrany a ostění, ale ne tětivy jedné oblé plochy.
         for poly in mesh.polygons:
-            poly.use_smooth = (max(vs[i][2] for i in poly.vertices) -
-                               min(vs[i][2] for i in poly.vertices)) > .01
+            poly.use_smooth = True
+        mesh.set_sharp_from_angle(angle=.35 if name.startswith('Příkos od terénu') else .22)
     obj = bpy.data.objects.new(name, mesh)
     obj.color = palette[kind]
     collections[group].objects.link(obj)
@@ -93,8 +96,8 @@ sh.show_shadows = False
 sh.show_object_outline = True
 sh.object_outline_color = (.19, .19, .19)
 # World-space cavity zvýrazňovalo pravidelné zuby mřížky na prudkých svazích.
-sh.curvature_ridge_factor = .20
-sh.curvature_valley_factor = .28
+sh.curvature_ridge_factor = .10
+sh.curvature_valley_factor = .16
 sh.background_type = 'VIEWPORT'
 sh.background_color = (.91,.91,.91)
 scene.world.color = (.9, .9, .9)
@@ -120,8 +123,9 @@ views = {
     'SZ': ((-83, 87, 67), target, 94), 'SV': ((81, 84, 66), target, 94),
     'JV': ((86, -73, 65), target, 94), 'JZ': ((-78, -74, 64), target, 94),
     'shora': ((9, 8, 110), (9, 8.00001, 0), 71),
-    'nadvori': ((8, 12.5, 1.65), (2, 25, 7.5), None),
-    'most': ((-17.8, -24.8, -9.0), (0.0, -12.0, 5), None)
+    'nadvori': ((10.3, 20.0, 2.12), (7.4, 31.7, 4.7), None),
+    'nadvori-jih': ((8.1, 28.5, 2.45), (7.5, 10.5, 4.8), None),
+    'most': ((-43, -32, 23), (6, 7, 5), None)
 }
 known = set(views) | set(data.get('panels', {}))
 if args.jen and not set(args.jen) <= known:
@@ -155,8 +159,10 @@ if not args.jen:
 for name, view in views.items():
     if not args.jen or name in args.jen:
         camera(*view, (740, 520))
-        if name=='most':
+        if name.startswith('nadvori'):
             cam.data.lens=14
+        elif name=='most':
+            cam.data.lens=17
         render(name)
 
 def develop(wing, xy):

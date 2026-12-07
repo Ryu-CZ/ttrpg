@@ -7,7 +7,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter
 
 out = Path('out')
-views = ('SZ', 'SV', 'JV', 'JZ', 'shora', 'nadvori', 'most')
+views = ('SZ', 'SV', 'JV', 'JZ', 'shora', 'nadvori', 'nadvori-jih', 'most')
 if all((out / (v + '.png')).exists() for v in views):
     sheet = Image.new('RGB', (1480, 4 * 548), '#eeeeee')
     draw = ImageDraw.Draw(sheet)

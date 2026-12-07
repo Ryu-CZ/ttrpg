@@ -64,7 +64,7 @@ def inspect(meshes, terrain_below, issues):
         holes=sum(ridge_rec[3].ray_cast(v-Vector((0,0,.03)),Vector((0,0,1)),.16)[0] is None
                   for v in peaks)
         verdict('paprsky – spoj zadní zdi a střechy',
-                bool(peaks) and holes<=max(1,len(peaks)//8),
+                bool(peaks) and holes<=2,
                 f'{len(peaks)-holes}/{len(peaks)} vrcholů s krytinou do 0,13 m')
     else:
         verdict('paprsky – spoj zadní zdi a střechy',False,'chybí síť')
@@ -77,12 +77,4 @@ def inspect(meshes, terrain_below, issues):
     verdict('paprsky – stěna pod pultem dílny',bool(rays) and not missing,
             f'volné paprsky: {missing}' if missing else f'{len(rays)} průsečíky')
 
-    for wall,roof in [('Byt strážce – horní plášť','Pult nad branou – krytina'),
-                      ('Sýpka','Pult nad sýpkou – krytina'),('Horní plášť čítárny','Pult nad čítárnou – krytina')]:
-        if roof not in records or wall not in records:
-            verdict('průnik '+roof,False,'chybí fasáda nebo krytina')
-            continue
-        low=records[roof][4][2]
-        head=records[wall][5][2]
-        verdict('průnik '+roof,low>=head-.155,f'nejnižší spodek krytiny {low:.3f}; koruna fasády {head:.3f} m')
     return report

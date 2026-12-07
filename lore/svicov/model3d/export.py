@@ -7,10 +7,10 @@ import runpy
 import sys
 
 import numpy as np
-from shapely import constrained_delaunay_triangles, set_precision
+from shapely import constrained_delaunay_triangles, set_precision, union_all
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
-from shapely.ops import nearest_points, unary_union
+from shapely.ops import nearest_points, polygonize, unary_union
 
 from vysky import KOTY
 
@@ -67,7 +67,7 @@ failed = False
 def add(group, name, kind, vs, fs):
     meshes.append((group, name, kind, [xyz(*p) for p in vs], fs))
 
-def solid(group, name, geom, lo, hi, kind='zdivo', direct_ground=False):
+def solid(group, name, geom, lo, hi, kind='zdivo', direct_ground=False, seams=()):
     """Extruze s funkcí výšky spodku a vršku; víčka jsou triangulována i u polygonu s děrami."""
     global failed
     vs, fs = [], []
@@ -82,11 +82,17 @@ def solid(group, name, geom, lo, hi, kind='zdivo', direct_ground=False):
         poly = poly.segmentize(step)
     bottom = lo if callable(lo) else lambda x, y: lo
     top = hi if callable(hi) else lambda x, y: hi
-    for p in parts(poly):
+    boundary_faces = {}
+    bm = {}
+    if seams:
+        edges = union_all([poly.boundary, *seams], grid_size=.0001)
+        cells = [p for p in polygonize(edges) if poly.covers(p.representative_point())]
+    else:
+        cells = list(parts(poly))
+    for p in cells:
         p = orient(p, 1)
-        bm = {}
         def index(x, y, side):
-            k = x, y, side
+            k = round(x, 9), round(y, 9), side
             if k not in bm:
                 low, high = bottom(x, y), top(x, y)
                 if side == 0 and direct_ground:
@@ -103,14 +109,25 @@ def solid(group, name, geom, lo, hi, kind='zdivo', direct_ground=False):
             c = list(ring.coords)
             for a, b in zip(c, c[1:]):
                 if direct_ground:
-                    for t in (.25, .5, .75):
-                        x,y = (a[k]+(b[k]-a[k])*t for k in range(2))
-                        gaps.append((1-t)*bottom(*a)+t*bottom(*b)-ground(x,y))
-                fs.append([index(*b, 0), index(*a, 0), index(*a, 1), index(*b, 1)])
+                    # Maximum na zlomech triangulované mřížky, ne jen u vzorků.
+                    for start,end,origin in ((a[0],b[0],x0),(a[1],b[1],y0),
+                                             (a[0]-a[1],b[0]-b[1],x0-y0)):
+                        for j in range(math.floor((min(start,end)-origin)/step)+1,
+                                       math.ceil((max(start,end)-origin)/step)):
+                            t=(origin+j*step-start)/(end-start)
+                            x,y=(a[k]+(b[k]-a[k])*t for k in range(2))
+                            gaps.append((1-t)*bottom(*a)+t*bottom(*b)-ground(x,y))
+                ia, ib = index(*a, 0), index(*b, 0)
+                edge = tuple(sorted((ia, ib)))
+                if edge in boundary_faces:
+                    del boundary_faces[edge]
+                else:
+                    boundary_faces[edge] = [ib, ia, index(*a, 1), index(*b, 1)]
+    fs.extend(boundary_faces.values())
     add(group, name, kind, vs, fs)
     if gaps:
         gap = max(gaps)
-        checks.append(f'{name}: pata minus terén (vzorky hran) max {gap:+.3f} m')
+        checks.append(f'{name}: pata minus terén (hrany v lomech mřížky) max {gap:+.3f} m')
         failed |= gap > .01
     return max(elevations)
 
@@ -201,18 +218,52 @@ main = src('CURTAIN_CROWN').difference(tower.buffer(.06/U)).difference(src('E4_G
 # nikoli skutečné navazující úseky hradby.
 near_tower=tower.buffer(.45/U)
 cleanup=main.buffer(-.09/U,join_style=2).buffer(.09/U,join_style=2)
-main=main.difference(near_tower).union(cleanup.intersection(near_tower)).difference(tower.buffer(.06/U))
+main=main.difference(near_tower).union(cleanup.intersection(near_tower)).simplify(.018/U)
+main=main.difference(tower.buffer(.06/U))
 # V západní knihovně nahradí korunu plášť, nikoli cimbuří.
 # Definitivní síť koruny vznikne po odečtení pláště knihovny.
-added = src('_curtain_addition')().difference(tower.buffer(.1))
-outer = unary_union([main, added])
-near = src('CURTAIN_CROWN').boundary
+# Vrátit jen styk dvou skutečných úseků hradby s věží, nikoli čočky
+# po původním výřezu. Spára končí přesně na polygonu dříku.
+tongue=main.buffer(.085/U,join_style=2).intersection(tower.buffer(.065/U)).difference(tower)
+main=main.union(tongue).difference(tower)
+crown_foot=src('CURTAIN_CROWN')
+raw_toe=src('_curtain_addition')()
+# Drobné trhlinky uvnitř pásu i na styku se zdí uzavře zasunutí
+# pod líc; 4 cm nestačí na přemostění žádného průchodu z v4.
+lap=.04/U
+added=raw_toe.buffer(lap,join_style=2).buffer(-lap,join_style=2)
+added=added.union(raw_toe.buffer(lap,join_style=2).intersection(crown_foot))
+added=added.difference(Polygon(ring(tc,src('XFOOT')/U)).buffer(-lap))
+# Nosná šířka běžného příčného profilu pokračuje až do koncového řezu.
+# Výška se u vrat, rohů a opěrek nepřepočítává ze vzdálenosti od řezu.
+from statistics import median
+profiles=[]
+for run in src('_CURTAIN_RUNS'):
+    for a,b in zip(run,run[1:]):
+        line=LineString([a,b])
+        dx,dy=src('_unit')(a,b)
+        normal=(dy,-dx)
+        mid=line.interpolate(.5,normalized=True).coords[0]
+        along=src('_along')
+        if crown_foot.covers(Point(along(mid,normal,1))):
+            normal=(-dy,dx)
+        widths=[]
+        for t in (.1,.25,.5,.75,.9):
+            p=line.interpolate(t,normalized=True).coords[0]
+            ray=LineString([along(p,normal,-1),along(p,normal,30)])
+            width=ray.intersection(raw_toe).length
+            if width>.25/U:
+                widths.append(width)
+        profiles.append((line,median(widths)))
 def batter(x,y):
-    p = Point(x,y)
-    a, b = p.distance(near), p.distance(outer.boundary)
-    if a+b < .001:
-        return h('příkos')
-    return h('příkos') + (ground(x,y) - h('příkos'))*a/(a+b)
+    p=Point(x,y)
+    d=p.distance(crown_foot)
+    nearby=sorted((line.distance(p),w) for line,w in profiles)[:2]
+    # Spojitá interpolace šířky v lomech, bez přepnutí v jedné hraně sítě.
+    (d0,w0),(d1,w1)=nearby
+    t=max(0.,.5-(d1-d0)*U)
+    k=min(1.,d/(w0*(1-t)+w1*t))
+    return h('příkos')+(ground(x,y)-h('příkos'))*k
 solid('Hradby', 'Příkos od terénu po svislý líc', added, founded, batter, direct_ground=True)
 covered = unary_union([src('LIB_SHELL').convex_hull,
                        main.intersection(src('urect')(1,-21,src('E_GABLE'),12)),
@@ -223,20 +274,6 @@ for i, run in enumerate(src('_CURTAIN_RUNS')):
         band = line.buffer(4,cap_style=2).intersection(main)
         if band.is_empty:
             continue
-        # Sklon 60°: na vnitřním okraji +7, o 8 cm níže na vnějším.
-        width=src('CURTAIN_COVER_DROP')/math.sqrt(3)/U
-        ux,uy=src('_unit')(a,b)
-        n=(-uy,ux)
-        def offset(p,d):
-            return src('_along')(p,n,d)
-        middle=line.interpolate(.5,normalized=True).coords[0]
-        if main.covers(Point(offset(middle,width))):
-            n=(-n[0],-n[1])
-        coping=Polygon([a,b,offset(b,width),offset(a,width)]).difference(covered).difference(main)
-        coping=coping.intersection(main.buffer(width+.10))
-        if coping.area>.1:
-            solid('Hradby',f'Krytí koruny {i+1}.{len(meshes)}',coping,h('hradba')-.09,
-                  lambda x,y:h('hradba')-math.sqrt(3)*U*Point(x,y).distance(line))
         for j in range(1, int(line.length*U/1.85)):
             post = LineString([line.interpolate(j*1.85/U), line.interpolate((j*1.85+.9)/U)]).buffer(
                 .16/U, cap_style=2).intersection(band)
@@ -254,10 +291,15 @@ loft('Hlavní věž','Příkos věže',[(ring(tc,foot), min(h('věž pata')-.4, 
      (ring(tc,foot), h('věž pata')), (ring(tc,ro), h('věž příkos'))], 'zdivo')
 # Plášť s vyvýšeným vstupem sestaví budovy.py po načtení operace walls().
 solid('Hlavní věž','Bedněná nástavba',Polygon(ring(tc,src('GX')/U)),h('věž koruna'),h('věž okap'))
-loft('Hlavní věž','Stanová střecha',[(ring(tc,src('EXV')/U),h('věž okap')),
-     (ring(tc,src('ZX')/U), h('věž zlom')),([tc],h('věž špice'))])
+loft('Hlavní věž','Stanová střecha',[(ring(tc,src('EXV')/U,48),h('věž okap')),
+     (ring(tc,src('ZX')/U,48), h('věž zlom')),([tc],h('věž špice'))])
 quota('věž špice', max(p[2] for p in meshes[-1][3]))
-solid('Hlavní věž','Makovice',Polygon(ring(tc,.23/U,16)),h('věž špice'),h('věž makovice'))
+solid('Hlavní věž','Tyč makovice',Polygon(ring(tc,h('makovice tyč poloměr')/U,12)),
+      h('věž špice'),h('věž makovice'))
+r=h('makovice koule poloměr')
+zc=h('věž makovice')-h('makovice koule odsazení')
+loft('Hlavní věž','Koule makovice',[(ring(tc,r*math.sin(math.pi*i/16)/U,32),
+       zc-r*math.cos(math.pi*i/16)) for i in range(1,16)],'zdivo')
 solid('Studna','Kamenná obruba',src('WELL'),founded,h('studna'),direct_ground=True)
 
 exec(Path('budovy.py').read_text())
