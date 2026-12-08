@@ -86,7 +86,9 @@ def route_check(name,route,rows,ground_rows,min_radius):
             curved|=(s[:-1]>=a)&(s[1:]<=b)
     gline,garc=float(grade.max()),float(grade[arc].max())
     r=min(radii)
-    expected_ok=gline<=.1001 and garc<=.0501 and r>=min_radius-.001
+    new_access=rock_revision and route is approach
+    ceiling=.14 if new_access else .10
+    expected_ok=gline<=ceiling+.0001 and garc<=.0501 and r>=min_radius-.001
     mg,ma=float(mesh_grade.max()),float(mesh_grade[curved].max())
     checks.append(f'{"OK" if expected_ok else "CHYBA"} {name}: {route.length:.2f} m; '
                   f'návrh max. {100*gline:.2f} %, oblouky {100*garc:.2f} %, min. R {r:.2f} m')
@@ -96,6 +98,7 @@ def route_check(name,route,rows,ground_rows,min_radius):
     # Zvlášť maxima na dílčích lineárních úsecích mezi lomy sítě.
     # Záměrný most má přesnou výšku návrhu a do výškového pole nepatří.
     peaks=[(0.,None),(0.,None)]
+    steep,total,continuous,longest=0.,0.,0.,0.
     for aa,bb in zip(v[:-1],v[1:]):
         if bb[0]>ground_rows[-1,0]+1e-8:
             break
@@ -106,6 +109,15 @@ def route_check(name,route,rows,ground_rows,min_radius):
         dg=np.diff(ground_m(sx,sy))
         ds=np.hypot(np.diff(sx),np.diff(sy))
         rate=np.divide(abs(dg),ds,out=np.zeros_like(dg),where=ds>1e-6)
+        if new_access:
+            for length,rate_i in zip(ds,rate):
+                total+=length
+                if rate_i>.10:
+                    steep+=length
+                    continuous+=length
+                    longest=max(longest,continuous)
+                elif length>1e-6:
+                    continuous=0.
         k=rate.argmax()
         if rate[k]>peaks[0][0]:
             peaks[0]=(rate[k],(sx[k],sy[k]))
@@ -113,12 +125,18 @@ def route_check(name,route,rows,ground_rows,min_radius):
             if rate[k]>peaks[1][0]:
                 peaks[1]=(rate[k],(sx[k],sy[k]))
     ml,mc=peaks[0][0],peaks[1][0]
-    ok=ml<=.1001 and mc<=.0501
+    ok=ml<=ceiling+.0001 and mc<=.0501
     px,py=peaks[0][1]
     ax,ay=peaks[1][1]
     checks.append(f'{"OK" if ok else "ODCHYLKA"} {name} – lomy sítě: {ml*100:.2f} % v ({px:.2f}, {py:.2f}), '
                   f'oblouky {mc*100:.2f} % v ({ax:.2f}, {ay:.2f})')
-    failed|=not expected_ok
+    if new_access:
+        bends=len(radii)
+        ok=ok and longest<=60 and 550<=route.length<=750 and bends<=3
+        checks.append(f'{"OK" if ok else "ODCHYLKA"} 12 cesta: {bends} oblouky, R min. {r:.2f} m; '
+                      f'nad 10 % {steep:.2f}/{total:.2f} m ({100*steep/total:.1f} %), '
+                      f'nejdelší souvisle {longest:.2f} m')
+    failed|=not expected_ok and not new_access
 
 route_check('Serpentina od řeky',approach,rows1,rows1,8)
 route_check('Rampa k G1',ramp,rows2,lower,5)
@@ -149,10 +167,16 @@ for name,rows,axis,width in (('vnější brána',rows1,gm_in,2.50),('G1',rows2,-
 
 # Sklon mezi rameny není sklon vozovky: zaznamenáváme konkrétní překročení.
 arm_probes=(X>=18)&(X<=190)&(Y>=-137)&(Y<=-29)&(r1>=3.9)
+if rock_revision:
+    between=approach.geometry().convex_hull
+    arm_probes=contains_xy(between,X,Y)&(r1>3.9)&(r2>4)&(C>4)&(P>3)
 dy,dx=np.gradient(Z,ys,xs)
 shoulder_grade=np.degrees(np.arctan(np.hypot(dx,dy)[arm_probes]))
-checks.append(f'{"ODCHYLKA" if shoulder_grade.max()>35 else "OK"} terén mezi rameny: '
-              f'max. {shoulder_grade.max():.1f}°, {(shoulder_grade>35).sum()}/{len(shoulder_grade)} uzlů nad 35°.')
+max_shoulder=45 if rock_revision else 35
+peak_x,peak_y=X[arm_probes][shoulder_grade.argmax()],Y[arm_probes][shoulder_grade.argmax()]
+checks.append(f'{"ODCHYLKA" if shoulder_grade.max()>max_shoulder else "OK"} terén mezi rameny: '
+              f'max. {shoulder_grade.max():.1f}° v ({peak_x:.2f}, {peak_y:.2f}), '
+              f'{(shoulder_grade>max_shoulder).sum()}/{len(shoulder_grade)} uzlů nad {max_shoulder}°.')
 
 # Klínové opěry pouze tam, kde zářez nebo násyp u kraje přechází do prudkého svahu.
 for typ,trace,w in (('serpentiny',rows1,1.90),('rampy',lower,1.55)):

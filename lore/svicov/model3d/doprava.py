@@ -11,6 +11,10 @@ ramp_start=(27.3,9.6)
 approach=Cesta([(150,-145),(150,-130),(18,-132),(18,-112),(191,-94),
                 (191,-75),(17,-75),(17,-55),(183,-39),(183,-18),lead,gm],
                9,-83,-13.8)
+if rock_revision:
+    approach=Cesta([(150,-145),(232,-148),(207,137),gm-98*gm_in,gm],8,-83,-13.8)
+    approach.short_grades({2: [(40,93),(155,208)],4: [(35,88),(156,209)]},
+                          .093,-13.8)
 ramp=Cesta([ramp_start,(27.1,15),(35,23),(42,51),(56,53),(62,29),
             (61,5),(52,0),g1+22*g1_out,g1],6,-11,-1.10)
 rows1,rows2=approach.samples(),ramp.samples()
@@ -37,7 +41,8 @@ for i,x in enumerate(xs):
                        (16,last_z+(max(-10,last_z)-last_z)*nearer)])
     guide[:,i]=np.interp(ys,*np.array(profile_xy).T)
 weight=ease((X+1)/27)*ease((240-X)/61)*ease((Y+150)/24)*ease((12-Y)/33)
-Z+=(guide+2.25*ripples-Z)*weight
+if not rock_revision:
+    Z+=(guide+2.25*ripples-Z)*weight
 
 upper=np.vstack((np.array([over,*[np.interp(over,rows2[:,0],rows2[:,i]) for i in (1,2,3)]]),
                  rows2[rows2[:,0]>over]))
@@ -84,12 +89,63 @@ def grade_bed(rows, half, feather, core_buffer=0, cap=False):
 
 r3=grade_bed(ward_profile,1.46,1.4,.42)
 # Navázání výšky je spojité i několik metrů za hraničním průřezem.
-r1=grade_bed(np.vstack((rows1,ward_profile[1:2]+[approach.length,0,0,0])),3.45,7.8)
+access_rows=np.vstack((rows1,ward_profile[1:2]+[approach.length,0,0,0]))
+if rock_revision:
+    r1,_,_=nearest_grid(access_rows,87)
+    # Obálky všech ramen současně: přepnutí nejbližšího ramene
+    # nesmí vyrobit svislou hranu uprostřed svahu.
+    floor=np.full_like(Z,-np.inf)
+    ceiling=np.full_like(Z,np.inf)
+    reach=87
+    for s in np.linspace(0,approach.length,math.ceil(approach.length/2.5)+1):
+        cx,cy,z=[np.interp(s,rows1[:,0],rows1[:,i]) for i in (1,2,3)]
+        i,j=xs.searchsorted([cx-reach,cx+reach])
+        k,l=ys.searchsorted([cy-reach,cy+reach])
+        q=np.s_[k:l,i:j]
+        limit=.78*np.maximum(0,np.hypot(X[q]-cx,Y[q]-cy)-2.15)
+        floor[q]=np.maximum(floor[q],z-limit)
+        ceiling[q]=np.minimum(ceiling[q],z+limit)
+    rz=np.minimum(ceiling,np.maximum(Z,floor))
+    conflict=floor>ceiling
+    rz[conflict]=(floor[conflict]+ceiling[conflict])/2
+    w=(1-ease((r1-57)/28))*ease((C-2)/4)*wet*ease((shore-.5)/7)
+    Z+=(rz-Z)*w
+    r1=grade_bed(access_rows,3.05,3.6)
+else:
+    r1=grade_bed(access_rows,3.45,7.8)
 r0=grade_bed(village,3.15,7)
 lead_ramp=np.vstack((ward_profile[-2:-1]-[17,0,0,0],lower,upper[1:10]))
 r2=grade_bed(lead_ramp,2.85,5.5,.78)
 # U volně neseného horního mostu odřízneme jen skálu vyčnívající do mostovky.
-rb=grade_bed(upper,1.4,1.2,0,True)
+r_upper=grade_bed(upper,1.4,1.2,0,True)
+if rock_revision:
+    # Na zastavěném obvodu zachovat minimální krytí základů 014,
+    # na rampě převzít původní terén včetně návaznosti jejího mostku.
+    near_foundations=1-ease((np.minimum(distwall,P)-.25)/1.2)
+    near_foundations*=~prev_mask
+    Z+=np.maximum(0,reference_ground-Z)*near_foundations
+    fixed=(1-ease((np.minimum.reduce((r2,r3,r_upper)) - 2.25)/1.6))*ease((r1-2.)/3)
+    Z+=(reference_ground-Z)*fixed
+    Z[~outside]=reference_ground[~outside]
+    # Pouze skutečné hrany mělce založených plášťů. Terén nesmí
+    # odejít pod referenční patu při změně vnějšího skalního profilu.
+    for name in ('Přístavek','Obvod hlavní lodi','Dílna – boční a zadní plášť','Koruna hradeb jádra'):
+        coords=np.asarray(reference[name][3])
+        for a,b in reference_beds[name]:
+            vx,vy,vz=coords[a]
+            ux,uy,uz=coords[b]
+            dl=math.hypot(ux-vx,uy-vy)
+            if dl<1e-8:
+                continue
+            reach=.58
+            i,j=xs.searchsorted([min(vx,ux)-reach,max(vx,ux)+reach])
+            k,l=ys.searchsorted([min(vy,uy)-reach,max(vy,uy)+reach])
+            idx=np.s_[k:l,i:j]
+            xx,yy=X[idx]-vx,Y[idx]-vy
+            t=np.clip((xx*(ux-vx)+yy*(uy-vy))/(dl*dl),0,1)
+            dist=np.hypot(xx-t*(ux-vx),yy-t*(uy-vy))
+            envelope=vz+t*(uz-vz)+.19-1.10*dist
+            Z[idx]=np.where(dist<reach,np.maximum(Z[idx],envelope),Z[idx])
 
 def draw_solid(group,name,geom,lo,hi,kind='zdivo'):
     from shapely.affinity import scale

@@ -47,6 +47,21 @@ if land:
         (.22,.30,.13),(.26,.34,.15),(.30,.37,.17),(.35,.41,.19),(.40,.45,.22),
         (.40,.40,.28),(.35,.33,.28),(.41,.39,.33),(.47,.44,.38),(.54,.51,.44),(.61,.57,.49),
         (.57,.46,.32)))]
+vertex_paint=bool(land and land.get('plynula_barva'))
+if vertex_paint:
+    import numpy as np
+    from base64 import b64decode
+    rgb=np.frombuffer(b64decode(land['plynula_barva']),dtype='u1').reshape(-1,3)/255.
+    paint_material=material('Údolí – spojitá barva', (1,1,1,1))
+    nodes=paint_material.node_tree.nodes
+    vertex_node=nodes.new('ShaderNodeVertexColor')
+    vertex_node.layer_name='Povrch'
+    paint_material.node_tree.links.new(vertex_node.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+
+def solid_color(mesh,col):
+    layer=mesh.color_attributes.new(name='Povrch',type='BYTE_COLOR',domain='POINT')
+    layer.data.foreach_set('color',np.tile(col,len(mesh.vertices)).astype('f'))
+
 counts = Counter()
 collections = {}
 original_coords = {}
@@ -86,8 +101,24 @@ for group, name, kind, vs, fs in data['meshes']:
                 mesh.materials.append(mat)
             colors = land['barvy']
             mesh.polygons.foreach_set('material_index',colors+[6]*(len(mesh.polygons)-len(colors)))
+            if vertex_paint:
+                mesh.materials.append(paint_material)
+                material_ids=np.array(colors+[6]*(len(mesh.polygons)-len(colors)))
+                mesh.polygons.foreach_set('material_index',np.where(material_ids==11,11,len(terrain_mats)))
+                vertex_ids=np.empty(len(mesh.loops),dtype='i')
+                mesh.loops.foreach_get('vertex_index',vertex_ids)
+                loop_count=np.empty(len(mesh.polygons),dtype='i')
+                mesh.polygons.foreach_get('loop_total',loop_count)
+                rgba=np.ones((len(vertex_ids),4),dtype='f')
+                rgba[:,:3]=rgb[vertex_ids]
+                road=terrain_mats[11].diffuse_color[:3]
+                rgba[np.repeat(material_ids==11,loop_count),:3]=1.055*np.asarray(road)**(1/2.4)-.055
+                layer=mesh.color_attributes.new(name='Povrch',type='BYTE_COLOR',domain='CORNER')
+                layer.data.foreach_set('color_srgb',rgba.ravel())
         else:
             mesh.materials.append(materials[kind])
+            if vertex_paint:
+                solid_color(mesh,palette[kind])
     obj = bpy.data.objects.new(name, mesh)
     obj.color = palette[kind]
     collections[group].objects.link(obj)
@@ -104,6 +135,13 @@ from kontroly_blender import inspect
 if land and not args.kontrola:
     from les_blender import trees
     forest = trees(scene,land['les'],material)
+    if vertex_paint:
+        for mesh in {o.data for o in forest.objects}:
+            layer=mesh.color_attributes.new(name='Povrch',type='BYTE_COLOR',domain='CORNER')
+            rgba=np.ones((len(mesh.loops),4),dtype='f')
+            for poly in mesh.polygons:
+                rgba[poly.loop_start:poly.loop_start+poly.loop_total]=mesh.materials[poly.material_index].diffuse_color
+            layer.data.foreach_set('color',rgba.ravel())
     collections[forest.name] = forest
 mesh_errors = len(failures)
 spatial = inspect(data['meshes'],data['anchors'],failures)
@@ -127,7 +165,7 @@ if land:
     sh.cavity_ridge_factor = .65
     sh.cavity_valley_factor = .82
     scene.display.matcap_ssao_distance = 1.8
-sh.color_type = 'MATERIAL' if land else 'OBJECT'
+sh.color_type = 'VERTEX' if vertex_paint else 'MATERIAL' if land else 'OBJECT'
 sh.show_shadows = False
 sh.show_object_outline = not land
 sh.object_outline_color = (.19, .19, .19)
@@ -170,6 +208,7 @@ if land:
         'pred-mostem': ((150,-201,-81),(130,-143,-67),None),
         'protisvah': ((-151,5,0),(7,7,-31),None),
         'krajina': ((-60,-229,365),(78,-65,-43),365),
+        'temeno': ((-43,87,46),(8,15,2),None),
     })
 from kamery import corners, LAND_VIEWS, diagnose
 corner_views=corners(data.get('rohy',[]))

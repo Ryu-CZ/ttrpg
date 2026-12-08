@@ -2,6 +2,11 @@
 old_ward_groups={'Vnější brána','Stáje','Čítárna'}
 old_ward_names={'Nízká zeď k bráně','Požární zeď','Požární zeď – nadezdění'}
 old_count=next(i for i,m in enumerate(meshes) if m[0]=='Most přes řeku')
+
+def protected(mesh):
+    return mesh[0] not in ('Krajina','Most přes řeku') and not mesh[1].startswith('Opěrka ')
+
+foundation_edges={}
 toe_name='Příkos od terénu po svislý líc'
 i=next(i for i,m in enumerate(meshes) if m[1]==toe_name)
 # Stejná výšková hrana +2,50, ale líc nesleduje zub v každém vzorku
@@ -52,6 +57,13 @@ foot_reports=[]
 for ix,(grp,name,kind,coords,ff) in enumerate(meshes):
     if grp=='Krajina':
         continue
+    if rock_revision and protected(meshes[ix]):
+        meshes[ix]=reference[name]
+        gap,_=bed_clearance(meshes[ix][3],reference_beds.get(name,()))
+        if gap>-np.inf:
+            foot_reports.append((gap,name,len(reference_beds[name])))
+            failed|=gap>-.015
+        continue
     shifted=6 if grp in old_ward_groups or name in old_ward_names else 0
     v=np.asarray(coords)
     px,py,pz=v.T
@@ -72,6 +84,7 @@ for ix,(grp,name,kind,coords,ff) in enumerate(meshes):
     edges={tuple(sorted((a,b))) for f in ff for a,b in zip(f,f[1:]+f[:1]) if bed[a] and bed[b]}
     if not edges:
         continue
+    foundation_edges[name]=edges
     _,deep=bed_clearance(v,edges)
     for k,m in deep.items():
         coords[k][2]-=m

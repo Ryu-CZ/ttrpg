@@ -6,6 +6,8 @@ from shapely.geometry import LineString
 class Cesta:
     def __init__(self, nodes, radius, z0, z1, ends_flat=0):
         self.parts=[]
+        self.extra_grade=0.
+        self.pulses={}
         self.radius=radius
         self.ends_flat=ends_flat
         start=0.
@@ -57,6 +59,14 @@ class Cesta:
         return (np.array([start,start+r,length-r,length]),
                 np.array([int(i==0),1,1,int(i==len(self.parts)-1)]))
 
+    def short_grades(self, pulses, base, z1):
+        """Krátké strmější přímky s lineárními přechody, beze změny oblouků."""
+        self.pulses=pulses
+        self.linear_grade=base
+        self.extra_grade=1.
+        length=sum(b-a-4 for windows in pulses.values() for a,b in windows)
+        self.extra_grade+=(z1-self.samples()[-1,3])/length
+
     def samples(self, step=.45):
         rows=[]
         z=self.z0
@@ -66,7 +76,12 @@ class Cesta:
             if o is None:
                 knots,weight=self.knots(i)
                 stations=np.unique(np.r_[stations,knots])
+                windows=self.pulses.get(i,())
+                for lo,hi in windows:
+                    stations=np.unique(np.r_[stations,lo,lo+4,hi-4,hi])
                 grade=self.arc_grade+(self.linear_grade-self.arc_grade)*np.interp(stations,knots,weight)
+                for lo,hi in windows:
+                    grade+=self.extra_grade*np.interp(stations,[lo,lo+4,hi-4,hi],[0,1,1,0])
                 grades=np.r_[0,np.cumsum(np.diff(np.maximum(stations,knots[0]))*(grade[1:]+grade[:-1])/2)]
                 xy=a+(b-a)*stations[:,None]/length
             else:

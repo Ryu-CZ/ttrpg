@@ -3,7 +3,8 @@
 Z kořene repozitáře:
 
 ```sh
-model3d/make.sh                              # V-A: BLEND, GLB, krajina, detaily a kontroly
+model3d/make.sh                              # 014b: BLEND, GLB, skála, nová trasa a kontroly
+model3d/make.sh --teren=014 --kontrola       # výchozí podoba V-A před úpravou skály
 model3d/make.sh --rychle --jen reka-zapad krajina # poloviční náhledy v .cache/rychle/out
 model3d/make.sh --kontrola                   # jen číselné kontroly V-A
 model3d/make.sh --teren=008                   # původní terén, výstupy v out/008 a svicov-008.*
@@ -15,7 +16,8 @@ Potřebuje Blender 5.3 v `PATH`, existující `~/.venvs/svicov/bin/python` (záv
 
 Otevři `blender model3d/svicov.blend`. Prostředním tlačítkem otáčíš, kolečkem přibližuješ, Shift + prostřední tlačítko posouvá. Num7 zobrazí pohled shora (sever je +Y). Kolekce lze skrýt samostatně. V-A má jednoduché materiály i v GLB; les sdílí osm prototypů přes `EXT_mesh_gpu_instancing`. Varianta 008 dál exportuje GLB bez barev.
 
-- [Krajinné pohledy vedle referencí](../work/014-krajina/srovnani.png), [rohy před/po](../work/014-krajina/rohy-pred-po.png), [výsledek a meze 014](../work/014-krajina/result-build.md).
+- [014b: skála a nová trasa](../work/014-krajina/result-skala.md), [pět srovnání s referencemi](../work/014-krajina/srovnani-skala.png).
+- [Původní krajinné pohledy V-A vedle referencí](../work/014-krajina/srovnani.png), [rohy před/po](../work/014-krajina/rohy-pred-po.png), [výsledek a meze 014](../work/014-krajina/result-build.md).
 - [Kontaktní list hradu](out/prehled.png), nádvoří [na sever](out/nadvori.png) a [na jih](out/nadvori-jih.png).
 - Původní překryvy `out/prekryv-*.png` jsou z 013 s terénem 008: modře viditelné hrany modelu, červeně průnik s rovinou řezu. L je rozvinutý průmět, M ukazuje hlavní západní pohled, `vez` řez 0.1 bez vnitřních podlaží.
 - [Kontroly](out/kontroly.txt), [odchylky a odhady](ROZPORY.md), [výsledek 013](../work/013-3d-model/result.md).

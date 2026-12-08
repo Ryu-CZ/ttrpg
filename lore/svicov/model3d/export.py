@@ -325,8 +325,24 @@ if __name__ == '__main__':
     exec(Path('prekryvy.py').read_text())
     from kamery import CORNERS_XY
     corner_levels=[ground(x/U,-y/U) for x,y in CORNERS_XY]
-    if os.environ.get('SVICOV_TEREN') == '014':
-        env = globals().copy()
+    terrain=os.environ.get('SVICOV_TEREN')
+    if terrain in ('014','014b'):
+        from copy import deepcopy
+        rock_revision=terrain=='014b'
+        reference={}
+        if rock_revision:
+            original_meshes=meshes
+            meshes=deepcopy(meshes)  # solid()/add() používají tentýž globální seznam.
+            base=dict(globals(), checks=[], rock_revision=False, reference_only=True)
+            try:
+                exec(Path('krajina.py').read_text(), base)
+                reference={m[1]:m for m in meshes if base['protected'](m)}
+                reference_beds=base['foundation_edges']
+                reference_ground=base['Z']
+            finally:
+                meshes=original_meshes
+            del base
+        env=dict(globals(), reference_only=False)
         exec(Path('krajina.py').read_text(), env)
         ground, krajina, failed = env['ground'], env['krajina'], env['failed']
         panels = {}

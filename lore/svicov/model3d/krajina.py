@@ -114,21 +114,42 @@ zeast=profile(X,[(0,10),(20,2),(35,-9),(60,-20),(120,-50),(200,-72),(255,-80),(2
 zeast+=ripples*3.4
 znorth=profile(Y,[(15,6),(37,-2),(70,-20),(110,-35),(190,18),(250,88),(274,75),(300,13)])
 head=np.minimum(np.minimum(zwest,zsouth),np.minimum(zeast,znorth))
+if rock_revision:
+    # Široký JV bok místo stupňovitého plošného profilu pod starou silnicí.
+    flank=-87+.43*(Y+145)-.13*(X-26)+4.2*ripples+1.2*grain
+    q=ease((X-8)/55)*ease((Y+154)/34)*(1-ease((X-213)/46))
+    head+=(np.minimum(flank,zeast+14)-head)*q
 north=np.exp(-((X-50-25*noise(X,Y,107,6))/65)**2)*(znorth+88)+W+12*noise(X,Y,41,5)
+if rock_revision:
+    # Vzdálený sever tvoří dvě široká ramena a sedélko, ne špička za hradem.
+    spine=(.57*np.exp(-((X-26)/119)**2)+.43*np.exp(-((X-118)/104)**2))
+    height=profile(Y,[(110,53),(152,62),(182,91),(213,125),(241,139),(262,131),(300,90)])
+    north=W+spine*(height+16*noise(X,Y,54,6)+7*noise(X,Y,24,3))
 head += ease((Y-115)/75)*(north-head)
 crest=306+9*noise(X,Y,59,6)
 ridge=(np.exp(-((X-crest)/48)**2)*ease((Y+173+5*ripples)/109)
        *ease((300-Y)/127)*ease((D-21)/32))
 east=-85+(159+34*noise(X,Y,46,7)+7*ripples)*ridge
+if rock_revision:
+    crest=306+11*noise(X,Y,45,6)+7*noise(X,Y,19,4)
+    spine=np.exp(-((X-crest)/63)**2)
+    height=139+22*noise(X,Y,49,7)+12*noise(X,Y,21,5)+6*ripples
+    east=-85+height*spine*ease((Y+190)/161)*ease((300-Y)/108)*ease((D-24)/48)
+    east+=16*np.exp(-((X-326)/33)**2)*noise(X,Y,68,4)*ease((Y+178)/100)
 head += ease((X-241)/57)*(east-head)
 valley=(-85+3.1*noise(X,Y,53,8)+1.1*noise(X,Y,22,3)
         +profile(D,[(0,0),(21,0),(65,2),(130,4),(172,11),(240,40),(340,116)]))
 western=(profile(D,[(0,0),(23,1),(45,10),(100,63),(160,127),(215,176),(270,188)])
          +12*noise(X,Y,54,4)*ease((D-35)/37)
          +5*ripples*ease((D-25)/41))*ease((Y+173)/173)
+if rock_revision:
+    western*=.69+.22*ease((Y+150)/190)+.10*noise(X,Y,55,2)
 Z=np.where(wet,head,valley+western)
 shore=D-river_width(S)/2
 bank=W-.39+np.clip(shore*.65,-3.0,9.)+grain*.25*ease((shore-.2)/3.2)
+if rock_revision:
+    taper=(1-ease((Y+72)/63))*ease((Y+150)/27)*ease((X+99)/26)
+    Z=np.where(wet,Z,Z+(np.minimum(Z,-84+.17*np.maximum(0,shore))-Z)*taper)
 Z=np.where(shore<3.5,bank,bank+(Z-bank)*ease((shore-3.5)/10.5))
 # Nepravidelná příčná žebra a nižší suť. Různé fáze v X/Z vedou i šikmo,
 # ne pouze svisle pod kótou jedné vrstevnice.
@@ -136,7 +157,12 @@ cliff=ease((shore-5)/10)*ease((X+45)/20)*(1-ease((X+10)/35))*ease((Y+110)/25)
 Z+=wet*cliff*(5.2*noise(X+Y*.23,Y*.58,9,2)+2.5*noise(X,Y,4.8,0)+.7*grain)
 brook_length=LineString(brook).length
 wb=-90+55*(1-np.clip(sb/brook_length,0,1))
-Z=np.minimum(Z,np.where(wet,wb-.65+np.maximum(0,db-brook_width(sb)/2)*1.2,Z))
+if rock_revision:
+    bankdist=np.maximum(0,db-brook_width(sb)/2)
+    # Plynule otevřená údolnice, ne úzký zářez, který ufikne bok hřbetu.
+    Z=np.minimum(Z,np.where(wet,wb-.65+bankdist*.59+.0085*bankdist**2,Z))
+else:
+    Z=np.minimum(Z,np.where(wet,wb-.65+np.maximum(0,db-brook_width(sb)/2)*1.2,Z))
 C,P=footprints(X,Y)
 fines=old_surface(X,Y)
 # Vyhlazení lokálních ostrých vrcholů 008 u pat; historický sklon se zachová.
@@ -195,6 +221,8 @@ for g,n,k,v,f in meshes:
         for p in v:
             p[2]-=6
 
+if rock_revision:
+    exec(Path('skala.py').read_text())
 exec(Path('doprava.py').read_text())
 
 nx,ny=len(xs),len(ys)
@@ -211,13 +239,35 @@ mesh_m('Krajina','Skalní ostroh a údolí','terén',verts,faces)
 dy,dx=np.gradient(Z,ys,xs)
 slope=np.hypot(dx,dy)
 rock=ease((slope-1.05)/1.05)*ease((Z+83)/19)
+if rock_revision:
+    rock=ease((slope-.79)/1.31+.25*noise(X,Y,7.3,1))*ease((Z+83)/19)
 patch=.52+.36*noise(X,Y,28,8)+.13*noise(X,Y,8,7)
 colors=np.where(rock>.36,6+np.clip(((rock-.36)*5.2+grain*.52+1).astype(int),0,4),
         np.where((D<24)&(Z<-75)&(wet),5,np.clip((patch*4.8).astype(int),0,4)))
 krajina={'barvy':np.repeat(colors[:-1,:-1].ravel(),2).tolist()}
-exec(Path('povrch.py').read_text())
+if not reference_only:
+    exec(Path('povrch.py').read_text())
+if rock_revision:
+    from base64 import b64encode
+    # Spojitá vertex barva i na nových hranách střihu vozovky.
+    moss=np.clip(.52+.27*noise(X,Y,21,6)+.19*noise(X,Y,6,9),0,1)
+    grass=np.array([.22,.29,.135])+moss[...,None]*np.array([.14,.14,.08])
+    stone=np.array([.39,.38,.32])+np.clip(.48+.22*grain+.21*noise(X,Y,8,2),0,1)[...,None]*.16
+    exposure=(ease((slope-.71)/1.07+.32*noise(X,Y,6.1,2))
+              *ease((Z+82)/20))
+    surface=grass+(stone-grass)*exposure[...,None]
+    vx,vy=np.asarray(verts[base:])[:,:2].T
+    i=np.clip(xs.searchsorted(vx)-1,0,len(xs)-2)
+    j=np.clip(ys.searchsorted(vy)-1,0,len(ys)-2)
+    u=((vx-xs[i])/(xs[i+1]-xs[i]))[:,None]
+    v=((vy-ys[j])/(ys[j+1]-ys[j]))[:,None]
+    extra=(surface[j,i]*(1-u)+surface[j,i+1]*u)*(1-v)+(surface[j+1,i]*(1-u)+surface[j+1,i+1]*u)*v
+    rgb=np.vstack((surface.reshape(-1,3),extra))
+    srgb=np.asarray(np.clip((1.055*rgb**(1/2.4)-.055)*255+.5,0,255),dtype='u1')
+    krajina['plynula_barva']=b64encode(srgb.tobytes()).decode('ascii')
 exec(Path('podlozi.py').read_text())
-exec(Path('les.py').read_text())
+if not reference_only:
+    exec(Path('les.py').read_text())
 err=max(abs(max(z for _,_,z in v)-original_tops[n]+(6 if n in ward_roofs else 0))
         for g,n,k,v,f in meshes if n in original_tops)
 checks.append(f'{"OK" if err<=1e-5 else "CHYBA"} zachování nejvyšších bodů střech jádra a posun předhradí −6 m: max. odchylka {err:.6f} m')
@@ -249,3 +299,5 @@ def water_mesh(name,line,width,height):
 water_mesh('Řeka',river,river_width,water)
 water_mesh('Východní potok',brook,brook_width,lambda s:-90+55*(1-s/brook_length))
 ground=lambda x,y:float(ground_m(x*U,-y*U))
+if rock_revision:
+    exec(Path('kontrola_skaly.py').read_text())
