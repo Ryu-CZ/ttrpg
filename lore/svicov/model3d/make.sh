@@ -4,12 +4,13 @@ cd "$(dirname "$0")"
 mkdir -p .cache out
 export PYTHONDONTWRITEBYTECODE=1
 py="$HOME/.venvs/svicov/bin/python"
-export SVICOV_TEREN=014b
+export SVICOV_TEREN=015
 args=()
 for arg in "$@"; do
     case "$arg" in
         --teren=008) export SVICOV_TEREN=008 ;;
         --teren=014) export SVICOV_TEREN=014 ;;
+        --teren=014b) export SVICOV_TEREN=014b ;;
         *) args+=("$arg") ;;
     esac
 done

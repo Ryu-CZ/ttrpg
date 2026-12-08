@@ -1,4 +1,5 @@
-# HANDOFF (master, 8. 12. ráno)
-- 014/014b hotovo a pushnuto (zbytky: work/014-krajina/result-skala.md).
-- Běží builder-015 (wA:p1Y, pi gpt-6.2-sol) na work/015-cesta/brief.md → result.md; pak zkontrolovat pohledy, make+sabotáž, commit+push, zavřít pane, ukázat uživateli.
-- Neměnit: 2D, kánon, jádro hradu. Codex týdenní nízký (reset 10. 12. 10:50). Agenti designer wA:p8, reviewer wA:pF idle; wB:p1 nechat.
+# HANDOFF (master, 8. 12. dopoledne) — čeká na uživatele
+- Hotovo+pushnuto: 013 model, 014/014b krajina, 015 cesta bez smyčky (work/015-cesta/result.md).
+- Zbytky: hladká skála (západ, jižní rameno), pohledy na uživateli; B1–B3 (014-krajina/skala-navrh.md) nerozhodnuto.
+- Neměnit bez uživatele: 2D, kánon, jádro hradu. Codex týdenní nízký (reset 10. 12. 10:50).
+- Agenti: designer wA:p8, reviewer wA:pF idle; wB:p1 nechat.

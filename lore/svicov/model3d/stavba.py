@@ -211,6 +211,8 @@ if land:
                    ((-60,-229,365),(78,-65,-43),365),
         'temeno': ((-43,87,46),(8,15,2),None),
     })
+if os.environ.get('SVICOV_TEREN') == '015':
+    views['predhradi'] = ((64,-27,22),(25,9,-2.5),53)
 from kamery import corners, LAND_VIEWS, diagnose
 corner_views=corners(data.get('rohy',[]))
 known = set(views) | set(data.get('panels', {})) | set(corner_views)

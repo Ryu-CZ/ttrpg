@@ -326,19 +326,26 @@ if __name__ == '__main__':
     from kamery import CORNERS_XY
     corner_levels=[ground(x/U,-y/U) for x,y in CORNERS_XY]
     terrain=os.environ.get('SVICOV_TEREN')
-    if terrain in ('014','014b'):
+    if terrain in ('014','014b','015'):
         from copy import deepcopy
-        rock_revision=terrain=='014b'
+        rock_revision=terrain in ('014b','015')
+        cesta_015=terrain=='015'
         reference={}
         if rock_revision:
             original_meshes=meshes
             meshes=deepcopy(meshes)  # solid()/add() používají tentýž globální seznam.
-            base=dict(globals(), checks=[], rock_revision=False, reference_only=True)
+            base=dict(globals(), checks=[], rock_revision=False, cesta_015=False, reference_only=True)
             try:
                 exec(Path('krajina.py').read_text(), base)
                 reference={m[1]:m for m in meshes if base['protected'](m)}
                 reference_beds=base['foundation_edges']
                 reference_ground=base['Z']
+                if cesta_015:
+                    meshes=deepcopy(original_meshes)
+                    prev=dict(globals(), checks=[], cesta_015=False, reference_only=True)
+                    exec(Path('krajina.py').read_text(), prev)
+                    predchozi_teren=prev['Z']
+                    del prev
             finally:
                 meshes=original_meshes
             del base

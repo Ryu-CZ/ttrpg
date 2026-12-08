@@ -218,14 +218,15 @@ def mesh_m(group,name,kind,vertices,faces):
 meshes[:]=[(g,n,k,v,f) for g,n,k,v,f in meshes if g not in ('Krajina','Most')]
 original_tops={n:max(z for _,_,z in v) for g,n,k,v,f in meshes if k=='střecha'}
 ward_roofs={n for g,n,k,v,f in meshes if k=='střecha' and g in ('Vnější brána','Stáje','Čítárna')}
-for g,n,k,v,f in meshes:
-    if g in ('Vnější brána','Stáje','Čítárna') or n in ('Opěrná zeď předhradí','Nízká zeď k bráně','Požární zeď','Požární zeď – nadezdění'):
-        for p in v:
-            p[2]-=6
+if not cesta_015:
+    for g,n,k,v,f in meshes:
+        if g in ('Vnější brána','Stáje','Čítárna') or n in ('Opěrná zeď předhradí','Nízká zeď k bráně','Požární zeď','Požární zeď – nadezdění'):
+            for p in v:
+                p[2]-=6
 
 if rock_revision:
     exec(Path('skala.py').read_text())
-exec(Path('doprava.py').read_text())
+exec(Path('cesta_015.py' if cesta_015 else 'doprava.py').read_text())
 if rock_revision and os.getenv('SVICOV_TEST_NADVORI')=='1':
     # Konzervativní svědek uvnitř obrysu, až po všech úpravách terénu.
     iy,ix=np.argwhere(intersects_xy(outline.buffer(-2),X,Y))[0]
@@ -271,13 +272,15 @@ if rock_revision:
     rgb=np.vstack((surface.reshape(-1,3),extra))
     srgb=np.asarray(np.clip((1.055*rgb**(1/2.4)-.055)*255+.5,0,255),dtype='u1')
     krajina['plynula_barva']=b64encode(srgb.tobytes()).decode('ascii')
-exec(Path('podlozi.py').read_text())
+if not cesta_015:
+    exec(Path('podlozi.py').read_text())
 if not reference_only:
     exec(Path('les.py').read_text())
-err=max(abs(max(z for _,_,z in v)-original_tops[n]+(6 if n in ward_roofs else 0))
-        for g,n,k,v,f in meshes if n in original_tops)
-checks.append(f'{"OK" if err<=1e-5 else "CHYBA"} zachování nejvyšších bodů střech jádra a posun předhradí −6 m: max. odchylka {err:.6f} m')
-failed|=err>1e-5
+if not cesta_015:
+    err=max(abs(max(z for _,_,z in v)-original_tops[n]+(6 if n in ward_roofs else 0))
+            for g,n,k,v,f in meshes if n in original_tops)
+    checks.append(f'{"OK" if err<=1e-5 else "CHYBA"} zachování nejvyšších bodů střech jádra a posun předhradí −6 m: max. odchylka {err:.6f} m')
+    failed|=err>1e-5
 
 def water_mesh(name,line,width,height):
     axis=LineString(line)
@@ -305,5 +308,7 @@ def water_mesh(name,line,width,height):
 water_mesh('Řeka',river,river_width,water)
 water_mesh('Východní potok',brook,brook_width,lambda s:-90+55*(1-s/brook_length))
 ground=lambda x,y:float(ground_m(x*U,-y*U))
-if rock_revision:
+if cesta_015:
+    exec(Path('kontrola_cesty_015.py').read_text())
+elif rock_revision and not reference_only:
     exec(Path('kontrola_skaly.py').read_text())
