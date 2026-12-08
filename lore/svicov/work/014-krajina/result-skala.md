@@ -81,4 +81,17 @@ Podmínky: **1** ano 6,51 / 5,28 m; **2** ne 71,9 %; **3** ne +0,84 m mimo prev�
 
 **Volba trasy:** od mostu na východ k (232, −148), severním traverzem západně od potoka až k (207, 137), zpět na jihozápad a po rovné ose stávající brány. Závěrečná přímá má **59,00 m**, nikoli cílových 30–40 m; přichází z JJihozápadu, protože tak stojí brána. Čtyři krátké strmější přímky nahradily další rameno: při stropu 10 % na všech přímkách a stejných pomalých obratech by v této geometrii scházelo přes 4 m stoupání. Vzorky trasy mají strom do 12 m po celé délce; historická přípřež zůstává **ODHAD**, ne doložený provoz Svícova.
 
-Po čtvrtém kole nepokračováno. Model je sestavitelný, ale nesplnil všechny výtvarné a měřitelné podmínky.
+Po čtvrtém kole původní revize skončila. Model byl sestavitelný, ale nesplnil všechny výtvarné a měřitelné podmínky.
+
+## Opravy po review-1
+
+Jedno kolo, dva vizuální průchody (poloviční náhledy a plný build). **Model je sestavitelný, ne všechny opravy prošly.**
+1. **Nádvoří opraveno.** Vyplněný obrys jádra 1 215 m², referenční výška obnovena až po všech úpravách terénu. **25 560 uzlů** včetně přesahu triangulace u dvora, max. |ΔZ| **0,000000 m**. Kontrolní sabotáž `SVICOV_TEST_NADVORI=1 model3d/make.sh --kontrola` přidá 0,25 m na jednom vnitřním uzlu; kontrola naměřila **0,250000 m**, návratový kód **1**.
+2. **Spojka opravená v celé šířce.** Přesné lomy terénní sítě: osa **0,007 m**, okraje **0,037 m** proti mezi 0,10 m. Celá podmínka 5 ale neprošla: vůči příjezdu od mostu je nově na okraji rozdíl až **0,397 m**; osa **0,011 m**, rampa nejvýš **0,007 m**.
+3. **Záběr od řeky neprošel.** Západní násyp vznikal obálkou výšek od příjezdové cesty; změřený rozdíl před posledním zásahem činil např. **+23,14 m** proti 014 v (−2; −72). Vnější bok byl snížen, ale u zachovaného koridoru zůstává vysoké hladké čelo přes pravou část [záběru](../../model3d/out/reka-zapad.png).
+4. **Jižní vyboulení částečně opravená.** Levé čelo bylo sníženo; výběžek vpravo u rampy je nižší a les hustší, ale silueta „sudu“ je dál rozeznatelná v [JV pohledu](../../model3d/out/udoli-jv.png) a [před mostem](../../model3d/out/pred-mostem.png).
+5. **Západní stěna částečně opravená.** Přibyly příčné lavice přibližně 2–3 m a stromy na nich. Z [protisvahu](../../model3d/out/protisvah.png) zůstávají dole dlouhé hladké plochy: stupně 3–8 m **2/0/2** v řezech Y = 0/18/36 místo ≥3; nejdelší úsek bez zlomu **20,8 m**.
+6. **Výškové meze prošly, spádnice a krytí ne.** Nejmenší rezerva u jádra a SV **0,01 m**, pod prevétem **0,18 m**. Spádnice na prvním metru pod prevétem **57,4°** místo 75°. Po dodržení mezí je kontrolovaná hrana paty koruny hradeb místy **0,894 m** nad terénem; stavební síť se kvůli tomu neměnila.
+9. **Jen vnější líc:** styk **52,4 %** (prošlo); odhalená výška **medián 7,32 / minimum 5,30 m** (medián nad mezí). **284/284** chráněných sítí se shoduje po nezávislém sestavení, bez přepisování referencí.
+
+Celá trasa v [ptačím pohledu](../../model3d/out/krajina.png); české popisky v [původním srovnání 014](srovnani.png) opraveny. Plný build **53,56 s**, GLB **29 409 928 B**, manifold a ukotvení OK. Režimy 014 a 008 prošly se stejnými SHA256 geometrie jako dřív. Mapy ani kánon nezměněny. [Kontroly](../../model3d/out/kontroly.txt) · [Nové srovnání](srovnani-skala.png).

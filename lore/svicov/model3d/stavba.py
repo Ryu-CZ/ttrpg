@@ -207,7 +207,8 @@ if land:
         'udoli-jv': ((182,-240,-60),(10,12,-31),None),
         'pred-mostem': ((150,-201,-81),(130,-143,-67),None),
         'protisvah': ((-151,5,0),(7,7,-31),None),
-        'krajina': ((-60,-229,365),(78,-65,-43),365),
+        'krajina': ((-64,-161,415),(105,-5,-44),500) if 'plynula_barva' in land else
+                   ((-60,-229,365),(78,-65,-43),365),
         'temeno': ((-43,87,46),(8,15,2),None),
     })
 from kamery import corners, LAND_VIEWS, diagnose

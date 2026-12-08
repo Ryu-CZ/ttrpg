@@ -22,7 +22,7 @@ face_curve=crown_foot.union(main).simplify(.065/U)
 def talus_z(x,y):
     # Přímé plochy vlastních stěn; v lomech zaoblení pod zemí.
     return h('příkos')-2.20*Point(x,y).distance(face_curve)*U
-draw_solid('Hradby',toe_name,metric(shape),lambda x,y:min(float(ground_m(x,y))-.58,-4.8),
+draw_solid('Hradby',toe_name,metric(shape),lambda x,y:min(float(building_ground(x,y))-.58,-4.8),
            lambda x,y:talus_z(x/U,-y/U))
 meshes[i]=meshes.pop()
 
@@ -37,16 +37,16 @@ for j,(limit0,limit1,z) in enumerate(((wx0-.1,wx0+1.12,-.55),(wx0+1.12,wx0+2.36,
                                     (wx0+2.36,wx1+.1,-4.55)),1):
     p=wall.intersection(box(limit0,wy0-1,limit1,wy1+1))
     draw_solid('Hradby',f'Nízká zeď k bráně – stupeň {j}',p,
-               lambda x,y:min(float(ground_m(x,y))-.6,z-.6),z)
+               lambda x,y:min(float(building_ground(x,y))-.6,z-.6),z)
 
-def bed_clearance(verts,edges):
+def bed_clearance(verts,edges,surface=ground_m):
     worst=-np.inf
     need={}
     for i,j in edges:
         a,b=verts[i],verts[j]
         t=terrain_crossings(a,b)
         vx,vy,vz=(a[k]+t*(b[k]-a[k]) for k in range(3))
-        m=float(np.max(vz-ground_m(vx,vy)))
+        m=float(np.max(vz-surface(vx,vy)))
         worst=max(worst,m)
         if m>-.22:
             for k in (i,j):
@@ -56,13 +56,6 @@ def bed_clearance(verts,edges):
 foot_reports=[]
 for ix,(grp,name,kind,coords,ff) in enumerate(meshes):
     if grp=='Krajina':
-        continue
-    if rock_revision and protected(meshes[ix]):
-        meshes[ix]=reference[name]
-        gap,_=bed_clearance(meshes[ix][3],reference_beds.get(name,()))
-        if gap>-np.inf:
-            foot_reports.append((gap,name,len(reference_beds[name])))
-            failed|=gap>-.015
         continue
     shifted=6 if grp in old_ward_groups or name in old_ward_names else 0
     v=np.asarray(coords)
@@ -85,15 +78,19 @@ for ix,(grp,name,kind,coords,ff) in enumerate(meshes):
     if not edges:
         continue
     foundation_edges[name]=edges
-    _,deep=bed_clearance(v,edges)
+    surface=building_ground if protected(meshes[ix]) else ground_m
+    _,deep=bed_clearance(v,edges,surface)
     for k,m in deep.items():
         coords[k][2]-=m
         v[k,2]-=m
     gap,_=bed_clearance(v,edges)
     foot_reports.append((gap,name,len(edges)))
-    failed|=gap>-.015
+    # U nezměnitelných pat je referenční krytí tvrdá podmínka.
+    # Konflikt s novou vnější obálkou ukáže zvlášť podmínka 9.
+    failed|=bed_clearance(v,edges,surface)[0]>-.015
 
 checks.append(f'014 podloží: {len(foot_reports)} základových sítí; přesné zlomy všech '
               f'{sum(n for _,_,n in foot_reports)} hran dolního víka a paty')
 for gap,name,n in sorted(foot_reports,reverse=True):
-    checks.append(f'{"OK" if gap<=-.015 else "CHYBA"} 014 pata {name}: max {gap:+.3f} m ({n} hran)')
+    status='OK' if gap<=-.015 else 'ODCHYLKA' if rock_revision and name in reference else 'CHYBA'
+    checks.append(f'{status} 014 pata {name}: max {gap:+.3f} m ({n} hran)')

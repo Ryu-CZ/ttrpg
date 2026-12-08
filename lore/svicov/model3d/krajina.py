@@ -1,5 +1,5 @@
 """V-A: krajinná obálka v metrech. Volá export.py po kontrolách zdrojového hradu."""
-from shapely import contains_xy, distance, points
+from shapely import contains_xy, distance, intersects_xy, points
 from shapely.affinity import scale
 
 def metric(geom):
@@ -184,11 +184,13 @@ near=1-(1-nearcore)*(1-nearward)
 local-=6*nearward*ease((C-.8)/3.7)
 Z+=(local-Z)*near
 
-def ground_m(x,y):
+def ground_m(x,y,field=None):
+    if field is None:
+        field=Z
     i=np.clip(np.searchsorted(xs,x,side='right')-1,0,len(xs)-2)
     j=np.clip(np.searchsorted(ys,y,side='right')-1,0,len(ys)-2)
     u=(x-xs[i])/(xs[i+1]-xs[i]); v=(y-ys[j])/(ys[j+1]-ys[j])
-    p,q,r,s=Z[j,i],Z[j,i+1],Z[j+1,i+1],Z[j+1,i]
+    p,q,r,s=field[j,i],field[j,i+1],field[j+1,i+1],field[j+1,i]
     # Stejná úhlopříčka jako v síti (Y roste na sever).
     return np.where(u>=v,p+(q-p)*u+(r-q)*v,p+(r-s)*u+(s-p)*v)
 
@@ -224,6 +226,10 @@ for g,n,k,v,f in meshes:
 if rock_revision:
     exec(Path('skala.py').read_text())
 exec(Path('doprava.py').read_text())
+if rock_revision and os.getenv('SVICOV_TEST_NADVORI')=='1':
+    # Konzervativní svědek uvnitř obrysu, až po všech úpravách terénu.
+    iy,ix=np.argwhere(intersects_xy(outline.buffer(-2),X,Y))[0]
+    Z[iy,ix]+=.25
 
 nx,ny=len(xs),len(ys)
 idx=np.arange(nx*ny).reshape(ny,nx)

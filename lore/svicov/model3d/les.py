@@ -28,6 +28,8 @@ if rock_revision:
     mask&=~(cliffside&(grade>.83)&(noise(tx,ty,8,2)<-.28))
     ledge=cliffside&(co>2.8)&(wa>2.8)&(grade<.82)&(rd>river_width(rs)/2+1.7)&(fromroad>2.7)
     mask|=ledge&(noise(tx,ty,9,4)>-.47)
+    ramp_brow=(tx>38)&(tx<82)&(ty>-13)&(ty<40)&(co>4.7)&(wa>2.8)&(grade<1.38)&(fromroad>3.1)
+    mask|=ramp_brow&(noise(tx,ty,7,5)>-.53)
     openings=(tx>-6)&(tx<58)&(ty<-5)&(ty>-91)&(noise(tx+ty*.25,ty,7,6)>-.16)
     mask&=~(openings&(grade>.49))
 color=rng.integers(0,4,len(tx))

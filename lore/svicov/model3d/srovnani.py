@@ -1,12 +1,15 @@
 """Kontaktní listy 014: původní pohledy se vkládají bez ořezu."""
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 root=Path(__file__).resolve().parents[1]
 place=root/'work/014-krajina'
-out=root/'model3d/out'
-fpath=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
-font=ImageFont.truetype(str(fpath),16) if fpath.exists() else ImageFont.load_default()
+out=Path(sys.argv[1]) if len(sys.argv)>1 else root/'model3d/out'
+try:
+    font=ImageFont.truetype('DejaVuSans.ttf',16)
+except OSError:
+    font=ImageFont.truetype('NotoSans-Regular.ttf',16)
 
 def cell(sheet, path, x,y,w,h,label):
     with Image.open(path) as a:
@@ -27,6 +30,8 @@ for i,(name,no,label,caption) in enumerate(pairs):
     cell(sheet,out/(name+'.png'),0,i*388,630,388,'Svícov V-A · '+label)
     cell(sheet,photo,630,i*388,630,388,caption)
 sheet.save(place/'srovnani.png',optimize=True)
+if len(sys.argv)>1:  # Jen obnovení popisků z uložených renderů 014.
+    sys.exit()
 
 w,h=370,302
 sheet=Image.new('RGB',(4*w,5*h),'#eeeae1')

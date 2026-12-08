@@ -12,7 +12,10 @@ items=(
     ('c6','ref2/detail-strecno-vez-*.jpg','Strečno · Matusberak'),
     ('temeno','ref2/detail-orava-28-*.jpg','Orava · Korom'),
 )
-font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',16)
+try:
+    font=ImageFont.truetype('DejaVuSans.ttf',16)
+except OSError:
+    font=ImageFont.truetype('NotoSans-Regular.ttf',16)
 sheet=Image.new('RGB',(1080,330*len(items)),'#eeeae1')
 draw=ImageDraw.Draw(sheet)
 for i,(name,pattern,credit) in enumerate(items):

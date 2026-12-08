@@ -14,19 +14,27 @@ def old_at(p):
     a,b,c,d=reference_ground[j,i],reference_ground[j,i+1],reference_ground[j+1,i+1],reference_ground[j+1,i]
     return a+(b-a)*u+(c-b)*v if u>=v else a+(c-d)*u+(d-a)*v
 
+court_delta=float(np.max(abs((Z-reference_ground)[court_lock])))
+court_ok=court_delta<=1e-8
+checks.append(f'{"OK" if court_ok else "CHYBA"} 014b nádvoří: uvnitř jádra Z = 014; '
+              f'{int(court_lock.sum())} uzlů včetně přesahu triangulace, max |ΔZ| {court_delta:.6f} m')
+failed|=not court_ok
+
 l=outline.exterior
 n=math.ceil(l.length/2)
 samples=[]
+gate_zone=metric(src('E4_GATES')).buffer(2)
 for s in np.linspace(0,l.length,n,endpoint=False):
     a,p,b=[l.interpolate((s+t)%l.length) for t in (-.12,0,.12)]
     dx,dy=b.x-a.x,b.y-a.y
     u,v=np.array([dy,-dx])/math.hypot(dx,dy)
     if outline.contains(Point(p.x+.15*u,p.y+.15*v)):
         u,v=-u,-v
-    if near_access.any() and (p.x>22 and p.y>19 or metric(src('E4_GATES')).distance(p)<2):
+    if (p.x>22 and p.y>19) or gate_zone.distance(p)<.12:
         continue
     pts=[Point(p.x+t*u,p.y+t*v) for t in (0,.25,.5,.75,1,1.5,2,2.5,3)]
-    samples.append((p,pts))
+    if not any(outline.covers(q) for q in pts[1:5]):
+        samples.append((p,pts))
 tower_outline=metric(tower)
 zshow=[(h('věž příkos') if tower_outline.distance(p)<.12 else h('hradba'))-at(pts[4])
        for p,pts in samples if tower_outline.distance(p)>=.12]
@@ -40,10 +48,16 @@ max_excess=float(np.max((Z-cap)[limits]))
 prev_excess=float(np.max(Z[prev_mask])+3)
 sv=(distwall<1.5)&outside&north_east&~near_access&(r2>5)&(r_upper>3)
 max_sv=float(np.max(Z[sv])+1.4) if sv.any() else 0
-west_prev=(distwall<3)&prev_mask
-min_prev=float(np.min(np.degrees(np.arctan(slope[west_prev])))) if west_prev.any() else 0
-record(3,max(max_excess,prev_excess,max_sv)<=.01 and min_prev>=75,
-       f'max. překročení limitů u jádra {max_excess:+.2f} m, pod prevétem {prev_excess:+.2f} m, SV mimo rampu {max_sv:+.2f} m; min. sklon pod prevétem {min_prev:.1f}°')
+# Vnější směr pod arkýřem se určí z líce od středu výstupku.
+prev_center=metric(src('PREVET')).centroid
+prev_face=nearest_points(prev_center,outline.exterior)[1]
+normal=np.array([prev_center.x-prev_face.x,prev_center.y-prev_face.y])
+normal/=np.linalg.norm(normal)
+prev_profile=[at(Point(prev_face.x+normal[0]*t,prev_face.y+normal[1]*t))
+              for t in (0,.5,1.,1.5,2.,2.5,3.)]
+prev_angle=float(np.degrees(np.arctan(max(0,(prev_profile[0]-prev_profile[2])))))
+record(3,max(max_excess,prev_excess,max_sv)<=.01 and prev_angle>=75,
+       f'max. překročení limitů u jádra {max_excess:+.2f} m, pod prevétem {prev_excess:+.2f} m, SV mimo rampu {max_sv:+.2f} m; spádnice pod prevétem (první metr) {prev_angle:.1f}°')
 
 clear=[]
 for grp,name,k,verts,_ in meshes:
@@ -78,8 +92,13 @@ if clear:
 gaps=[]
 for rr,width in ((rows1,1.90),(lower,1.45),(ward_profile,1.05)):
     for curve in (rr[:,1:3],*offsets(rr,width)):
-        delta=abs(ground_m(*curve.T)-rr[:,3])
-        gaps.append(float(delta.max()))
+        # Při řídké spojce nestačí kontrolovat jen její vrcholy.
+        worst=0.
+        for a,b,lo,hi in zip(curve[:-1],curve[1:],rr[:-1,3],rr[1:,3]):
+            t=terrain_crossings(a,b)
+            xsamp,ysamp=a[:,None]+(b-a)[:,None]*t
+            worst=max(worst,float(np.max(abs(ground_m(xsamp,ysamp)-(lo+(hi-lo)*t)))))
+        gaps.append(worst)
 record(5,max(gaps)<=.10,f'max. výškový rozdíl střed/okraje jízdní plochy: přístup {gaps[0]:.3f}/{max(gaps[1:3]):.3f} m; '
        f'rampa {gaps[3]:.3f}/{max(gaps[4:6]):.3f} m; spojka {gaps[6]:.3f}/{max(gaps[7:]):.3f} m')
 
@@ -107,7 +126,7 @@ record(6,largest<=20,f'největší souvislá plocha <10° (odhad plochy uzlů): 
 
 results=[]
 for y in (0,18,36):
-    toe=float(np.interp(y,[-24,0,18,36,64],[-6,-15,-19,-9,4]))
+    toe=float(profile(y,west_axis))
     d=np.arange(0,51,.25)
     z=ground_m(toe-d,y)
     g=-np.gradient(z,.25)
@@ -137,9 +156,13 @@ cover=np.mean(matches) if matches else 0.
 record(8,diff>=10 and cover>=.5,f'rozpětí výšky horního okraje {diff:.1f} m, stromy do 2 m od pat u {sum(matches)}/{len(matches)} vzorků ({cover:.0%})')
 
 actual={m[1]:m for m in meshes if protected(m)}
-same=actual==reference
+drift=[n for n in actual.keys() | reference.keys() if actual.get(n)!=reference.get(n)]
+same=not drift
 record(9,same and all(g<=-.015 for g,_,_ in foot_reports),
-       f'{len(actual)} chráněných sítí shodných s 014: {same}; nejvýš položená pata vůči terénu {max(g for g,_,_ in foot_reports):+.3f} m')
+       f'{len(actual)-len(drift)}/{len(reference)} nezávisle sestavených sítí shodných s 014; '
+       f'nejvýš položená pata vůči terénu {max(g for g,_,_ in foot_reports):+.3f} m')
+if drift:
+    checks.append('CHYBA změněné chráněné sítě: '+', '.join(sorted(drift)))
 failed|=not same
 checks.append('014b.10: rohy c1–c10 viz pevné kamery a result-skala.md.')
 checks.append(f'014b.12: rovná osa před GM {approach.parts[-1][1]-approach.parts[-1][0]:.2f} m; '

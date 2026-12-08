@@ -109,13 +109,29 @@ if rock_revision:
     conflict=floor>ceiling
     rz[conflict]=(floor[conflict]+ceiling[conflict])/2
     w=(1-ease((r1-57)/28))*ease((C-2)/4)*wet*ease((shore-.5)/7)
-    Z+=(rz-Z)*w
+    # Západní bok pod věží není součást násypu traverzu. Obálka
+    # výšek zasahovala až k vodě a postavila stěnu před kamerou.
+    west_brow=(1-ease((X-8)/28))*ease((Y+150)/14)*(1-ease((Y+30)/19))
+    Z+=(rz-Z)*w*(1-west_brow)
+    restore=west_brow*ease((r1-3.1)/3.3)*wet*ease((shore-.5)/7)
+    bank_rock=np.minimum(reference_ground,rock_old)+2.5*noise(X+.25*Y,Y,8,2)+1.2*grain
+    Z+=(np.minimum(Z,bank_rock)-Z)*restore
+    # Nízký skalní bok u řeky: srazit široký vypouklý násep,
+    # bok zůstává mezi břehem a cestou, která dostane vlastní profil.
+    bulge=(1-ease(np.hypot((X-24)/36,(Y+122)/28)))*ease((r1-5)/8)*wet
+    Z-=bulge*np.maximum(0,Z-(reference_ground-2.8+3.1*noise(X,Y,7,5)))
     r1=grade_bed(access_rows,3.05,3.6)
 else:
     r1=grade_bed(access_rows,3.45,7.8)
 r0=grade_bed(village,3.15,7)
 lead_ramp=np.vstack((ward_profile[-2:-1]-[17,0,0,0],lower,upper[1:10]))
-r2=grade_bed(lead_ramp,2.85,5.5,.78)
+if rock_revision:
+    # Odlehčit vnější rameno násypu u rampy, nikoli vozovku ani nadloží domu.
+    ramp_dist,_,_=nearest_grid(lead_ramp,29)
+    rim=(1-ease(np.hypot((X-58)/35,(Y-11)/37)))*ease((ramp_dist-1.6)/2.5)
+    crown=-26+.16*(Y-4)+4.8*noise(X+.31*Y,Y,4.9,4)+1.2*grain
+    Z-=rim*np.maximum(0,Z-crown)
+r2=grade_bed(lead_ramp,2.15 if rock_revision else 2.85,3.8 if rock_revision else 5.5,.78)
 # U volně neseného horního mostu odřízneme jen skálu vyčnívající do mostovky.
 r_upper=grade_bed(upper,1.4,1.2,0,True)
 if rock_revision:
@@ -124,9 +140,8 @@ if rock_revision:
     near_foundations=1-ease((np.minimum(distwall,P)-.25)/1.2)
     near_foundations*=~prev_mask
     Z+=np.maximum(0,reference_ground-Z)*near_foundations
-    fixed=(1-ease((np.minimum.reduce((r2,r3,r_upper)) - 2.25)/1.6))*ease((r1-2.)/3)
+    fixed=(1-ease((np.minimum.reduce((r2,r3,r_upper)) - 1.65)/1.12))*ease((r1-2.)/3)
     Z+=(reference_ground-Z)*fixed
-    Z[~outside]=reference_ground[~outside]
     # Pouze skutečné hrany mělce založených plášťů. Terén nesmí
     # odejít pod referenční patu při změně vnějšího skalního profilu.
     for name in ('Přístavek','Obvod hlavní lodi','Dílna – boční a zadní plášť','Koruna hradeb jádra'):
@@ -146,6 +161,25 @@ if rock_revision:
             dist=np.hypot(xx-t*(ux-vx),yy-t*(uy-vy))
             envelope=vz+t*(uz-vz)+.19-1.10*dist
             Z[idx]=np.where(dist<reach,np.maximum(Z[idx],envelope),Z[idx])
+    # Horní meze po obnově krytí pat; vnější prevét dostane úzký zářez,
+    # nikoli plošné snížení celého okolí.
+    z_limit=cap-.015
+    enforce=(prev_mask|(outside&(distwall<=1.5)))&~near_access&~court_lock
+    enforce&=(~north_east|((r2>5)&(r_upper>3)))
+    Z[enforce]=np.minimum(Z[enforce],z_limit[enforce])
+    # Spojka se tvaruje nakonec. Společná osa s oběma sousedy
+    # má proměnlivou šířku, aby se u brány nepřekrývaly dva profily.
+    link_profile=np.vstack((rows1[rows1[:,0]>approach.length-7][:-1]-[approach.length,0,0,0],
+                            ward_profile,lower[1:14]+[17,0,0,0]))
+    grade_bed(access_rows,2.38,.67)
+    r3,link_height,link_station=nearest_grid(link_profile,4.)
+    lane=np.interp(link_station,[-7,0,3.4,14,17,22],[2.38,2.38,1.59,1.59,1.85,1.85])
+    ends=ease((link_station+7)/3)*ease((link_profile[-1,0]-link_station)/2)
+    Z+=(link_height-Z)*(1-ease((r3-lane)/.87))*ends
+    Z[court_lock]=reference_ground[court_lock]
+
+def building_ground(x,y):
+    return ground_m(x,y,reference_ground if rock_revision else None)
 
 def draw_solid(group,name,geom,lo,hi,kind='zdivo'):
     from shapely.affinity import scale
@@ -198,7 +232,7 @@ parapets('Most u G1',span,half(span)-.16,.5)
 for i,s in enumerate((over+.55,ramp.length-4.1,ramp.length-.44)):
     _,x,y,z=sample(upper,s)
     fp=Point(x,y).buffer(.48,quad_segs=2)
-    draw_solid('Most u G1',f'Podpěra G1.{i+1}',fp,lambda x,y:ground_m(x,y)-.72,z-.23)
+    draw_solid('Most u G1',f'Podpěra G1.{i+1}',fp,lambda x,y:building_ground(x,y)-.72,z-.23)
 
 # Z úzké opěrky u rampy se v místě výjezdu odsekne otvor.
 ret=metric(src('RET'))
@@ -207,4 +241,4 @@ outret=ret.difference(cutline.buffer(1.67))
 meshes[:]=[m for m in meshes if m[1]!='Opěrná zeď předhradí']
 for i,unit in enumerate(parts(outret)):
     draw_solid('Hradby',f'Opěrná zeď předhradí {i+1}',unit,
-               lambda x,y:ground_m(x,y)-1.0,lambda x,y:ground_m(x,y)+.77)
+               lambda x,y:building_ground(x,y)-1.0,lambda x,y:building_ground(x,y)+.77)

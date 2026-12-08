@@ -1,11 +1,8 @@
-# HANDOFF (master, 8. 12. v noci; uživatel spí, pracuj samostatně, hlídej limity, končí po logických celcích)
-- Hotovo a pushnuto: 010–013 (3D model `model3d/`, `make.sh`), kánon W2+K1, 014 rešerše+návrh+ref.
-- 014b odevzdáno a commitnuto (4 kola; nesplněno 3,4,6,7,10,12 částečně). Běží reviewer (review-brief.md → review-1.md), pak jedno kolo oprav builder-013 (≤5 nálezů), commit, zavřít wA:p1V, ranní zpráva, STOP.
-- 014b: 014 krajina commitnuta. Codex v 00:09: 5h okno 87 % (reset 03:35), týdenní 82 %. Časovač svicov-master-0340 → pak builder-013 (wA:p1V) na build-brief-skala.md, nejvýš 4 kola (šetřit týdenní), → review (Claude) → jedno kolo oprav. B1–B3 jen uživateli.
-- 10 podmínka build-brief-skala: parametry kamer c1–c10 ověřit, že je builder má.
-- Pak: prohlédnout `model3d/out`, make rc 0, `maps/` beze změny, commit+push; reviewer (wA:pF, `/clear`) jedno kolo na 014 + zbytky 013; opravy jedním kolem builderu; přijmout s přiznanými zbytky; STOP.
-- Nedělat bez uživatele: 2D výkresy na nový terén, další etapy, změny kánonu.
-- Limity: Codex týdenní 23 % večer 7. 12. (reset 10. 12. 10:50). Dojde-li: stav commitnout, zapsat, čekat; nepřepínat na drahé modely.
-- Agenti: designer wA:p8 (idle, smí si spustit levného workera), reviewer wA:pF. wB:p1 se nedotýkat. Po dokončení zavřít builder pane.
-- Ráno uživateli česky: pohledy, co vyšlo/nevyšlo (sklony cesty), otevřené body.
-- Velký tvar 014 viděn, připomínky poslány. Po restartu CC znovu nahodit monitor „builder-013 nepracuje 4 min". Limity: hlídat hlavně krátké (hodinové/denní).
+# HANDOFF (master, 8. 12. ráno) — noční plán dokončen, STOP, čeká na uživatele
+- Hotovo, commit+push: 013 (3D model), 014 krajina, 014b skála + nová cesta, review-1 a jedno kolo oprav. 014b NENÍ čistě přijatá.
+- Build: `model3d/make.sh` (014b); `--teren=014` (krajina před skálou), `--teren=008` (původní).
+- Zbývá: násyp/hladká stěna u rampy (reka-zapad, udoli-jv), západní stěna, pata koruny hradeb místy 0,89 m nad terénem, krytí pod prevétem, c1–c10. Detail: work/014-krajina/result-skala.md.
+- Čeká na uživatele: B1–B3 (skala-navrh.md), směr dalšího kola, studna 90 m (zdvih vody), jeskyně.
+- Neměnit bez uživatele: 2D výkresy, kánon, výšky hradu.
+- Limity: Codex týdenní byl 8. 12. v noci nízký (82 % vyčerpáno před 014b), reset 10. 12. 10:50.
+- Agenti: designer wA:p8, reviewer wA:pF idle; builder i researcher zavření. wB:p1 se nedotýkat.
