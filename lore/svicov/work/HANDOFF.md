@@ -1,6 +1,6 @@
 # HANDOFF (master, 8. 12. v noci; uživatel spí, pracuj samostatně, hlídej limity, končí po logických celcích)
 - Hotovo a pushnuto: 010–013 (3D model `model3d/`, `make.sh`), kánon W2+K1, 014 rešerše+návrh+ref.
-- Běží: builder-013 (pane wA:p1V, pi gpt-6.2-sol) dělá `work/014-krajina/build-brief.md` → `result-build.md`.
+- 014b odevzdáno a commitnuto (4 kola; nesplněno 3,4,6,7,10,12 částečně). Běží reviewer (review-brief.md → review-1.md), pak jedno kolo oprav builder-013 (≤5 nálezů), commit, zavřít wA:p1V, ranní zpráva, STOP.
 - 014b: 014 krajina commitnuta. Codex v 00:09: 5h okno 87 % (reset 03:35), týdenní 82 %. Časovač svicov-master-0340 → pak builder-013 (wA:p1V) na build-brief-skala.md, nejvýš 4 kola (šetřit týdenní), → review (Claude) → jedno kolo oprav. B1–B3 jen uživateli.
 - 10 podmínka build-brief-skala: parametry kamer c1–c10 ověřit, že je builder má.
 - Pak: prohlédnout `model3d/out`, make rc 0, `maps/` beze změny, commit+push; reviewer (wA:pF, `/clear`) jedno kolo na 014 + zbytky 013; opravy jedním kolem builderu; přijmout s přiznanými zbytky; STOP.
