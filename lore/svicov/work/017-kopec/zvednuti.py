@@ -44,5 +44,23 @@ for m in M:
         if n.startswith(LOW_WALLS): V[:, 2] -= D * np.clip((33 - V[:, 1]) / 30, 0, 1)
         elif founded.any(): V[founded, 2] -= D * weight(V[founded, :2])
     m[3] = V.round(6).tolist()
+# Oblouk řeky na západ o BULGE m: u mostu (y=-18) a na severu (y=58) se nemění.
+import os
+BULGE = float(os.environ.get('BULGE', 0))
+riv = np.array(next(m for m in M if m[1] == 'Řeka')[3])
+ys = np.arange(-60, 60, 1.0)
+def per_y(fn, default):
+    a = np.array([fn(y) if fn(y) is not None else default for y in ys]); return a
+xr = per_y(lambda y: (lambda s: s[:, 0].mean() if len(s) else None)(riv[(abs(riv[:, 1] - y) < 1.5) & (riv[:, 0] < 0)]), -10)
+def west_edge(y):
+    c = core.intersection(box(-60, y - 1, 60, y + 1)); return None if c.is_empty else c.bounds[0]
+xc = per_y(west_edge, -8) - 1.0
+for m in (ter, next(m for m in M if m[1] == 'Řeka')):
+    V = np.array(m[3], float); y = V[:, 1]
+    bell = np.where((y > -18) & (y < 58), np.sin(np.pi * (y + 18) / 76), 0)
+    a, b = np.interp(y, ys, xc), np.interp(y, ys, xr)
+    share = np.clip((a - V[:, 0]) / np.maximum(a - b, 3), 0, 1)
+    V[:, 0] -= BULGE * bell * share
+    m[3] = V.round(6).tolist()
 json.dump(S, open('.cache/scena.json', 'w'))
 print('jádro m2', round(core.area), 'předhradí m2', round(ward.area))
