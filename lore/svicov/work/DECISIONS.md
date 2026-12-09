@@ -331,3 +331,8 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 9. 12. 2026 — 017: kopec podle cesty (uživatel)
 - Nádvoří ≈40 m nad řekou (nahrazuje ≈90 m). Hloubku studny a znění v kánonu upravit až po schválení modelu.
 - Cestu vést podle čistého plánu 4. etapy (v4); terén se přizpůsobí cestě. Sklon podle historických údajů. Nejdřív hrubý tvar k výběru.
+
+## 9. 12. 2026 – 017 cesta, most a tvar kopce (pracovní, ne kánon)
+- Uživatel určil tvar cesty a polohu mostu; plánek se srázy `work/017-kopec/plan-v4-srazy.png` schválen jako podklad pro 3D.
+- Hrubá 3D zkouška schválena směrem; uživatel chtěl členit terén uvnitř obratu a na jihovýchodě a navrhl možná zvednout řeku.
+- Zkušebně: hladina −19 m pod nádvořím (jako plán kroku 013). Tím padá dřívější pracovní zvednutí jádra o 3 m a 40 m výšky.

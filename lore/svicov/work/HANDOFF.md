@@ -1,7 +1,7 @@
-# HANDOFF (master, 9. 12. večer) — čeká na uživatele
-- Model beze změny (015, most stále na JV). 016: obnova rozhodnutí 005, most na JZ.
-- Hrubý návrh: work/016-most-jz/trasa.png + navrh.md (V1/V2/V3, nezkontrolováno). build-brief.md a review-0* patří k v2, neplatí.
-- Čeká: volba trasy a zda most na pilířích před bránou (místo ~20 m násypu).
-- Pak: rozpracovat jen vybranou (rough → detail → review → build). Designer spustit znovu na Sonnetu.
-- Podklad: varianty/teren_bez_cest.npy (bez zemních prací cest); starý násep 014 je i v dnešním modelu.
-- Neměnit bez uživatele: 2D, kánon, jádro hradu, vnější brána. Codex týdenní reset 10. 12. 10:50.
+# Handoff – Svícov (větev `kopec-40m`, nejdřív `git pull`; uživatel pracuje i z jiného PC)
+- Stav: hrubá 3D zkouška 017 podle uživatelova tvaru cesty; čeká na uživatelovo hodnocení náhledů `017-kopec/3d-*.png`.
+- Skript: `017-kopec/teren3d.py` (scena.json z kroku 013 @71f80fd po `export.py`, `plan.json`, výstup) + `render3d.py` (Blender).
+- Výšky: nádvoří 0, vnitřní brána −1, hlavní brána −6, most −13,7, hladina −19.
+- Známé vady: protažené zdi předhradí, hladké úseky západní stěny, rovný protější břeh; geometrie nezkontrolována.
+- Kánon beze změny; do `model3d/` se nic nepřeneslo. `016-most-jz/` je opuštěná studie.
+- Po schválení: přenést do hlavního modelu s kontrolami, cesta za mostem na západ k Voskovicím.
