@@ -326,12 +326,14 @@ def sample(G, org, h, q):
 old_h = lambda q: sample(O, T[:, :2].min(0), .24, q)
 new_h = lambda q: sample(Z, np.array([X[0], Y[0]]), H, q)
 for g, nm, kd, vs, fs in M:
-    if g in ('Krajina', 'Most') or nm.startswith('Nízká zeď k bráně'): continue
+    if g in ('Krajina', 'Most'): continue
     a = np.array(vs, float); q = a[:, :2]
     gap = a[:, 2] - old_h(q); founded = (gap <= .05) & ((g not in CORE) | nm.startswith(LOW))
     if g in WARD: a[:, 2] += lift(a[:, 1].mean())
     elif nm.startswith('Opěrná zeď předhradí'): a[:, 2] += lift(a[:, 1])
     a[founded, 2] = new_h(q[founded]) + np.minimum(gap[founded], -.05)
+    # zeď od hlavní brány k hradbě jádra (plán v4); koruna v úrovni podlahy bytu strážce
+    if nm.startswith('Nízká zeď k bráně'): a[~founded, 2] = -2.1
     add(g, nm, kd, a, fs)
 for g, nm, kd, v, f in out:
     if g != 'Krajina':
