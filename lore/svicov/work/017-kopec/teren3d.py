@@ -167,8 +167,16 @@ Z = np.where(mouth, np.minimum(Z, np.where(dm_ < 11, prof, 99)), Z)
 Z = np.where(mouth & (dm_ <= 3) & (dr > 2.2), OLDZ + .25 * np.sin(GY / 4), Z)
 # srázy podle šraf a meandry na dně starého koryta
 Z = np.where((db < 1.3) & ~road & ~inside & (dr > 2.4) & (dw > half + .8) & (dc > 4), -13.1 + .3 * noise(3), Z)
-dmd = dist(meander); onfl = (dc == 0) & ~road & (dr > 2.4)
-Z = np.where(onfl, Z - .8 * np.clip(1 - (dmd / 2.2) ** 2, 0, 1) + .25 * np.clip(1 - ((dmd - 3.2) / 1.2) ** 2, 0, 1), Z)
+# stáří: tisíce let eroze a ukládání zeminy na obou březích dnešní řeky
+dmd = dist(meander)
+free_o = ~road & ~inside & ~wd & (dw > half + 1.2)
+fill = OLDZ + .5 + .35 * noise(18) - .35 * np.clip(1 - (dmd / 5) ** 2, 0, 1)        # naplavená zemina, stopa meandru sotva znát
+Z = np.where(free_o & (dc < 5), Z + np.maximum(fill - Z, 0) * np.clip((5 - dc) / 3, 0, 1), Z)
+soft = free_o * np.clip((16 - dc) / 6, 0, 1) * np.clip((db - 1.5) / 3, 0, 1)          # srázy u mostu zůstávají
+for _ in range(55):
+    A = np.pad(Z, 1, mode='edge')
+    Z = Z + soft * ((A[:-2, 1:-1] + A[2:, 1:-1] + A[1:-1, :-2] + A[1:-1, 2:]) / 4 - Z)
+Z = Z + soft * (.35 * noise(16) + .12 * noise(6))
 # řeka a slepé rameno: koryto podle vzdálenosti, hladká břehová čára
 rd = dist(LineString(rl))
 Z = np.where(road, Z, np.minimum(Z, np.maximum(WL + (rd - 1.4) * 1.4, WL - 1.8)))
@@ -187,21 +195,19 @@ Z = np.where(shoal, np.maximum(Z, WL + .3 - .5 * (dm / wid) ** 2), Z)
 gx, gy = np.gradient(Z, H); slope = np.hypot(gx, gy)
 
 # skalní reliéf: na strmých stěnách posun do stran (svislý šum tam není vidět)
-amp = np.where(dc < 11, .3, 1) * np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5)
+amp = np.where(dc < 14, .25, 1) * np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5)
 ox = amp * (1.1 * noise(9) + .55 * noise(3.5)); oy = amp * (.7 * noise(8) + .4 * noise(3))
 V = np.c_[XY + np.c_[ox.ravel(), oy.ravel()], (Z + amp * .6 * noise(4)).ravel()].round(3).tolist()
 idx = np.arange(Z.size).reshape(SH)
 quads = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
 sl = ((slope[:-1, :-1] + slope[1:, 1:]) / 2).ravel()
 sand = ((shoal | inbay | (da < 1.9)) & (Z < WL + .45) & (Z > WL - .3))[:-1, :-1].ravel()
-marsh = ((dc == 0) & (dmd < 1.5) & (rd > 2.4))[:-1, :-1].ravel()
 bank = ((dc < 11) & (db > 5))[:-1, :-1].ravel()
-rock = (sl > np.where(bank, 1.3, .85)) & ~sand
+rock = (sl > np.where(bank, 1.15, .85)) & ~sand
 out = []
 def add(name, color, v, f): out.append([name, color, v, f])
 add('skála', (.52, .49, .45), V, quads[rock].tolist())
-add('tráva', (.38, .47, .26), V, quads[~rock & ~sand & ~marsh].tolist())
-add('mokřina', (.23, .34, .24), V, quads[marsh & ~rock].tolist())
+add('tráva', (.38, .47, .26), V, quads[~rock & ~sand].tolist())
 add('písek', (.72, .64, .45), V, quads[sand].tolist())
 wet = (np.minimum.reduce([Z[:-1, :-1], Z[1:, :-1], Z[1:, 1:], Z[:-1, 1:]]) < WL).ravel()
 add('voda', (.12, .35, .65), np.c_[XY, np.full(len(XY), WL)].round(3).tolist(), quads[wet].tolist())
@@ -239,10 +245,11 @@ if np.linalg.norm(side - turn_c, axis=1).mean() < np.linalg.norm(way[k] - n[k] *
 wall('zídka obratu', side, zway[k] - 1.2, zway[k] + .9)
 # les: kužely mimo cestu a vodu
 slope_c = slope
-free = ((dc > 3) | (GX > 28)) & (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
-forest = far | ((GY < -16) & (GX > 5) & (dc > 3)) | ((dc > 4) & (GX > 28))
+free = (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
+forest = far | ((GY < -16) & (GX > 5)) | (dc < 16)
+free &= (dc > 1.5) | (rng.uniform(size=SH) < .12)
 cand = np.argwhere(free & forest)
-for a, b in cand[rng.choice(len(cand), min(900, len(cand)), replace=False)]:
+for a, b in cand[rng.choice(len(cand), min(1050, len(cand)), replace=False)]:
     c = np.array([X[a], Y[b]]) + rng.uniform(-.3, .3, 2); z = Z[a, b]; r = rng.uniform(.9, 1.6); h = rng.uniform(3, 6)
     ring = [[c[0] + r * np.cos(q), c[1] + r * np.sin(q), z] for q in np.linspace(0, 2 * np.pi, 7)[:-1]]
     add('strom', (.17, .30, .17), ring + [[c[0], c[1], z + h]], [[q, (q + 1) % 6, 6] for q in range(6)])

@@ -339,3 +339,4 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - Uživatel: na východě staré opuštěné koryto řeky (náčrt `017-kopec/nacrt-v3-2d-stare-koryto.png`), východní strana má být dobře hájitelná; v 3D zkušebně dno −16,4 m. Čeká na posouzení.
 - Uživatel: koryto logicky prodloužit i na druhý břeh dnešní řeky, aby vznikl zářez vysvětlující vyvýšené místo mostu (výklad mastera, potvrdit).
 - Uživatel (náčrt v4): řeka teče od severu k jihu; dnešní řeku na západě posunout o něco na západ (víc místa pro obrat a sráz u hradeb), staré koryto s meandry, srázy u mostu. Zpracováno v 3D zkoušce.
+- Uživatel schválil tvar („takhle muze byt“); staré koryto na obou stranách řeky nechat zestárnout o tisíce let (eroze, zemina). Provedeno v 3D zkoušce.
