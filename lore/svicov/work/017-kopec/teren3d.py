@@ -92,7 +92,7 @@ ds = dist(step); above = shapely.contains_xy(Polygon([(-10.5, -25.3), (-6, -25.8
 pin(above & (ds < .9) & ~road, -10.0)
 pin(~above & (ds > .5) & (ds < 1.5) & (GX > -11) & (GX < 3) & ~road, -12.6)
 # staré koryto na východě (náčrt uživatele nacrt-v3-2d-stare-koryto.png), suché dno v polovině mezi hladinou a mostem
-OLDZ = (WL - 13.7) / 2
+OLDZ = (WL - 13.7) / 2 - np.clip((40 - GY) / 90, 0, 1)   # k jihu o metr níž
 # souřadnice odečtené z náčrtu nacrt-v4 (14 px = 1 m); na jihu posun o 8 m, řeka v 3D leží jižněji než v podkladu náčrtu
 def px(pts):
     q = np.array(pts, float)
@@ -177,6 +177,12 @@ for _ in range(55):
     A = np.pad(Z, 1, mode='edge')
     Z = Z + soft * ((A[:-2, 1:-1] + A[2:, 1:-1] + A[1:-1, :-2] + A[1:-1, 2:]) / 4 - Z)
 Z = Z + soft * (.35 * noise(16) + .12 * noise(6))
+# propad v místě křížení: nová řeka staré koryto vymlela, víc po proudu (na jihu teče k východu)
+cross = (17., -47.5)
+ax = GX - cross[0]
+ell = np.hypot(ax / np.where(ax > 0, 14, 8), (GY - cross[1]) / 10.5)
+sag = 2.3 * np.clip(1 - ell ** 2, 0, 1) ** 1.3 * np.clip((10 - dc) / 5, 0, 1) * ~(road | inside | wd)
+Z = np.maximum(Z - sag, np.minimum(Z, WL + .45))
 # řeka a slepé rameno: koryto podle vzdálenosti, hladká břehová čára
 rd = dist(LineString(rl))
 Z = np.where(road, Z, np.minimum(Z, np.maximum(WL + (rd - 1.4) * 1.4, WL - 1.8)))
@@ -248,6 +254,7 @@ slope_c = slope
 free = (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
 forest = far | ((GY < -16) & (GX > 5)) | (dc < 16)
 free &= (dc > 1.5) | (rng.uniform(size=SH) < .12)
+free &= sag < .6
 cand = np.argwhere(free & forest)
 for a, b in cand[rng.choice(len(cand), min(1050, len(cand)), replace=False)]:
     c = np.array([X[a], Y[b]]) + rng.uniform(-.3, .3, 2); z = Z[a, b]; r = rng.uniform(.9, 1.6); h = rng.uniform(3, 6)
