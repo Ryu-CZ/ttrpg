@@ -265,18 +265,21 @@ def ribbon(group, name, kind, line, w, z, thick=.3):
 keep = lambda l: l[np.r_[True, np.linalg.norm(np.diff(l, axis=0), axis=1) > 1e-3]]
 ribbon('Krajina', 'Cesta k bráně', 'cesta', way[:iB + 1], width[:iB + 1], zway[:iB + 1] + .12)
 br = way[iB:][way[iB:, 1] >= -51.6]
-ribbon('Most', 'Mostovka', 'dřevo', br, 3.6, -13.55)
-ribbon('Krajina', 'Cesta na Voskovice', 'cesta', np.array(south.segmentize(.5).coords), 3.2, -13.55)
+ribbon('Most', 'Mostovka', 'dřevo', br, 3.0, -13.55)
+sl = np.array(south.segmentize(.5).coords)
+# výhybna před mostem na straně Voskovic: most a obrat jsou jednopruhové
+sd = np.r_[0, np.cumsum(np.linalg.norm(np.diff(sl, axis=0), axis=1))]
+ribbon('Krajina', 'Cesta na Voskovice', 'cesta', sl, np.interp(sd, [0, 4, 6, 12, 14], [2.6, 2.6, 4.5, 4.5, 2.6]), -13.55)
 up_road = np.array(LineString([P['G'], (26, 5), (28, 20), (24, 32), (16, 36)]).segmentize(.5).coords)
-ribbon('Krajina', 'Cesta předhradím', 'cesta', up_road, 3.2, -5.9 + 5 * np.clip((up_road[:, 1] + 10) / 42, 0, 1))
+ribbon('Krajina', 'Cesta předhradím', 'cesta', up_road, 2.6, -5.9 + 5 * np.clip((up_road[:, 1] + 10) / 42, 0, 1))
 def box(group, name, kind, a0, a1, b0, b1, z0, z1):
     p = Parts()
     p.put([[x, y, z] for z in (z0, z1) for x, y in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], CUBE)
     p.save(group, name, kind)
 bx = br[:, 0].mean()
 for k, y in enumerate((-44.6, -50.4)):
-    box('Most', f'Pilíř {k+1}', 'zdivo', bx - 2, bx + 2, y - .7, y + .7, WL - 1.8, -13.65)
-for k, side in enumerate((-1.9, 1.7)):
+    box('Most', f'Pilíř {k+1}', 'zdivo', bx - 1.7, bx + 1.7, y - .7, y + .7, WL - 1.8, -13.65)
+for k, side in enumerate((-1.6, 1.4)):
     box('Most', f'Zábradlí {k+1}', 'dřevo', bx + side, bx + side + .2, -51.5, -43.4, -13.6, -12.7)
 t = np.gradient(way, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; n = np.c_[-t[:, 1], t[:, 0]]
 def wall(name, line, z0, z1):
@@ -293,6 +296,7 @@ if np.linalg.norm(side - turn_c, axis=1).mean() < np.linalg.norm(way[k] - n[k] *
 wall('Zídka obratu', side, zway[k] - 1.2, zway[k] + .9)
 steps = np.array(step.segmentize(.5).coords)
 wall('Opěrná zídka mezi rameny', steps, np.full(len(steps), -12.8), np.full(len(steps), -9.7))
+np.savez_compressed(HERE / '.cache/teren.npz', X=X, Y=Y, Z=Z)
 # les: kužely mimo cestu a vodu
 slope_c = slope
 free = (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
