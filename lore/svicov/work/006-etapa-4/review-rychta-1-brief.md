@@ -1,4 +1,0 @@
-Reviewer: kolo 1, nic neopravuj, nečti úvahy buildera
-
-# Přejmenování Přijímna → Rychta (v3, texty) — revize, kolo 1
-Zadání `build-brief-rychta.md`, rozhodnutí `build/answer-rychta.md`, výsledek `build/result-rychta.md` (čti až po vlastním měření). Ověř z JSON proti commitu `7717a04`: v3 má stejný počet prvků; změnily se jen `text`/`originalText` pěti popisků a `width` tří (`leg-etapa3-t`, `x-titul`, `y-titul`); id, pořadí, geometrie beze změny; ve viditelných textech v3 a v4 nezůstalo „Přijímn“; skloňování správné („v Rychtě“); v1, v2 a jejich kopie bajtově shodné s HEAD; sha256 v3/v4 + PNG sedí s `result-rychta.md` a README; v4 bez nechtěné změny. Vyrenderuj výřezy změněných popisků (legenda, x-titul, y-titul, e3-popisek) a zkontroluj překryvy. Výstup `review-rychta-1.md`. Zpráva: herdr agent prompt master 'reviewer: review-rychta-1 hotová, <počet>'.

@@ -1,9 +1,0 @@
-pruh (bez osmibokeho driku) m2 14.53 | delka podel u m 2.57
-prekryv s drikem 0.0 | s obrysem patra 0.0
-z toho nad zdivem hradby (MAIN) 2.23 | nad dvorni zdi v 53.. 0.98 | nad vnitrkem salu 11.32
-pod telesem nadstavby (podlaha +8,3; pricny rozmer = predpoklad 4b) 2.65 | pod jejim presahem strechy 5.51
-pod podestou (lavkou) +8,30..+8,45 0.65 | u 15.36 .. 21.4 v 7.75 .. 15.25
-zbyva mimo teleso nadstavby 11.87
-leg-pult [-200.0, 691.5, -178.0, 691.5] protina []
-leg-pult-t [-172.0, 687.0, 8.9, 695.8] protina []
-m-meritko [-200.0, 775.0, -116.7, 775.0]

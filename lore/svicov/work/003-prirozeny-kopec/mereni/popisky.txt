@@ -1,7 +1,0 @@
-## v1: 25 popisků, vrstevnice protíná v 001 1, nyní 1
-  stáje                                               001:  1 čar   nyní:  1 čar   (xBOTIFbaTfk_XRhvMMqM4)
-## v2: 79 popisků, vrstevnice protíná v 001 4, nyní 2
-  knihovna (etapa 2) / přízemí klenuté, / sál v patř  001:  1 čar   nyní:  1 čar   (e2-knihovna-t)
-  stáje                                               001:  1 čar   nyní:  1 čar   (xBOTIFbaTfk_XRhvMMqM4)
-  dřevěné schody / k ochozu a věži / (etapa 1)        001:  1 čar   nyní:  0 čar   (e1-schody-t)
-  prevét / z ochozu / (etapa 1)                       001:  6 čar   nyní:  0 čar   (e1-prevet-t)

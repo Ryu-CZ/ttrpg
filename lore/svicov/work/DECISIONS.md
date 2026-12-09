@@ -344,3 +344,4 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - Uživatel souhlasil s přenosem do hlavního modelu; hotovo jako varianta 017 (výchozí v `make.sh`), na větvi `kopec-40m`.
 - Kánon výšek se řídí modelem 017: nádvoří asi 19 m nad řekou (ruší 90 m ze 7. 12.). Studna zůstává asi 90 m hluboká. Otevřené: jeskyně vůči hladině.
 - 10. 12.: uživatel upozornil na chybějící zeď západně od hlavní brány k patě hradby jádra; v 017 obnovena (koruna asi −2 m, výška je návrh).
+- 10. 12.: úklid repa na přání uživatele (stav před ním v git tagu `pred-uklidem`).

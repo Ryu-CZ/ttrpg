@@ -1,2 +1,0 @@
-dd2b4d55f35b74c822cac054165eddf616fe7380ed40675baf8967831e049c80  work/009-rozlozeni-nahledu/build/po.excalidraw
-dd2b4d55f35b74c822cac054165eddf616fe7380ed40675baf8967831e049c80  work/009-rozlozeni-nahledu/build/po-opakovani.excalidraw

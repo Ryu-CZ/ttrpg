@@ -17,7 +17,7 @@ from vysky import KOTY
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'model3d/.cache'
 GEN = ROOT / 'maps/nastroje'
-TERRAIN = ROOT / 'work/008-teren-sever/build/teren-s.excalidraw'
+TERRAIN = ROOT / 'model3d/data/teren-s.excalidraw'
 terrain = json.loads(TERRAIN.read_text())
 os.chdir(GEN)
 os.environ['ETAPY'] = str(GEN / 'etapa4.py')
@@ -36,7 +36,7 @@ def h(k):
 U = src('UNIT_M')
 ref = terrain['svicov_hill']['z_ref']
 south = terrain['svicov_south']
-field = np.load(ROOT / 'work/008-teren-sever/build/mrizka-008.npy')
+field = np.load(ROOT / 'model3d/data/mrizka-008.npy')
 assert field.shape == (481, 331)
 # Mřížka 008 je terén 007 se severní korekcí (stejná jako v4).
 x0, y0, step = -230, -460, 2
@@ -317,42 +317,9 @@ def save(panels=None):
         (xyz(*src('_along')(shopline.interpolate(t,normalized=True).coords[0],normal,12),z),
          [-normal[0],normal[1],0],3.0) for t,z in ((.1,4.4),(.17,4.48),(.22,4.35))]
     (CACHE/'scena.json').write_text(json.dumps(dict(meshes=meshes, checks=checks, failed=bool(failed),
-                                                   panels=panels or {}, anchors=below,
-                                                   krajina=globals().get('krajina'),
-                                                   rohy=globals().get('corner_levels',[])), separators=(',',':')))
+                                                   panels=panels or {}, anchors=below), separators=(',',':')))
 
 if __name__ == '__main__':
     exec(Path('prekryvy.py').read_text())
-    from kamery import CORNERS_XY
-    corner_levels=[ground(x/U,-y/U) for x,y in CORNERS_XY]
-    terrain=os.environ.get('SVICOV_TEREN')
-    if terrain in ('014','014b','015'):
-        from copy import deepcopy
-        rock_revision=terrain in ('014b','015')
-        cesta_015=terrain=='015'
-        reference={}
-        if rock_revision:
-            original_meshes=meshes
-            meshes=deepcopy(meshes)  # solid()/add() používají tentýž globální seznam.
-            base=dict(globals(), checks=[], rock_revision=False, cesta_015=False, reference_only=True)
-            try:
-                exec(Path('krajina.py').read_text(), base)
-                reference={m[1]:m for m in meshes if base['protected'](m)}
-                reference_beds=base['foundation_edges']
-                reference_ground=base['Z']
-                if cesta_015:
-                    meshes=deepcopy(original_meshes)
-                    prev=dict(globals(), checks=[], cesta_015=False, reference_only=True)
-                    exec(Path('krajina.py').read_text(), prev)
-                    predchozi_teren=prev['Z']
-                    del prev
-            finally:
-                meshes=original_meshes
-            del base
-        env=dict(globals(), reference_only=False)
-        exec(Path('krajina.py').read_text(), env)
-        ground, krajina, failed = env['ground'], env['krajina'], env['failed']
-        panels = {}
     save(panels)
-    if terrain=='017':
-        runpy.run_path(str(ROOT/'model3d/teren_017.py'))
+    runpy.run_path(str(ROOT/'model3d/teren_017.py'))

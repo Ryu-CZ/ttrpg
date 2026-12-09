@@ -6,7 +6,7 @@ import numpy as np
 def _e4d_draw():
     # 008 dodává přesnou dlaždici severní opravy; vně ní platí mřížka 007b.
     grid = np.load(Path(os.environ["ETAPY"]).resolve().parents[2] /
-                   "work/007-hradby-teren/build/mrizka-b-po.npy")
+                   "maps/nastroje/data/mrizka-b-po.npy")
     north = HILL.get("north_ground")
     if north:
         nx, ny, nd, ng = north

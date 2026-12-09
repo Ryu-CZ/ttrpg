@@ -1,3 +1,0 @@
-maps/svicov-plan-v4-etapa4.excalidraw: OK
-maps/svicov-plan-v4-etapa4-nahled-dark.png: OK
-maps/svicov-plan-v4-etapa4-nahled.png: OK

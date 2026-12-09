@@ -1,7 +1,0 @@
-Dvojí generování SHA-256: 395006bb6e349d04aafd888dda39bde27e92d8c9c5924166fbba03b0033f64b3
-7128 unikátních ID, přísně vzestupné indexy; 23 rámů 010 a mezery shodné.
-21 změn pouze uvnitř čtyř dotčených náhledů; textové boxy bez průniků.
-F: hrana +7.728, hrot okna +7.90 m.
-F: hrana krytí neprochází okny ani vyznačenými překážkami.
-H: hrana krytí neprochází okny ani vyznačenými překážkami.
-Hotovo: dva náhledy RS=0.6, šestnáct výřezů RS=1.2.

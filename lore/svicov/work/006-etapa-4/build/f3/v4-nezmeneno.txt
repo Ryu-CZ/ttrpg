@@ -1,3 +1,0 @@
-3b057f0f95ed7ef383050f2315ad6fe9aa08a016517c87e94120a9dd3c22ca94  maps/svicov-plan-v4-etapa4.excalidraw
-d2d65b6f895eba1184dd02b0882c7a50e3a5ccd4ab5e12509961f221cbc3070a  maps/svicov-plan-v4-etapa4-nahled-dark.png
-8264db24ae3f6ffcddb9d5ab70cc39e05f26075e145ccadebdb9738431474d13  maps/svicov-plan-v4-etapa4-nahled.png

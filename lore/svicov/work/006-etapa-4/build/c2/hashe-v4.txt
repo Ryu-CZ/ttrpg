@@ -1,6 +1,0 @@
-samotné c2, dva běhy:
-14dd9663e9bf63db34794f5cbf76c79eb8c970cc0fa8b37660017adc7e615a1e  t1.excalidraw
-14dd9663e9bf63db34794f5cbf76c79eb8c970cc0fa8b37660017adc7e615a1e  t2.excalidraw
-společně s c1, dva běhy:
-cd86d7de8da9da478aba00dc3f83573ad95b6bb8e2a3025c5c46114cf22e3560  s1.excalidraw (c1 modul mezitím změněn, tři běhy shodné)
-cd86d7de8da9da478aba00dc3f83573ad95b6bb8e2a3025c5c46114cf22e3560  s2.excalidraw

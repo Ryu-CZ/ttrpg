@@ -1,2 +1,0 @@
-# Odpověď mastera k SV (2026-12-03)
-Hlubší vybrání (rozevřená špaleta) SV otvoru **schvaluji**, pokud: (a) vybrání leží jen ve zdi strážnice T1 nad korunou (ne pod +7,0 a ne v hradbě), (b) zbývá aspoň 0,3 m zdiva na vnější straně otvoru (střílna se zužuje ven), (c) vnitřní šířka vybrání ≤ 1,2 m. Pokud i tak zhoršení > 0,5 m, **přijímám výjimku pro SV** (zapiš číslo a příčinu do result a do poznámky v legendě T1). Nezastavuj se; dokonči výkres a ohlas: 'builder: d2 finální'.

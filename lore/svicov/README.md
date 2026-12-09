@@ -20,20 +20,13 @@ Autorský svět pro české D&D dobrodružství, volně inspirovaný Candlekeepe
 |---|---|
 | `sources/` | Původní podklady od uživatele. `background-kvil.pdf` je autoritativní pro Kvilův původ a nemění se. |
 | `images/` | Výtvarné studie (panoráma). Nejsou to stavební plány. |
-| `maps/` | Plány Svícova v Excalidraw. Klíčové verze `svicov-plan-vN-….excalidraw` s náhledem `-nahled.png` se nepřepisují; zpětně se do nich doplňují jen doladěné věci z dřívějších etap (původní stav zůstává v git tagu). Pracovní náčrt `svicov-tom-plan.excalidraw`, čistopis `svicov-tom-plan-teren.excalidraw`. |
-| `maps/navrhy/` | Rozpracované návrhy a varianty. |
+| `maps/` | Plán Svícova v Excalidraw (v4) s náhledem, pracovní náčrt `svicov-tom-plan.excalidraw` a čistopis `svicov-tom-plan-teren.excalidraw`. |
 | `maps/nastroje/` | Generátor plánu (Python). Spuštění a popis v `maps/nastroje/README.md`. |
 | `reference/sovinec/` | Půdorysy Sovince a naše převedené náčrty a srovnání. |
 | `reference/goticke/` | Plány, články a fotky gotických staveb. Zdroje a licence v `ZDROJE.md` a `foto/FOTKY.md`. |
 
-## Klíčové verze plánu
+## Verze plánu
 
-| Git tag | Soubor | Datum |
-|---|---|---|
-| `svicov-plan-v1` | `maps/svicov-plan-v1-jadro.excalidraw` | 29. 11. 2026 |
-| `svicov-plan-v2` | `maps/svicov-plan-v2-etapa1-2.excalidraw` | 30. 11. 2026 |
-| `svicov-plan-v3` | sloučeno do v2, soubor odstraněn | 30. 11. 2026 |
-
-Tagy v1 a v2 ukazují původní podobu. Od tagu v3 jsou v1 a v2 zpětně doplněné o věci ze své etapy (věž B, studna, brány, cesta, terén s řekou, most a směrovka Voskovice; ve v2 i schody a ochoz ke dveřím věže, rumpál a prevét). Tag v3 obsahuje v2 s výřezem věže. Uživatel v3 30. 11. 2026 sloučil do v2, výřez věže je teď ve v2. Popis v `maps/nastroje/README.md`.
+Aktuální je `maps/svicov-plan-v4-etapa4.excalidraw`, 3D model v `model3d/`. Starší verze plánu jsou v git tazích `svicov-plan-v1`, `v2`, `v3`; stav před úklidem repa (10. 12. 2026) v tagu `pred-uklidem`. Rešerše se zdroji jsou v `reference/reserse/`.
 
 Dokumenty rozlišují schválený kánon a pracovní návrhy. Pozdější výslovně schválené změny v textových souborech mají přednost před PDF, kromě Kvilova původu.
