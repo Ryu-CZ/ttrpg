@@ -159,6 +159,11 @@ if SOUTH:
                   'xBOTIFbaTfk_XRhvMMqM4': {'x': 233.2, 'y': 26.12}}      # fix 2: "stáje" off a contour
     _b = TM['bridge']
     DECK_POLY = rect(_b['x'] - _b['half'], _b['y0'], _b['x'] + _b['half'], _b['y1'])
+    _gw = Polygon(TM.get('garden_wall', [(0, 0)] * 4))           # podpěrné zdivo zahrady; před prvním sestavením modelu chybí
+    if _gw.area:
+        _vis = _gw.difference(unary_union([FOOTPRINT, MAIN]).buffer(.1))   # konce zdi končí u hradby jádra
+        for k, q in enumerate(getattr(_vis, 'geoms', [_vis])):
+            if q.area > 3: L(f'e-zahradni-zed-{k}', list(q.exterior.coords), sw=1.4, closed=True)
     for k, p_ in enumerate(TM['banks']): L(f"e-reka-m{k}", p_, sw=2.0, color=WATER)
     for k, p_ in enumerate(TM['road']): L(f"e-cesta-vnejsi-{k}", p_, sw=1.0, color="#2f9e44")
     _bridge("e0-most", (_b['x'], _b['y0']), (_b['x'], _b['y1']), _b['half'], 5.0)
@@ -169,7 +174,7 @@ if SOUTH:
                        ("e-koryto-t", 288, -112, "staré\nkoryto", 6, INK)])
     _gaps = [rect(x_ - 1, y_ - 0.5, x_ + len(s_) * fs_ * 0.6 + 1, y_ + fs_ * 1.25 + 0.5)
              for id_, x_, y_, s_, fs_, _ in EXTRA_TEXT if id_ in ("e-reka-t", "e-tok-t", "e0-most-t", "e-koryto-t")]
-    FOOTPRINT = unary_union([FOOTPRINT, DECK_POLY] + _gaps)   # no contours through the deck and the labels
+    FOOTPRINT = unary_union([FOOTPRINT, DECK_POLY, _gw] + _gaps)   # no contours through the deck and the labels
 
 # ---------- wild mountain stream (bystrina) in the gorge below the west cliff ----------
 elif RIVER:

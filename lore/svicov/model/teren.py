@@ -224,6 +224,19 @@ gateway = [P['G'], (26, 5), (28, 20), (28.1, 23.7), (25.6, 26.8), (21.9, 29.2), 
 road_z = lambda y: -5.9 + 5 * np.clip((y + 10) / 42, 0, 1)
 gd = dist(LineString(gateway[2:]))
 Z = np.where(gd < 1.5, road_z(GY) - .12, Z)
+# opěrná a hradební zídka podél cesty předhradím: uvnitř terén v úrovni cesty, venku k východu padá
+rv = np.vstack([np.array(vs)[:, :2] for g, n, k, vs, fs in M if n.startswith('Opěrná zeď předhradí')])
+ys = np.arange(np.floor(rv[:, 1].min()), rv[:, 1].max() + 1)
+xo = np.array([rv[np.abs(rv[:, 1] - y) < 1.5, 0].max() for y in ys])         # vnější líc zdi
+d_out = GX - np.interp(GY, ys, xo)
+taper = np.clip((GY - ys[0]) / 3, 0, 1) * np.clip((ys[-1] + 1 - GY) / 2, 0, 1)
+band = (GY > ys[0]) & (GY < ys[-1] + 1)
+Z = np.where(band & (d_out > .3) & (d_out < 7), np.minimum(Z, road_z(GY) - taper * (2.6 + .5 * d_out)), Z)
+Z = np.where(band & (d_out <= .3) & (d_out > -2.5), road_z(GY) - .15, Z)
+# hradní zahrada: skalní výběžek východně od jádra téměř v rovině horního nádvoří (obrys z náčrtu, 1 j. = 0,12 m)
+garden = Polygon([(x * .12, -y * .12) for x, y in [(140, -58), (147, -53), (199, -137), (185, -194), (181, -197), (139, -61)]])
+garden = unary_union([garden, garden.buffer(.6), Polygon([(15.8, 6.5), (17.6, 6.4), (22.2, 23.3), (20.4, 23.6)])]).buffer(.3)
+Z = np.where(shapely.contains_xy(garden, XY).reshape(SH), -.4, Z)
 # skalní reliéf: na strmých stěnách posun do stran (svislý šum tam není vidět)
 amp = np.where(dc < 14, .25, 1) * np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5) * (gd > 2.5)
 ox = amp * (1.1 * noise(9) + .55 * noise(3.5)); oy = amp * (.7 * noise(8) + .4 * noise(3))
@@ -234,6 +247,8 @@ sl = ((slope[:-1, :-1] + slope[1:, 1:]) / 2).ravel()
 sand = ((shoal | inbay | (da < 1.9)) & (Z < WL + .45) & (Z > WL - .3))[:-1, :-1].ravel()
 bank = ((dc < 11) & (db > 5))[:-1, :-1].ravel()
 rock = (sl > np.where(bank, 1.15, .85)) & ~sand
+zq = np.stack([Z[:-1, :-1], Z[1:, :-1], Z[1:, 1:], Z[:-1, 1:]])                    # skalní stupeň pod zahradou
+rock |= shapely.contains_xy(garden.buffer(1.5), XY).reshape(SH)[:-1, :-1].ravel() & (np.ptp(zq, axis=0) > .8).ravel()
 # terén jako jedno uzavřené těleso: plocha, boky a podešev
 nx, ny = SH
 rim = np.r_[idx[:, 0], idx[-1, 1:], idx[-2::-1, -1], idx[0, -2:0:-1]]
@@ -282,6 +297,20 @@ def box(group, name, kind, a0, a1, b0, b1, z0, z1):
     p = Parts()
     p.put([[x, y, z] for z in (z0, z1) for x, y in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], CUBE)
     p.save(group, name, kind)
+# podpěrné zdivo zahrady: škarpovaná zeď kolem skalního stupně, předprseň 0,9 m nad zahradou, tři opěráky
+gw = np.array([(17.7, 5.5), (18.6, 5.8), (25.0, 16.2), (23.1, 23.9), (21.4, 24.4)])
+def slab(parts, p, q, z0, z1, t_in, t_out0, t_out1):
+    d = (q - p) / np.linalg.norm(q - p); n_ = np.array([d[1], -d[0]])           # ven od zahrady
+    parts.put([[*(p - n_ * t_in), z0], [*(q - n_ * t_in), z0], [*(q + n_ * t_out0), z0], [*(p + n_ * t_out0), z0],
+               [*(p - n_ * t_in), z1], [*(q - n_ * t_in), z1], [*(q + n_ * t_out1), z1], [*(p + n_ * t_out1), z1]], CUBE)
+gp = Parts()
+for p, q in zip(gw[:-1], gw[1:]):
+    d = (q - p) / np.linalg.norm(q - p); low = road_z((p[1] + q[1]) / 2) - 1.2
+    slab(gp, p - d * .25, q + d * .25, low, .5, .5, 1.0, .35)
+for p, q, t in ((gw[1], gw[2], .3), (gw[1], gw[2], .72), (gw[2], gw[3], .5)):
+    d = (q - p) / np.linalg.norm(q - p); c = p + (q - p) * t
+    slab(gp, c - d * .5, c + d * .5, road_z(c[1]) - 1.2, -.8, 0, 1.7, .55)
+gp.save('Hradby', 'Zahradní opěrná zeď', 'zdivo')
 bx = br[:, 0].mean()
 for k, y in enumerate((-44.6, -50.4)):
     box('Most', f'Pilíř {k+1}', 'zdivo', bx - 1.7, bx + 1.7, y - .7, y + .7, WL - 1.8, -13.65)
@@ -344,6 +373,10 @@ for g, nm, kd, vs, fs in M:
     a[founded, 2] = new_h(q[founded]) + np.minimum(gap[founded], -.05)
     # zeď od hlavní brány k hradbě jádra (plán v4); koruna v úrovni podlahy bytu strážce
     if nm.startswith('Nízká zeď k bráně'): a[~founded, 2] = -2.1
+    if nm.startswith('Opěrná zeď předhradí'):          # předprseň 1,2 m nad cestou, pata hluboko pod vnějším terénem
+        top = {}
+        for x, y, z in a: top[(round(x, 2), round(y, 2))] = max(z, top.get((round(x, 2), round(y, 2)), -99))
+        for p_ in a: p_[2] = road_z(p_[1]) + 1.2 if p_[2] >= top[(round(p_[0], 2), round(p_[1], 2))] - .01 else road_z(p_[1]) - 4.8
     add(g, nm, kd, a, fs)
 for g, nm, kd, v, f in out:
     if g != 'Krajina':

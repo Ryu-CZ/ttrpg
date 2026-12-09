@@ -43,7 +43,9 @@ deck = outline(('Mostovka',))
 road = road.buffer(4).buffer(-8).buffer(4)      # bez zoubků v lomech
 edges = road.difference(deck).boundary
 bx0, by0, bx1, by1 = deck.bounds
+garden = outline(('Zahradní opěrná zeď',))
 out = {
+    'garden_wall': [[round(a, 2), round(b, 2)] for a, b in garden.simplify(.5).exterior.coords],
     'contours': [[h, p] for h in range(-30, 15) if h != WL for p in contour(h)],
     'banks': contour(WL),
     'road': clip(edges, .3),
