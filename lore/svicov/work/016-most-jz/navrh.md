@@ -1,60 +1,56 @@
-# 016 · Most na JZ pod věží: návrh trasy (designer, 9. 12. 2026)
+# 016 v2 · Most na JZ a cesta k vnější bráně (návrh, čeká na rozhodnutí)
 
-Souřadnice modelu v m: X míří na východ, Y na sever, výšky se vztahují k nádvoří. Terén je 014b (`krajina.py` před `cesta_015.py`), pro okolí brány terén 015. Obrázek: `trasa.png` (půdorys a podélný profil).
-## Rozpor a úleva
-- **S jedním obratem se trasa nevejde.** Ověřeno výpočtem po vrstevnicích (nulová čára), ne odhadem.
-- Převýšení od mostu k bráně je asi 67–73 m. Při sklonu 16 % to dá cestu dlouhou 420–460 m.
-- Jižní bok kužele má sklon asi 55 % a je široký jen 110–130 m (od x ≈ −5 do x ≈ 110), nahoře pod bránou jen asi 70 m.
-- Při jednom obratu leží obrat nejvýš na terase u x ≈ 110 ve výšce −54. Horní rameno odtud k bráně měří asi 120 m a nastoupá tedy jen asi 20 m, chybí asi 22 m.
-- Jinde se jeden obrat vejde jen dvěma způsoby:
-  - Ramena by vedla po západním srázu a obrat by byl na SZ, asi 160 m severně od věže. To porušuje „po jižním boku“ a obrat by na srázu potřeboval zeď vysokou ~14 m.
-  - Nebo by se musel uměle zvýšit východní hřbet o 16–25 m.
-- **Uživatel 9. 12. dovolil zvednout most nebo přidat serpentiny.** Použity jsou obě úlevy:
-  - Mostovka −74 místo −80 až −83. Je asi 15 m nad hladinou (≈ −89); úleva 6–9 m.
-  - **3 obraty místo 1.** Jde o nejmenší počet, se kterým se trasa vejde na jižní bok s náspem do 6 m. Při 2 obratech by poslední rameno muselo mít asi 70 %.
-- Ostatní meze platí: sklon 16 %, žádná smyčka ani křížení, násyp nejvýš ~6 m, jádro hradu, nádvoří a řeka beze změny.
+Nahrazuje v1 (most −74, 3 obraty, 526 m), která stála na špatném terénu (review-0, bod 1). Souřadnice modelu v m: X na východ, Y na sever, výšky vůči nádvoří.
 
-## Trasa (lomové body; výšky jsou nivelety)
-| Úsek | Body (x, y) → výška | Délka | Sklon |
-|---|---|---|---|
-| Most | (−86,−66) −74 → (−16,−68) −74 | 70 m | 0 |
-| R1 na V, spodní lavice pod věží | (−16,−68) −74 · (10,−80) −69,4 · (50,−97) −62,4 · (90,−96) −56,0 · (106,−88) −53,1 | 130 m | 16 % |
-| O1 (terasa JV) | střed ≈ (108,−81), r 7 | 22 m | 5 % |
-| R2 na Z | (104,−74) −52,0 · (80,−69) −48,0 · (40,−55) −41,2 · (12,−47) −36,5 · (−4,−42) −33,8 | 113 m | 16 % |
-| O2 (skalní roh JZ pod věží) | střed ≈ (−9,−36), r 7 | 22 m | 5 % |
-| R3 na V, horní lavice pod věží | (−8,−30) −32,7 · (20,−36) −28,1 · (45,−34) −24,1 · (65,−30) −20,8 · (74,−26) −19,2 | 84 m | 16 % |
-| O3 (výběžek V pod předhradím) | střed ≈ (75,−19), r 7 | 22 m | 5 % |
-| R4 na Z podél předhradí | (70,−13) −18,1 · (50,−15) −14,9 · (35,−18) −12,4 · F (17,9,−24,0) −9,5 | 54 m | 16 % |
-| Osa brány na SSV | F → GM (23,8,−6,9) −7,00 | 18 m | 14 % |
+## Terén a nástroje (ve složce)
+- `teren_paprsek.py`: svislé paprsky na síť „Skalní ostroh a údolí“ z exportu `--teren=014b` beze změn, rastr 1 m. Kontrolní body reviewera sedí na 0,1 m: (106,−88) −77,6, (90,−96) −73,9, (100,−73) −70,4, (53,−15) −33,3, (−86,−66) −78,0.
+- `hledani_trasy.py`: Dijkstra po síti 3 m (sklon ≤ 17,7 %, násyp, výkop, voda, zákaz jádra a předhradí). Výsledky jsou ve `varianty/A–D.json`, souhrn dává `souhrn_variant.py`.
+- `trasa_016.py`: vyhlazená osa A (přímky a oblouky), niveleta a všechna měření níže. Výpis je ve `varianty/A_osa.txt`, body v `trasa-body.json`.
+- `kresba_016.py`: `trasa.png`, tj. půdorys na stínovaném terénu 014b a profil A s terénem na ose i na hranách lavice ±2 m.
 
-- **Celkem 526 m** včetně mostu, převýšení 67,0 m. Z toho ramena měří 380 m.
-- Ohyb v bodě F má asi 110° a není to vratný oblouk; r ≥ 8 m.
-- Nejmenší odstup sousedních ramen je 11–21 m. Svah mezi rameny má 27–49°. Mezi R3 a R4 je skalní stupeň asi 19 m na 11 m (60°): tesaná stěna, ne násyp.
+## Proč se to nevejde do „jeden obrat, násyp ≤ 6 m“
+- Z mostovky −78 k prahu −7,00 se stoupá 71 m. Při 17 % je potřeba aspoň 420 m cesty, ale most a brána jsou od sebe 65 m a brána hledí na JJZ.
+- Cesta tedy musí odejít na východ a vrátit se. Bez obratu by to šlo jen smyčkou, kterou 9. 12. zakazuje.
+- Vyšší most obrat neušetří: varianta D s mostovkou −70 má stále dva.
 
-## Zemní práce (výpočet podle terénu 014b, mřížka ≈ 1 m)
-- **Tesání:**
-  - Předmostí: opěra je zaříznutá do skály, výkop asi 10 m.
-  - R1 v místech (10,−80) až (50,−97): výkop až 15 m. Jsou to skalní lavice, osa leží 2–5 m za hranou.
-  - R3 u O2 a pod věží: výkop až 10,5 m.
-- **Přisypání:**
-  - R1 u (90,−96): násyp do 6,3 m. Builder osu posune o 2–3 m do svahu, aby násyp nepřesáhl 6 m.
-  - R2 do 6,2 m, se stejnou opravou.
-  - R4 a osa brány: 5,1 m, jako opěrná zeď předhradí (015 měla 3,9 m).
-- **Řeka a údolí:** beze změny, osa i hladina zůstávají jako v `krajina.py`.
-- **Západní břeh:** stoupá k výšce −74 u x ≈ −88, takže most na západě nasedne na terén bez náspu. Napojení cesty od Voskovic leží mimo zadání.
-- **Starý JV most a cesta 015 zanikají** (rozhodnutí 005). Násypy 015 na JV se vrátí na terén 014b.
+## Varianty (čísla z rastru 014b)
+| | Mostovka, most | Obratů | Osa | Násyp max | Výkop max | Úleva |
+|---|---|---|---|---|---|---|
+| **A** | −78; 67 m, 11 m nad vodou | 2 | 445 m | 7,4 / 9,7 hrana (jen rampy u opěry a brány, jinde ≤ 6) | 10,8 / 15,2 | +1 obrat |
+| B | −74; 88 m, 15 m nad vodou | 3 | 414 m* | 5,9 | 6,8 | most +4 m a +2 obraty |
+| C | −78; 59 m | 1 | 388 m* | **17,4**; 135 m úseků nad 6 m | 11,9 | terasy a zdi 6–17 m, tj. přisypání boku |
+| D | −70; 97 m, 19 m nad vodou | 2 | 393 m* | 10,2 | 11,9 | most +8 m, obrat neubude |
 
-## Jak by to lidé stavěli
-- **Most:** kamenný most o 4–5 obloucích, asi 70 m dlouhý, mostovka asi 15 m nad vodou. Je to ODHAD podle běžných gotických mostů, rozměry konkrétního mostu nejsou doložené.
-- **Lavice:** vytesané v místní skále, šířka 3,5–4 m, na vnější straně nízká zídka. Vytěžený kámen jde na most a na opěrné zídky. To je ODHAD; šetří to dovoz kamene.
-- **Obraty:** O1 leží na přirozené terase. O2 leží na skalním rohu, kde se úzký ostroh vytesá a doplní krátkou opěrkou (≤ 3 m). O3 leží na výběžku pod předhradím. V žlabu mezi R2 a R3 u (25,−45) může být dřevěný můstek, je to volitelná varianta.
-- **Obrana:**
-  - R1–R3 jsou pod věží a jižní hradbou, nejvýš 110 m od nich, tedy v dostřelu kuše i luku (ODHAD).
-  - R4 vede těsně pod zdí předhradí.
-  - Útočník má hrad na R1 a R3 po levici (štít), na R2 a R4 po pravici.
+\* Neuhlazeno ze sítě 3 m (±1,5 m). Terasy C: JV ostroh (15…27, −99…−111), O1 (123…138, −21…−6), stará rampa (93,0)→(45,−45) a místo před F.
+**Doporučuji A:** zemní práce jsou nejmenší, jaké se ještě dají brát jako cesta. Proti 9. 12. má ale o obrat víc, proto potřebuje potvrzení uživatele, jinak C.
 
-## Otevřené pro mastera
-1. Uživatel má potvrdit 3 obraty a mostovku −74. V `DECISIONS.md` je to zatím jen jako vzkaz uživatele uprostřed práce.
-2. Slovo „na východ po lavici pod věží, pak na SV k bráně“ platí pro R3, ale poslední je krátké rameno R4 na západ a ohyb 110°.
-   - Bez R4 by R3 potřebovalo asi 70 % sklonu.
-   - Alternativa: varianta po západním srázu s 1 obratem, ale se zdí ~14 m.
+## Varianta A: vrcholy tečného polygonu
+| Uzel | x, y | r | Změna směru | z na oblouku | Poznámka |
+|---|---|---|---|---|---|
+| E opěra | −18, −78 | – | – | −78,0 | most z W (−85,−78), terén −77,9, nasedá; E terén −81,2 |
+| 1 / 2 | 8, −82 / 42, −117 | 20 / 12 | 37° / 97° | −73,6 / −66,1 | R1 na V podél paty srázu; ohyb na JV ostrohu není obrat |
+| 3 / 4 | 72, −80 / 122, −22 | 25 / 25 | 2° / 41° | −58,6 / −45,8 | R2 na SV |
+| O1 | 122, 30 | 10 | 134° | −40,2 | oblouk 24 m na 8 % |
+| O2 | 4, −82,7 | 6,5 | 136° | −18,0 | oblouk 16 m na 8 %, na plošině smyčky 014 |
+| 7 / F | 5, −58 / 17,88, −23,95 | 12 / – | 18° / 2° | −15,8 / −9,52 | R4 na SSV; z F 18 m na 14 % do GM −7,00 |
+
+| Úsek | s [m] | z | Sklon | Násyp osa / hrana | Výkop osa / hrana |
+|---|---|---|---|---|---|
+| R1 | 0–71 | −78,0 → −66,1 | 16,8 % | 7,4 / 9,7 (s 0–45) | 10,8 / 15,2 (s 45–75) |
+| R2 / O1 | 71–219 / –243 | → −41,3 / −39,3 | 16,7 / 7,9 % | 4,1 / 5,5; 0 | 8,3 / 9,9; 6,9 / 7,2 |
+| R3 / O2 | –366 / –382 | → −18,7 / −17,3 | 16,7 / 8,1 % | 1,0 / 2,6; 2,0 / 2,7 | 6,1 / 6,7; 0 |
+| R4 / brána | –427 / –445 | → −9,52 / −7,00 | 17,1 / 14,0 % | 6,0; 6,8 zděná rampa | 0 |
+
+- Délky: osa 445,4 m (z toho 18 m osa brány) a most 67 m, celkem 512 m. Převýšení po zaoblení vychází 71,00 m.
+- Sklon: nejvýš 17,3 % na 10 m. Úseky nad 16,5 % mají dohromady 385 m a dělí je jen obraty s 8 %.
+- Výkop na vnější hraně lavice je nejvýš 6,8 m. Je to tedy lavice zaříznutá do svahu, ne kaňon.
+- Odstup od zdí: výkop začíná nejblíž 27,8 m od obrysu staveb a osa vede nejblíž 17,6 m od nich (mimo úsek F→GM). Skálu 014b před lícem trasa nemění.
+- O2 leží 9,8 m vodorovně a 56 m výš nad R1. Mezi nimi je přirozený sráz 014b, nic se netesá. R3 běží souběžně se starou rampou 014.
+- Dohled: paprsek z ochozu věže (z 24) a koruny jádra (z 7) na hlavu chodce (z + 1,7) vidí 66 % bodů osy. Kryté úseky jsou s 21–114 (R1 za ostrohem) a s 228–282 (O1). Osa je nejdál 103 m od pozorovatele.
+- Most stojí 82,6 m od středu věže v azimutu 207° (JJZ) a řeku přetíná u (−34,−78).
+
+## Rozpory a otevřené body (pro mastera)
+1. 9. 12. povoluje nejvýš jeden obrat, A má dva. Volbu A, B nebo C musí uživatel zapsat do DECISIONS, do té doby se nestaví.
+2. Znění 005 („na V po lavici pod věží, pak na SV k bráně“) doslova nesplní žádná varianta, protože všechny se vracejí ramenem R3 na JZ. Navrhuji znění upřesnit: „na V a SV po jižním boku, obratem zpět pod věž a na SSV k bráně“.
+3. Stará lože 014 (rampa za O1 a smyčka u předhradí) zůstávají jako tvar terénu. Jejich návrat do svahu je samostatný úkol: `doprava.py` mění i plochu boku (20 % okna o víc než 1 m), takže nejde jen odečíst cestu.
+4. Násyp nad 6 m vzniká jen za východní opěrou a na zděné rampě před branou, kterou vynucuje práh −7,00 nad terénem −14. Pokud má mez 6 m platit bez výjimky, most se prodlouží o 40 m na východ.
