@@ -34,7 +34,7 @@ Rozlišuj pravidla 5e 2014, revizi 2024/2025, starší Forgotten Realms a vlastn
 
 - Každá věc má jedno místo (tabulka v README.md). Do názvů souborů nepatří čísla úkolů ani verzí; verze drží git.
 - Zkoušky, zadání a posudky agentů patří do `work/` (git ho ignoruje). Trvalý výsledek přenes do `kanon/`, `plan/`, `model/` nebo `reference/`.
-- Do gitu jde schválený výsledek. Po schválení sluč pracovní větev do `main`.
+- Do gitu jde schválený výsledek. Pracuje se přímo na `main`.
 - Hráčské výstupy nikdy neobsahují nic z `dm/`.
 - Po změně plánu nebo modelu spusť `model/sestav.sh` a zkontroluj `model/nahledy/kontroly.txt`.
 - Postup práce, kontroly a pomocníci v panelech: skill `svicov-dilna` (`.claude/skills/svicov-dilna/SKILL.md`).

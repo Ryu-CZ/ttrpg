@@ -36,7 +36,7 @@ Po změně terénu: sestav model, vyrob plán, sestav model znovu. Řezy a pohle
 2. **Hrubý náhled.** Nejdřív obrázek nebo tabulka rozměrů, podrobnosti až po souhlasu. Zkoušky patří do `work/`.
 3. **Zapracuj** do zdroje pravdy, ne do pohledu. Změna z dřívější etapy patří do `etapa0.py`, aby se propsala dál.
 4. **Zkontroluj** (níže).
-5. **Zapiš a sluč.** Rozhodnutí do `kanon/rozhodnuti.md`, kánon jen se souhlasem. Commit, push, po schválení i `main`.
+5. **Zapiš a sluč.** Rozhodnutí do `kanon/rozhodnuti.md`, kánon jen se souhlasem. Pracuje se přímo na `main` (uživatel, 10. 12. 2026): `git pull --ff-only`, commit, push. Vedlejší větev jen na riskantní zkoušku.
 6. **Ohlas** krátce česky: co se změnilo, co ještě není v pořádku, nanejvýš jedna otázka.
 
 ## Kontrola před ohlášením
