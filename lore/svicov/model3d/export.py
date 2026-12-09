@@ -354,3 +354,5 @@ if __name__ == '__main__':
         ground, krajina, failed = env['ground'], env['krajina'], env['failed']
         panels = {}
     save(panels)
+    if terrain=='017':
+        runpy.run_path(str(ROOT/'model3d/teren_017.py'))

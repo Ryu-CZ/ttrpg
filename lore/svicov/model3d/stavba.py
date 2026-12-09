@@ -30,6 +30,7 @@ palette = {
     'otvor': (.15, .15, .15, 1)
 }
 land = data.get('krajina')
+m017 = os.environ.get('SVICOV_TEREN') == '017'
 materials = {}
 def material(name,color):
     mat = bpy.data.materials.new(name)
@@ -57,6 +58,12 @@ if vertex_paint:
     vertex_node=nodes.new('ShaderNodeVertexColor')
     vertex_node.layer_name='Povrch'
     paint_material.node_tree.links.new(vertex_node.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+
+if m017:
+    palette.update({'terén':(.40,.52,.25,1), 'voda':(.13,.36,.62,1), 'zdivo':(.90,.87,.80,1), 'střecha':(.50,.22,.15,1),
+                    'cesta':(.66,.54,.34,1), 'dřevo':(.34,.22,.13,1), 'otvor':(.12,.12,.12,1), 'les':(.14,.30,.14,1), 'balvan':(.56,.52,.45,1)})
+    materials = {k:material(k,c) for k,c in palette.items()}
+    paint017 = [materials['terén'], materials['balvan'], material('písek',(.74,.64,.42,1))]
 
 def solid_color(mesh,col):
     layer=mesh.color_attributes.new(name='Povrch',type='BYTE_COLOR',domain='POINT')
@@ -119,6 +126,13 @@ for group, name, kind, vs, fs in data['meshes']:
             mesh.materials.append(materials[kind])
             if vertex_paint:
                 solid_color(mesh,palette[kind])
+    if m017:
+        if kind == 'terén':
+            for mat in paint017:
+                mesh.materials.append(mat)
+            mesh.polygons.foreach_set('material_index', data['barvy017'])
+        else:
+            mesh.materials.append(materials[kind])
     obj = bpy.data.objects.new(name, mesh)
     obj.color = palette[kind]
     collections[group].objects.link(obj)
@@ -161,19 +175,22 @@ sh.light = 'STUDIO'
 sh.studio_light = 'studio.sl'
 sh.show_cavity = True
 sh.cavity_type = 'BOTH' if land else 'SCREEN'
+if m017:
+    sh.shadow_intensity = .3
+    scene.display.light_direction = (.4, -.3, .85)
 if land:
     sh.cavity_ridge_factor = .65
     sh.cavity_valley_factor = .82
     scene.display.matcap_ssao_distance = 1.8
-sh.color_type = 'VERTEX' if vertex_paint else 'MATERIAL' if land else 'OBJECT'
-sh.show_shadows = False
-sh.show_object_outline = not land
+sh.color_type = 'VERTEX' if vertex_paint else 'MATERIAL' if land or m017 else 'OBJECT'
+sh.show_shadows = m017
+sh.show_object_outline = not (land or m017)
 sh.object_outline_color = (.19, .19, .19)
 # World-space cavity zvýrazňovalo pravidelné zuby mřížky na prudkých svazích.
 sh.curvature_ridge_factor = .10
 sh.curvature_valley_factor = .16
 sh.background_type = 'VIEWPORT'
-sh.background_color = (.69,.78,.85) if land else (.91,.91,.91)
+sh.background_color = (.69,.78,.85) if land or m017 else (.91,.91,.91)
 scene.world.color = (.9, .9, .9)
 scene.view_settings.view_transform = 'Standard'
 
@@ -211,6 +228,12 @@ if land:
                    ((-60,-229,365),(78,-65,-43),365),
         'temeno': ((-43,87,46),(8,15,2),None),
     })
+if m017:
+    views.update({'zapad': ((-120,5,15),(0,8,-7),50), 'jih': ((45,-140,55),(6,-45,-14),55), 'vychod': ((135,-45,70),(18,-2,-12),55),
+                  'cesta': ((-48,-68,14),(0,-25,-11),38), 'krajina': ((0,-10.1,260),(0,-10,-10),62)})
+    for name, (pos, at, lens) in list(views.items())[-5:]:
+        views[name] = (pos, at, None)
+    lens017 = {'zapad':50, 'jih':55, 'vychod':55, 'cesta':38, 'krajina':55}
 if os.environ.get('SVICOV_TEREN') == '015':
     views['predhradi'] = ((64,-27,22),(25,9,-2.5),53)
 from kamery import corners, LAND_VIEWS, diagnose
@@ -242,7 +265,7 @@ for screen in bpy.data.screens:
             s.shading.cavity_type = sh.cavity_type
             s.shading.curvature_ridge_factor = sh.curvature_ridge_factor
             s.shading.curvature_valley_factor = sh.curvature_valley_factor
-            s.shading.show_object_outline = not land
+            s.shading.show_object_outline = not (land or m017)
             s.shading.background_type = 'VIEWPORT'
             s.shading.background_color = sh.background_color
 if not args.jen:
@@ -253,7 +276,7 @@ if not args.jen:
     cam.select_set(False)
     glb=Path(model+'.glb').resolve()
     bpy.ops.export_scene.gltf(filepath=str(glb),
-                              use_selection=True, export_materials='EXPORT' if land else 'NONE',
+                              use_selection=True, export_materials='EXPORT' if land or m017 else 'NONE',
                               export_gpu_instances=bool(land))
     if land:
         size=glb.stat().st_size
@@ -271,6 +294,8 @@ for name, view in views.items():
             cam.data.lens=14
         elif name=='most':
             cam.data.lens=17
+        elif m017 and name in lens017:
+            cam.data.lens=lens017[name]
         elif landscape_view and not view[2]:
             cam.data.lens=LAND_VIEWS[name]
         render(name)

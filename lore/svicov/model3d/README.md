@@ -1,9 +1,16 @@
-# Svícov v3D — hmotová studie v4 v krajině V-A (015)
+# Svícov v3D — hmotová studie v4, krajina 017
+
+Výchozí varianta je **017** (`teren_017.py` + `plan_017.json`): cesta od mostu s jedním obratem pod věží, dnešní řeka na západě a jihu (teče od severu), zerodované staré koryto na východě. Výšky vůči nádvoří: vnitřní brána −1 m, hlavní brána −6 m, most −13,7 m, hladina −19 m. Cesta brána–most 85 m, 9 %. Náhledy: [přehled](out/prehled.png), [shora](out/krajina.png), [jih](out/jih.png), [východ](out/vychod.png), [západ](out/zapad.png), [cesta](out/cesta.png). Ostatní krajinné obrázky v `out/` (c1–c10, protisvah, údolí…) patří variantě 015.
+
+Meze 017: jde o hmotovou studii. Obecné kontroly (uzavřené sítě, ukotvení, hrad proti v4) procházejí; sklon, zářezy ani kolize cesty vlastní kontrolu nemají.
+
+## Starší varianta 015
 
 Z kořene repozitáře:
 
 ```sh
-model3d/make.sh                              # 015: BLEND, GLB, přístup bez smyčky a kontroly
+model3d/make.sh                              # 017: BLEND, GLB a kontroly
+model3d/make.sh --teren=015                   # krajina V-A, přístup bez smyčky
 model3d/make.sh --teren=014b --kontrola      # dřívější skalní revize s rampou
 model3d/make.sh --teren=014 --kontrola       # výchozí podoba V-A před úpravou skály
 model3d/make.sh --rychle --jen reka-zapad krajina # poloviční náhledy v .cache/rychle/out

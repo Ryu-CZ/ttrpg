@@ -1,6 +1,6 @@
-Sítě: 312 objektů v 15 kolekcích
+Sítě: 271 objektů v 14 kolekcích
 Manifold (incidence hran): OK
-SHA256 geometrie: 8e0fc1ef2efbd0f74addecbb3936667f57ce54169f2ae75a7158630f23efd21d
+SHA256 geometrie: 729289a99b7625989e8728566d8d48844c6dbcdcce994aa8f3366d93382279c0
 Opěra 1: pata minus terén (hrany v lomech mřížky) max -0.339 m
 Opěra 2: pata minus terén (hrany v lomech mřížky) max -0.276 m
 Příkos od terénu po svislý líc: pata minus terén (hrany v lomech mřížky) max -0.271 m
@@ -125,24 +125,7 @@ OK rovina Pult nad branou – krytina: max odchylka 0.00000 m
 OK výška a sklon krytí A: 6.997 až 7.721 m; max chyba tangenty 0.0000
 OK výška a sklon krytí R1-6: 6.997 až 7.693 m; max chyba tangenty 0.0000
 OK výška a sklon krytí Rychta: 6.997 až 7.434 m; max chyba tangenty 0.0002
-OK výsev lesa: 14184 instancí, min. odstup od říční osy mimo břeh, max. sklon stanoviště 1.314, kořen v povrchu sítě
-OK 015 trasa bez křížení a smyčky: 600.75 m od začátku mostu, z toho 530.66 m příjezd a 35.09 m předhradí; +81,90 m; ostré obraty 143.8° / 149.7°
-OK 015 přístup – max sklon: 16.31 % v (23.76; -7.00), min. 0.38 %; 12–16 % 474.7 m; nad 16 % 0.1 m
-OK 015 předhradí – max sklon: 17.85 % v (26.46; 9.72), min. 13.52 %; 12–16 % 7.0 m; nad 16 % 25.5 m
-OK 015 napojení mostovek a GM: výškový schod nejvýše 0.003 m; padací pole 17.12 %
-OK 015 zemní práce a opěrky: max. lokální výškový zásah vůči novému boku 5.49 m; zdivo nad terénem 3.87 m
-OK 015 chráněné sítě jádra a nádvoří: 205/205 sítí; ΔZ nádvoří 0.000000 m
-OK 015 beze změny v korytech a západním srázu: ΔZ 0.000000 / 0.000000 m; vlastní hrana paty do 1 m vyňata
-OK 015 pata jádra: max. -0.221 m (Přístavek; 4.47; 5.77)
-OK 015 průjezd předhradím: průnik silnice se zdivem 0.0000 m² v půdorysu
-OK 015 vodorovné podlahy předhradí: stáje -5.85 m, čítárna -4.65 m, byt strážce -3.20 m; práh vnější brány -7.00 m
 OK ukotvení: každá hmota dosažitelná z terénu spojením plášťů do 17 mm
 OK paprsky – zadní zeď východního patra: 8 průsečíků
 OK paprsky – spoj zadní zdi a střechy: 173/173 vrcholů s krytinou do 0,13 m
 OK paprsky – stěna pod pultem dílny: 3 průsečíky
-OK kamera reka-zapad: +15.30 m nad terénem, 2/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
-OK kamera udoli-jv: +23.33 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
-OK kamera pred-mostem: +2.63 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
-OK kamera protisvah: +20.73 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
-OK kamera krajina: +496.60 m nad terénem, 5/5 bodů hradu v záběru bez zakrytí terénem; řez terénu 0/1536 paprsků
-OK GLB: 29,120,776 bajtů (limit 30 MB)
