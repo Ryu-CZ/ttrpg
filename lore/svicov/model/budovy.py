@@ -102,6 +102,23 @@ def replace_main(poly):
     global main
     main=poly
     solid('Hradby','Koruna hradeb jádra',main,founded,h('hradba'),direct_ground=True)
+# Zdivo nad průchody vnitřní brány: půlkruhový oblouk, světlá výška 3,2 m nad podlahou -1 (odhad pro naložený vůz).
+for i,(c,nrm,cut) in enumerate(((src('G1'),src('G1N'),src('_c1')),(src('G2'),src('G2N'),src('_c2'))),1):
+    c,nrm=np.array(c),np.array(nrm); t=np.array([-nrm[1],nrm[0]])
+    # hloubka zdi se měří těsně vedle průchodu, samotný otvor je v koruně už vyříznutý
+    h0=max(abs((np.array(q)-c)@nrm) for q in cut.exterior.coords)
+    wall=src('CURTAIN_CROWN').intersection(Polygon([c+t*x/U+nrm*y for x,y in ((-1.2,-h0),(1.2,-h0),(1.2,h0),(-1.2,h0))]))
+    print('brána',i,'plocha zdi vedle průchodu',wall.area)
+    depth=[(np.array(q)-c)@nrm for g in parts(wall) for q in g.exterior.coords]
+    ends=(min(depth),max(depth)); n=24; vs=[]
+    for u in np.linspace(-1.02,1.02,n+1):                      # metry od osy průchodu
+        low=-1+2.2+math.sqrt(max(0,1-u*u))
+        vs+=[(*(c+t*u/U+nrm*v),z) for v in ends for z in (low,h('hradba'))]
+    fs=[[0,1,3,2],[4*n,4*n+2,4*n+3,4*n+1]]
+    for k in range(n):
+        a0,b0=4*k,4*k+4
+        fs+=[[a0+x,b0+x,b0+y,a0+y] for x,y in ((0,1),(1,3),(3,2),(2,0))]
+    add('Hradby',f'Klenba vnitřní brány {i}','zdivo',vs,fs)
 
 lib_wall_patch = main.intersection(urect(1,-21,src('E_GABLE'),12))
 replace_main(main.difference(lib_wall_patch))

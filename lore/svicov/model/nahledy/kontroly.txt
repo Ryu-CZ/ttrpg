@@ -1,6 +1,6 @@
-Sítě: 272 objektů v 14 kolekcích
+Sítě: 274 objektů v 14 kolekcích
 Manifold (incidence hran): OK
-SHA256 geometrie: 7a0ca7101643666d63d8228fd3c35662b269793298e647735d851e55d9c07bf1
+SHA256 geometrie: 033dc9cc925bceab13899d97b2a238021c140bc8cb209e55c4289ae2890e6576
 Opěra 1: pata minus terén (hrany v lomech mřížky) max -0.339 m
 Opěra 2: pata minus terén (hrany v lomech mřížky) max -0.276 m
 Příkos od terénu po svislý líc: pata minus terén (hrany v lomech mřížky) max -0.271 m
@@ -50,10 +50,10 @@ Požární zeď: pata minus terén (hrany v lomech mřížky) max -0.350 m
 Stojka rumpálu l: pata minus terén (hrany v lomech mřížky) max -0.350 m
 Stojka rumpálu p: pata minus terén (hrany v lomech mřížky) max -0.350 m
 Regenerovaný výkres v4: bajtově shodný
-OK neočekávané objekty: 279 sítí
-OK chybějící objekty: 279 sítí
+OK neočekávané objekty: 281 sítí
+OK chybějící objekty: 281 sítí
 OK povinné střechy
-OK půdorys hradby – severovýchodní blok: IoU 0.99168; Δmax 0.0094 m (zdivo-lic-1-0; svědek líce)
+OK půdorys hradby – severovýchodní blok: IoU 0.98275; Δmax 0.0094 m (zdivo-lic-1-0; svědek líce)
 OK půdorys zahradní zeď: IoU 0.99957; Δmax 0.0007 m (zdivo-vstup-lic-0-0; celý obrys)
 OK půdorys opěrná zeď: IoU 0.99829; Δmax 0.0008 m (zdivo-operna-lic-2-0; svědek líce)
 OK půdorys věž – vnitřní líc: IoU 0.91212; Δmax 0.0000 m (zdivo-lic-2-1; svědek líce)

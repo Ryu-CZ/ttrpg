@@ -219,8 +219,13 @@ for g, nm, kd, vs, fs in M:
             foot[sl_] = np.maximum(foot[sl_], z + .1)
 Z = np.where(road | wd, Z, np.maximum(Z, foot))
 gx, gy = np.gradient(Z, H); slope = np.hypot(gx, gy)
+# vnitřní brána: cesta předhradím vede oběma průchody, práh je rovný
+gateway = [P['G'], (26, 5), (28, 20), (28.1, 23.7), (25.6, 26.8), (21.9, 29.2), (18.1, 30.6), (16, 36)]
+road_z = lambda y: -5.9 + 5 * np.clip((y + 10) / 42, 0, 1)
+gd = dist(LineString(gateway[2:]))
+Z = np.where(gd < 1.5, road_z(GY) - .12, Z)
 # skalní reliéf: na strmých stěnách posun do stran (svislý šum tam není vidět)
-amp = np.where(dc < 14, .25, 1) * np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5)
+amp = np.where(dc < 14, .25, 1) * np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5) * (gd > 2.5)
 ox = amp * (1.1 * noise(9) + .55 * noise(3.5)); oy = amp * (.7 * noise(8) + .4 * noise(3))
 V = np.c_[XY + np.c_[ox.ravel(), oy.ravel()], (Z + amp * .6 * noise(4)).ravel()].round(3).tolist()
 idx = np.arange(Z.size).reshape(SH)
@@ -271,8 +276,8 @@ for _ in range(40): sl[1:-1] = (sl[:-2] + sl[1:-1] + sl[2:]) / 3          # zaob
 # výhybna před mostem na straně Voskovic: most a obrat jsou jednopruhové
 sd = np.r_[0, np.cumsum(np.linalg.norm(np.diff(sl, axis=0), axis=1))]
 ribbon('Krajina', 'Cesta na Voskovice', 'cesta', sl, np.interp(sd, [0, 4, 6, 12, 14], [2.6, 2.6, 4.5, 4.5, 2.6]), -13.55)
-up_road = np.array(LineString([P['G'], (26, 5), (28, 20), (24, 32), (16, 36)]).segmentize(.5).coords)
-ribbon('Krajina', 'Cesta předhradím', 'cesta', up_road, 2.6, -5.9 + 5 * np.clip((up_road[:, 1] + 10) / 42, 0, 1))
+up_road = np.array(LineString(gateway).segmentize(.5).coords)
+ribbon('Krajina', 'Cesta předhradím', 'cesta', up_road, 2.6, road_z(up_road[:, 1]))
 def box(group, name, kind, a0, a1, b0, b1, z0, z1):
     p = Parts()
     p.put([[x, y, z] for z in (z0, z1) for x, y in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], CUBE)
