@@ -89,6 +89,17 @@ step = LineString([(-10.5, -25.3), (-6, -25.8), (-1, -26.8), (3, -28.5)])
 ds = dist(step); above = shapely.contains_xy(Polygon([(-10.5, -25.3), (-6, -25.8), (-1, -26.8), (3, -28.5), (3, -15), (-10.5, -15)]), XY).reshape(SH)
 pin(above & (ds < .9) & ~road, -10.0)
 pin(~above & (ds > .5) & (ds < 1.5) & (GX > -11) & (GX < 3) & ~road, -12.6)
+# staré koryto na východě (náčrt uživatele nacrt-v3-2d-stare-koryto.png), suché dno v polovině mezi hladinou a mostem
+OLDZ = (WL - 13.7) / 2
+old_line = LineString([(18, -50), (19, -43), (20.7, -34), (24, -30), (29.7, -26.5), (36, -23.7), (40.7, -20), (44.7, -15.5), (47.5, -10), (48.6, -4),
+                       (48.5, 2), (48.7, 12), (47.5, 18), (44.7, 22.7), (41.8, 27.4), (39, 32), (36.8, 36.3), (33, 43), (28, 52), (22, 62), (14, 80)])
+dc = dist(old_line)
+side_in = shapely.contains_xy(Polygon(np.vstack([np.array(old_line.coords), [[-5, 80], [-5, -50]]])), XY).reshape(SH)
+rim = np.interp(GY, [-48, -38, -26, -12, 5, 40, 75], [-16, -14.5, -12, -8, -4.5, -5, -11])
+free_c = ~road & ~wd & ~inside & ~far
+pin(free_c & side_in & (dc > 9) & (dc < 10), rim)
+pin(free_c & ~side_in & (dc > 9) & (dc < 10), np.minimum(rim + 1.5, -9.5) + .8 * np.sin(GY / 6) + .5 * np.sin(GX / 3.5 + GY / 9))
+pin(free_c & (dc < 2.6), OLDZ + .25 * np.sin(GY / 5))
 # řeka, rameno a mělčina
 da = dist(LineString(arm))
 pin(dr < 1.2, WL - 1.8)
@@ -100,7 +111,7 @@ for it in range(12000):
 # jihovýchodní svah: od cesty plynule k řece
 e = np.maximum(dw - half - .7, 0); t = e / (e + np.maximum(dr - 1.6, 0) + 1e-9)
 slopeZ = zr + (WL + .6 - zr) * t ** 1.15
-w = np.clip((GX + 2) / 8, 0, 1) * np.clip((-10 - GY) / 8, 0, 1) * (~far) * (~wd) * (~inside) * (near <= iB) * (~road) * np.clip((54 - GX) / 8, 0, 1)
+w = np.clip((GX + 2) / 8, 0, 1) * np.clip((-10 - GY) / 8, 0, 1) * (~far) * (~wd) * (~inside) * (near <= iB) * (~road) * np.clip((54 - GX) / 8, 0, 1) * np.clip((dc - 9) / 6, 0, 1)
 Z = Z * (1 - w) + slopeZ * w
 # změkčení hran mimo cestu a jádro
 for _ in range(14):
@@ -116,7 +127,7 @@ def noise(step):
 gx, gy = np.gradient(Z, H); steep = np.clip(np.hypot(gx, gy) - .6, 0, 1)
 Z = Z + np.where(fix, 0, steep * (1.1 * noise(7) + .45 * noise(2.5)))
 # skalky ve vnitřku obratu a na jihovýchodě
-free0 = (dw > half + 1.6) & ~inside & ~wd & ~far & (dr > 3)
+free0 = (dw > half + 1.6) & ~inside & ~wd & ~far & (dr > 3) & (dc > 7)
 for cx, cy, r, hh in ((-6, -29, 2.6, 1.3), (-1.5, -31.5, 1.8, .9), (-9, -22.5, 1.5, .8), (8, -27, 3.5, 1.8), (13, -33, 2.8, 1.6),
                       (6, -37, 3, 1.7), (19, -29, 3.2, 1.5), (23, -39, 4, 2.0), (11, -22, 2, .9), (31, -31, 3.5, 1.4)):
     d = np.hypot((GX - cx) / 1.5, GY - cy) / r + .25 * noise(5)
@@ -139,20 +150,22 @@ Z = np.where(shoal, np.maximum(Z, WL + .3 - .5 * (dm / wid) ** 2), Z)
 gx, gy = np.gradient(Z, H); slope = np.hypot(gx, gy)
 
 # skalní reliéf: na strmých stěnách posun do stran (svislý šum tam není vidět)
-amp = np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5)
+amp = np.where(dc < 11, .3, 1) * np.clip(slope - .8, 0, 1) * (dw > half + 2) * (dist(core) > 1.2) * (rd > 2.5)
 ox = amp * (1.1 * noise(9) + .55 * noise(3.5)); oy = amp * (.7 * noise(8) + .4 * noise(3))
 V = np.c_[XY + np.c_[ox.ravel(), oy.ravel()], (Z + amp * .6 * noise(4)).ravel()].round(3).tolist()
 idx = np.arange(Z.size).reshape(SH)
 quads = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
 sl = ((slope[:-1, :-1] + slope[1:, 1:]) / 2).ravel()
 sand = ((shoal | inbay | (da < 1.9)) & (Z < WL + .45) & (Z > WL - .3))[:-1, :-1].ravel()
-rock = (sl > .85) & ~sand
+bank = (dc < 11)[:-1, :-1].ravel()
+rock = (sl > np.where(bank, 1.3, .85)) & ~sand
 out = []
 def add(name, color, v, f): out.append([name, color, v, f])
 add('skála', (.52, .49, .45), V, quads[rock].tolist())
 add('tráva', (.38, .47, .26), V, quads[~rock & ~sand].tolist())
 add('písek', (.72, .64, .45), V, quads[sand].tolist())
-add('voda', (.12, .35, .65), [[-70, -80, WL], [60, -80, WL], [60, 75, WL], [-70, 75, WL]], [[0, 1, 2, 3]])
+wet = (np.minimum.reduce([Z[:-1, :-1], Z[1:, :-1], Z[1:, 1:], Z[:-1, 1:]]) < WL).ravel()
+add('voda', (.12, .35, .65), np.c_[XY, np.full(len(XY), WL)].round(3).tolist(), quads[wet].tolist())
 def ribbon(name, color, line, w, z):
     t = np.gradient(line, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; n = np.c_[-t[:, 1], t[:, 0]]
     w = np.broadcast_to(w, len(line))[:, None] / 2
@@ -188,9 +201,9 @@ wall('zídka obratu', side, zway[k] - 1.2, zway[k] + .9)
 # les: kužely mimo cestu a vodu
 slope_c = slope
 free = (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
-forest = far | ((GY < -16) & (GX > 5))
+forest = far | ((GY < -16) & (GX > 5) & (dc > 3)) | ((dc > 4) & (GX > 28))
 cand = np.argwhere(free & forest)
-for a, b in cand[rng.choice(len(cand), min(650, len(cand)), replace=False)]:
+for a, b in cand[rng.choice(len(cand), min(900, len(cand)), replace=False)]:
     c = np.array([X[a], Y[b]]) + rng.uniform(-.3, .3, 2); z = Z[a, b]; r = rng.uniform(.9, 1.6); h = rng.uniform(3, 6)
     ring = [[c[0] + r * np.cos(q), c[1] + r * np.sin(q), z] for q in np.linspace(0, 2 * np.pi, 7)[:-1]]
     add('strom', (.17, .30, .17), ring + [[c[0], c[1], z + h]], [[q, (q + 1) % 6, 6] for q in range(6)])
