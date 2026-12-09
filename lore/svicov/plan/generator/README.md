@@ -16,6 +16,8 @@ ETAPY=etapa4.py ~/.venvs/svicov/bin/python draw.py /tmp/svicov-teren.excalidraw 
 python3 render.py ../svicov-plan.excalidraw /tmp/nahled.png   # SVG; PNG přes rsvg-convert, volba --dark
 ```
 
+Terén, řeku, cestu a most v hlavním půdorysu určuje 3D model: `model/sestav.sh` je zapíše do `data/teren-model.json` a `etapa0.py` je odtud kreslí. Po změně terénu: sestavit model, vyrobit plán, sestavit model znovu (kontrola shody). Řezy a pohledy v rámečcích zatím používají starší terén z `terrain.py`.
+
 ## Co který skript dělá
 
 | Skript | Úloha |

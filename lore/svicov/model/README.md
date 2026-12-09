@@ -14,6 +14,7 @@ Potřebuje Blender, `~/.venvs/svicov` (shapely, numpy) a Pillow v systémovém P
 |---|---|
 | `export.py`, `budovy.py`, `plaste.py`, `vysky.py` | hrad z generátoru plánu (`../plan/generator/`) a kót v4 |
 | `teren.py`, `teren.json` | terén, řeka, staré koryto, cesta, most; dosazení hradu na terén |
+| `teren_do_planu.py` | vrstevnice, řeka, cesta a most z modelu do 2D plánu |
 | `data/` | vstupní plán a výšková mřížka pro export |
 | `stavba.py`, `nahledy.py` | Blender, náhledy |
 | `prekryvy.py`, `kontrola_*.py`, `kontroly_blender.py`, `referencni-sit.json` | kontroly proti v4 |

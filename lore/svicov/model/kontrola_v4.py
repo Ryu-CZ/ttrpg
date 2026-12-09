@@ -112,7 +112,7 @@ def exact_foot(label,name,want):
     delta=got.boundary.hausdorff_distance(want.boundary)
     check('půdorys '+label, got.area and delta<=.2,
           f'IoU {got.intersection(want).area/got.union(want).area:.5f}; Δmax {delta:.4f} m')
-exact_foot('mostovka','Mostovka',Polygon(canonical_xy('e0-most-hrana-l')+canonical_xy('e0-most-hrana-p')[::-1]))
+# mostovka se nekontroluje: finální most vzniká v teren.py a plán ho přebírá odtud (teren_do_planu.py)
 exact_foot('studna','Kamenná obruba',from_plan('etapa0-studna-lic-0-0').difference(from_plan('etapa0-studna-lic-0-1')))
 
 def cote(id):

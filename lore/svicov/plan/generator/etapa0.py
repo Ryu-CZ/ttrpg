@@ -126,6 +126,13 @@ ROAD = [(195.4, 74.8), GM, _along(GM, GDIR, 14), (209.0, 20.0), (219.0, -20.0), 
 if HILL:    # kopec.py shaped the road profile along these control points; they must match the drawn path
     assert len(ROAD) == len(HILL['road_ctl']) and all(math.dist(a, b) < 1e-6 for a, b in zip(ROAD, HILL['road_ctl']))
 ROAD_PTS = _chaikin(ROAD)
+# terén, řeka, cesta a most z 3D modelu (model/teren_do_planu.py); zdivo se tím nemění
+TM = json.load(open('data/teren-model.json'))
+els[:] = [e for e in els if not e['id'].startswith('vrst-')]
+for _i, (_h, _p) in enumerate(TM['contours']):
+    els.append({'id': f'vrst-m-{_i}', 'type': 'line', 'x': 0, 'y': 0, 'points': _p, 'strokeColor': '#9c6644',
+                'opacity': 100 if _h % 5 == 0 else 70, 'customData': {'vyska': _h}})
+NO_ROCK = True
 L("e-cesta", ROAD_PTS, sw=4.0, style="dotted", color="#2f9e44")
 
 # ---------- south=1: wild river round the south side, bridge, outer road, arrow to Voskovice ----------
@@ -150,35 +157,19 @@ if SOUTH:
                   'dwVu-g30RpSI4lMO4TyRN': {'x': 136.29, 'y': -261.74, 'angle': math.radians(10), 'width': 45.46,
                                             'height': 9.47, 'text': 'vnitřní brána', 'originalText': 'vnitřní brána'},
                   'xBOTIFbaTfk_XRhvMMqM4': {'x': 233.2, 'y': 26.12}}      # fix 2: "stáje" off a contour
-    _br = SOUTH['bridge']
-    DECK_POLY = Polygon(_br['deck'])
-    _axis = [tuple(q) for q in SOUTH['axis'] if q[1] >= -400]     # same north end of the drawn line as before
-    _rv = LineString(_axis).difference(DECK_POLY)    # the water is hidden under the deck
-    for k, g_ in enumerate(getattr(_rv, 'geoms', [_rv])):
-        L(f"e-reka-{k}", list(g_.coords), sw=3.0, color=WATER)
-    _rl = min(_axis, key=lambda q: abs(q[1] + 260))
-    EXTRA_TEXT.append(("e-reka-t", _rl[0] - 40, _rl[1] - 4, "dravá řeka", 6, WATER))
-    # flow arrow beside the south-eastern reach, on the castle side (free of dense contours)
-    _fd = _unit((215.0, 341.71015), (300.0, 385.0)); _fn = (-_fd[1], _fd[0])
-    _fc = _along((257.5, 363.4), _fn, -14.0)
-    L("e-tok-osa", [_along(_fc, _fd, -14), _along(_fc, _fd, 8)], sw=2.0, color=WATER)
-    _chevron("e-tok-hrot", _along(_fc, _fd, 15), _fd, 8, WATER, 1.0, closed=True)
-    L("e-cesta-vnejsi", SOUTH['road'], sw=4.0, style="dotted", color="#2f9e44")
-    _bridge("e0-most", tuple(_br['castle_end']), tuple(_br['village_end']), math.dist(_br['deck'][0], _br['deck'][3]) / 2, 6.0)
-    _a0, _a1 = (tuple(q) for q in SOUTH['arrow'])
-    _most_xy, _voskovice_xy = (171.0, 263.0), (28.0, 424.0)
-    if "water_level" in _br:  # southwest crossing (005)
-        LABEL_MOVE['51chL4zBETYnYP7Ki8v8N'].update(x=169.75, y=23.56)  # clear of the relocated road
-        _bx, _by = _br['center']
-        _most_xy = (_bx - 7.5, _by + 8.5)
-        _voskovice_xy = (_a1[0] - 13.0, _a1[1] + 4.0)
-    EXTRA_TEXT.append(("e0-most-t", *_most_xy, "most", 6, INK))
-    L("e-voskovice-osa", [_a0, _a1], sw=4.0, color="#2f9e44")
-    _chevron("e-voskovice-hrot", _a1, _unit(_a0, _a1), 13, "#2f9e44", 4.0)
-    EXTRA_TEXT.append(("e-voskovice-t", *_voskovice_xy, "Voskovice", 7, "#2f9e44"))
+    _b = TM['bridge']
+    DECK_POLY = rect(_b['x'] - _b['half'], _b['y0'], _b['x'] + _b['half'], _b['y1'])
+    for k, p_ in enumerate(TM['banks']): L(f"e-reka-m{k}", p_, sw=2.0, color=WATER)
+    for k, p_ in enumerate(TM['road']): L(f"e-cesta-vnejsi-{k}", p_, sw=1.0, color="#2f9e44")
+    _bridge("e0-most", (_b['x'], _b['y0']), (_b['x'], _b['y1']), _b['half'], 5.0)
+    EXTRA_TEXT.extend([("e-reka-t", -190, 40, "řeka", 7, WATER), ("e-tok-t", -190, 52, "teče od severu", 5, WATER),
+                       ("e0-most-t", _b['x'] + 14, _b['y0'] + 6, "most", 6, INK),
+                       ("e-vyhybna-t", _b['x'] - 62, _b['y1'] + 30, "výhybna", 6, INK),
+                       ("e-voskovice-t", -205, 555, "← Voskovice", 7, "#2f9e44"),
+                       ("e-koryto-t", 288, -112, "staré\nkoryto", 6, INK)])
     _gaps = [rect(x_ - 1, y_ - 0.5, x_ + len(s_) * fs_ * 0.6 + 1, y_ + fs_ * 1.25 + 0.5)
-             for id_, x_, y_, s_, fs_, _ in EXTRA_TEXT if id_ in ("e-reka-t", "e0-most-t")]
-    FOOTPRINT = unary_union([FOOTPRINT, DECK_POLY] + _gaps)   # no contours through the deck and the new labels
+             for id_, x_, y_, s_, fs_, _ in EXTRA_TEXT if id_ in ("e-reka-t", "e-tok-t", "e0-most-t", "e-koryto-t")]
+    FOOTPRINT = unary_union([FOOTPRINT, DECK_POLY] + _gaps)   # no contours through the deck and the labels
 
 # ---------- wild mountain stream (bystrina) in the gorge below the west cliff ----------
 elif RIVER:
@@ -443,7 +434,7 @@ def FINISH_PLAN():
     """called by draw.py after the phase files: legend rows of line symbols and the scale bar,
     placed under the style rows of EXTRA_LEGEND (their number depends on the phase)"""
     rows = [("horni", "otvor ve vyšším podlaží (vstup do věže)")]
-    if SOUTH: rows += [("reka", "dravá řeka — schematická osa, šířka nezobrazena"), ("most", "most"), ("tok", "směr toku řeky")]
+    if SOUTH: rows += [("reka", "řeka (břehy)"), ("most", "most")]
     elif RIVER: rows.append(("potok", "dravý potok (bystřina, vyhloubila západní sráz)"))
     if HILL:
         _draw_curtain_foot()
@@ -472,10 +463,5 @@ def FINISH_PLAN():
     EXTRA_TEXT.extend([("m-meritko-t0", SBX - 1.5, SBY + 4, "0", 5, INK), ("m-meritko-t5", SBX + 5 * M1 - 2, SBY + 4, "5", 5, INK),
                        ("m-meritko-t10", SBX + 10 * M1 - 3, SBY + 4, "10 m", 5, INK)])
     if HILL:
-        EXTRA_TEXT.append(("leg-teren-007", x0, SBY + 19,
-            ("Pata zesílena ven, terén upraven; u G1 zůstává rovný příjezd.\n"
-             "Příkos: tvar je návrh, statika neověřena. v1–v3 ukazují starší kresbu s římsami."
-             if CURTAIN_PROFILE == "prikos" else
-             "Pata hradby je zesílena směrem ven; terén u paty byl upraven.\n"
-             "Výjimka u G1: příjezd k bráně zůstává rovný.")
-            + "\nPodrobnosti a měření: 007.", 6, INK))
+        EXTRA_TEXT.append(("leg-teren", x0, SBY + 19,
+            "Terén, řeka, cesta a most z 3D modelu, vrstevnice po 1 m.\nŘezy a pohledy v rámečcích mají ještě starší terén.", 6, INK))

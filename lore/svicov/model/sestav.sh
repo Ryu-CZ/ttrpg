@@ -11,4 +11,5 @@ if (( rc )); then tail -20 .cache/blender.log >&2; fi
 if [[ " $* " != *" --kontrola "* && " $* " != *" --rychle "* ]]; then
     python3 -B nahledy.py "$@"
 fi
+"$py" -B teren_do_planu.py
 exit "$rc"

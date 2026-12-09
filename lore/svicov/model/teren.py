@@ -267,6 +267,7 @@ ribbon('Krajina', 'Cesta k bráně', 'cesta', way[:iB + 1], width[:iB + 1], zway
 br = way[iB:][way[iB:, 1] >= -51.6]
 ribbon('Most', 'Mostovka', 'dřevo', br, 3.0, -13.55)
 sl = np.array(south.segmentize(.5).coords)
+for _ in range(40): sl[1:-1] = (sl[:-2] + sl[1:-1] + sl[2:]) / 3          # zaoblené lomy
 # výhybna před mostem na straně Voskovic: most a obrat jsou jednopruhové
 sd = np.r_[0, np.cumsum(np.linalg.norm(np.diff(sl, axis=0), axis=1))]
 ribbon('Krajina', 'Cesta na Voskovice', 'cesta', sl, np.interp(sd, [0, 4, 6, 12, 14], [2.6, 2.6, 4.5, 4.5, 2.6]), -13.55)

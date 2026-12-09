@@ -26,9 +26,9 @@ Zadání a výsledek jsou v `work/NNN-nazev/` (`brief.md`, `review.md`). Po pře
 |---|---|---|
 | kánon | `kanon/`, `dm/` | hráčské texty |
 | zdivo a budovy | `plan/generator/` | `plan/svicov-plan.*`, 3D model |
-| terén, řeka, cesta, most | `model/teren.py`, `model/teren.json` | 3D náhledy |
+| terén, řeka, cesta, most | `model/teren.py`, `model/teren.json` | 3D náhledy, hlavní půdorys (`plan/generator/data/teren-model.json`) |
 
-2D plán zatím počítá terén po svém (`terrain.py`, `jih.py`, `kopec.py`) a ukazuje starý tvar. Po sjednocení tuhle větu smaž.
+Po změně terénu: sestav model, vyrob plán, sestav model znovu. Řezy a pohledy v plánu mají ještě starý terén z `terrain.py`.
 
 ## Smyčka
 

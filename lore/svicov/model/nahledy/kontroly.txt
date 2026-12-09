@@ -1,6 +1,6 @@
 Sítě: 272 objektů v 14 kolekcích
 Manifold (incidence hran): OK
-SHA256 geometrie: 4bf40a4c28e1e21c4691f3319e3ea911bc85a6f4f507841acce049337b127182
+SHA256 geometrie: 7a0ca7101643666d63d8228fd3c35662b269793298e647735d851e55d9c07bf1
 Opěra 1: pata minus terén (hrany v lomech mřížky) max -0.339 m
 Opěra 2: pata minus terén (hrany v lomech mřížky) max -0.276 m
 Příkos od terénu po svislý líc: pata minus terén (hrany v lomech mřížky) max -0.271 m
@@ -69,7 +69,6 @@ OK půdorys stáje: IoU 0.99643; Δmax 0.0007 m (zdivo-staje-lic-0-0; svědek l�
 OK půdorys čítárna – požární zeď: IoU 0.99989; Δmax 0.0006 m (e4b-pozarni-zed-lic-0-0; celý obrys)
 OK půdorys sýpka: Δmax 0.0007 m na výkrese 4.5
 OK půdorys čítárna: Δmax 0.1704 m na výkrese 4.5
-OK půdorys mostovka: IoU 0.99980; Δmax 0.0006 m
 OK půdorys studna: IoU 0.99905; Δmax 0.0008 m
 OK kóta koruna hradby: síť +7.000 / v4 +7.000 m
 OK kóta koruna věže: síť +22.500 / v4 +22.500 m

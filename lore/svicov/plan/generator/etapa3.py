@@ -269,7 +269,6 @@ EXTRA_TEXT += [
 # summit: the marker stays where "vrchol ▲" drew it in Excalidraw (width of "vrchol " from measured labels), the word
 # moves up-left beside it into the free courtyard, clear of the new front wall and with no line between (HR-4). The trailing space widens the text box.
 VRCHOL = (34.3, -78, "▲ ")
-EXTRA_TEXT.append(("e3-vrchol-t", 3.2, -88.5, "vrchol", 9, "#9c6644"))
 L("e3-lavka-odkaz", [(-8.0, -24.8), (DU_BAXIS.interpolate(0.5, normalized=True).x, DU_BAXIS.interpolate(0.5, normalized=True).y)],
   sw=0.8)
 L("e3-dvere-sal-odkaz", [(-69.8, -112.3), P(E_GABLE, 26.5)], sw=0.8)   # former gable window, axis v = 26.5

@@ -298,6 +298,7 @@ def rock_edge(name, edge, seed, foot=None):
 rock_edge('', [(147, -53), (199, -137), (185, -194)], 5)             # garden outcrop
 for n, f in enumerate(ROCK_FACES):
     if f['id'] != 'sraz': rock_edge(f"-{f['id']}", f['top'], 11 + n, f['foot'])
+if globals().get('NO_ROCK'): rock = []                # skály ukazují vrstevnice z modelu
 
 # ---------- keep the rest of the user's plan ----------
 DROP = ('hCgN', 'yXnF', 'AV9Y', 'Gnii', '4tAc') + tuple(globals().get('DROP_EXTRA', ()))   # phase files may replace user elements
@@ -319,7 +320,7 @@ for e in els:
 kl = Keys('a2')
 _vx, _vy, _vt = globals().get("VRCHOL", (50, -78, "▲ vrchol"))
 _gx, _gy, _gfs = globals().get("GARDEN_LABEL", (160, -122, 5.5))
-labels = [text_el("vrst-vrchol", _vx, _vy, _vt, 9, kl(), "vrstevnice-teren", "#9c6644"),
+labels = [*([] if globals().get('NO_ROCK') else [text_el("vrst-vrchol", _vx, _vy, _vt, 9, kl(), "vrstevnice-teren", "#9c6644")]),
           text_el("popis-zahrada", _gx, _gy, "zahrada", _gfs, kl())]
 LX, LY = globals().get('LEGEND_ANCHOR', (-200, 262))     # phase files may move the legend
 lg = "legenda"
@@ -332,10 +333,10 @@ for i, seg in enumerate(hatch_lines(sw2)):
     labels.append(line_el(f"leg-mladsi-s{i}", seg, kl(), lg, sw=0.5))
 labels.append(line_el("leg-mladsi-l", list(sw2.exterior.coords), kl(), lg, sw=1.0, closed=True))
 labels.append(text_el("leg-mladsi-t", LX + 28, LY - 13, "mladší zdivo (brána, stáje, opěrná zeď)", 7, kl(), lg))
-labels.append(line_el("leg-skala", [(LX + k * 22 / 12, LY + 16 + 1.2 * math.sin(math.pi * (k % 4) / 4)) for k in range(13)], kl(), lg, sw=0.8))
-for k in range(4):
+if not globals().get('NO_ROCK'): labels.append(line_el("leg-skala", [(LX + k * 22 / 12, LY + 16 + 1.2 * math.sin(math.pi * (k % 4) / 4)) for k in range(13)], kl(), lg, sw=0.8))
+for k in range(0 if globals().get('NO_ROCK') else 4):
     labels.append(line_el(f"leg-skala-s{k}", [(LX + 3 + k * 5.5, LY + 18), (LX + 3.5 + k * 5.5, LY + 23)], kl(), lg, sw=0.5))
-labels.append(text_el("leg-skala-t", LX + 28, LY + 13, "skalní hrana", 7, kl(), lg))
+if not globals().get('NO_ROCK'): labels.append(text_el("leg-skala-t", LX + 28, LY + 13, "skalní hrana", 7, kl(), lg))
 labels.append(line_el("leg-vrst", [(LX, LY + 32), (LX + 22, LY + 32)], kl(), lg, color="#9c6644", sw=1, opacity=85))
 labels.append(text_el("leg-vrst-t", LX + 28, LY + 27, "vrstevnice (stejný výškový krok, silnější každá pátá)", 7, kl(), lg))
 labels.append(line_el("leg-cesta", [(LX, LY + 44), (LX + 22, LY + 44)], kl(), lg, color="#2f9e44", sw=2, style="dotted"))
