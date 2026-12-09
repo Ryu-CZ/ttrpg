@@ -323,3 +323,7 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - Trasa je po celé délce pod dohledem a palbou z věže a hradby. Jádro hradu, kánon a 2D výkresy beze změny.
 - Zadání, která se týkají terénu, začínají výpisem platných rozhodnutí; kontroluje je i reviewer.
 - 9. 12. večer, uživatel (přímo designerovi): „můžete trochu zvednout výšku mostu nebo přidat serpentiny“. Návrh 016: mostovka −74, 3 obraty, 526 m; čeká na potvrzení.
+
+## 9. 12. 2026 — kratší smyčka (uživatel)
+- Nejdřív hrubý návrh (lomová trasa, obrázek, pár čísel) k výběru uživatelem; teprve vybranou variantu rozpracovat, zkontrolovat a stavět.
+- Před návrhem se jednou ověří podklad (správný terén bez zrušených prací); všichni měří z téhož rastru.
