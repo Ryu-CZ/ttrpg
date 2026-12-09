@@ -316,3 +316,9 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - 8. 12. uživatel: hradby/nádvoří možná moc vysoké, skála vyšší a hrad víc do ní zapojený (jako reference). Zadáno designerovi: work/014-krajina/skala-brief.md (A terén = stavět po dokončení builderu; B změna výšek hradu = jen návrh, čeká na uživatele).
 - 8. 12. noc (master): review-1 a jedno kolo oprav provedeno, zastaveno; zbytky v result-skala.md. Přijetí 014b a varianty B čekají na uživatele.
 - 8. 12. ráno uživatel: otočka cesty se nelíbí → cesta smí být strmější, žádná smyčka; spodní nádvoří smí být zkosené ve svahu (015, jen model; 2D beze změny).
+
+## 9. 12. 2026 — 016: obnovit rozhodnutí 005 ve 3D (uživatel)
+- 014/015 daly most na JV v rozporu s 005 (chyba mastera). Uživatel volí variantu 1: **most na JZ pod věží**, cesta stoupá po jižním boku pod věží na východ a pak na SV k bráně.
+- Smí být strmější (běžně 14–18 %), nejvýš jeden obrat, žádná smyčka. Skálu pod věží lze přetvarovat na lavici pro cestu.
+- Trasa je po celé délce pod dohledem a palbou z věže a hradby. Jádro hradu, kánon a 2D výkresy beze změny.
+- Zadání, která se týkají terénu, začínají výpisem platných rozhodnutí; kontroluje je i reviewer.
