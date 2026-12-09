@@ -37,3 +37,4 @@ Rozlišuj pravidla 5e 2014, revizi 2024/2025, starší Forgotten Realms a vlastn
 - Do gitu jde schválený výsledek. Po schválení sluč pracovní větev do `main`.
 - Hráčské výstupy nikdy neobsahují nic z `dm/`.
 - Po změně plánu nebo modelu spusť `model/sestav.sh` a zkontroluj `model/nahledy/kontroly.txt`.
+- Postup práce, kontroly a pomocníci v panelech: skill `svicov-dilna` (`.claude/skills/svicov-dilna/SKILL.md`).
