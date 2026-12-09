@@ -217,7 +217,7 @@ def _e4_l1(els, by_id, scale):
                     e["x"] = bar_x + 2 * (e["x"] - bar_x)
                     e["width"] *= 2
                     e["points"] = [[2 * x, y] for x, y in e["points"]]
-            _e4_move(e, -112 * scale, 4320 * scale)
+            _e4_move(e, -112 * scale, 4140 * scale)
         else:
             assert _e4_inside(old_map, center), (ident, center)
             for k in ("x", "y", "width", "height"):

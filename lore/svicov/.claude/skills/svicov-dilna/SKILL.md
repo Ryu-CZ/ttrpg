@@ -30,6 +30,8 @@ Zadání a výsledek jsou v `work/NNN-nazev/` (`brief.md`, `review.md`). Po pře
 
 Po změně terénu: sestav model, vyrob plán, sestav model znovu. Řezy a pohledy v plánu mají ještě starý terén z `terrain.py`.
 
+Po každé změně plánu přegeneruj i náhledy etap: `~/.venvs/svicov/bin/python plan/etapy.py`.
+
 ## Smyčka
 
 1. **Pochop.** Požadavky z jedné zprávy očísluj a na konci každý odškrtni. U náčrtu uživatele řekni, jak ho čteš; sever, směr toku a strany ověř.

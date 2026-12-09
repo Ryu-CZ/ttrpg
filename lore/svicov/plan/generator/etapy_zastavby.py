@@ -125,6 +125,7 @@ def win_yard(c, hw=4.5, sp=7.5, st=58):
     return UV([(c - hw, 75), (c + hw, 75), (c + hw, st), (c + sp, 52.2), (c - sp, 52.2), (c - hw, st)])
 STAIR_DOOR = urect(TUR_r - 1, TUR_C[1] - 4.5, TUR_R + 3, TUR_C[1] + 4.5)   # turret -> library hall (both floors)
 TUR_DOOR = UV([tq(TUR_r - 1, -4.5), tq(TUR_R + 3, -4.5), tq(TUR_R + 3, 4.5), tq(TUR_r - 1, 4.5)])   # to the courtyard
+_MAIN_E1 = MAIN
 # the turret replaces the end of the remnant cross wall; the curtain walls stay, the turret is built into them
 MAIN = MAIN.difference(ucirc(TUR_C, TUR_r)).difference(uoct(TUR_C, TUR_R).intersection(urect(-7, 2.5, 1.5, 60)))
 # the middle remnant cross wall was pulled down when the library was built (user decision 30. 11. 2026)
@@ -458,3 +459,12 @@ EXTRA_TEXT += [
 if SOUTH:   # all lines of the labels are visible now: nudge two of them off the road and the kitchen wall
     _NUDGE = {"e2-knihovna-t": (-10.0, 0.0), "e0-studna-t": (0.0, -6.0)}
     EXTRA_TEXT = [(t[0], t[1] + _NUDGE.get(t[0], (0, 0))[0], t[2] + _NUDGE.get(t[0], (0, 0))[1], *t[3:]) for t in EXTRA_TEXT]
+
+# samotná etapa 1 (plan/etapy.py): bez knihovny a věžičky, příčná zeď ještě stojí
+if os.environ.get('JEN_ETAPA1'):
+    MAIN = _MAIN_E1
+    _p2 = ('e2-', 'etapa2', 'dv-jih', 'dv-vez')
+    NEW_BODIES[:] = [x for x in NEW_BODIES if not x[0].startswith(_p2)]
+    EXTRA_LINES[:] = [x for x in EXTRA_LINES if not x[0].startswith(_p2)]
+    EXTRA_TEXT[:] = [x for x in EXTRA_TEXT if not x[0].startswith(_p2)]
+    EXTRA_LEGEND[:] = [x for x in EXTRA_LEGEND if x[0] != 'etapa2']

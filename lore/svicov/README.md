@@ -11,6 +11,7 @@ Autorský svět pro české D&D dobrodružství: hrad-knihovna Svícov, vesnice 
 | otevřené otázky | [kanon/otevrene.md](kanon/otevrene.md) |
 | co a kdy bylo rozhodnuto | [kanon/rozhodnuti.md](kanon/rozhodnuti.md) |
 | tajemství (jen DM) | [dm/tajemstvi.md](dm/tajemstvi.md) |
+| Půdorysy etap pro DM | [plan/etapy/](plan/etapy/), vyrobí `plan/etapy.py` |
 | 2D plán | [plan/svicov-plan.png](plan/svicov-plan.png), zdroj `plan/svicov-plan.excalidraw`, [generátor](plan/generator/README.md) |
 | 3D model | [model/](model/README.md), [náhledy](model/nahledy/prehled.png) |
 | podklady, rešerše, licence | [reference/](reference/README.md) |

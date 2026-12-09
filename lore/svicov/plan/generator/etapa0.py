@@ -27,7 +27,7 @@ def ground(name):
         return hs[i] + (u - us[i]) / (us[i + 1] - us[i]) * (hs[i + 1] - hs[i])
     def line(a, b): return [(a, g(a))] + [(u, h) for u, h in zip(us, hs) if a < u < b] + [(b, g(b))]
     return g, line
-LEGEND_ANCHOR = (-200, 565) if SOUTH else (-200, 262)
+LEGEND_ANCHOR = (-200, 610) if SOUTH else (-200, 262)
 TEXT_FIT = bool(SOUTH)                               # multi-line labels fully visible in Excalidraw
 CONTOUR_KEYS = 'a0'                                  # gorge contours exceed the 123 keys of prefix 'a'
 

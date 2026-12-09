@@ -377,7 +377,7 @@ for e in d['elements']:
     if e['type'] == 'text': e['fontSize'] = round(e['fontSize'] * SC, 2)
     w = width_for(e)
     if w is not None: e['strokeWidth'] = w
-if callable(globals().get('POST_LAYOUT')): POST_LAYOUT(d['elements'])
+if callable(globals().get('POST_LAYOUT')) and not os.environ.get('BEZ_ROZLOZENI'): POST_LAYOUT(d['elements'])
 ix = [e['index'] for e in d['elements']]
 assert ix == sorted(ix), [(a, b) for a, b in zip(ix, ix[1:]) if a > b][:5]
 assert len(set(e['id'] for e in d['elements'])) == len(d['elements']), 'dup ids'
