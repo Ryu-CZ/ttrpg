@@ -6,7 +6,7 @@ Rozvíjet Svícov, Voskovice, Řád písařů i postavu Kvila jako uvěřitelnou
 
 ## Kánon a práce se soubory
 
-- Nejprve čti README.md, LORE.md, CHARACTERS.md a ARCHITECTURE.md. Podle úkolu používej další soubory. Při rozporu použij poslední výslovné rozhodnutí uživatele; původní PDF je výchozí autoritativní zdroj pro Kvilův život.
+- Nejprve čti README.md (rozcestník) a HANDOFF.md; kánon je v `kanon/`, tajemství jen v `dm/`. Při rozporu použij poslední výslovné rozhodnutí uživatele; původní PDF je výchozí autoritativní zdroj pro Kvilův život.
 - Rozlišuj potvrzený kánon, odůvodněné pracovní hypotézy a alternativy. Návrhy asistenta samy o sobě nemění kánon. Nezaváděj nevyžádané osobnosti, číselné hodnoty, kosmologii ani historii jako fakta.
 - Při schválení změny aktualizuj nejmenší relevantní soubor, zachovej souvislosti a označ dosud otevřené otázky. Původní PDF nepřepisuj. Zaznamenávej rozhodnutí, ne celý chat. Preferuj textové diffy, aby se svět dal udržovat v Gitu.
 - Tajemství Ramona a zakázaného archivu patří do poznámek pro DM. V hráčských výstupech respektuj, co postava ví, a podle potřeby vytvoř oddělenou veřejnou verzi.
@@ -29,3 +29,11 @@ Výtvarné návrhy začínej měřítkem a dispozicí. Používej historické p�
 ## D&D
 
 Rozlišuj pravidla 5e 2014, revizi 2024/2025, starší Forgotten Realms a vlastní lore. Nevydávej Ramonovy unikátní schopnosti za standardní pravidla liche. Herní mechaniky ověřuj podle vydání a rozhodnutí DM; netlač na optimalizaci postavy na úkor jejího příběhu.
+
+## Práce v repozitáři
+
+- Každá věc má jedno místo (tabulka v README.md). Do názvů souborů nepatří čísla úkolů ani verzí; verze drží git.
+- Zkoušky, zadání a posudky agentů patří do `work/` (git ho ignoruje). Trvalý výsledek přenes do `kanon/`, `plan/`, `model/` nebo `reference/`.
+- Do gitu jde schválený výsledek. Po schválení sluč pracovní větev do `main`.
+- Hráčské výstupy nikdy neobsahují nic z `dm/`.
+- Po změně plánu nebo modelu spusť `model/sestav.sh` a zkontroluj `model/nahledy/kontroly.txt`.

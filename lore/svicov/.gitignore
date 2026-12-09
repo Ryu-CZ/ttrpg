@@ -1,2 +1,7 @@
 # Cizí zdrojové fotografie (licence nejistá, repozitář je veřejný): jen lokálně
 reference/sovinec/foto/
+# pracovní složka agentů a výstupy sestavení
+work/
+*.blend*
+.cache/
+__pycache__/
