@@ -1,0 +1,165 @@
+"""Hrubá 3D zkouška podle plánku v4: nový terén, cesta a most okolo hradu z kroku 013.
+Použití: python teren3d.py scena.json plan.json vystup.json"""
+import json, sys
+import numpy as np, shapely
+from shapely.geometry import Polygon, MultiPoint, LineString
+from shapely.ops import unary_union
+
+S = json.load(open(sys.argv[1])); P = json.load(open(sys.argv[2])); M = S['meshes']
+way = np.array(P['way']); width = np.array(P['width']); iB = P['i']
+river = np.array(P['river']); arm = np.array(P['arm'])
+H = .5; X = np.arange(-70, 60.01, H); Y = np.arange(-80, 75.01, H)
+GX, GY = np.meshgrid(X, Y, indexing='ij'); XY = np.c_[GX.ravel(), GY.ravel()]; pts = shapely.points(XY)
+SH = GX.shape
+dist = lambda g: shapely.distance(pts, g).reshape(SH)
+
+CORE = {'Hradby', 'Hlavní věž', 'Studna', 'Knihovna', 'Schodišťová věžička', 'Severozápadní křídlo', 'Rychta', 'Východní křídlo', 'Věž T1'}
+WARD = {'Vnější brána', 'Stáje', 'Čítárna'}
+LOW = ('Opěrná zeď předhradí', 'Nízká zeď')
+polys, wpts = [], []
+for g, n, k, vs, fs in M:
+    if g in CORE and not n.startswith(LOW):
+        for f in fs:
+            p = Polygon([vs[a][:2] for a in f])
+            if p.is_valid and p.area > 1e-4: polys.append(p)
+    if g in WARD or n.startswith('Opěrná zeď předhradí'): wpts += [v[:2] for v in vs]
+u = unary_union(polys).buffer(.6).buffer(-.6)
+core = unary_union([Polygon(p.exterior) for p in getattr(u, 'geoms', [u])])
+ward = MultiPoint(wpts + [(18, 33), (16, 0), tuple(P['G'])]).convex_hull.difference(core)
+
+# původní výška terénu pod jádrem
+ter = next(m for m in M if m[1].startswith('Skalní ostroh'))
+T = np.array(ter[3])
+cell = lambda q: tuple(np.clip(np.rint((q - T[:, :2].min(0)) / .24).astype(int), 0, 2000).T)
+I = cell(T[:, :2]); O = np.full((max(I[0]) + 1, max(I[1]) + 1), -30.)
+np.maximum.at(O, I, T[:, 2])
+old = O[tuple(np.clip(a, 0, s - 1) for a, s in zip(cell(XY), O.shape))].reshape(SH)
+
+Z = np.full(SH, -12.); fix = np.zeros(SH, bool)
+def pin(mask, z):
+    Z[mask] = np.broadcast_to(z, SH)[mask]; fix[mask] = True
+
+# okraje a protější břeh
+rl = np.vstack([[river[0, 0], 90], river, [75, -63]])
+far = shapely.contains_xy(Polygon(np.vstack([rl, [[75, -95], [-90, -95], [-90, 90]]])), XY).reshape(SH)
+dr = dist(LineString(rl))
+pin(far, np.minimum(-21.4 + .38 * np.maximum(dr - 2, 0), -9 - 2 * np.sin(GX / 11) * np.cos(GY / 13)))
+pin((GX >= 59.5) & ~far, np.clip(-20 + (GY + 60) * .13, -20, -11))
+pin((GY >= 74.5) & ~far, -17)
+# břeh na straně hradu
+pin(~far & (dr < 2.8) & (dr > 1.8), -21.2)
+
+# cesta: výška podle délky, brána -6, most -13,7
+s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))]
+zway = -6 - 7.7 * np.clip(s / s[iB], 0, 1)
+d2 = np.full(len(XY), 1e9); near = np.zeros(len(XY), int)
+for c in range(0, len(way), 50):
+    q = ((XY[:, None, :] - way[None, c:c + 50]) ** 2).sum(2)
+    j = q.argmin(1); v = q[np.arange(len(XY)), j]; b = v < d2
+    d2[b] = v[b]; near[b] = j[b] + c
+dw = np.sqrt(d2).reshape(SH); near = near.reshape(SH)
+zr = zway[near]; half = width[near] / 2
+
+# stěna nad horním ramenem: pata věže -3
+gate_s = s < s[iB] * .5
+up = LineString(way[(np.arange(len(way)) < np.searchsorted(s, 52)) & (way[:, 1] < -13)])
+tower = (3.6, -4.4)
+rt = np.hypot(GX - tower[0], GY - tower[1])
+pin((rt < 11) & (GY < -4), -3)
+# jádro a předhradí
+inside = shapely.contains_xy(core.buffer(.4), XY).reshape(SH)
+pin(inside, old)
+wd = shapely.contains_xy(ward, XY).reshape(SH)
+pin(wd & ~inside, -6 + 5 * np.clip((GY + 10) / 42, 0, 1))
+# sráz vně obratu a dolního ramene: 2 až 3,5 m za krajem už nízko
+turn_c = np.array([-11., -25.])
+low_part = (near < iB) & (s[near] > 38) & (np.hypot(GX - turn_c[0], GY - turn_c[1]) > 7.5) & ((GX < -11) | (GY < -43))
+pin(low_part & (dw - half > 2.2) & (dw - half < 3.4) & ~far, np.minimum(zr - 6, -18.5))
+# cesta samotná (do mostu a za mostem)
+road = (dw < half + .7) & (near <= iB) & ~inside
+pin(road, zr)
+south = LineString([(1, -51.5), (1, -57), (-6, -63), (-20, -67), (-70, -70)])
+pin((dist(south) < 2.6) & far, -13.7)
+# řeka, rameno a mělčina
+da = dist(LineString(arm))
+pin((da < 1.1) & ~road, -22.6)
+pin(dr < 1.7, -23.2)
+
+for it in range(12000):
+    A = np.pad(Z, 1, mode='edge')
+    N = (A[:-2, 1:-1] + A[2:, 1:-1] + A[1:-1, :-2] + A[1:-1, 2:]) / 4
+    Z = np.where(fix, Z, Z + 1.0 * (N - Z))
+# skalní nerovnost jen na strmých volných místech
+rng = np.random.default_rng(3)
+def noise(step):
+    nx, ny = int(SH[0] / step) + 3, int(SH[1] / step) + 3
+    a = rng.uniform(-1, 1, (nx, ny)); i, j = np.meshgrid(np.arange(SH[0]) / step, np.arange(SH[1]) / step, indexing='ij')
+    a0, b0 = i.astype(int), j.astype(int); u, v = i - a0, j - b0
+    return (a[a0, b0] * (1 - u) * (1 - v) + a[a0 + 1, b0] * u * (1 - v) + a[a0, b0 + 1] * (1 - u) * v + a[a0 + 1, b0 + 1] * u * v)
+gx, gy = np.gradient(Z, H); steep = np.clip(np.hypot(gx, gy) - .6, 0, 1)
+Z = Z + np.where(fix, 0, steep * (1.1 * noise(7) + .45 * noise(2.5)))
+gx, gy = np.gradient(Z, H); slope = np.hypot(gx, gy)
+
+V = np.c_[XY, Z.ravel()].round(3).tolist()
+idx = np.arange(Z.size).reshape(SH)
+quads = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+sl = ((slope[:-1, :-1] + slope[1:, 1:]) / 2).ravel()
+rock = sl > .85
+out = []
+def add(name, color, v, f): out.append([name, color, v, f])
+add('skála', (.52, .49, .45), V, quads[rock].tolist())
+add('tráva', (.38, .47, .26), V, quads[~rock].tolist())
+add('voda', (.12, .35, .65), [[-70, -80, -22], [60, -80, -22], [60, 75, -22], [-70, 75, -22]], [[0, 1, 2, 3]])
+def ribbon(name, color, line, w, z):
+    t = np.gradient(line, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; n = np.c_[-t[:, 1], t[:, 0]]
+    w = np.broadcast_to(w, len(line))[:, None] / 2
+    v = np.vstack([np.c_[line + n * w, z], np.c_[line - n * w, z]]); m = len(line)
+    add(name, color, v.tolist(), [[a, a + 1, a + 1 + m, a + m] for a in range(m - 1)])
+cob = (.62, .52, .38)
+ribbon('cesta', cob, way[:iB + 1], width[:iB + 1], zway[:iB + 1] + .12)
+br = way[iB:][way[iB:, 1] >= -51.6]
+ribbon('mostovka', (.40, .28, .17), br, 3.6, np.full(len(br), -13.55))
+ribbon('cesta za mostem', cob, np.array(south.segmentize(.5).coords), 3.2, np.full(len(south.segmentize(.5).coords), -13.55))
+ribbon('cesta předhradím', cob, np.array(LineString([P['G'], (26, 5), (28, 20), (24, 32), (16, 36)]).segmentize(.5).coords), 3.2,
+       -5.9 + 5 * np.clip((np.array(LineString([P['G'], (26, 5), (28, 20), (24, 32), (16, 36)]).segmentize(.5).coords)[:, 1] + 10) / 42, 0, 1))
+def box(name, color, x0, x1, y0, y1, z0, z1):
+    v = [[x, y, z] for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    add(name, color, v, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]])
+stone = (.70, .67, .61); bx = br[:, 0].mean()
+for y in (-44.6, -50.4):
+    box('pilíř', stone, bx - 2, bx + 2, y - .7, y + .7, -23.5, -13.65)
+for side in (-1.9, 1.7):
+    box('zábradlí', (.40, .28, .17), bx + side, bx + side + .2, -51.5, -43.4, -13.6, -12.7)
+# zídky: vně obratu (nízká) a mezi rameny (opěrná)
+t = np.gradient(way, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; n = np.c_[-t[:, 1], t[:, 0]]
+def wall(name, line, z0, z1):
+    for a in range(0, len(line) - 3, 3):
+        p, q = line[a], line[a + 3]; d = q - p; d = d / np.linalg.norm(d); m = np.array([-d[1], d[0]]) * .3
+        v = [[*c, z] for zs in (z0, z1) for c, z in ((p + m, zs[a]), (q + m, zs[a + 3]), (q - m, zs[a + 3]), (p - m, zs[a]))]
+        add(name, stone, v, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]])
+k = np.where((s > 36) & (np.arange(len(way)) < iB - 20))[0]
+side = way[k] + n[k] * (width[k, None] / 2 + .5)
+if np.linalg.norm(side - turn_c, axis=1).mean() < np.linalg.norm(way[k] - n[k] * 2 - turn_c, axis=1).mean():
+    side = way[k] - n[k] * (width[k, None] / 2 + .5)
+wall('zídka obratu', side, zway[k] - 1.2, zway[k] + .9)
+# les: kužely mimo cestu a vodu
+slope_c = slope
+free = (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > -21) & (dist(south) > 4)
+forest = far | ((GY < -16) & (GX > 5))
+cand = np.argwhere(free & forest)
+for a, b in cand[rng.choice(len(cand), min(650, len(cand)), replace=False)]:
+    c = np.array([X[a], Y[b]]) + rng.uniform(-.3, .3, 2); z = Z[a, b]; r = rng.uniform(.9, 1.6); h = rng.uniform(3, 6)
+    ring = [[c[0] + r * np.cos(q), c[1] + r * np.sin(q), z] for q in np.linspace(0, 2 * np.pi, 7)[:-1]]
+    add('strom', (.17, .30, .17), ring + [[c[0], c[1], z + h]], [[q, (q + 1) % 6, 6] for q in range(6)])
+# hrad: jádro beze změny, předhradí zvednuté podle nové brány, starý most a zídka k němu pryč
+lift = lambda y: 2 * np.clip((33 - y) / 43, 0, 1)
+roof = {'zdivo': (.93, .90, .84), 'střecha': (.50, .27, .20), 'otvor': (.12, .12, .12)}
+for g, nm, kd, vs, fs in M:
+    if g in ('Krajina', 'Most') or nm.startswith('Nízká zeď k bráně'): continue
+    a = np.array(vs, float)
+    if g in WARD: a[:, 2] += lift(a[:, 1].mean())
+    elif nm.startswith('Opěrná zeď předhradí'): a[:, 2] += lift(a[:, 1])
+    add(nm, roof.get(kd, (.8, .8, .8)), a.tolist(), fs)
+json.dump(out, open(sys.argv[3], 'w'))
+g = (zway[0] - zway[iB]) / s[iB]
+print('sklon', round(100 * g, 1), '% délka', round(s[iB], 1))
