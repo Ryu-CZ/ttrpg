@@ -10,7 +10,7 @@ Schváleno 30. 11. 2026: měřítko 1 jednotka = 0,12 m a zástavba etap 1–2 (
 
 Klíčová verze v3 (30. 11. 2026, git tag `svicov-plan-v3`) obsahovala v2 a výřez věže varianty B (řez a vstupní podlaží). Uživatel ji týž den sloučil do v2, protože šlo jen o vylepšenou v2: výřez věže je teď v `maps/svicov-plan-v2-etapa1-2.excalidraw` a soubor v3 je odstraněn. Ve v2 přibyl dřevěný ochoz ve výšce vstupu (+7 m) od schodů podél západní hradby ke dveřím věže; jde sundat (uživatel 30. 11. 2026). Změny, které patří do dřívějších etap, byly zároveň zpětně doplněny do v1 a v2: v1 má nový terén se strmým západním srázem a dravou řekou, která obtéká hrad z jihu na jihovýchod, s mostem a směrovkou do Voskovic (30. 11. 2026), věž B s vyvýšeným vstupem, studnu z ruiny, kolmé průchody bran a zaoblenou cestu; v2 navíc dřevěné schody na ochoz, rumpál, prevét, větší Igorovu dílnu a dřevěnou nadstavbu věžičky. Původní v1 a v2 jsou v git tazích.
 
-Otevřené v plánu: jak se dřevěný ochoz ke dveřím věže sundává (není zakreslené); výška kopce nad řekou a s ní hloubka studny (odhad 20–25 m podle dnešního terénu); kdy přibude spodní vstup do věže; další etapy zástavby (písárna, ubikace, další knihovní křídla, cisterna, latríny); otvory a schodiště mimo knihovnu; fáze vzniku mladšího zdiva.
+Otevřené v plánu: jak se dřevěný ochoz ke dveřím věže sundává (není zakreslené); poloha jeskyně ve studni vůči hladině řeky (nádvoří 19 m nad řekou, studna asi 90 m); kdy přibude spodní vstup do věže; další etapy zástavby (písárna, ubikace, další knihovní křídla, cisterna, latríny); otvory a schodiště mimo knihovnu; fáze vzniku mladšího zdiva.
 
 ## Doporučený postup
 
