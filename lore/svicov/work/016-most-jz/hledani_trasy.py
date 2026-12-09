@@ -1,79 +1,47 @@
-"""016: hledání trasy most JZ → F (osa brány) po skutečném terénu 014b (rastr z teren_paprsek.py).
+"""016 v3: hledání trasy most JZ → F (osa brány) na referenčním rastru (teren_bez_cest.py).
 
-Stav = (buňka 3 m, směr po 45°, výška nivelety po 0,25 m). Krok rovně 3 m nebo šikmo 4,24 m,
-změna směru nejvýš 45°; s POLOMER=1 po ní povinně rovný krok (r ≈ 7,8 m). Stoupání na krok: rovně 0,25/0,5 m (8,3/16,7 %),
-šikmo 0,5/0,75 m (11,8/17,7 %); vodorovně jen v obratu. Mez: násyp (niveleta − terén) ≤ NASYP,
-výkop ≤ VYKOP. Cena = délka + W·(násyp + 0,3·výkop) + T·(otočení po 45°).
-Použití: python hledani_trasy.py RASTR.npz MOSTOVKA [NASYP VYKOP T POLOMER] > vystup.json
+python hledani_trasy.py RASTR.npz MOSTOVKA NASYP VYKOP T HP [K=13] > vystup.json
+Jádro je hledani.c (A*, přeloží se samo gcc -O2 do dočasné složky). Rastr 3 m, x −60…150, y −150…60
+(bez omezení y ≤ 0). Zákaz S-ohybu: po zatáčce jedním směrem je opačná zatáčka možná až po K rovných
+krocích (13 kroků ≥ 39 m). Násyp/výkop se hlídá proti min/max terénu v kruhu r 2 m kolem osy.
+Start: buňky u paty svahu (x −30…−5, y −100…−40, terén mostovka −12…+1); cena startu = délka mostu + 40.
 """
-import heapq, json, math, sys
+import json, os, struct, subprocess, sys, tempfile
 import numpy as np
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from teren_paprsek import Teren
-
-rastr = sys.argv[1]; deck = float(sys.argv[2])
-NASYP = float(sys.argv[3]) if len(sys.argv) > 3 else 6.
-VYKOP = float(sys.argv[4]) if len(sys.argv) > 4 else 12.
-T = float(sys.argv[5]) if len(sys.argv) > 5 else 15.
-POLOMER = int(sys.argv[6]) if len(sys.argv) > 6 else 0
-W = 2.; DZ = .25; G = 3.
-t = Teren(rastr)
-gm = np.array([23.778, -6.948]); ax = np.array([0.32769518, 0.9447835])
-F = gm - 18 * ax; zF = -7 - 18 * .14
-xs = np.arange(-60, 141, G); ys = np.arange(-150, 1, G)
-H = t(*np.meshgrid(xs, ys))[..., None][..., 0]           # H[j,i]
-
-def zakazano(x, y):
-    # hradní jádro a předhradí (nad F) a řeka; most je zvlášť
-    # jádro, předhradí a jejich okolí (x −30..75, y > −16); F leží těsně pod okrajem
-    if -30 < x < 75 and y > -16: return True
-    return False
-
-DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
-def kroky(d):
-    return [(0, .5), (1, .25)] if d % 2 == 0 else [(0, .75), (1, .5)]   # (typ, dz)
-
-def zi(z): return int(round((z - deck) / DZ))
-# start: východní opěra mostu = buňky u paty srázu, kde terén ≈ mostovka (−12..+1 m)
+t = Teren(sys.argv[1]); deck, NASYP, VYKOP, T, HP = map(float, sys.argv[2:7])
+K = int(sys.argv[7]) if len(sys.argv) > 7 else 13
+G, DZ, Wt = 3., .25, 2.
+gm = np.array([23.778, -6.948]); ax = np.array([0.32769518, 0.9447835]); F = gm - 18 * ax; zF = -7 - 18 * .14
+xs = np.arange(-60, 151, G); ys = np.arange(-150, 61, G); gx, gy = np.meshgrid(xs, ys)
+ring = [(0, 0)] + [(2 * np.cos(a), 2 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
+S = np.stack([t(gx + a, gy + b) for a, b in ring]); Hc, Hmin, Hmax = S[0], S.min(0), S.max(0)
+mask = ((gx > -30) & (gx < 75) & (gy > -16)) | (Hc < -87.5)
+XMAX = float(os.getenv('XMAX', '1e9')); mask |= gx > XMAX          # volitelně: jen jižní bok (varianta se serpentinou)
+# do 8 m od obrysu staveb (x −13…36, y ≥ −13,6) výkop nejvýš 1 m: skála 014b před lícem zůstane
+vyk = np.where((gx > -21) & (gx < 44) & (gy > -22), 1., VYKOP)
 start = []
 for j, y in enumerate(ys):
+    xw = np.arange(-40, -140, -.5); tw = t(xw, np.full_like(xw, y))
+    if not (tw >= deck).any(): continue
+    west = xw[np.argmax(tw >= deck)]
     for i, x in enumerate(xs):
-        if -30 <= x <= -5 and -80 <= y <= -45 and deck - 12 <= H[j, i] <= deck + 1 and not zakazano(x, y):
-            span = x - (-37.)                                   # délka od osy řeky
-            for d in (0, 1, 7):
-                start.append((span * 1.0 + 40, (i, j, d, 0, 0)))
-goal_z = zi(zF)
-fi, fj = int(round((F[0] - xs[0]) / G)), int(round((F[1] - ys[0]) / G))
-dist = {}; prev = {}; pq = []
-for c, s in start:
-    dist[s] = c; heapq.heappush(pq, (c, s))
-best = None
-while pq:
-    c, s = heapq.heappop(pq)
-    if dist.get(s, 1e18) < c: continue
-    i, j, d, k, tr = s
-    if abs(i - fi) <= 1 and abs(j - fj) <= 1 and abs(k - goal_z) <= 2:
-        best = s; break
-    for dd in ((0,) if tr and POLOMER else (-1, 0, 1)):
-        nd = (d + dd) % 8; dx, dy = DIRS[nd]; ni, nj = i + dx, j + dy
-        if not (0 <= ni < len(xs) and 0 <= nj < len(ys)): continue
-        x, y = xs[ni], ys[nj]
-        if zakazano(x, y): continue
-        L = G * math.hypot(dx, dy)
-        for _, dz in kroky(nd) + ([(2, 0.)] if dd else []):
-            nk = k + int(round(dz / DZ)); z = deck + nk * DZ
-            if nk > goal_z + 2: continue
-            e = z - H[nj, ni]
-            if e > NASYP or -e > VYKOP or H[nj, ni] < -87.5: continue
-            nc = c + L + W * (max(0, e) + .3 * max(0, -e)) + T * abs(dd)
-            ns = (ni, nj, nd, nk, int(dd != 0))
-            if nc < dist.get(ns, 1e18):
-                dist[ns] = nc; prev[ns] = s; heapq.heappush(pq, (nc, ns))
-if best is None:
-    print(json.dumps({'nalezeno': False, 'mostovka': deck, 'nasyp': NASYP, 'vykop': VYKOP})); sys.exit()
-path = [best]
-while path[-1] in prev: path.append(prev[path[-1]])
-path = path[::-1]
-pts = [[float(xs[i]), float(ys[j]), deck + k * DZ, float(H[j, i])] for i, j, d, k, _ in path]
-print(json.dumps({'nalezeno': True, 'mostovka': deck, 'nasyp': NASYP, 'vykop': VYKOP, 'T': T,
-                  'cena': dist[best], 'body': pts}))
+        if -30 <= x <= -5 and -100 <= y <= -40 and deck - 12 <= Hc[j, i] <= deck + 1 and not mask[j, i]:
+            start.append((i, j, float(x - west + 40)))
+tmp = tempfile.mkdtemp()
+exe = os.path.join(tmp, 'hledani'); subprocess.run(['gcc', '-O2', '-o', exe, os.path.join(D, 'hledani.c'), '-lm'], check=True)
+with open(os.path.join(tmp, 'in.bin'), 'wb') as f:
+    f.write(struct.pack('4i', len(xs), len(ys), K, len(start)))
+    f.write(struct.pack('11f', G, DZ, deck, NASYP, VYKOP, Wt, T, (F[0] - xs[0]) / G, (F[1] - ys[0]) / G, zF, HP))
+    for a in (Hc, Hmin, Hmax): f.write(a.astype('<f4').tobytes())
+    f.write(mask.astype('u1').tobytes()); f.write(vyk.astype('<f4').tobytes())
+    for i, j, c in start: f.write(struct.pack('iif', i, j, c))
+subprocess.run([exe, os.path.join(tmp, 'in.bin'), os.path.join(tmp, 'out.txt')], check=True)
+L = open(os.path.join(tmp, 'out.txt')).read().split('\n')
+par = dict(mostovka=deck, nasyp=NASYP, vykop=VYKOP, T=T, HP=HP, K=K)
+if L[0].startswith('NENALEZENO'):
+    print(json.dumps(dict(nalezeno=False, **par))); sys.exit()
+body = [[float(xs[int(i)]), float(ys[int(j)]), deck + int(k) * DZ, float(Hc[int(j), int(i)]), float(Hmin[int(j), int(i)]), float(Hmax[int(j), int(i)])]
+        for i, j, d, k in (l.split() for l in L[1:] if l)]
+print(json.dumps(dict(nalezeno=True, cena=float(L[0].split()[1]), body=body, **par)))

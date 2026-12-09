@@ -1,6 +1,7 @@
-# HANDOFF (master, 8. 12. dopoledne) — čeká na uživatele
-- Hotovo+pushnuto: 013 model, 014/014b krajina, 015 cesta bez smyčky (work/015-cesta/result.md).
-- Zbytky: hladká skála (západ, jižní rameno), pohledy na uživateli; B1–B3 (014-krajina/skala-navrh.md) nerozhodnuto.
-- Neměnit bez uživatele: 2D, kánon, jádro hradu. Codex týdenní nízký (reset 10. 12. 10:50).
-- Agenti: designer wA:p8, reviewer wA:pF idle; wB:p1 nechat.
-- CHYBA zjištěná 8. 12.: 014/015 porušily rozhodnutí 005 (most na JZ pod věží, cesta po plošině pod věží, pak na SV k bráně) — most je v modelu na JV. Čeká na uživatele, jak obnovit.
+# HANDOFF (master, 9. 12. večer) — čeká na uživatele
+- Model beze změny (015, most stále na JV). 016: obnova rozhodnutí 005, most na JZ.
+- Hrubý návrh: work/016-most-jz/trasa.png + navrh.md (V1/V2/V3, nezkontrolováno). build-brief.md a review-0* patří k v2, neplatí.
+- Čeká: volba trasy a zda most na pilířích před bránou (místo ~20 m násypu).
+- Pak: rozpracovat jen vybranou (rough → detail → review → build). Designer spustit znovu na Sonnetu.
+- Podklad: varianty/teren_bez_cest.npy (bez zemních prací cest); starý násep 014 je i v dnešním modelu.
+- Neměnit bez uživatele: 2D, kánon, jádro hradu, vnější brána. Codex týdenní reset 10. 12. 10:50.
