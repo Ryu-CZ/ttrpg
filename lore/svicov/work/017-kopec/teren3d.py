@@ -11,6 +11,8 @@ river = np.array(P['river']); arm = np.array(P['arm'])
 c0 = np.array([-8., -28.]); v = river - c0; v /= np.linalg.norm(v, axis=1)[:, None]
 bell = np.where((river[:, 1] > -45) & (river[:, 1] < -14) & (river[:, 0] < 0), np.sin(np.pi * np.clip((river[:, 1] + 45) / 31, 0, 1)), 0)
 river = river + v * (2.2 * bell)[:, None]
+west = lambda pts: 3.5 * np.clip((pts[:, 1] + 38) / 16, 0, 1) * (pts[:, 0] < 0)
+river[:, 0] -= west(river); arm[:, 0] -= .8 * west(arm)
 WL = -19.0   # hladina vůči nádvoří
 H = .4; X = np.arange(-70, 60.01, H); Y = np.arange(-80, 75.01, H)
 GX, GY = np.meshgrid(X, Y, indexing='ij'); XY = np.c_[GX.ravel(), GY.ravel()]; pts = shapely.points(XY)
@@ -78,7 +80,7 @@ pin(wd & ~inside, -6 + 5 * np.clip((GY + 10) / 42, 0, 1))
 # sráz vně obratu a dolního ramene: 2 až 3,5 m za krajem už nízko
 turn_c = np.array([-11., -25.])
 low_part = (near < iB) & (s[near] > 38) & (np.hypot(GX - turn_c[0], GY - turn_c[1]) > 7.5) & ((GX < -11) | (GY < -43))
-pin(low_part & (dw - half > 3.4) & (dw - half < 4.4) & ~far, np.minimum(zr - 4.5, WL + 2.5))
+pin(low_part & (dw - half > 4.6) & (dw - half < 5.6) & ~far, np.minimum(zr - 4.5, WL + 2.5))
 # cesta samotná (do mostu a za mostem)
 road = (dw < half + .7) & (near <= iB) & ~inside
 pin(road, zr)
@@ -91,13 +93,32 @@ pin(above & (ds < .9) & ~road, -10.0)
 pin(~above & (ds > .5) & (ds < 1.5) & (GX > -11) & (GX < 3) & ~road, -12.6)
 # staré koryto na východě (náčrt uživatele nacrt-v3-2d-stare-koryto.png), suché dno v polovině mezi hladinou a mostem
 OLDZ = (WL - 13.7) / 2
-old_line = LineString([(18, -50), (19, -43), (20.7, -34), (24, -30), (29.7, -26.5), (36, -23.7), (40.7, -20), (44.7, -15.5), (47.5, -10), (48.6, -4),
-                       (48.5, 2), (48.7, 12), (47.5, 18), (44.7, 22.7), (41.8, 27.4), (39, 32), (36.8, 36.3), (33, 43), (28, 52), (22, 62), (14, 80)])
-# pokračování koryta za dnešní řeku: zářez v protějším břehu
-old_ext = LineString([(2, -92), (10, -80), (16, -70), (16.5, -61), (19.5, -54), (18, -50)])
-dc = np.minimum(dist(old_line), dist(old_ext))
-dx = dist(old_ext)
-side_in = shapely.contains_xy(Polygon(np.vstack([np.array(old_line.coords), [[-5, 80], [-5, -50]]])), XY).reshape(SH)
+# souřadnice odečtené z náčrtu nacrt-v4 (14 px = 1 m); na jihu posun o 8 m, řeka v 3D leží jižněji než v podkladu náčrtu
+def px(pts):
+    q = np.array(pts, float)
+    out = np.c_[3.6 + (q[:, 0] - 575) / 14, -4.4 - (q[:, 1] - 585) / 14]
+    out[:, 1] -= 8 * np.clip((q[:, 1] - 800) / 180, 0, 1) * np.clip((1150 - q[:, 0]) / 200, 0, 1)
+    return out
+inner = px([(760, -540), (880, -250), (1005, 25), (1040, 85), (1068, 135), (1100, 195), (1142, 255), (1175, 345), (1183, 460), (1172, 510), (1180, 567),
+            (1190, 625), (1177, 688), (1120, 760), (1065, 808), (1005, 855), (920, 887), (845, 918), (790, 975), (740, 1022), (714, 1042), (692, 1126),
+            (672, 1180), (666, 1215), (690, 1260), (700, 1700)])
+outer = px([(850, -540), (960, -250), (1075, 15), (1088, 87), (1155, 140), (1195, 212), (1220, 297), (1237, 370), (1270, 470), (1262, 590), (1235, 720),
+            (1255, 775), (1217, 880), (1165, 945), (1068, 958), (1004, 972), (919, 982), (850, 975), (832, 1045), (765, 1052), (752, 1118),
+            (748, 1156), (768, 1220), (796, 1260), (800, 1700)])
+floor = Polygon(np.vstack([inner, outer[::-1]])).buffer(0)
+dfl = dist(floor); dc = np.where(dfl > 0, dfl + 2.6, 0)
+side_in = shapely.contains_xy(Polygon(np.vstack([inner, [[-5, -100], [-5, 90]]])).buffer(0), XY).reshape(SH)
+# opuštěné meandry na dně
+def chaikin(q, n=4):
+    for _ in range(n):
+        a_, b_ = .75 * q[:-1] + .25 * q[1:], .25 * q[:-1] + .75 * q[1:]
+        q = np.vstack([q[:1], np.column_stack([a_, b_]).reshape(-1, 2), q[-1:]])
+    return q
+meander = LineString(chaikin(px([(1040, 40), (1095, 150), (1175, 250), (1195, 350), (1235, 470), (1200, 580), (1235, 700), (1150, 735), (1195, 850),
+                                 (1095, 880), (1075, 935), (960, 895), (900, 955), (815, 955), (800, 1030), (710, 1080), (730, 1150), (712, 1250)])))
+# šrafované srázy u mostu z náčrtu: horní hrana
+bluffs = [LineString(chaikin(px([(590, 995), (600, 965), (630, 945), (665, 937)]))), LineString(chaikin(px([(548, 1112), (522, 1170), (470, 1240)])))]
+db = np.minimum(dist(bluffs[0]), dist(bluffs[1]))
 rim = np.interp(GY, [-48, -38, -26, -12, 5, 40, 75], [-16, -14.5, -12, -8, -4.5, -5, -11])
 free_c = ~road & ~wd & ~inside & ~far
 pin(free_c & side_in & (dc > 9) & (dc < 10), rim)
@@ -144,6 +165,10 @@ shoulder = mouth & (dm_ < 12) & (GY > -78)
 Z = np.where(shoulder & (dm_ > 3), Z + np.maximum(prof - Z, 0) * fade * np.clip((12 - dm_) / 3, 0, 1) * np.clip((-36 - GY) / 5, 0, 1), Z)
 Z = np.where(mouth, np.minimum(Z, np.where(dm_ < 11, prof, 99)), Z)
 Z = np.where(mouth & (dm_ <= 3) & (dr > 2.2), OLDZ + .25 * np.sin(GY / 4), Z)
+# srázy podle šraf a meandry na dně starého koryta
+Z = np.where((db < 1.3) & ~road & ~inside & (dr > 2.4) & (dw > half + .8) & (dc > 4), -13.1 + .3 * noise(3), Z)
+dmd = dist(meander); onfl = (dc == 0) & ~road & (dr > 2.4)
+Z = np.where(onfl, Z - .8 * np.clip(1 - (dmd / 2.2) ** 2, 0, 1) + .25 * np.clip(1 - ((dmd - 3.2) / 1.2) ** 2, 0, 1), Z)
 # řeka a slepé rameno: koryto podle vzdálenosti, hladká břehová čára
 rd = dist(LineString(rl))
 Z = np.where(road, Z, np.minimum(Z, np.maximum(WL + (rd - 1.4) * 1.4, WL - 1.8)))
@@ -169,12 +194,14 @@ idx = np.arange(Z.size).reshape(SH)
 quads = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
 sl = ((slope[:-1, :-1] + slope[1:, 1:]) / 2).ravel()
 sand = ((shoal | inbay | (da < 1.9)) & (Z < WL + .45) & (Z > WL - .3))[:-1, :-1].ravel()
-bank = (dc < 11)[:-1, :-1].ravel()
+marsh = ((dc == 0) & (dmd < 1.5) & (rd > 2.4))[:-1, :-1].ravel()
+bank = ((dc < 11) & (db > 5))[:-1, :-1].ravel()
 rock = (sl > np.where(bank, 1.3, .85)) & ~sand
 out = []
 def add(name, color, v, f): out.append([name, color, v, f])
 add('skála', (.52, .49, .45), V, quads[rock].tolist())
-add('tráva', (.38, .47, .26), V, quads[~rock & ~sand].tolist())
+add('tráva', (.38, .47, .26), V, quads[~rock & ~sand & ~marsh].tolist())
+add('mokřina', (.23, .34, .24), V, quads[marsh & ~rock].tolist())
 add('písek', (.72, .64, .45), V, quads[sand].tolist())
 wet = (np.minimum.reduce([Z[:-1, :-1], Z[1:, :-1], Z[1:, 1:], Z[:-1, 1:]]) < WL).ravel()
 add('voda', (.12, .35, .65), np.c_[XY, np.full(len(XY), WL)].round(3).tolist(), quads[wet].tolist())
