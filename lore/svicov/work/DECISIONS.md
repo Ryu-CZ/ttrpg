@@ -322,3 +322,4 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - Smí být strmější (běžně 14–18 %), nejvýš jeden obrat, žádná smyčka. Skálu pod věží lze přetvarovat na lavici pro cestu.
 - Trasa je po celé délce pod dohledem a palbou z věže a hradby. Jádro hradu, kánon a 2D výkresy beze změny.
 - Zadání, která se týkají terénu, začínají výpisem platných rozhodnutí; kontroluje je i reviewer.
+- 9. 12. večer, uživatel (přímo designerovi): „můžete trochu zvednout výšku mostu nebo přidat serpentiny“. Návrh 016: mostovka −74, 3 obraty, 526 m; čeká na potvrzení.
