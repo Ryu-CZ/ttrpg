@@ -93,7 +93,10 @@ pin(~above & (ds > .5) & (ds < 1.5) & (GX > -11) & (GX < 3) & ~road, -12.6)
 OLDZ = (WL - 13.7) / 2
 old_line = LineString([(18, -50), (19, -43), (20.7, -34), (24, -30), (29.7, -26.5), (36, -23.7), (40.7, -20), (44.7, -15.5), (47.5, -10), (48.6, -4),
                        (48.5, 2), (48.7, 12), (47.5, 18), (44.7, 22.7), (41.8, 27.4), (39, 32), (36.8, 36.3), (33, 43), (28, 52), (22, 62), (14, 80)])
-dc = dist(old_line)
+# pokračování koryta za dnešní řeku: zářez v protějším břehu
+old_ext = LineString([(2, -92), (10, -80), (16, -70), (16.5, -61), (19.5, -54), (18, -50)])
+dc = np.minimum(dist(old_line), dist(old_ext))
+dx = dist(old_ext)
 side_in = shapely.contains_xy(Polygon(np.vstack([np.array(old_line.coords), [[-5, 80], [-5, -50]]])), XY).reshape(SH)
 rim = np.interp(GY, [-48, -38, -26, -12, 5, 40, 75], [-16, -14.5, -12, -8, -4.5, -5, -11])
 free_c = ~road & ~wd & ~inside & ~far
@@ -132,6 +135,15 @@ for cx, cy, r, hh in ((-6, -29, 2.6, 1.3), (-1.5, -31.5, 1.8, .9), (-9, -22.5, 1
                       (6, -37, 3, 1.7), (19, -29, 3.2, 1.5), (23, -39, 4, 2.0), (11, -22, 2, .9), (31, -31, 3.5, 1.4)):
     d = np.hypot((GX - cx) / 1.5, GY - cy) / r + .25 * noise(5)
     Z = Z + np.where(free0, hh * np.clip(1 - d * d, 0, 1) ** .5 * (1 + .45 * noise(2)), 0)
+# zaoblený zářez na obou březích v místě, kde koryto protíná dnešní řeku
+mouth = ~road & ~inside & ~wd & (dist(south) > 3) & (dw > half + 2) & (GY < -36)
+dm_ = dc + 1.6 * noise(14) + .5 * noise(5)
+u_ = np.clip((dm_ - 3) / 7, 0, 1); prof = OLDZ + 4.5 * u_ * u_ * (3 - 2 * u_)
+fade = np.clip((dr - 1.5) / 2, 0, 1)
+shoulder = mouth & (dm_ < 12) & (GY > -78)
+Z = np.where(shoulder & (dm_ > 3), Z + np.maximum(prof - Z, 0) * fade * np.clip((12 - dm_) / 3, 0, 1) * np.clip((-36 - GY) / 5, 0, 1), Z)
+Z = np.where(mouth, np.minimum(Z, np.where(dm_ < 11, prof, 99)), Z)
+Z = np.where(mouth & (dm_ <= 3) & (dr > 2.2), OLDZ + .25 * np.sin(GY / 4), Z)
 # řeka a slepé rameno: koryto podle vzdálenosti, hladká břehová čára
 rd = dist(LineString(rl))
 Z = np.where(road, Z, np.minimum(Z, np.maximum(WL + (rd - 1.4) * 1.4, WL - 1.8)))
@@ -200,7 +212,7 @@ if np.linalg.norm(side - turn_c, axis=1).mean() < np.linalg.norm(way[k] - n[k] *
 wall('zídka obratu', side, zway[k] - 1.2, zway[k] + .9)
 # les: kužely mimo cestu a vodu
 slope_c = slope
-free = (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
+free = ((dc > 3) | (GX > 28)) & (dw > half + 3.5) & (dr > 3.5) & ~inside & ~wd & (slope_c < .85) & (Z > WL + .9) & (dist(south) > 4)
 forest = far | ((GY < -16) & (GX > 5) & (dc > 3)) | ((dc > 4) & (GX > 28))
 cand = np.argwhere(free & forest)
 for a, b in cand[rng.choice(len(cand), min(900, len(cand)), replace=False)]:
