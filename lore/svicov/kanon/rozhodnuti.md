@@ -346,3 +346,4 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 - 10. 12.: uživatel upozornil na chybějící zeď západně od hlavní brány k patě hradby jádra; v 017 obnovena (koruna asi −2 m, výška je návrh).
 - 10. 12.: úklid repa na přání uživatele (stav před ním v git tagu `pred-uklidem`).
 - 10. 12.: cesta 2,6 m, obrat 3,5 m, most 3,0 m, výhybna před mostem – vozy se na kritickém úseku nemíjejí.
+- 10. 12.: vstupní brána, stáje a opěrná zeď vznikly v etapě 1; v etapě 0 tam byly rozvaliny.

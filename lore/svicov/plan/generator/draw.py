@@ -215,7 +215,25 @@ def hatch_lines(geom, ang=None):
     return segs
 BODIES = (("zdivo", MAIN, 1.0, False), ("zdivo-brana", GATEB, 1.0, True), ("zdivo-vstup", ENTR, 1.0, True),
           ("zdivo-staje", STAB, 1.0, True), ("zdivo-operna", RET, 0.8, True))
-for name, geom, sw, hatched in BODIES:
+RUINS = os.environ.get('ETAPY', '').endswith('etapa0.py')   # etapa 0: z brány a stájí zbyly jen rozvaliny
+if RUINS:
+    _rng = random.Random(7)
+    for name, geom, sw, hatched in BODIES[1:]:
+        for i, pg in enumerate(getattr(geom, 'geoms', [geom])):
+            if pg.is_empty or pg.area < 0.5: continue
+            wall_els.append(line_el(f"{name}-zaklad-{i}", list(pg.exterior.coords), kw(), "zdivo", sw=0.5, style="dashed", closed=True))
+            ring = pg.exterior
+            gaps = unary_union([ring.interpolate(_rng.random() * ring.length).buffer(_rng.uniform(5, 11)) for _ in range(int(ring.length / 28))])
+            left = pg.difference(gaps)
+            for j, q in enumerate(getattr(left, 'geoms', [left])):
+                if q.is_empty or q.area < 6: continue
+                wall_els.append(line_el(f"{name}-zbytek-{i}-{j}", list(q.exterior.coords), kw(), "zdivo", sw=1.0, closed=True))
+            for k in range(int(ring.length / 12)):                 # suť podél zdi
+                c = ring.interpolate(_rng.random() * ring.length)
+                x, y, r = c.x + _rng.uniform(-5, 5), c.y + _rng.uniform(-5, 5), _rng.uniform(0.8, 2.0)
+                pts = [(x + r * math.cos(a) * _rng.uniform(.6, 1.3), y + r * math.sin(a) * _rng.uniform(.6, 1.3)) for a in (0, 1.3, 2.5, 3.8, 5.1)]
+                wall_els.append(line_el(f"{name}-sut-{i}-{k}", pts, kw(), "zdivo", sw=0.5, closed=True))
+for name, geom, sw, hatched in (BODIES[:1] if RUINS else BODIES):
     for i, seg in enumerate(hatch_lines(geom) if hatched else []):
         wall_els.append(line_el(f"{name}-srafa-{i}", seg, kw(), "zdivo", sw=0.5))
     polys = list(geom.geoms) if hasattr(geom, 'geoms') else [geom]
@@ -314,6 +332,9 @@ for e in els:
     if any(e['id'].startswith(p) for p in DROP): continue
     if e['id'].startswith('51chL4'): e['x'], e['y'], e['angle'] = 147, 60, 0.21
     e.update(globals().get('LABEL_MOVE', {}).get(e['id'], {}))     # phase files may move labels of the sketch
+    if RUINS and e['type'] == 'text':
+        if e['text'] == 'brána': continue
+        if e['text'] == 'stáje': e = dict(e, text='ruiny stájí', originalText='ruiny stájí', fontSize=e['fontSize'] * .7)
     rest.append(e)
 
 # ---------- labels and legend ----------
@@ -329,10 +350,11 @@ sw_ = Polygon([(LX, LY), (LX + 22, LY), (LX + 22, LY + 7), (LX, LY + 7)])
 labels.append(line_el("leg-zdivo-l", list(sw_.exterior.coords), kl(), lg, sw=1.0, closed=True))
 labels.append(text_el("leg-zdivo-t", LX + 28, LY - 1, "původní románská stavba", 7, kl(), lg))
 sw2 = Polygon([(LX, LY - 12), (LX + 22, LY - 12), (LX + 22, LY - 5), (LX, LY - 5)])
-for i, seg in enumerate(hatch_lines(sw2)):
+for i, seg in enumerate([] if RUINS else hatch_lines(sw2)):
     labels.append(line_el(f"leg-mladsi-s{i}", seg, kl(), lg, sw=0.5))
-labels.append(line_el("leg-mladsi-l", list(sw2.exterior.coords), kl(), lg, sw=1.0, closed=True))
-labels.append(text_el("leg-mladsi-t", LX + 28, LY - 13, "mladší zdivo (brána, stáje, opěrná zeď)", 7, kl(), lg))
+labels.append(line_el("leg-mladsi-l", list(sw2.exterior.coords), kl(), lg, sw=1.0, closed=True,
+                      style="dashed" if RUINS else "solid"))
+labels.append(text_el("leg-mladsi-t", LX + 28, LY - 13, "rozvaliny (zbytky stájí a zdi)" if RUINS else "mladší zdivo (brána, stáje, opěrná zeď)", 7, kl(), lg))
 if not globals().get('NO_ROCK'): labels.append(line_el("leg-skala", [(LX + k * 22 / 12, LY + 16 + 1.2 * math.sin(math.pi * (k % 4) / 4)) for k in range(13)], kl(), lg, sw=0.8))
 for k in range(0 if globals().get('NO_ROCK') else 4):
     labels.append(line_el(f"leg-skala-s{k}", [(LX + 3 + k * 5.5, LY + 18), (LX + 3.5 + k * 5.5, LY + 23)], kl(), lg, sw=0.5))
