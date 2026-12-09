@@ -327,3 +327,7 @@ Brief f (Š1 místo S1) je přijat po 4 kolech. Minory f-4 a d-3 přesunuty do b
 ## 9. 12. 2026 — kratší smyčka (uživatel)
 - Nejdřív hrubý návrh (lomová trasa, obrázek, pár čísel) k výběru uživatelem; teprve vybranou variantu rozpracovat, zkontrolovat a stavět.
 - Před návrhem se jednou ověří podklad (správný terén bez zrušených prací); všichni měří z téhož rastru.
+
+## 9. 12. 2026 — 017: kopec podle cesty (uživatel)
+- Nádvoří ≈40 m nad řekou (nahrazuje ≈90 m). Hloubku studny a znění v kánonu upravit až po schválení modelu.
+- Cestu vést podle čistého plánu 4. etapy (v4); terén se přizpůsobí cestě. Sklon podle historických údajů. Nejdřív hrubý tvar k výběru.
