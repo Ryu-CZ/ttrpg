@@ -13,7 +13,24 @@ T = np.load(HERE / '.cache/teren.npz'); X, Y, Z = T['X'], T['Y'], T['Z']
 M = json.loads((HERE / '.cache/scena.json').read_text())['meshes']
 sk = lambda pts: [(round(x / U, 2), round(-y / U, 2)) for x, y in pts]
 
-def clip(geom, tol=.25):
+def smooth(line, step=2., half=5):
+    """vyhladí zoubky z mřížky terénu: převzorkování a klouzavý průměr; konce otevřených čar zůstávají"""
+    if line.length < 4 * step: return line
+    pts = np.array([line.interpolate(d).coords[0] for d in np.linspace(0, line.length, int(line.length / step) + 1)])
+    ker = np.ones(2 * half + 1) / (2 * half + 1)
+    for _ in range(2):
+        if line.is_ring:
+            ring = pts[:-1]
+            pad = np.pad(ring, ((half, half), (0, 0)), 'wrap')
+            ring = np.c_[[np.convolve(pad[:, k], ker, 'valid') for k in (0, 1)]].T
+            pts = np.vstack([ring, ring[:1]])
+        else:
+            pad = np.pad(pts, ((half, half), (0, 0)), 'reflect', reflect_type='odd')
+            pts = np.c_[[np.convolve(pad[:, k], ker, 'valid') for k in (0, 1)]].T
+    return LineString(pts)
+
+def clip(geom, tol=.25, soft=False):
+    if soft: geom = unary_union([smooth(l) for l in getattr(geom, 'geoms', [geom])])
     g = geom.simplify(tol).intersection(WIN)
     return [[[round(a, 2), round(b, 2)] for a, b in p.coords] for p in getattr(g, 'geoms', [g])
             if p.geom_type == 'LineString' and p.length > 3]
@@ -31,7 +48,7 @@ def contour(level):
                 q.append((round(float(a[0] + t * (b[0] - a[0])), 4), round(float(a[1] + t * (b[1] - a[1])), 4)))
         segs += [LineString(sk(q[k:k+2])) for k in range(0, len(q) - 1, 2) if q[k] != q[k+1]]
     if not segs: return []
-    return clip(linemerge(segs), .6)
+    return clip(linemerge(segs), .6, soft=True)
 
 def outline(names):
     """půdorysný obrys horních ploch pojmenovaných pásů"""
@@ -44,8 +61,14 @@ road = road.buffer(4).buffer(-8).buffer(4)      # bez zoubků v lomech
 edges = road.difference(deck).boundary
 bx0, by0, bx1, by1 = deck.bounds
 garden = outline(('Zahradní opěrná zeď',))
+braced = outline(('Zahradní opěrná zeď', 'Zahradní opěráky'))
+def ring(g):
+    g = g.buffer(1.5, join_style=2).buffer(-1.5, join_style=2)          # slepí škvíry mezi úseky zdi
+    g = max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
+    return [[round(a, 2), round(b, 2)] for a, b in g.simplify(.5).exterior.coords]
 out = {
-    'garden_wall': [[round(a, 2), round(b, 2)] for a, b in garden.simplify(.5).exterior.coords],
+    'garden_wall': ring(garden),
+    'garden_braced': ring(braced),
     'contours': [[h, p] for h in range(-30, 15) if h != WL for p in contour(h)],
     'banks': contour(WL),
     'road': clip(edges, .3),

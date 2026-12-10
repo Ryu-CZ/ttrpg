@@ -159,7 +159,8 @@ if SOUTH:
                   'xBOTIFbaTfk_XRhvMMqM4': {'x': 233.2, 'y': 26.12}}      # fix 2: "stáje" off a contour
     _b = TM['bridge']
     DECK_POLY = rect(_b['x'] - _b['half'], _b['y0'], _b['x'] + _b['half'], _b['y1'])
-    _gw = Polygon(TM.get('garden_wall', [(0, 0)] * 4))           # podpěrné zdivo zahrady; před prvním sestavením modelu chybí
+    _early = os.environ.get('ETAPY', '').endswith('etapa0.py') or os.environ.get('JEN_ETAPA1')   # bez opěráků
+    _gw = Polygon(TM.get('garden_wall' if _early else 'garden_braced', [(0, 0)] * 4))           # podpěrné zdivo zahrady; před prvním sestavením modelu chybí
     if _gw.area:
         _vis = _gw.difference(unary_union([FOOTPRINT, MAIN]).buffer(.1))   # konce zdi končí u hradby jádra
         for k, q in enumerate(getattr(_vis, 'geoms', [_vis])):

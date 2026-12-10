@@ -1,6 +1,6 @@
-Sítě: 275 objektů v 14 kolekcích
+Sítě: 276 objektů v 14 kolekcích
 Manifold (incidence hran): OK
-SHA256 geometrie: d583b42b8b8136d00a6ccb301859cefd0340163ef63659cfd86b4c42c416cfe3
+SHA256 geometrie: 0890c816b12df0a58f0cdcdb7fcdfb14cd6f8d274608d97b28bdb46256eaa6dc
 Opěra 1: pata minus terén (hrany v lomech mřížky) max -0.339 m
 Opěra 2: pata minus terén (hrany v lomech mřížky) max -0.276 m
 Příkos od terénu po svislý líc: pata minus terén (hrany v lomech mřížky) max -0.271 m

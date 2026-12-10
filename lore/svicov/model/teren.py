@@ -307,10 +307,12 @@ gp = Parts()
 for p, q in zip(gw[:-1], gw[1:]):
     d = (q - p) / np.linalg.norm(q - p); low = road_z((p[1] + q[1]) / 2) - 1.2
     slab(gp, p - d * .25, q + d * .25, low, .5, .5, 1.0, .35)
+gp.save('Hradby', 'Zahradní opěrná zeď', 'zdivo')
+gp = Parts()                                   # opěráky zvlášť: v etapách 0 a 1 ještě nestojí
 for p, q, t in ((gw[1], gw[2], .3), (gw[1], gw[2], .72), (gw[2], gw[3], .5)):
     d = (q - p) / np.linalg.norm(q - p); c = p + (q - p) * t
     slab(gp, c - d * .5, c + d * .5, road_z(c[1]) - 1.2, -.8, 0, 1.7, .55)
-gp.save('Hradby', 'Zahradní opěrná zeď', 'zdivo')
+gp.save('Hradby', 'Zahradní opěráky', 'zdivo')
 bx = br[:, 0].mean()
 for k, y in enumerate((-44.6, -50.4)):
     box('Most', f'Pilíř {k+1}', 'zdivo', bx - 1.7, bx + 1.7, y - .7, y + .7, WL - 1.8, -13.65)
